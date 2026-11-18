@@ -6,3 +6,4 @@ A shelf for the books you love — 내 책을 소장하고 꾸미는 서재.
 
 - `index.html` 최신판, `vNN.html` 이전 판
 - `app/` iOS 앱(Capacitor) — `.github/workflows/testflight.yml`로 TestFlight 업로드
+- `pixel-beat-paint/` 픽셀 리듬 게임 베타(리드우드 앱과 무관, iOS 빌드에 안 들어감)
