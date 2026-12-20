@@ -1,0 +1,219 @@
+
+// ===== v90 — 바코드로 책 추가 =====
+// The reader: "바코드로 책 추가 어때? … 다른 앱들은 책 크기랑 다 인식해서 이렇게 들어가던데" (with a screenshot of another app
+// whose shelf had books at their real heights and thicknesses, one of them with its real spine picture).
+// A book's barcode is its ISBN. The ISBN is looked up on YES24, whose book pages give the size in mm and, for many books,
+// the front cover, the back cover and the spine as pictures. The book then goes onto the shelf at its real size
+// (1 mm = 1 shelf unit; the 3D book gets the same proportions). With no spine picture, a spine is drawn: the cover's
+// colour, the title down the spine, the publisher at the foot. Only the barcode number leaves the phone; what comes back
+// is kept on the phone like a photo the reader took. YES24 pages are read through the app's native HTTP (CapacitorHttp,
+// part of Capacitor): a web page cannot read another site's pages. The barcode is read in the page by zxing-wasm (MIT).
+(()=>{
+const BC={stream:null,timer:0,busy:false,on:false,zx:null,frames:0,info:null,isbn:''};
+const UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15';
+const Y_KEYS=['isbn','mm','pages','auth','pub','src','goods','drawn'];
+
+// ---------- the ISBN ----------
+function isbnOK(s){if(!/^97[89]\d{10}$/.test(s))return false;let t=0;for(let i=0;i<12;i++)t+=(+s[i])*(i%2?3:1);return (10-t%10)%10===+s[12]}
+function isbn10to13(s){s=s.replace(/[^0-9Xx]/g,'');if(s.length!==10)return null;let t=0;for(let i=0;i<10;i++){const v=s[i]==='X'||s[i]==='x'?10:+s[i];t+=v*(10-i)}if(t%11)return null;
+  const b='978'+s.slice(0,9);let u=0;for(let i=0;i<12;i++)u+=(+b[i])*(i%2?3:1);return b+((10-u%10)%10)}
+function cleanIsbn(raw){const d=String(raw||'').replace(/[^0-9Xx]/g,'');if(d.length===13&&isbnOK(d))return d;if(d.length===10)return isbn10to13(d);return null}
+
+// ---------- YES24 ----------
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
+async function getText(url){
+  if(window.__Y24)return (await fetch(window.__Y24(url))).text(); // tests: a local stand-in for the native request
+  const C=window.Capacitor;
+  if(SAI_APP&&C&&C.nativePromise){const r=await C.nativePromise('CapacitorHttp','request',{url,method:'GET',responseType:'text',connectTimeout:12000,readTimeout:12000,
+      headers:{'User-Agent':UA,'Accept':'text/html,application/xhtml+xml','Accept-Language':'ko-KR,ko;q=0.9'}});
+    if(r&&r.status>=400)throw new Error('HTTP '+r.status);return typeof r.data==='string'?r.data:String(r&&r.data||'')}
+  const r=await fetch(url,{credentials:'omit'});if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}
+const imgURL=u=>window.__Y24?window.__Y24(u):u;
+function loadCORS(url){return new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=()=>res(null);im.src=imgURL(url)})}
+// YES24 answers a missing picture with a 420 × 600 "no image" card
+const noImg=im=>!im||im.naturalWidth<16||(im.naturalWidth===420&&im.naturalHeight===600);
+const squash=s=>String(s||'').replace(/\s+/g,' ').trim();
+function cleanAuth(a){a=squash(a).split('/')[0];return squash(a.replace(/\s*(글그림|글·그림|그림|글|저|지음|역|옮김|편|편저|엮음|원작|감수|공저|외)\s*$/,'').replace(/\s*(글그림|그림|글|저|지음|역|옮김)\s*$/,''))}
+// an ISBN search lists the book itself (usually one row); paper books first, then e-books
+function parseSearch(html){
+  const doc=new DOMParser().parseFromString(html,'text/html'),out=[];
+  for(const li of doc.querySelectorAll('li[data-goods-no]')){const q=s=>squash(li.querySelector(s)?.textContent);
+    out.push({goods:li.getAttribute('data-goods-no'),title:q('.gd_name').replace(/\s*새창이동\s*$/,''),auth:q('.info_auth'),pub:q('.info_pub'),kind:q('.gd_res')})}
+  const paper=out.filter(r=>/도서/.test(r.kind));return (paper.length?paper:out).slice(0,3)}
+function parseProduct(html){
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const og=doc.querySelector('meta[property="og:title"]')?.getAttribute('content')||'',parts=og.replace(/\s*-\s*예스24\s*$/,'').split(' | ');
+  const text=squash(doc.body?doc.body.textContent:'');
+  const row=text.match(/(\d{1,5})\s*쪽\s*\|\s*[\d.,]+\s*k?g\s*\|\s*(\d{2,4})\s*\*\s*(\d{2,4})\s*\*\s*(\d{1,3})\s*mm/);
+  const sz=row?[row[2],row[3],row[4]]:(text.match(/(\d{2,4})\s*\*\s*(\d{2,4})\s*\*\s*(\d{1,3})\s*mm/)||[]).slice(1);
+  const pg=row?row[1]:(text.match(/(\d{1,5})\s*쪽\s*\|/)||[])[1];
+  return {title:parts[0]||'',auth:parts[1]||'',pub:parts[2]||'',mm:sz&&sz.length===3?sz.map(Number):null,pages:pg?+pg:null}}
+async function lookup(isbn){
+  const find=async dom=>parseSearch(await withTimeout(getText(`https://www.yes24.com/Product/Search?domain=${dom}&query=${isbn}`),15000));
+  let rows=await find('BOOK');if(!rows.length)rows=await find('ALL');if(!rows.length)return null;
+  // the book's own page names its ISBN; a page behind the adult check (no title) is taken on trust
+  let row=null,prod={};
+  for(const r of rows){let html='';try{html=await withTimeout(getText('https://www.yes24.com/product/goods/'+r.goods),15000)}catch(e){console.warn('y24 page',e)}
+    const p=html?parseProduct(html):{};if(html.includes(isbn)||(!p.title&&!row)){row=r;prod=p;if(html.includes(isbn))break}}
+  if(!row){row=rows[0]}
+  const base='https://image.yes24.com/goods/'+row.goods,[front,back,spine]=await Promise.all(['/XL','/BACK/XL','/SIDE/XL'].map(p=>loadCORS(base+p)));
+  return {isbn,goods:row.goods,title:row.title||prod.title,auth:cleanAuth(row.auth||prod.auth),pub:squash(row.pub||prod.pub),mm:prod.mm||null,pages:prod.pages||null,
+    front:noImg(front)?null:front,back:noImg(back)?null:back,spine:noImg(spine)?null:spine}}
+
+// ---------- size, colour, the drawn spine ----------
+function sizeOf(info){let [w,h,d]=info.mm||[0,0,0];const est=!(info.mm&&h>=90&&h<=420&&d>=1.5&&d<=95);
+  if(!(h>=90&&h<=420))h=210;
+  if(!(w>=60&&w<=340))w=info.front?Math.round(h*info.front.naturalWidth/info.front.naturalHeight):Math.round(h*.68);
+  if(!(d>=1.5&&d<=95)){const sp=info.spine;d=sp?h*sp.naturalWidth/sp.naturalHeight:(info.pages?info.pages*.06+2:16)}
+  return {w:Math.round(w),h:Math.round(h),d:Math.round(d*10)/10,est}}
+function avgRGB(im,x0f,x1f){const c=document.createElement('canvas'),W=40,H=60;c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,W,H);
+  const d=g.getImageData(0,0,W,H).data;let r=0,gg=0,b=0,n=0;const xa=Math.floor(W*x0f),xb=Math.max(xa+1,Math.ceil(W*x1f));
+  for(let y=3;y<H-3;y++)for(let x=xa;x<xb;x++){const o=(y*W+x)*4;r+=d[o];gg+=d[o+1];b+=d[o+2];n++}return [r/n,gg/n,b/n]}
+const hex=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const lumOf=c=>.2126*c[0]+.7152*c[1]+.0722*c[2];
+function colours(info){const rgb=info.spine?avgRGB(info.spine,0,1):info.front?avgRGB(info.front,0,.08):[118,84,60];return {color:hex(rgb),ink:lumOf(rgb)>140?'#26231f':'#f4ecdc'}}
+async function drawSpine(info,sz,color,ink){
+  const H=1200,W=Math.max(30,Math.min(560,Math.round(H*sz.d/sz.h))),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  g.fillStyle=color;g.fillRect(0,0,W,H);
+  const gr=g.createLinearGradient(0,0,W,0);gr.addColorStop(0,'rgba(0,0,0,.2)');gr.addColorStop(.14,'rgba(0,0,0,0)');gr.addColorStop(.5,'rgba(255,255,255,.05)');gr.addColorStop(.86,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.22)');
+  g.fillStyle=gr;g.fillRect(0,0,W,H);
+  try{await Promise.race([document.fonts.load("700 40px MaruBuri"),new Promise(r=>setTimeout(r,1500))])}catch(e){}
+  const fam="MaruBuri,'Apple SD Gothic Neo','Noto Serif KR',serif";
+  g.fillStyle=ink;g.textBaseline='middle';g.save();g.translate(W/2,0);g.rotate(Math.PI/2); // x runs down the spine; letters face right
+  const fit=(t,max,big,small,weight)=>{let fs=big;g.font=`${weight} ${fs}px ${fam}`;let tw=g.measureText(t).width;if(tw>max){fs=Math.max(small,fs*max/tw);g.font=`${weight} ${fs}px ${fam}`;tw=g.measureText(t).width}
+    if(tw>max){while(t.length>1&&g.measureText(t+'…').width>max)t=t.slice(0,-1);t+='…';tw=g.measureText(t).width}return {t,fs,tw}};
+  const pubName=squash(String(info.pub||'').replace(/\(.*?\)|\[.*?\]/g,''));info={...info,pub:pubName};
+  const top=H*.055,pubRoom=info.pub?H*.17:H*.04,title=fit(info.title||'',H-top-pubRoom-H*.03,Math.min(W*.5,74),Math.max(16,W*.26),700);
+  g.textAlign='left';g.fillText(title.t,top,0);
+  let x=top+title.tw+Math.min(W*.42,46);
+  if(info.auth){g.globalAlpha=.78;const a=fit(info.auth,H-pubRoom-x-H*.02,Math.min(W*.3,40),Math.max(13,W*.2),500);if(a.tw>W*.6&&x+a.tw<H-pubRoom)g.fillText(a.t,x,0);g.globalAlpha=1}
+  if(info.pub){g.globalAlpha=.86;const p=fit(info.pub,pubRoom-H*.03,Math.min(W*.26,34),Math.max(12,W*.18),600);g.textAlign='right';g.fillText(p.t,H-H*.03,0);g.globalAlpha=1}
+  g.restore();
+  // a thin rule under the title band, like a printed spine
+  g.fillStyle=ink;g.globalAlpha=.25;g.fillRect(W*.2,H-pubRoom-H*.008,W*.6,Math.max(1.5,H*.0016));g.globalAlpha=1;
+  return c}
+const jpeg=(im,maxH,q=.88)=>{const k=Math.min(1,maxH/im.naturalHeight),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)};
+
+// ---------- the book record carries where it came from ----------
+{const _rec=userRecord;userRecord=function(b){const r=_rec(b);for(const k of Y_KEYS)if(b[k]!=null)r[k]=b[k];return r}}
+{const _add=addUserBook;addUserBook=function(rec){const b=_add(rec);for(const k of Y_KEYS)if(rec[k]!=null)b[k]=rec[k];return b}}
+// a book with a known size keeps it: the photo-proportion fixes and the twin rule do not resize it (photo books can still
+// take its size as their twin)
+fixStoredWidths=async function(){try{let changed=false;const seen=[];
+  const mine=books.filter(b=>b.user&&b.spine&&!b.gone&&!(typeof isDiary==='function'&&isDiary(b))).sort((a,b)=>(a.added||0)-(b.added||0));
+  for(const b of mine){if(b.mm){if(!b.aspect)b.aspect=b.height/Math.max(1,b.width);seen.push(b);continue}
+    if(!b.aspect){const sp=await imgSize(b.spine);if(sp&&sp.w)b.aspect=sp.h/sp.w}
+    const a=b.aspect||bookAspect(b);let w=b.width,h=b.height,twin=null;
+    for(const s of seen){const sa=s.aspect||bookAspect(s);if(sa&&Math.abs(sa-a)/sa<TWIN_TOL){twin=s;break}}
+    if(twin){w=twin.width;h=twin.height}else if(a)w=Math.round(Math.max(10,Math.min(64,(b.height||228)/a)));
+    if(w!==b.width||h!==b.height||(twin&&b.twin!==twin.key)){b.width=w;b.height=h;b.twin=twin?twin.key:null;changed=true;try{await store.put(userRecord(b))}catch(e){}}
+    seen.push(b)}
+  if(changed&&typeof relayout==='function')relayout(true)}catch(e){console.warn('sizes',e)}};
+// the 3D book takes its proportions from the millimetres
+{const _bd=bookDims;bookDims=async function(b){if(b&&b.mm&&b.mm[1]>0){const [w,h,d]=b.mm;return {W:Math.round(Math.max(120,Math.min(300,330*w/h))),D:Math.round(Math.max(5,Math.min(120,330*d/h)))}}return _bd(b)}}
+// the store's pictures are shown as they are (no tone matching to a photographed spine)
+{const _h=harmonizeCover;harmonizeCover=async function(b,id){if(b&&b.src==='y24')return null;return _h(b,id)}}
+
+// ---------- the scanner ----------
+(()=>{const d=document.createElement('div');d.id='bcCam';d.className='bc-cam';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-label','바코드로 추가');
+  d.innerHTML=`<video id="bcV" playsinline muted autoplay></video><img id="bcStill" class="bc-still" alt="" hidden><div class="bc-frame" id="bcFrame"><i class="bc-c tl"></i><i class="bc-c tr"></i><i class="bc-c bl"></i><i class="bc-c br"></i><i class="bc-line"></i></div>
+  <button type="button" class="bc-x" id="bcX" aria-label="닫기">${PH.x}</button><div class="bc-title">바코드로 추가</div>
+  <p class="bc-hint" id="bcHint">책 뒤 바코드를 틀 안에 비춰 주세요</p>
+  <div class="bc-alt"><button type="button" id="bcType">${pi('numpad')}<span>번호 입력</span></button><button type="button" id="bcPick">${pi('image')}<span>사진에서 읽기</span></button><button type="button" id="bcShoot">${pi('camera')}<span>책등 찍기</span></button></div>
+  <input type="file" id="bcFile" accept="image/*" hidden>`;document.body.append(d);
+  const s=document.createElement('div');s.id='bcSheet';s.className='bc-sheet';s.hidden=true;s.setAttribute('role','dialog');s.setAttribute('aria-label','찾은 책');document.body.append(s)})();
+function loadZX(){if(BC.zx)return BC.zx;return BC.zx=new Promise((res,rej)=>{if(window.ZXingWASM)return res(window.ZXingWASM);const sc=document.createElement('script');sc.src='zxing/zxing-reader.js';
+  sc.onload=()=>{try{const Z=window.ZXingWASM;Z.prepareZXingModule({overrides:{locateFile:(p,pre)=>p.endsWith('.wasm')?'zxing/'+p:pre+p},fireImmediately:true});res(Z)}catch(e){rej(e)}};
+  sc.onerror=()=>{BC.zx=null;rej(new Error('바코드 읽기 도구를 불러오지 못했어요'))};document.head.append(sc)})}
+const ZOPT={formats:['EAN13'],tryHarder:true,tryRotate:true,tryInvert:false,maxNumberOfSymbols:3};
+function pickIsbn(results){let other='';for(const r of results||[]){const t=String(r.text||'').trim();if(isbnOK(t))return {isbn:t};if(/^\d{13}$/.test(t))other=t}return {other}}
+// the part of the video under the frame (plus a margin), at most 1100 px wide
+function frameCrop(v){const vw=v.videoWidth,vh=v.videoHeight;if(!vw)return null;const R=v.getBoundingClientRect(),F=$('bcFrame').getBoundingClientRect();
+  const k=Math.max(R.width/vw,R.height/vh),ox=R.left+(R.width-vw*k)/2,oy=R.top+(R.height-vh*k)/2;
+  const mx=F.width*.18,my=F.height*.5;let x0=(F.left-mx-ox)/k,y0=(F.top-my-oy)/k,x1=(F.right+mx-ox)/k,y1=(F.bottom+my-oy)/k;
+  x0=Math.max(0,x0);y0=Math.max(0,y0);x1=Math.min(vw,x1);y1=Math.min(vh,y1);const sw=x1-x0,sh=y1-y0;if(sw<20||sh<20)return null;
+  const z=Math.min(1,1100/sw),c=BC.cv||(BC.cv=document.createElement('canvas'));c.width=Math.round(sw*z);c.height=Math.round(sh*z);
+  const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(v,x0,y0,sw,sh,0,0,c.width,c.height);return g.getImageData(0,0,c.width,c.height)}
+function fullFrame(v){const vw=v.videoWidth,vh=v.videoHeight;if(!vw)return null;const z=Math.min(1,1280/Math.max(vw,vh)),c=BC.cv2||(BC.cv2=document.createElement('canvas'));c.width=Math.round(vw*z);c.height=Math.round(vh*z);
+  const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(v,0,0,c.width,c.height);return g.getImageData(0,0,c.width,c.height)}
+async function scanTick(){if(!BC.on||BC.busy)return;const v=$('bcV');if(!v.videoWidth)return;BC.busy=true;
+  try{const Z=await loadZX();BC.frames++;const img=BC.frames%4===0?fullFrame(v):frameCrop(v);if(!img)return;
+    const got=pickIsbn(await Z.readBarcodes(img,ZOPT));
+    if(got.isbn){found(got.isbn);return}
+    if(got.other){const h=$('bcHint');h.textContent='책 바코드(978·979로 시작)를 비춰 주세요';h.classList.add('warn')}}
+  catch(e){console.warn('scan',e);if(/불러오지/.test(String(e&&e.message))){$('bcHint').textContent=e.message;BC.on=false}}
+  finally{BC.busy=false}}
+function stopCam(){BC.on=false;clearInterval(BC.timer);BC.timer=0;BC.stream?.getTracks().forEach(t=>t.stop());BC.stream=null;const v=$('bcV');if(v)v.srcObject=null}
+async function startCam(){$('bcStill').hidden=true;const h=$('bcHint');h.classList.remove('warn');h.textContent='책 뒤 바코드를 틀 안에 비춰 주세요';$('bcCam').classList.remove('nocam','hit');
+  try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('no camera');
+    BC.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
+    const v=$('bcV');v.srcObject=BC.stream;await v.play().catch(()=>{});
+    try{const tr=BC.stream.getVideoTracks()[0],cap=tr.getCapabilities?.()||{};if(cap.focusMode&&cap.focusMode.includes('continuous'))await tr.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
+    BC.on=true;BC.frames=0;clearInterval(BC.timer);BC.timer=setInterval(scanTick,130)}
+  catch(e){console.warn('bc cam',e);$('bcCam').classList.add('nocam');h.textContent='카메라를 열 수 없어요 · 번호를 입력하거나 바코드 사진을 골라 주세요'}}
+async function openScanner(){$('addMenu').hidden=true;$('bcSheet').hidden=true;$('bcCam').hidden=false;document.body.style.overflow='hidden';loadZX().catch(()=>{});await startCam()}
+function closeScanner(){stopCam();$('bcCam').hidden=true;$('bcSheet').hidden=true;document.body.style.overflow=''}
+function found(isbn){if(!BC.on)return;BC.on=false;clearInterval(BC.timer);$('bcCam').classList.add('hit');
+  try{const v=$('bcV');if(v.videoWidth){const c=document.createElement('canvas'),z=Math.min(1,900/v.videoWidth);c.width=Math.round(v.videoWidth*z);c.height=Math.round(v.videoHeight*z);c.getContext('2d').drawImage(v,0,0,c.width,c.height);const st=$('bcStill');st.src=c.toDataURL('image/jpeg',.7);st.hidden=false}}catch(e){}$('bcHint').textContent=isbn;
+  try{if(typeof bookSfx==='function')bookSfx('drop')}catch(e){}
+  setTimeout(()=>{stopCam();showResult(isbn)},260)}
+$('bcX').onclick=closeScanner;
+$('bcShoot').onclick=()=>{closeScanner();shootNewBook()};
+$('bcPick').onclick=()=>$('bcFile').click();
+$('bcFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const h=$('bcHint');h.textContent='사진에서 바코드를 찾는 중…';
+  try{const Z=await loadZX();const got=pickIsbn(await Z.readBarcodes(f,{...ZOPT,maxNumberOfSymbols:5}));if(got.isbn){BC.on=true;found(got.isbn)}else{h.textContent='사진에서 책 바코드를 찾지 못했어요';h.classList.add('warn')}}
+  catch(err){h.textContent='사진을 읽지 못했어요';h.classList.add('warn')}};
+$('bcType').onclick=()=>{stopCam();const s=$('bcSheet');s.hidden=false;s.className='bc-sheet';
+  s.innerHTML=`<i class="rw-grab"></i><div class="bc-head"><b>바코드 번호 입력</b><span>바코드 아래 13자리 숫자 (ISBN)</span></div>
+  <input id="bcNum" class="bc-num" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="978…" aria-label="ISBN">
+  <p class="bc-err" id="bcErr" hidden></p><button type="button" class="rw-primary" id="bcGo">${pi('magnifying-glass')}<span>찾기</span></button><button type="button" class="bc-sec" id="bcBack">카메라로 돌아가기</button>`;
+  const inp=$('bcNum');setTimeout(()=>inp.focus(),60);
+  const go=()=>{const i=cleanIsbn(inp.value);if(!i){const er=$('bcErr');er.hidden=false;er.textContent='숫자를 다시 확인해 주세요 (978 또는 979로 시작하는 13자리)';return}showResult(i)};
+  $('bcGo').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};$('bcBack').onclick=()=>{s.hidden=true;startCam()}};
+
+// ---------- what was found ----------
+const fmtCm=mm=>(Math.round(mm)/10).toFixed(1).replace(/\.0$/,'');
+async function showResult(isbn){BC.isbn=isbn;BC.info=null;const s=$('bcSheet');s.hidden=false;s.className='bc-sheet loading';
+  s.innerHTML=`<i class="rw-grab"></i><div class="bc-found"><span class="bc-pics"><i class="bc-ph sp"></i><i class="bc-ph cv"></i></span><span class="bc-meta"><b>책을 찾는 중…</b><small>${isbn}</small></span></div>
+  <button type="button" class="rw-primary" disabled><span>책장에 꽂기</span></button><button type="button" class="bc-sec" id="bcAgain">다시 찍기</button>`;
+  $('bcAgain').onclick=again;
+  let info=null,err=null;try{info=await lookup(isbn)}catch(e){err=e;console.warn('lookup',e)}
+  if(BC.isbn!==isbn||s.hidden)return;
+  if(!info){s.className='bc-sheet miss';
+    s.innerHTML=`<i class="rw-grab"></i><div class="bc-head"><b>${err?'책 정보를 받아 오지 못했어요':'이 바코드의 책을 찾지 못했어요'}</b><span>${err?'인터넷 연결을 확인하고 다시 해 주세요':'바코드 '+isbn+' · 예스24에 없는 책이에요'}</span></div>
+    <button type="button" class="rw-primary" id="bcAgain">${pi('barcode')}<span>다시 찍기</span></button><button type="button" class="bc-sec" id="bcPhoto">${err?'잠시 뒤에':'책등을 찍어 추가하기'}</button>`;
+    $('bcAgain').onclick=again;$('bcPhoto').onclick=()=>{closeScanner();if(!err)shootNewBook()};return}
+  BC.info=info;const sz=sizeOf(info),{color,ink}=colours(info);
+  const spineSrc=info.spine?jpeg(info.spine,700,.9):(await drawSpine(info,sz,color,ink)).toDataURL('image/jpeg',.9);
+  const dup=liveBooks().some(b=>b.isbn===isbn);
+  const sizeLine=sz.est?(info.pages?`${info.pages}쪽 · 크기는 사진으로 어림했어요`:'크기는 사진으로 어림했어요'):`높이 ${fmtCm(sz.h)} · 너비 ${fmtCm(sz.w)} · 두께 ${fmtCm(sz.d)}cm${info.pages?' · '+info.pages+'쪽':''}`;
+  s.className='bc-sheet ok';
+  s.innerHTML=`<i class="rw-grab"></i><div class="bc-found"><span class="bc-pics"><img class="sp" alt="책등" src="${spineSrc}">${info.front?`<img class="cv" alt="앞표지" src="${jpeg(info.front,500,.85)}">`:''}</span>
+    <span class="bc-meta"><b></b><small class="who"></small><small class="sz">${sizeLine}</small><small class="note">${info.spine?'책등·표지 사진까지 가져왔어요':'책등 사진이 없어 제목으로 그렸어요'}${dup?' · 이미 책장에 있는 책이에요':''}</small></span></div>
+    <button type="button" class="rw-primary" id="bcAdd">${pi('books')}<span>책장에 꽂기</span></button><button type="button" class="bc-sec" id="bcAgain">다시 찍기</button>`;
+  s.querySelector('.bc-meta b').textContent=info.title||'제목 없음';s.querySelector('.bc-meta .who').textContent=[info.auth,info.pub].filter(Boolean).join(' · ');
+  $('bcAgain').onclick=again;$('bcAdd').onclick=async()=>{const btn=$('bcAdd');btn.disabled=true;btn.querySelector('span').textContent='꽂는 중…';
+    try{const b=await shelve(info,sz,color,ink,spineSrc);closeScanner();if(b)showToast('책을 꽂았어요',1600)}catch(e){console.error(e);btn.disabled=false;btn.querySelector('span').textContent='책장에 꽂기';showToast('꽂지 못했어요: '+String(e&&e.message||e).slice(0,40),2400)}}}
+function again(){$('bcSheet').hidden=true;BC.isbn='';startCam()}
+async function shelve(info,sz,color,ink,spinePreview){
+  const spine=info.spine?jpeg(info.spine,1200,.9):(await drawSpine(info,sz,color,ink)).toDataURL('image/jpeg',.9);
+  const height=Math.round(Math.max(120,Math.min(280,sz.h))),width=Math.round(Math.max(5,Math.min(90,sz.d)));
+  const rec={uid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:info.title||'새로 꽂은 책',color,ink,width,height,spine,
+    front:info.front?jpeg(info.front,1200):null,back:info.back?jpeg(info.back,1200):null,added:Date.now(),
+    isbn:info.isbn,mm:[sz.w,sz.h,sz.d],pages:info.pages||null,auth:info.auth||'',pub:info.pub||'',src:'y24',goods:info.goods,drawn:!info.spine,aspect:sz.h/Math.max(1,sz.d),uni:(typeof UNI!=='undefined'?UNI.v:0)};
+  const b=addUserBook(rec);b.aspect=rec.aspect;b.uni=rec.uni;render();fitTitles();const bi=await placeNew(b);if(bi<0)return null;placeDom();savePlaces();wakePhysics();await store.put(userRecord(b));
+  const el=bookButtons[b.id];requestAnimationFrame(()=>{el.scrollIntoView({block:'center',behavior:reducedMotionOK()?'auto':'smooth'});el.classList.add('just-added');setTimeout(()=>el.classList.remove('just-added'),2200)});
+  return b}
+
+// ---------- 책 추가: the barcode first ----------
+{const g1=document.querySelector('#addMenu .rw-group'),shoot=$('addShoot');
+  if(g1&&shoot){const b=document.createElement('button');b.type='button';b.id='addBarcode';b.className='rw-row';
+    b.innerHTML=`<span class="rw-tile">${pi('barcode')}</span><span class="rw-rt"><b>바코드로 추가</b><small>책 뒤 바코드를 비추면 실제 크기로 바로 꽂혀요</small></span>${pi('caret-right','chev')}`;
+    g1.insertBefore(b,shoot);b.onclick=()=>openScanner();
+    const t=shoot.querySelector('.rw-rt');if(t)t.innerHTML='<b>사진으로 추가</b><small>바코드가 없는 책은 책등 → 앞표지 → 뒤표지를 찍어요</small>'}}
+// the open book says where its pictures came from
+{const _o=openBook;openBook=function(b,btn){const r=_o(b,btn);try{if(b&&b.src==='y24'){const n=document.querySelector('#modal .rw-fnote');if(n)n.textContent=(b.drawn?'책등은 제목으로 그렸어요 · ':'')+'예스24에서 가져온 사진이에요 · 누르면 직접 찍은 사진으로 바꿔요'}}catch(e){}return r}}
+{const _u=updatePhoto;updatePhoto=function(){const r=_u();try{const b=current;if(b&&b.src==='y24'){const n=document.querySelector('#modal .rw-fnote');if(n)n.textContent=(b.drawn?'책등은 제목으로 그렸어요 · ':'')+'예스24에서 가져온 사진이에요 · 누르면 직접 찍은 사진으로 바꿔요'}}catch(e){}return r}}
+
+window.RWBC={isbnOK,cleanIsbn,parseSearch,parseProduct,lookup,sizeOf,drawSpine,colours,openScanner,closeScanner,showResult,found:i=>{BC.on=true;found(i)},BC};
+})();

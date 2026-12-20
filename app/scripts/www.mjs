@@ -4,6 +4,6 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const app = dirname(dirname(fileURLToPath(import.meta.url))), site = dirname(app), www = join(app, 'www');
 rmSync(www, {recursive: true, force: true}); mkdirSync(www);
-for (const f of ['index.html', 'opencv.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'models', 'ort'])
+for (const f of ['index.html', 'opencv.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'models', 'ort', 'zxing'])
   if (existsSync(join(site, f))) cpSync(join(site, f), join(www, f), {recursive: true});
 console.log('www ←', site);
