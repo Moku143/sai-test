@@ -83,11 +83,11 @@ async function drawSpine(info,sz,color,ink){
   const fit=(t,max,big,small,weight)=>{let fs=big;g.font=`${weight} ${fs}px ${fam}`;let tw=g.measureText(t).width;if(tw>max){fs=Math.max(small,fs*max/tw);g.font=`${weight} ${fs}px ${fam}`;tw=g.measureText(t).width}
     if(tw>max){while(t.length>1&&g.measureText(t+'…').width>max)t=t.slice(0,-1);t+='…';tw=g.measureText(t).width}return {t,fs,tw}};
   const pubName=squash(String(info.pub||'').replace(/\(.*?\)|\[.*?\]/g,''));info={...info,pub:pubName};
-  const top=H*.055,pubRoom=info.pub?H*.17:H*.04,title=fit(info.title||'',H-top-pubRoom-H*.03,Math.min(W*.5,74),Math.max(16,W*.26),700);
+  const top=H*.055,pubRoom=info.pub?H*Math.min(.24,.1+info.pub.length*.016):H*.04,title=fit(info.title||'',H-top-pubRoom-H*.03,Math.min(W*.5,74),Math.max(16,W*.26),700);
   g.textAlign='left';g.fillText(title.t,top,0);
   let x=top+title.tw+Math.min(W*.42,46);
   if(info.auth){g.globalAlpha=.78;const a=fit(info.auth,H-pubRoom-x-H*.02,Math.min(W*.3,40),Math.max(13,W*.2),500);if(a.tw>W*.6&&x+a.tw<H-pubRoom)g.fillText(a.t,x,0);g.globalAlpha=1}
-  if(info.pub){g.globalAlpha=.86;const p=fit(info.pub,pubRoom-H*.03,Math.min(W*.26,34),Math.max(12,W*.18),600);g.textAlign='right';g.fillText(p.t,H-H*.03,0);g.globalAlpha=1}
+  if(info.pub){g.globalAlpha=.86;const p=fit(info.pub,pubRoom-H*.03,Math.min(W*.26,34),Math.max(11,W*.13),600);g.textAlign='right';g.fillText(p.t,H-H*.03,0);g.globalAlpha=1}
   g.restore();
   // a thin rule under the title band, like a printed spine
   g.fillStyle=ink;g.globalAlpha=.25;g.fillRect(W*.2,H-pubRoom-H*.008,W*.6,Math.max(1.5,H*.0016));g.globalAlpha=1;

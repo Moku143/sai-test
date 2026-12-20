@@ -4114,7 +4114,7 @@ function showLegal(){const box=$('legalBox')||(()=>{const d=document.createEleme
   <li>일기장 파일은 처음 주고받은 두 사람 사이에서만 열려요. 받은 일기장을 제3자에게 전달해도 열리지 않아요.</li>
   <li>앱 운영자는 기기 안의 기록을 복구할 수 없어요. 소중한 기록은 일기장 보내기 등으로 따로 보관해 주세요.</li></ul>
   <h3>오픈소스 · 글꼴</h3>
-  <ul><li>planck.js — MIT License</li><li>ONNX Runtime Web — MIT License</li><li>Phosphor Icons — MIT License</li><li>zxing-wasm (바코드 읽기) — MIT License</li><li>책 정보·표지·책등 사진 — 예스24</li><li>Capacitor · Share · Filesystem (iOS 앱) — MIT License</li><li>OpenCV — Apache License 2.0</li><li>Tesseract.js — Apache License 2.0</li><li>Galmuri11 · 마루 부리 · 나눔손글씨 — SIL Open Font License 1.1</li></ul>
+  <ul><li>planck.js — MIT License</li><li>ONNX Runtime Web — MIT License</li><li>Phosphor Icons — MIT License</li><li>zxing-wasm (바코드 읽기) — MIT License</li><li>책 정보·표지·책등 사진 — 예스24</li><li>Capacitor · Share · Filesystem (iOS 앱) — MIT License</li><li>책 인식 모델 — 리드우드 자체 학습 (바탕 신경망: torchvision MobileNetV3, BSD-3-Clause)</li><li>OpenCV — Apache License 2.0</li><li>Tesseract.js — Apache License 2.0</li><li>Galmuri11 · 마루 부리 · 나눔손글씨 — SIL Open Font License 1.1</li></ul>
   </div></div>`;box.hidden=false;box.querySelector('.legal-x').onclick=()=>{box.hidden=true};box.onclick=e=>{if(e.target===box)box.hidden=true}}
 
 // ---------- settings ----------
@@ -5235,7 +5235,7 @@ function insetQuad(q,f=.012){if(!q||q.length!==4)return q;const cx=q.reduce((s,p
 // plus composites and synthetic scenes). It returns every book face it sees as a mask; the face under the guide's
 // centre is the one being photographed. From that mask the four corners come by one deterministic fit (minAreaRect,
 // then each side as a robust line through the contour points nearest it) — the same code the evaluation runs. =====
-const YNET={sess:null,load:null,fail:0,ver:'1',size:{spine:[640,320],front:[512,384],back:[512,384]},nc:2,conf:.1,iou:.5};
+const YNET={sess:null,load:null,fail:0,ver:'2',size:{spine:[640,320],front:[512,384],back:[512,384]},nc:2,conf:.1,iou:.5};
 // model bytes come through the Cache API when it exists (GitHub Pages serves a short max-age; a 10 MB model must not be re-fetched every visit)
 async function fetchModelBytes(url,ver){const key=url+(url.includes('?')?'&':'?')+'v='+ver;
   try{if(window.caches){const c=await caches.open('sai-models');let r=await c.match(key);if(!r){const f=await fetch(url,{cache:'no-store'});if(!f.ok)throw new Error('http '+f.status);await c.put(key,f.clone());r=f}return new Uint8Array(await r.arrayBuffer())}}catch(e){console.warn('model cache',e)}
@@ -5624,7 +5624,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v90';
+const SAI_VER='v91';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -6194,11 +6194,11 @@ async function drawSpine(info,sz,color,ink){
   const fit=(t,max,big,small,weight)=>{let fs=big;g.font=`${weight} ${fs}px ${fam}`;let tw=g.measureText(t).width;if(tw>max){fs=Math.max(small,fs*max/tw);g.font=`${weight} ${fs}px ${fam}`;tw=g.measureText(t).width}
     if(tw>max){while(t.length>1&&g.measureText(t+'…').width>max)t=t.slice(0,-1);t+='…';tw=g.measureText(t).width}return {t,fs,tw}};
   const pubName=squash(String(info.pub||'').replace(/\(.*?\)|\[.*?\]/g,''));info={...info,pub:pubName};
-  const top=H*.055,pubRoom=info.pub?H*.17:H*.04,title=fit(info.title||'',H-top-pubRoom-H*.03,Math.min(W*.5,74),Math.max(16,W*.26),700);
+  const top=H*.055,pubRoom=info.pub?H*Math.min(.24,.1+info.pub.length*.016):H*.04,title=fit(info.title||'',H-top-pubRoom-H*.03,Math.min(W*.5,74),Math.max(16,W*.26),700);
   g.textAlign='left';g.fillText(title.t,top,0);
   let x=top+title.tw+Math.min(W*.42,46);
   if(info.auth){g.globalAlpha=.78;const a=fit(info.auth,H-pubRoom-x-H*.02,Math.min(W*.3,40),Math.max(13,W*.2),500);if(a.tw>W*.6&&x+a.tw<H-pubRoom)g.fillText(a.t,x,0);g.globalAlpha=1}
-  if(info.pub){g.globalAlpha=.86;const p=fit(info.pub,pubRoom-H*.03,Math.min(W*.26,34),Math.max(12,W*.18),600);g.textAlign='right';g.fillText(p.t,H-H*.03,0);g.globalAlpha=1}
+  if(info.pub){g.globalAlpha=.86;const p=fit(info.pub,pubRoom-H*.03,Math.min(W*.26,34),Math.max(11,W*.13),600);g.textAlign='right';g.fillText(p.t,H-H*.03,0);g.globalAlpha=1}
   g.restore();
   // a thin rule under the title band, like a printed spine
   g.fillStyle=ink;g.globalAlpha=.25;g.fillRect(W*.2,H-pubRoom-H*.008,W*.6,Math.max(1.5,H*.0016));g.globalAlpha=1;
@@ -6328,6 +6328,32 @@ async function shelve(info,sz,color,ink,spinePreview){
 
 window.RWBC={isbnOK,cleanIsbn,parseSearch,parseProduct,lookup,sizeOf,drawSpine,colours,openScanner,closeScanner,showResult,found:i=>{BC.on=true;found(i)},BC};
 })();
+
+// ===== v91 — the book net is our own =====
+// book.onnx was a fine-tuned Ultralytics YOLO11n-seg, which Ultralytics licenses under AGPL-3.0 (trained models included).
+// It is replaced by RW-Seg, written and trained for Readwood: torchvision's MobileNetV3 (BSD-3-Clause) under a small
+// feature pyramid, a box/class head and prototype masks, trained only on generated scenes (procedural textures, random
+// text in free fonts; no photographs of real books). Its outputs have the same shape as before, so ynetRun and ynetMask
+// are unchanged. Two things differ: its weak guesses are weaker, so the score floor is 0.2; and a long spine (or a cover
+// at its obi band) sometimes comes as two pieces, so pieces of one face are joined before the corners are fitted.
+YNET.conf=.2;
+ynetSelect=function(r,mode,g,gcx,gcy){const {lb,keep,W,H}=r;
+  const all=keep.map(inst=>({x0:(inst.x0-lb.px)/lb.k/lb.sw,y0:(inst.y0-lb.py)/lb.k/lb.sh,x1:(inst.x1-lb.px)/lb.k/lb.sw,y1:(inst.y1-lb.py)/lb.k/lb.sh,conf:inst.conf}));
+  if(!keep.length){window.YQ={n:0};return null}
+  const scored=keep.map(inst=>{const inside=gcx>=inst.x0&&gcx<=inst.x1&&gcy>=inst.y0&&gcy<=inst.y1;const d=Math.hypot((inst.x0+inst.x1)/2-gcx,(inst.y0+inst.y1)/2-gcy);return {inst,inside,d}});
+  scored.sort((a,b)=>(b.inside-a.inside)||(a.inside?(b.inst.conf-a.inst.conf):(a.d-b.d)));const {inst,inside}=scored[0];
+  const mask=ynetMask(r,inst);let u={x0:inst.x0,y0:inst.y0,x1:inst.x1,y1:inst.y1},joined=0;const spine=H/W>1.6;
+  for(const c of keep){if(c===inst||c.conf<.25)continue;
+    const ov=Math.min(c.x1,u.x1)-Math.max(c.x0,u.x0),wmin=Math.min(c.x1-c.x0,u.x1-u.x0),wmax=Math.max(c.x1-c.x0,u.x1-u.x0),gap=Math.max(c.y0,u.y0)-Math.min(c.y1,u.y1);
+    if(!(ov>.7*wmin&&wmax<1.6*wmin&&gap<H*.04))continue;
+    const n={x0:Math.min(u.x0,c.x0),y0:Math.min(u.y0,c.y0),x1:Math.max(u.x1,c.x1),y1:Math.max(u.y1,c.y1)};if(!spine&&(n.y1-n.y0)/Math.max(1,n.x1-n.x0)>1.75)continue;
+    const m2=ynetMask(r,c);for(let i=0;i<m2.length;i++)if(m2[i])mask[i]=255;u=n;joined++}
+  let q=ynetQuadFromMask(CV.m,mask,W,H,gcx,gcy);window.YQ={n:keep.length,conf:+inst.conf.toFixed(2),inside,cls:inst.cls,joined};if(!q)return null;
+  q=q.map(([x,y])=>({x:Math.max(0,Math.min(1,(x-lb.px)/lb.k/lb.sw)),y:Math.max(0,Math.min(1,(y-lb.py)/lb.k/lb.sh))}));
+  q=orderQuad(q);window.YQ.q=q.map(p=>[+p.x.toFixed(3),+p.y.toFixed(3)]);
+  const xs=q.map(p=>p.x),ys=q.map(p=>p.y),qw=Math.max(...xs)-Math.min(...xs),qh=Math.max(...ys)-Math.min(...ys);
+  if(mode==='spine'){if(qh<g.h*.3||qw<.02||qw>.7)return null}else{if(qw<.2||qh<.2||qw*qh>.95)return null}
+  return {q,conf:inst.conf,inside,all,pick:keep.indexOf(inst)}};
 
 async function init(){books[0].spine=PHOTO_DATA.spine;{const cb=books.find(b=>b.title==='귀여움을 팔아라');if(cb){cb.spine=CUTE_DATA.spine;cb.front=CUTE_DATA.front;cb.back=CUTE_DATA.back}}for(let i=1;i<books.length;i++)if(i%3!==0&&i%4!==0)books[i].front=cover(books[i],i);{let j=1;for(const o of SAMPLE_SPINES){while(j<books.length&&books[j].title==='귀여움을 팔아라')j++;if(j>=books.length)break;const b=books[j++];b.title=o.title;b.color=o.color;b.ink=o.ink;b.width=o.width;b.height=o.height;b.spine=o.spine;b.front=null}}try{[books[0].front,books[0].back,books[0].spine]=await Promise.all([extract(PHOTO_DATA.front,[[153,453],[1171,439],[1205,1961],[183,1961]],600,900),extract(PHOTO_DATA.back,[[169,284],[1240,272],[1272,1847],[196,1868]],600,900),extract(PHOTO_DATA.spine,[[579,237],[833,256],[763,1951],[516,1956]],180,1000)])}catch(e){console.error(e);books[0].front=PHOTO_DATA.front;books[0].back=PHOTO_DATA.back}await loadWoodTextures();await whenSized();await loadUserBooks();libGeometry();buildTiles();render();initShelf();if(!shelfIntact()){shelveInOrder(books.map(b=>b.id));placeDom();savePlaces()}fitTitles();firstDesign();try{if(!localStorage.getItem('sai-hint-v4')){localStorage.setItem('sai-hint-v4','1');$('toast').textContent='짧게 눌러 꺼내고, 길게 눌러 집어서 옮겨보세요';$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}}catch(e){}};init();
 </script></body></html>
