@@ -86,4 +86,8 @@ def scale_css(css):
 i=s.find('<style>')+7;j=s.find('\n/*v72*/\n');assert 0<i<j
 s=s[:i]+scale_css(s[i:j])+s[j:]
 
+# the pixel font (픽셀, 모니터 속지) packed again with fontTools: same glyphs, but WebKit could not open the old file
+import base64
+a="@font-face{font-family:'Galmuri11';src:url(data:font/woff2;base64,";assert s.count(a)==1
+i=s.index(a)+len(a);j=s.index(')',i);s=s[:i]+base64.b64encode(open(src+'Galmuri11.woff2','rb').read()).decode()+s[j:]
 open(out,'w',encoding='utf-8').write(s);print('ok',len(s))

@@ -316,3 +316,9 @@ body{font-family:var(--rw-sans)}
 .bc-x{border:0;border-radius:var(--r-card);background:rgba(31,20,12,.86);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .rw-thumb img{width:auto;min-width:8px;max-width:84px;object-fit:contain}
 .rw-thumb[data-f=spine] img{width:auto;max-width:34px;object-fit:fill}
+
+/* ---------- nothing behind a page is blurred: a plain ground reads better and is lighter on the phone ---------- */
+#modal{background:#1b110a!important}
+#shotOk{background:#1b110a!important}
+.ask-card{background:#24170e!important}
+#modal,#dvMenu,#gridPop,#shotOk,#quadFix{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
