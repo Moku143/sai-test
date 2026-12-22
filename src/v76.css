@@ -33,3 +33,10 @@
 .pp-go:disabled{opacity:.4}
 /* v108: the little diary follows the finger at once while it is held */
 .dm-box.held{transition:none!important}
+/* v109: patterns for a diary's cover */
+.dm-sub{flex:none;margin:14px 2px 4px;font-size:13px;color:var(--rw-t3)}
+.dm-pats{flex:none;display:flex;align-items:center;gap:10px;height:72px;overflow-x:auto;overflow-y:hidden;padding:0 3px;margin:0 -3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dm-pats::-webkit-scrollbar{display:none}
+.dm-pat{flex:none;width:56px;height:56px;padding:0;border:0;border-radius:14px;background:var(--rw-s2) center/cover no-repeat;color:var(--rw-t2);font:inherit;font-size:13px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.28)}
+.dm-pat.on{outline:2.5px solid var(--rw-amber);outline-offset:2px}
+#dmTintRow[hidden]{display:none}

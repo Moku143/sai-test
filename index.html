@@ -1902,6 +1902,13 @@ body .nt-card .nt-meta{margin:0;min-height:16px;font-size:12px;line-height:16px;
 .pp-go:disabled{opacity:.4}
 /* v108: the little diary follows the finger at once while it is held */
 .dm-box.held{transition:none!important}
+/* v109: patterns for a diary's cover */
+.dm-sub{flex:none;margin:14px 2px 4px;font-size:13px;color:var(--rw-t3)}
+.dm-pats{flex:none;display:flex;align-items:center;gap:10px;height:72px;overflow-x:auto;overflow-y:hidden;padding:0 3px;margin:0 -3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dm-pats::-webkit-scrollbar{display:none}
+.dm-pat{flex:none;width:56px;height:56px;padding:0;border:0;border-radius:14px;background:var(--rw-s2) center/cover no-repeat;color:var(--rw-t2);font:inherit;font-size:13px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.28)}
+.dm-pat.on{outline:2.5px solid var(--rw-amber);outline-offset:2px}
+#dmTintRow[hidden]{display:none}
 
 /* ===== v102 — 책 상세를 상자 없이: 글자와 가는 줄 =====
    The reader sent a screen they find clean (no boxes, words and hairlines), then: "근데 똑같이 말고 좀 우리 특색 살려서".
@@ -6318,7 +6325,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v108';
+const SAI_VER='v109';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -7795,6 +7802,37 @@ window.RWPAGE={parse,pageFor,hit,frags,read,show:(lines,src)=>{el.hidden=false;i
     raf=requestAnimationFrame(spin)};
   st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
   for(const id of ['dmFaces','dmClose','dmSave']){const e=$(id);if(e)e.addEventListener('click',rest,true)}
+})();
+
+// ===== v109 — 일기장에도 무늬 =====
+// The reader: "일기장에도 무늬 넣어지도록 해주는것도 좋을듯 책장 처럼". The bookcase's patterns (wood and stone, animal,
+// fabric) can cover a diary too. A pattern is printed on the cloth the way a photo is: the weave still shows, the name sits
+// on a paper label. It goes on all three faces (a face with its own photo or drawing keeps that), and because a diary is
+// shared as pictures of its faces, the pattern travels with it as it looks.
+(()=>{if(typeof composeFace!=='function'||typeof WOOD_TEX==='undefined'||!$('dmMat'))return;
+const made=new Map();
+async function patFace(which,face){const key=[which,face.pat,face.tint?face.bg:''].join('|');if(made.has(key))return made.get(key);
+  const [w,h]=FACE_PX[which],c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+  const im=await loadImage(WOOD_TEX[face.pat]),T=300,t=document.createElement('canvas');t.width=T;t.height=Math.max(1,Math.round(T*im.naturalHeight/im.naturalWidth));t.getContext('2d').drawImage(im,0,0,t.width,t.height);
+  g.fillStyle=g.createPattern(t,'repeat');g.fillRect(0,0,w,h);
+  if(face.tint){g.globalCompositeOperation='color';g.fillStyle=face.bg;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over'}
+  const u=c.toDataURL('image/jpeg',.9);made.set(key,u);if(made.size>48)made.delete(made.keys().next().value);return u}
+const _cf=composeFace;
+composeFace=async function(which,face,title){if(face&&face.pat&&!face.img&&WOOD_TEX[face.pat]){try{return await _cf(which,{...face,img:await patFace(which,face)},title)}catch(e){console.warn('pattern',e)}}return _cf(which,face,title)};
+// the maker: a row of patterns under the cloths
+const keys=STYLE_GROUPS.flatMap(g=>g[1]).filter(k=>WOOD_TEX[k]);
+const head=document.createElement('p');head.className='dm-sub';head.textContent='무늬';
+const row=document.createElement('div');row.className='dm-pats';row.id='dmPats';row.setAttribute('role','group');row.setAttribute('aria-label','무늬');
+row.innerHTML=`<button type="button" class="dm-pat none" data-p="">없음</button>`+keys.map(k=>`<button type="button" class="dm-pat" data-p="${k}" aria-label="${STYLE_NAMES[k]||k}"></button>`).join('');
+const tint=document.createElement('label');tint.className='dm-check';tint.id='dmTintRow';tint.innerHTML='<input type="checkbox" id="dmTint"> 무늬에 바탕색 입히기';
+$('dmMat').after(head,row,tint);
+let shown=false;const pics=()=>{if(shown)return;shown=true;for(const b of row.querySelectorAll('[data-p]'))if(b.dataset.p)b.style.backgroundImage=`url("${WOOD_TEX[b.dataset.p]}")`};
+const mark=()=>{if(!DM.faces)return;const f=DM.faces[DM.face]||{},cur=f.pat||'';for(const b of row.querySelectorAll('[data-p]')){const on=b.dataset.p===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}
+  $('dmTint').checked=!!f.tint;tint.hidden=!cur;if(cur!==mark.was){mark.was=cur;const on=row.querySelector('.on');if(on&&row.clientWidth)row.scrollLeft=Math.max(0,on.offsetLeft-row.clientWidth/2+28)}};
+row.onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const v=b.dataset.p||null;for(const k in DM.faces){DM.faces[k].pat=v;if(!v)DM.faces[k].tint=false}dmPreview()};
+$('dmTint').onchange=e=>{for(const k in DM.faces)DM.faces[k].tint=e.target.checked;dmPreview()};
+{const _p=dmPreview;dmPreview=async function(){pics();const r=await _p.apply(this,arguments);try{mark()}catch(e){}return r}}
+window.RWPAT={keys,patFace};
 })();
 
 async function init(){books[0].spine=PHOTO_DATA.spine;{const cb=books.find(b=>b.title==='여름의 색');if(cb){cb.spine=CUTE_DATA.spine;cb.front=CUTE_DATA.front;cb.back=CUTE_DATA.back}}for(let i=1;i<books.length;i++)if(i%3!==0&&i%4!==0)books[i].front=cover(books[i],i);{let j=1;for(const o of SAMPLE_SPINES){while(j<books.length&&books[j].title==='여름의 색')j++;if(j>=books.length)break;const b=books[j++];b.title=o.title;b.color=o.color;b.ink=o.ink;b.width=o.width;b.height=o.height;b.spine=o.spine;b.front=null}}try{[books[0].front,books[0].back,books[0].spine]=await Promise.all([extract(PHOTO_DATA.front,[[153,453],[1171,439],[1205,1961],[183,1961]],600,900),extract(PHOTO_DATA.back,[[169,284],[1240,272],[1272,1847],[196,1868]],600,900),extract(PHOTO_DATA.spine,[[579,237],[833,256],[763,1951],[516,1956]],180,1000)])}catch(e){console.error(e);books[0].front=PHOTO_DATA.front;books[0].back=PHOTO_DATA.back}await loadWoodTextures();await whenSized();await loadUserBooks();libGeometry();buildTiles();render();initShelf();if(!shelfIntact()){shelveInOrder(books.map(b=>b.id));placeDom();savePlaces()}fitTitles();firstDesign();try{if(!localStorage.getItem('sai-hint-v4')){localStorage.setItem('sai-hint-v4','1');$('toast').textContent='짧게 눌러 꺼내고, 길게 눌러 집어서 옮겨보세요';$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}}catch(e){}};init();
