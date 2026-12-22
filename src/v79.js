@@ -21,9 +21,17 @@ const row=document.createElement('div');row.className='dm-pats';row.id='dmPats';
 row.innerHTML=`<button type="button" class="dm-pat none" data-p="">없음</button>`+keys.map(k=>`<button type="button" class="dm-pat" data-p="${k}" aria-label="${STYLE_NAMES[k]||k}"></button>`).join('');
 const tint=document.createElement('label');tint.className='dm-check';tint.id='dmTintRow';tint.innerHTML='<input type="checkbox" id="dmTint"> 무늬에 바탕색 입히기';
 $('dmMat').after(head,row,tint);
+// v110: "일기장 저 마킹을 좀 빼거나 넣을 수 있게 … 글씨도 넣거나 말거나 알아서 할 수 있도록 그냥 자유도를 엄청나게 주자".
+// The name, the word DIARY and the paper label are three separate switches, kept together under the name.
+const opts=document.createElement('div');opts.className='dm-opts';
+const sub=document.createElement('label');sub.className='dm-check';sub.id='dmSubRow';sub.innerHTML='<input type="checkbox" id="dmSub"> DIARY 글자';
+const lab=document.createElement('label');lab.className='dm-check';lab.id='dmLabelRow';lab.innerHTML='<input type="checkbox" id="dmLabel"> 종이 라벨';
+{const nameRow=$('dmShowTitle').parentElement;$('dmTitle').after(opts);opts.append(nameRow,sub,lab)}
+$('dmSub').onchange=e=>{for(const k in DM.faces)DM.faces[k].sub=e.target.checked?null:false;dmPreview()};
+$('dmLabel').onchange=e=>{for(const k in DM.faces)DM.faces[k].label=e.target.checked?null:'plain';dmPreview()};
 let shown=false;const pics=()=>{if(shown)return;shown=true;for(const b of row.querySelectorAll('[data-p]'))if(b.dataset.p)b.style.backgroundImage=`url("${WOOD_TEX[b.dataset.p]}")`};
 const mark=()=>{if(!DM.faces)return;const f=DM.faces[DM.face]||{},cur=f.pat||'';for(const b of row.querySelectorAll('[data-p]')){const on=b.dataset.p===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}
-  $('dmTint').checked=!!f.tint;tint.hidden=!cur;if(cur!==mark.was){mark.was=cur;const on=row.querySelector('.on');if(on&&row.clientWidth)row.scrollLeft=Math.max(0,on.offsetLeft-row.clientWidth/2+28)}};
+  $('dmTint').checked=!!f.tint;tint.hidden=!cur;$('dmSub').checked=f.sub!==false;$('dmLabel').checked=f.label!=='plain';sub.hidden=!f.title||DM.face!=='front';lab.hidden=!f.title||DM.face==='back'||!(f.img||cur);if(cur!==mark.was){mark.was=cur;const on=row.querySelector('.on');if(on&&row.clientWidth)row.scrollLeft=Math.max(0,on.offsetLeft-row.clientWidth/2+28)}};
 row.onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const v=b.dataset.p||null;for(const k in DM.faces){DM.faces[k].pat=v;if(!v)DM.faces[k].tint=false}dmPreview()};
 $('dmTint').onchange=e=>{for(const k in DM.faces)DM.faces[k].tint=e.target.checked;dmPreview()};
 {const _p=dmPreview;dmPreview=async function(){pics();const r=await _p.apply(this,arguments);try{mark()}catch(e){}return r}}

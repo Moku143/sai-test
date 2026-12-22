@@ -1909,6 +1909,10 @@ body .nt-card .nt-meta{margin:0;min-height:16px;font-size:12px;line-height:16px;
 .dm-pat{flex:none;width:56px;height:56px;padding:0;border:0;border-radius:14px;background:var(--rw-s2) center/cover no-repeat;color:var(--rw-t2);font:inherit;font-size:13px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.28)}
 .dm-pat.on{outline:2.5px solid var(--rw-amber);outline-offset:2px}
 #dmTintRow[hidden]{display:none}
+/* v110: the switches for what is written on a diary's cover, together under its name */
+.dm-opts{flex:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 2px 4px}
+.dm-opts .dm-check{margin:0;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.dm-opts .dm-check[hidden]{display:none}
 
 /* ===== v102 — 책 상세를 상자 없이: 글자와 가는 줄 =====
    The reader sent a screen they find clean (no boxes, words and hairlines), then: "근데 똑같이 말고 좀 우리 특색 살려서".
@@ -3317,20 +3321,20 @@ async function composeFace(which,face,title){
   if(face.title&&title){
     if(which==='front'){
       const y=h*.3;
-      if(pic){ // a paper label pasted on a photo cover
+      if(pic&&face.label!=='plain'){ // a paper label pasted on a photo cover
         g.font=`600 32px ${DFONT}`;const tw=Math.min(w-110,Math.max(170,g.measureText(title).width+60)),lx=(w-tw)/2+8,ly=y-46;
         g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=6;g.shadowOffsetY=2;g.fillStyle='#f4ecdc';g.fillRect(lx,ly,tw,92);g.restore();
         g.save();g.beginPath();g.rect(lx,ly,tw,92);g.clip();g.globalAlpha=.55;g.drawImage(await loadImage(DIARY_TEX.paper),lx,ly,320,320);g.restore();
         g.strokeStyle='rgba(120,90,60,.45)';g.lineWidth=1;g.strokeRect(lx+6,ly+6,tw-12,80);
-        stampText(g,title,lx+tw/2,y-8,`600 30px ${DFONT}`,'ink','#f4ecdc');stampText(g,'DIARY',lx+tw/2,y+24,`500 13px ${DFONT}`,'ink','#f4ecdc');
+        stampText(g,title,lx+tw/2,face.sub===false?y:y-8,`600 30px ${DFONT}`,'ink','#f4ecdc');if(face.sub!==false)stampText(g,'DIARY',lx+tw/2,y+24,`500 13px ${DFONT}`,'ink','#f4ecdc');
       }else{
         const cx=w/2+8;stampText(g,title,cx,y,`600 34px ${DFONT}`,foil,face.bg);
-        g.save();g.globalAlpha=.9;stampText(g,'— DIARY —',cx,y+40,`500 13px ${DFONT}`,foil,face.bg);g.restore();
+        g.save();g.globalAlpha=face.sub===false?0:.9;stampText(g,'— DIARY —',cx,y+40,`500 13px ${DFONT}`,foil,face.bg);g.restore();
         if(foil==='gold'||foil==='silver'){g.save();g.globalAlpha=.85;for(const yy of [y-48,y+62]){const gr=g.createLinearGradient(cx-60,0,cx+60,0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.5,foil==='gold'?'#d9ac52':'#c8c8c8');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(cx-60,yy,120,1.5)}g.restore()}
       }
     }else if(which==='spine'){
-      if(pic){g.save();g.translate(w/2,h/2);g.rotate(Math.PI/2);g.font=`600 28px ${DFONT}`;const tw=Math.min(h-150,g.measureText(title).width+34);g.fillStyle='#f4ecdc';g.fillRect(-tw/2,-21,tw,42);g.restore()}
-      g.save();g.translate(w/2,h/2);g.rotate(Math.PI/2);stampText(g,title,0,0,`600 28px ${DFONT}`,pic?'ink':foil,pic?'#f4ecdc':face.bg);g.restore();
+      if(pic&&face.label!=='plain'){g.save();g.translate(w/2,h/2);g.rotate(Math.PI/2);g.font=`600 28px ${DFONT}`;const tw=Math.min(h-150,g.measureText(title).width+34);g.fillStyle='#f4ecdc';g.fillRect(-tw/2,-21,tw,42);g.restore()}
+      g.save();g.translate(w/2,h/2);g.rotate(Math.PI/2);stampText(g,title,0,0,`600 28px ${DFONT}`,(pic&&face.label!=='plain')?'ink':foil,(pic&&face.label!=='plain')?'#f4ecdc':face.bg);g.restore();
       if(!pic&&(foil==='gold'||foil==='silver'||foil==='blind'))for(const yy of [46,52,h-52,h-46])stampText(g,'▬▬▬▬▬',w/2,yy,`400 9px sans-serif`,foil,face.bg);
     }
   }
@@ -6325,7 +6329,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v109';
+const SAI_VER='v110';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -7826,9 +7830,17 @@ const row=document.createElement('div');row.className='dm-pats';row.id='dmPats';
 row.innerHTML=`<button type="button" class="dm-pat none" data-p="">없음</button>`+keys.map(k=>`<button type="button" class="dm-pat" data-p="${k}" aria-label="${STYLE_NAMES[k]||k}"></button>`).join('');
 const tint=document.createElement('label');tint.className='dm-check';tint.id='dmTintRow';tint.innerHTML='<input type="checkbox" id="dmTint"> 무늬에 바탕색 입히기';
 $('dmMat').after(head,row,tint);
+// v110: "일기장 저 마킹을 좀 빼거나 넣을 수 있게 … 글씨도 넣거나 말거나 알아서 할 수 있도록 그냥 자유도를 엄청나게 주자".
+// The name, the word DIARY and the paper label are three separate switches, kept together under the name.
+const opts=document.createElement('div');opts.className='dm-opts';
+const sub=document.createElement('label');sub.className='dm-check';sub.id='dmSubRow';sub.innerHTML='<input type="checkbox" id="dmSub"> DIARY 글자';
+const lab=document.createElement('label');lab.className='dm-check';lab.id='dmLabelRow';lab.innerHTML='<input type="checkbox" id="dmLabel"> 종이 라벨';
+{const nameRow=$('dmShowTitle').parentElement;$('dmTitle').after(opts);opts.append(nameRow,sub,lab)}
+$('dmSub').onchange=e=>{for(const k in DM.faces)DM.faces[k].sub=e.target.checked?null:false;dmPreview()};
+$('dmLabel').onchange=e=>{for(const k in DM.faces)DM.faces[k].label=e.target.checked?null:'plain';dmPreview()};
 let shown=false;const pics=()=>{if(shown)return;shown=true;for(const b of row.querySelectorAll('[data-p]'))if(b.dataset.p)b.style.backgroundImage=`url("${WOOD_TEX[b.dataset.p]}")`};
 const mark=()=>{if(!DM.faces)return;const f=DM.faces[DM.face]||{},cur=f.pat||'';for(const b of row.querySelectorAll('[data-p]')){const on=b.dataset.p===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}
-  $('dmTint').checked=!!f.tint;tint.hidden=!cur;if(cur!==mark.was){mark.was=cur;const on=row.querySelector('.on');if(on&&row.clientWidth)row.scrollLeft=Math.max(0,on.offsetLeft-row.clientWidth/2+28)}};
+  $('dmTint').checked=!!f.tint;tint.hidden=!cur;$('dmSub').checked=f.sub!==false;$('dmLabel').checked=f.label!=='plain';sub.hidden=!f.title||DM.face!=='front';lab.hidden=!f.title||DM.face==='back'||!(f.img||cur);if(cur!==mark.was){mark.was=cur;const on=row.querySelector('.on');if(on&&row.clientWidth)row.scrollLeft=Math.max(0,on.offsetLeft-row.clientWidth/2+28)}};
 row.onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const v=b.dataset.p||null;for(const k in DM.faces){DM.faces[k].pat=v;if(!v)DM.faces[k].tint=false}dmPreview()};
 $('dmTint').onchange=e=>{for(const k in DM.faces)DM.faces[k].tint=e.target.checked;dmPreview()};
 {const _p=dmPreview;dmPreview=async function(){pics();const r=await _p.apply(this,arguments);try{mark()}catch(e){}return r}}

@@ -12,11 +12,18 @@ def rep(a,b,n=None):
     s=s.replace(a,b)
 i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v109'",1)
+rep("const SAI_VER='v89'","const SAI_VER='v110'",1)
 # v106: the words of an opened page were typed too fast ("글씨 다라라락 속도가"): a short page at 14 letters a second, a long one within about 8 seconds
 rep('cps:again?Math.max(95,full.length/0.9):Math.max(38,full.length/2.4)',"cps:again?Math.max(70,full.length/1.2):Math.max(14,full.length/8)",1)
 # v107: a new shelf starts with four books to a bay (\"시작은 4칸에서\"); a reader who chose a number keeps it
 rep("let SAI_GRID=2;try{","let SAI_GRID=4;try{",1)
+# v110: the name on a diary's cover is the reader's to arrange — the paper label and the word DIARY can each be left off
+rep('stampText(g,title,lx+tw/2,y-8,','stampText(g,title,lx+tw/2,face.sub===false?y:y-8,',1)
+rep("stampText(g,'DIARY',lx+tw/2,y+24,","if(face.sub!==false)stampText(g,'DIARY',lx+tw/2,y+24,",1)
+rep("g.save();g.globalAlpha=.9;stampText(g,'— DIARY —',cx,y+40,","g.save();g.globalAlpha=face.sub===false?0:.9;stampText(g,'— DIARY —',cx,y+40,",1)
+rep('if(pic){ // a paper label pasted on a photo cover',"if(pic&&face.label!=='plain'){ // a paper label pasted on a photo cover",1)
+rep('if(pic){g.save();g.translate(w/2,h/2);g.rotate(Math.PI/2);g.font=`600 28px ${DFONT}`;const tw=Math.min(h-150',"if(pic&&face.label!=='plain'){g.save();g.translate(w/2,h/2);g.rotate(Math.PI/2);g.font=`600 28px ${DFONT}`;const tw=Math.min(h-150",1)
+rep("stampText(g,title,0,0,`600 28px ${DFONT}`,pic?'ink':foil,pic?'#f4ecdc':face.bg)","stampText(g,title,0,0,`600 28px ${DFONT}`,(pic&&face.label!=='plain')?'ink':foil,(pic&&face.label!=='plain')?'#f4ecdc':face.bg)",1)
 # v98: the 기록 list shows the cover beside the words (src/v75.js)
 rep('const sp=document.createElement(\'span\');sp.className=\'nt-spine\';if(b.spine&&!String(b.spine).startsWith(\'<\'))sp.style.backgroundImage=`url("${b.spine}")`;sp.style.backgroundColor=b.color||\'#6d3b2a\';',"const sp=window.ntCover(b);",2)
 rep("책 사진, 독후감, 일기는 서버로 전송되지 않습니다. 백업이","책 사진, 독후감, 일기는 서버로 전송되지 않습니다. 바코드로 책을 찾을 때는 바코드 번호만 예스24에 보내 책 정보를 받아 옵니다. 백업이")
