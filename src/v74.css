@@ -32,7 +32,7 @@ html:is([data-theme=light],[data-theme=dark]) body .cal-c.has .cal-dn{color:#fff
 /* menus and dialogs */
 html:is([data-theme=light],[data-theme=dark]) body :is(.rw-menu,.dv-menu,#dvStyleSheet,.ask-card){background:var(--rw-menu)!important;color:var(--rw-t1)!important}
 /* cameras, the corner screen and "이렇게 꽂을까요?" keep a dark room in light mode: their own tokens */
-html[data-theme=light] :is(#bcCam,#cam,.cam,#quadFix,#shotOk,.guide-box,.guide-card,#drawPad){--rw-ground:#0e0e0d;--rw-s1:#181817;--rw-s2:#242422;--rw-s3:#32322f;--rw-t1:#f2efe8;--rw-t2:rgba(242,239,232,.7);--rw-t3:#a29e94;
+html[data-theme=light] :is(#bcCam,#cam,.cam,#quadFix,#shotOk,.guide-box,.guide-card,#drawPad,#pagePick){--rw-ground:#0e0e0d;--rw-s1:#181817;--rw-s2:#242422;--rw-s3:#32322f;--rw-t1:#f2efe8;--rw-t2:rgba(242,239,232,.7);--rw-t3:#a29e94;
   --rw-cream:#f2efe8;--rw-ink:#181817;--rw-amber:#ebbb72;--rw-sep:rgba(255,255,255,.1);--rw-rim:inset 0 0 0 .5px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.07);color:var(--rw-t1)}
 html:is([data-theme=light],[data-theme=dark]) body :is(#shotOk,#drawPad){background:#0e0e0d!important}
 html:is([data-theme=light],[data-theme=dark]) body .guide-card{background:#181817!important}

@@ -34,7 +34,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Readwood uses the camera to add the spines and covers of your books to your shelf. Photos stay on this device.</string>
+	<string>Readwood uses the camera to add the spines and covers of your books to your shelf, and to read a page when you collect a sentence from it. Photos stay on this device.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Readwood opens your photo library when you add a book from a photo you already took. Photos stay on this device.</string>
 	<key>UIApplicationSceneManifest</key>

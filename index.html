@@ -1812,7 +1812,7 @@ html:is([data-theme=light],[data-theme=dark]) body .cal-c.has .cal-dn{color:#fff
 /* menus and dialogs */
 html:is([data-theme=light],[data-theme=dark]) body :is(.rw-menu,.dv-menu,#dvStyleSheet,.ask-card){background:var(--rw-menu)!important;color:var(--rw-t1)!important}
 /* cameras, the corner screen and "이렇게 꽂을까요?" keep a dark room in light mode: their own tokens */
-html[data-theme=light] :is(#bcCam,#cam,.cam,#quadFix,#shotOk,.guide-box,.guide-card,#drawPad){--rw-ground:#0e0e0d;--rw-s1:#181817;--rw-s2:#242422;--rw-s3:#32322f;--rw-t1:#f2efe8;--rw-t2:rgba(242,239,232,.7);--rw-t3:#a29e94;
+html[data-theme=light] :is(#bcCam,#cam,.cam,#quadFix,#shotOk,.guide-box,.guide-card,#drawPad,#pagePick){--rw-ground:#0e0e0d;--rw-s1:#181817;--rw-s2:#242422;--rw-s3:#32322f;--rw-t1:#f2efe8;--rw-t2:rgba(242,239,232,.7);--rw-t3:#a29e94;
   --rw-cream:#f2efe8;--rw-ink:#181817;--rw-amber:#ebbb72;--rw-sep:rgba(255,255,255,.1);--rw-rim:inset 0 0 0 .5px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.07);color:var(--rw-t1)}
 html:is([data-theme=light],[data-theme=dark]) body :is(#shotOk,#drawPad){background:#0e0e0d!important}
 html:is([data-theme=light],[data-theme=dark]) body .guide-card{background:#181817!important}
@@ -1861,6 +1861,35 @@ body .nt-card .nt-meta{margin:0;min-height:16px;font-size:12px;line-height:16px;
 .nt-credit{grid-column:1/-1;margin:6px 2px 0;font-size:12px;line-height:1.4;color:var(--rw-t3);text-align:center}
 .nt-cover.drawn{display:flex;align-items:center;justify-content:center;padding:10px 8px;box-sizing:border-box}
 .nt-cover.drawn b{font:600 13px/1.3 'MaruBuri',serif;text-align:center;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+
+/* ===== v101 — 책 안쪽을 찍어 문장 고르기 ===== */
+.rw-qshot{margin-top:12px;height:48px;width:100%;border:0;border-radius:999px;background:var(--rw-s2);color:var(--rw-t1);display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:15px;font-weight:500}
+.rw-qshot svg{width:20px;height:20px}.rw-qshot:active{transform:scale(.98)}
+#pagePick{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:var(--rw-ground);color:var(--rw-t1);word-break:keep-all;overflow-wrap:anywhere}
+#pagePick[hidden]{display:none}
+.pp-top{flex:none;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+.pp-top b{flex:1;min-width:0;font-family:var(--rw-serif);font-size:17px;font-weight:600;text-align:center}
+.pp-tools{display:flex;gap:8px}
+.pp-top button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--rw-s2);color:var(--rw-t1);display:grid;place-items:center}
+.pp-top button svg{width:20px;height:20px}.pp-top .pp-x{margin-right:52px}
+.pp-top .pp-zoom[aria-pressed=true]{background:var(--rw-cream);color:var(--rw-ink)}
+.pp-view{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;position:relative}
+.pp-stage{flex:none;position:relative;overflow:hidden;margin:auto;max-width:none}
+.pp-stage img{position:absolute;display:block;max-width:none;height:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pp-ov{position:absolute;inset:0}
+.pp-f{position:absolute;display:block;border-radius:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pp-f.on{background:rgba(245,190,90,.45);box-shadow:0 0 0 1px rgba(245,190,90,.7)}
+.pp-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(300px,80%);margin:0;padding:14px 18px;border-radius:22px;background:rgba(20,20,19,.82);color:var(--rw-t1);font-size:15px;line-height:1.5;text-align:center}
+.pp-bar{flex:none;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--rw-s1)}
+.pp-pre{margin:0 0 10px;min-height:48px;max-height:72px;overflow:auto;font-family:var(--rw-serif);font-size:15px;line-height:1.6;color:var(--rw-t1)}
+.pp-pre.empty{font-family:var(--rw-sans);color:var(--rw-t3)}
+.pp-row{display:flex;align-items:center;gap:10px}
+.pp-pg{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:var(--rw-t2)}
+.pp-p{width:72px;height:44px;box-sizing:border-box;border:1px solid transparent;border-radius:999px;background:var(--rw-s2);color:var(--rw-t1);padding:0 14px;font:inherit;font-size:17px;text-align:center;outline:none;font-variant-numeric:tabular-nums}
+.pp-p:focus{border-color:var(--rw-amber)}
+.pp-n{flex:1;min-width:0;font-size:12px;color:var(--rw-t3);font-variant-numeric:tabular-nums}
+.pp-go{flex:none;height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--rw-cream);color:var(--rw-ink);font:inherit;font-size:17px;font-weight:600}
+.pp-go:disabled{opacity:.4}
 </style></head><body><main id="library" class="library"><div class="lib-crown" aria-hidden="true"></div><div id="rows" class="lib-rows" aria-label="나의 책장"></div><div class="lib-plinth" aria-hidden="true"></div></main><section id="notesPanel" class="notes-panel" hidden><h2>내가 남긴 기록</h2><div id="notesList"></div></section><nav class="app-nav" aria-label="앱 메뉴"><button id="navShelf" class="active"><span>▤</span>책장</button><button id="navNotes"><span>▧</span>기록</button><button id="navAdd" class="nav-add" aria-label="책 추가: 책등 사진 찍기 또는 고르기"><span>＋</span>책 추가</button><button id="navStyle" aria-haspopup="dialog"><span>◐</span>꾸미기</button></nav><input type="file" accept="image/*" capture="environment" id="addPhoto" hidden><input type="file" accept=".saibook,.txt,application/json,text/plain" id="importCard" hidden><div class="add-menu" id="addMenu" role="menu" hidden><button id="addShoot" role="menuitem"><b>책등 찍기</b><span>카메라로 바로 찍어요. 사진은 이 앱 안에만 저장돼요.</span></button><button id="addCard" role="menuitem"><b>받은 책 열기</b><span>친구가 에어드롭으로 보낸 책 카드(.saibook)를 꽂아요.</span></button></div><div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askMsg"><div class="ask-card"><p id="askMsg"></p><input id="askInput" type="text" maxlength="40" hidden aria-label="이름"><div class="ask-btns"><button id="askNo">취소</button><button id="askYes">확인</button></div></div></div><div class="sheet" id="styleSheet" role="dialog" aria-label="책장 꾸미기" hidden><div class="sheet-head"><h3>책장 꾸미기</h3><button class="sheet-x" id="styleClose" aria-label="닫기">✕</button></div><div class="case-stage" id="caseStage" aria-label="책장 미리보기, 드래그해서 돌려보기"><div class="case3d" id="case3d"></div><span class="case-hint">드래그해서 돌려보기</span></div><div class="style-groups" id="styleGroups"></div><div class="strip"><button class="strip-arrow prev" id="stripPrev" aria-label="이전 디자인">‹</button><div class="style-list" id="styleList" role="listbox" aria-label="책장 디자인"></div><button class="strip-arrow next" id="stripNext" aria-label="다음 디자인">›</button></div><div class="tint"><div class="tint-top"><div class="seg" id="tintParts"><button data-part="ink">무늬색</button><button data-part="base">바탕색</button><button data-part="back">뒷판</button></div><span class="tint-chip" id="tintChip"></span><span class="tint-hex" id="tintHex"></span><button class="tint-reset" id="tintReset">원래 색</button></div><div class="inks" id="tintInks"></div></div><div class="saved"><div class="saved-head"><h4>내 디자인</h4><span class="saved-count" id="savedCount"></span></div><div class="strip saved-strip"><button class="strip-arrow prev" id="savedPrev" aria-label="이전 내 디자인">‹</button><div class="saved-list" id="savedList" aria-label="내 디자인"></div><button class="strip-arrow next" id="savedNext" aria-label="다음 내 디자인">›</button></div></div></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle"><button class="close" id="close" aria-label="책장으로 돌아가기">×</button><div class="viewer-wrap"><div class="stage" id="stage"><div class="object" id="object"><div class="inside-page" id="insidePage"><div class="page-label">읽고 나서</div><h3 id="pageTitle"></h3><p id="pageText"></p><span class="page-number">1</span></div><div class="face front" id="front"></div><div class="face back" id="back"></div><div class="face left" id="left"></div><div class="face right"></div><div class="face top"></div><div class="face bottom"></div></div><div class="hint">누른 채 움직이면 회전 · 짧게 누르면 펼치기<br>휠로 확대 · 방향키로 회전</div></div><div class="info"><span class="eyebrow" id="ordinal"></span><h2 id="bookTitle"></h2><span class="badge" id="photoBadge"></span><p id="description"></p><div class="controls"><button data-view="front">앞표지</button><button data-view="back">뒷표지</button><button data-view="spine">책등</button><button data-view="top">위쪽</button><button data-view="bottom">아래쪽</button><button data-view="reset">기본 각도</button></div><button class="open-btn" id="openToggle" aria-pressed="false">책 펼치기</button><div class="actions"><button id="auto">자동 회전</button><button id="return">책장에 꽂기</button></div><label class="range">확대<input id="zoom" type="range" min="65" max="135" value="100" aria-label="책 확대 비율"></label><label class="note-label" for="note">펼친 페이지에 내 메모 써보기</label><textarea class="page-note" id="note" placeholder="이 책에서 기억하고 싶은 이야기를 적어보세요."></textarea><label class="upload-label">＋ 이 책 앞표지 찍기<input type="file" accept="image/*" capture="environment" id="upload" hidden></label><p style="font-size:11px">사진이 없는 면은 책등과 같은 색으로 채워요.<br>찍은 사진은 이 앱 안에만 저장되고, 휴대폰 사진 앱에는 저장되지 않아요.</p><p class="gift-note" id="giftNote" hidden></p><div class="actions book-extra"><button id="sendBook">친구에게 보내기</button><button id="deleteBook" class="danger">책 지우기</button></div></div></div></div><div class="toast" id="toast"></div><script>/* planck.js 1.4.3 (MIT License, Copyright (c) Erin Catto, Ali Shakiba) - https://github.com/piqnt/planck.js */
 (function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?factory(exports):typeof define==="function"&&define.amd?define(["exports"],factory):(global=typeof globalThis!=="undefined"?globalThis:global||self,factory(global.planck={}))})(this,function(exports2){"use strict";
 /**
@@ -6225,7 +6254,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v100';
+const SAI_VER='v101';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -7478,6 +7507,108 @@ window.ntCover=function(b){const el=document.createElement('span');el.className=
   const diary=!!(b.diary&&!b.diary.journal);
   if(b.goods&&!diary&&/^\d+$/.test(String(b.goods))&&navigator.onLine!==false)store(String(b.goods)).then(u=>{if(!u)return;const t=new Image();t.onload=()=>{im.src=u;el.replaceChildren(im);el.classList.remove('drawn');el.style.backgroundColor='';el.classList.add('y24');credit()};t.src=u});
   return el}
+})();
+
+// ===== v101 — 책 안쪽을 찍어 문장 모으기 =====
+// The reader: "책을 안쪽을 찍어서 좋아하는 문장을 클릭하면 그 책에 저장도 할 수 있도록 하자 몇 페이지인지 마킹하고".
+// In the sentence sheet a button opens the camera. The photo of the page is read on the phone (Apple's Vision, native
+// BookScan.text); the lines come back with their places, are joined in reading order and cut into sentences. The reader
+// taps the sentences they like; the words go into the sheet with the page number found on the page, to be corrected and
+// saved there. The photo is not kept: only the words are.
+(()=>{
+const NUM=/^[\s\-–—·.|]*(\d{1,4})[\s\-–—·.|]*$/,TERM='.!?…。？！',CLOSE='"\'”’」』)]',HAN=/[\uac00-\ud7a3]/;
+// a Korean line may end inside a word: after a syllable that usually ends a word a space is put back, otherwise none
+const EOJ=/[은는을를에의도로와과며서다요죠까든게데면만이가고지]$/;
+const wt=c=>{if(c===' ')return .33;if(c.charCodeAt(0)>=0x1100)return 1;if(/[A-Z0-9MWmw@%&]/.test(c))return .62;if(/[a-z]/.test(c))return .5;return .34};
+function parse(raw){
+  const L=(raw||[]).map(l=>({t:String(l.t||'').replace(/\s+/g,' ').trim(),x:+l.x,y:+l.y,w:+l.w,h:+l.h})).filter(l=>l.t&&l.w>0&&l.h>0&&isFinite(l.x+l.y));
+  let body=L.filter(l=>!NUM.test(l.t));const nums=L.filter(l=>NUM.test(l.t));
+  if(!body.length)return {sentences:[],pages:[],split:null,box:null};
+  // two pages side by side: a line down the middle that (almost) no line of text crosses
+  let split=null,best=null;
+  for(let i=36;i<=64;i++){const s=i/100,cross=body.filter(l=>l.x<s-.012&&l.x+l.w>s+.012).length,a=body.filter(l=>l.x+l.w/2<s).length,b=body.length-a;
+    if(a>=3&&b>=3&&cross<=body.length*.05&&(!best||cross<best.c||(cross===best.c&&Math.abs(s-.5)<Math.abs(best.s-.5))))best={s,c:cross}}
+  if(best)split=best.s;
+  const col=l=>split==null?0:(l.x+l.w/2<split?0:1);
+  const top=Math.min(...body.map(l=>l.y)),bot=Math.max(...body.map(l=>l.y+l.h));
+  const pages=[];for(const l of nums){const cy=l.y+l.h/2;if(cy<top+.015||cy>bot-.015)pages.push({n:String(+NUM.exec(l.t)[1]),cx:l.x+l.w/2,col:col(l)});else body.push(l)}
+  // reading order: left page then right, top to bottom, pieces of one row left to right
+  body.sort((a,b)=>col(a)-col(b)||(a.y+a.h/2)-(b.y+b.h/2));
+  const rows=[];for(let i=0;i<body.length;){let j=i+1;while(j<body.length&&col(body[j])===col(body[i])&&Math.abs((body[j].y+body[j].h/2)-(body[i].y+body[i].h/2))<Math.min(body[j].h,body[i].h)*.5)j++;
+    rows.push(...body.slice(i,j).sort((a,b)=>a.x-b.x));i=j}
+  // some books only break a line between words: there most Korean line ends are word endings, and every join gets a space
+  let he=0,ht=0;rows.forEach((l,i)=>{if(i&&col(rows[i-1])===col(l)&&HAN.test(rows[i-1].t.slice(-1))&&HAN.test(l.t[0])){ht++;if(EOJ.test(rows[i-1].t))he++}});const wordBreaks=ht>=6&&he/ht>=.5;
+  let text='';const map=[],forced=new Set();
+  rows.forEach((l,i)=>{if(i){const p=rows[i-1];let sep=' ';
+      if(col(p)!==col(l))forced.add(text.length);
+      else{const a=p.t.slice(-1),b=l.t[0];
+        if(a==='-'&&/[A-Za-z]/.test(p.t.slice(-2,-1))&&/[a-z]/.test(b)){text=text.slice(0,-1);map[map.length-1].e--;sep=''}
+        else if(!wordBreaks&&HAN.test(a)&&HAN.test(b)&&!EOJ.test(p.t))sep=''}
+      text+=sep}
+    map.push({l,s:text.length,e:text.length+l.t.length});text+=l.t});
+  const sentences=[],n=text.length;
+  const push=(a,b)=>{while(a<b&&text[a]===' ')a++;while(b>a&&text[b-1]===' ')b--;const t=text.slice(a,b);if(b-a<2||!/[0-9A-Za-z\u00c0-\uffff]/.test(t.replace(/[…。？！“”‘’「」『』·—–]/g,'')))return;
+    const frags=[];for(const m of map){const s=Math.max(a,m.s)-m.s,e=Math.min(b,m.e)-m.s;if(e<=s)continue;const cs=[...m.l.t];let tot=0,w0=0,w1=0;cs.forEach((c,k)=>{const w=wt(c);if(k<s)w0+=w;if(k<e)w1+=w;tot+=w});
+      frags.push({x:m.l.x+m.l.w*w0/tot,y:m.l.y-m.l.h*.12,w:m.l.w*(w1-w0)/tot,h:m.l.h*1.24,col:col(m.l)})}
+    if(frags.length)sentences.push({t,frags})};
+  let a=0;for(let i=0;i<n;i++){if(forced.has(i)&&i>a){push(a,i);a=i}
+    const c=text[i];if(!TERM.includes(c))continue;if(c==='.'&&/\d/.test(text[i-1]||'')&&/\d/.test(text[i+1]||''))continue;
+    let j=i+1;while(j<n&&TERM.includes(text[j]))j++;while(j<n&&CLOSE.includes(text[j]))j++;
+    if(j>=n||text[j]===' '||forced.has(j)||/[\uac00-\ud7a3“‘「『]/.test(text[j])){push(a,j);a=j;i=j-1}}
+  if(a<n)push(a,n);
+  const pad=.03,x0=Math.max(0,Math.min(...L.map(l=>l.x))-pad),y0=Math.max(0,Math.min(...L.map(l=>l.y))-pad),x1=Math.min(1,Math.max(...L.map(l=>l.x+l.w))+pad),y1=Math.min(1,Math.max(...L.map(l=>l.y+l.h))+pad);
+  return {sentences,pages,split,box:{x:x0,y:y0,w:x1-x0,h:y1-y0}}}
+// the page a sentence is on: the number on its own side; with only the other side's number, one more or one less
+function pageFor(P,s){if(!P.pages.length||!s)return '';const c=s.frags[0].col,same=P.pages.filter(p=>p.col===c);if(same.length)return same[0].n;
+  if(P.split!=null){const v=+P.pages[0].n+(c===1?1:-1);return v>0?String(v):''}return P.pages[0].n}
+
+const icon=n=>{try{return PH[n]||''}catch(e){return ''}};
+const el=document.createElement('div');el.id='pagePick';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-label','찍은 페이지에서 문장 고르기');
+el.innerHTML=`<div class="pp-top"><button type="button" class="pp-x" aria-label="닫기">${icon('x')}</button><b>문장 고르기</b><span class="pp-tools"><button type="button" class="pp-zoom" aria-label="크게 보기" aria-pressed="false">${icon('magnifying-glass')}</button><button type="button" class="pp-again" aria-label="다시 찍기">${icon('camera')}</button></span></div>
+<div class="pp-view"><div class="pp-stage"><img alt="찍은 페이지"><div class="pp-ov"></div></div><p class="pp-msg" hidden></p></div>
+<div class="pp-bar"><p class="pp-pre"></p><div class="pp-row"><label class="pp-pg"><input class="pp-p" inputmode="numeric" maxlength="5" aria-label="쪽수"><span>쪽</span></label><small class="pp-n"></small><button type="button" class="pp-go" disabled>문장 담기</button></div></div>`;
+document.body.append(el);
+const $=s=>el.querySelector(s),img=$('img'),ov=$('.pp-ov'),stage=$('.pp-stage'),msg=$('.pp-msg'),pre=$('.pp-pre'),pg=$('.pp-p'),go=$('.pp-go'),cnt=$('.pp-n');
+const MAX=400;let P=null,picked=[],zoom=1,typed=false,done=null,token=0;
+const chosen=()=>picked.slice().sort((a,b)=>a-b).map(i=>P.sentences[i].t).join(' ');
+function layout(){const U=(P&&P.box)||{x:0,y:0,w:1,h:1},iw=img.naturalWidth||3,ih=img.naturalHeight||4;stage.style.aspectRatio=String((U.w*iw)/(U.h*ih));stage.style.width=(zoom*100)+'%';
+  img.style.width=(100/U.w)+'%';img.style.left=(-U.x/U.w*100)+'%';img.style.top=(-U.y/U.h*100)+'%'}
+function paint(){const t=P?chosen():'';for(const f of ov.children){const on=picked.includes(+f.dataset.s);f.classList.toggle('on',on);if(f.hasAttribute('role'))f.setAttribute('aria-pressed',String(on))}
+  pre.textContent=t||(P&&P.sentences.length?'마음에 남은 문장을 눌러 주세요':'');pre.classList.toggle('empty',!t);cnt.textContent=t?`${t.length} / ${MAX}`:'';go.disabled=!t;
+  if(!typed&&P){const first=picked.length?P.sentences[Math.min(...picked)]:null;pg.value=first?pageFor(P,first):(pg.dataset.keep||'')}}
+function show(lines){P=parse(lines);picked=[];ov.replaceChildren();msg.hidden=true;layout();
+  if(!P.sentences.length){msg.textContent='글자를 찾지 못했어요. 밝은 곳에서 글이 또렷하게 보이도록 다시 찍어 주세요.';msg.hidden=false;paint();return}
+  const U=P.box;P.sentences.forEach((s,i)=>s.frags.forEach((f,k)=>{const d=document.createElement('i');d.className='pp-f';d.dataset.s=i;if(!k){d.setAttribute('role','button');d.setAttribute('aria-label',s.t);d.setAttribute('aria-pressed','false')}
+    d.style.cssText=`left:${(f.x-U.x)/U.w*100}%;top:${(f.y-U.y)/U.h*100}%;width:${f.w/U.w*100}%;height:${f.h/U.h*100}%`;ov.append(d)}));paint()}
+ov.addEventListener('click',e=>{const f=e.target.closest('.pp-f');if(!f||!P)return;const i=+f.dataset.s,k=picked.indexOf(i);
+  if(k>=0)picked.splice(k,1);else{const len=chosen().length+P.sentences[i].t.length+(picked.length?1:0);if(len>MAX){try{showToast(`한 번에 ${MAX}자까지 담을 수 있어요`,1600)}catch(_){}return}picked.push(i)}paint()});
+pg.addEventListener('input',()=>{typed=true;pg.value=pg.value.replace(/\D/g,'').slice(0,5)});
+$('.pp-zoom').onclick=e=>{zoom=zoom>1?1:1.8;e.currentTarget.setAttribute('aria-pressed',String(zoom>1));layout()};
+function close(){token++;el.hidden=true;img.removeAttribute('src');ov.replaceChildren();P=null;picked=[];done=null}
+$('.pp-x').onclick=close;
+go.onclick=()=>{const t=chosen();if(!t||!done)return;const d=done,p=pg.value.replace(/\D/g,'');close();d({t,p})};
+function busy(t){msg.textContent=t;msg.hidden=false}
+function load(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{try{const k=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.9))}catch(e){rej(e)}finally{URL.revokeObjectURL(u)}};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('image'))};im.src=u})}
+const langs=()=>{let l='ko';try{l=String(DY_LANG||'ko').slice(0,2)}catch(e){}return l==='ja'?['ja-JP','en-US']:l==='en'?['en-US','ko-KR']:['ko-KR','en-US']};
+async function read(file){const my=++token;P=null;picked=[];ov.replaceChildren();zoom=1;$('.pp-zoom').setAttribute('aria-pressed','false');el.hidden=false;busy('글자를 읽는 중이에요…');paint();
+  let data;try{data=await load(file)}catch(e){if(my===token)busy('사진을 열지 못했어요. 다시 찍어 주세요.');return}
+  if(my!==token)return;img.src=data;await new Promise(r=>{if(img.complete&&img.naturalWidth)r();else{img.onload=r;img.onerror=r}});layout();
+  let out=null;try{if(!window.Capacitor||!window.Capacitor.nativePromise)throw new Error('none');out=await window.Capacitor.nativePromise('BookScan','text',{image:data,langs:langs()})}
+  catch(e){if(my===token)busy(String(e&&e.message)==='none'?'글자 읽기는 아이폰 앱에서 쓸 수 있어요.':'글자를 읽지 못했어요. 다시 찍어 주세요.');return}
+  if(my!==token)return;show((out&&out.lines)||[])}
+function shoot(){const f=document.createElement('input');f.type='file';f.accept='image/*';f.capture='environment';f.className='pp-file';f.hidden=true;document.body.append(f);
+  f.onchange=()=>{const x=f.files&&f.files[0];f.remove();if(x)read(x)};f.oncancel=()=>f.remove();f.click();return f}
+$('.pp-again').onclick=()=>shoot();
+// the button in the sentence sheet
+function open(sheet){const t=sheet.querySelector('.rw-qt'),p=sheet.querySelector('.rw-qp');typed=false;pg.value='';pg.dataset.keep=(p&&p.value)||'';
+  done=({t:words,p:page})=>{if(!t.isConnected)return;const cur=t.value.trim();t.value=(cur?cur+' '+words:words).slice(0,MAX);t.dispatchEvent(new Event('input',{bubbles:true}));if(p&&page)p.value=page;try{showToast('문장을 옮겼어요. 틀린 글자가 있으면 고쳐 주세요',2200)}catch(e){}};
+  shoot()}
+const qs=document.querySelector('.rw-qsheet');
+if(qs){const add=()=>{const t=qs.querySelector('.rw-qt');if(!t||qs.querySelector('.rw-qshot'))return;const b=document.createElement('button');b.type='button';b.className='rw-qshot';b.innerHTML=icon('camera')+'<span>책 페이지 찍어서 고르기</span>';
+    b.onclick=()=>open(qs);t.before(b);const h=qs.querySelector('.rw-qhint');if(h)h.textContent='찍은 사진은 남지 않고 고른 글자만 옮겨져요.'};
+  new MutationObserver(add).observe(qs,{childList:true});add()}
+window.RWPAGE={parse,pageFor,read,show:(lines,src)=>{el.hidden=false;if(src)img.src=src;show(lines)}};
 })();
 
 async function init(){books[0].spine=PHOTO_DATA.spine;{const cb=books.find(b=>b.title==='여름의 색');if(cb){cb.spine=CUTE_DATA.spine;cb.front=CUTE_DATA.front;cb.back=CUTE_DATA.back}}for(let i=1;i<books.length;i++)if(i%3!==0&&i%4!==0)books[i].front=cover(books[i],i);{let j=1;for(const o of SAMPLE_SPINES){while(j<books.length&&books[j].title==='여름의 색')j++;if(j>=books.length)break;const b=books[j++];b.title=o.title;b.color=o.color;b.ink=o.ink;b.width=o.width;b.height=o.height;b.spine=o.spine;b.front=null}}try{[books[0].front,books[0].back,books[0].spine]=await Promise.all([extract(PHOTO_DATA.front,[[153,453],[1171,439],[1205,1961],[183,1961]],600,900),extract(PHOTO_DATA.back,[[169,284],[1240,272],[1272,1847],[196,1868]],600,900),extract(PHOTO_DATA.spine,[[579,237],[833,256],[763,1951],[516,1956]],180,1000)])}catch(e){console.error(e);books[0].front=PHOTO_DATA.front;books[0].back=PHOTO_DATA.back}await loadWoodTextures();await whenSized();await loadUserBooks();libGeometry();buildTiles();render();initShelf();if(!shelfIntact()){shelveInOrder(books.map(b=>b.id));placeDom();savePlaces()}fitTitles();firstDesign();try{if(!localStorage.getItem('sai-hint-v4')){localStorage.setItem('sai-hint-v4','1');$('toast').textContent='짧게 눌러 꺼내고, 길게 눌러 집어서 옮겨보세요';$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}}catch(e){}};init();

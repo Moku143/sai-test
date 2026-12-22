@@ -1,9 +1,11 @@
 import UIKit
 import VisionKit
+import Vision
 import Capacitor
 
 // The cover scanner: Apple's own document camera (VisionKit). It finds the rectangle, straightens it and hands back flat
-// pictures. The pictures go straight to the page as JPEG and are not written anywhere else.
+// pictures. The pictures go straight to the page as JPEG and are not written anywhere else. It also reads the text of a
+// page photo (Vision) for collecting sentences.
 @objc(BookScanPlugin)
 public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewControllerDelegate {
     public let identifier = "BookScanPlugin"
@@ -11,7 +13,8 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "available", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "scan", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "bar", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "bar", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "text", returnType: CAPPluginReturnPromise)
     ]
     private var pending: CAPPluginCall?
     private var maxPages = 2
@@ -31,6 +34,40 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
                 host.setNeedsStatusBarAppearanceUpdate()
             }
             call.resolve()
+        }
+    }
+
+    // Reads the printed lines in a photo of a page (Apple's Vision, on the phone). Each line comes back with its place in
+    // the picture (0…1, measured from the top left). The picture is not written anywhere.
+    @objc func text(_ call: CAPPluginCall) {
+        guard let raw = call.getString("image") else { call.reject("no image"); return }
+        let wanted = (call.getArray("langs") ?? []).compactMap { $0 as? String }
+        DispatchQueue.global(qos: .userInitiated).async {
+            let encoded = raw.components(separatedBy: ",").last ?? raw
+            guard let data = Data(base64Encoded: encoded, options: .ignoreUnknownCharacters),
+                  let image = UIImage(data: data)?.cgImage else { call.reject("bad image"); return }
+            let request = VNRecognizeTextRequest()
+            request.recognitionLevel = .accurate
+            request.usesLanguageCorrection = true
+            if #available(iOS 16.0, *) {
+                request.revision = VNRecognizeTextRequestRevision3
+            }
+            let known = (try? request.supportedRecognitionLanguages()) ?? []
+            let langs = wanted.filter { known.contains($0) }
+            if !langs.isEmpty { request.recognitionLanguages = langs }
+            do {
+                try VNImageRequestHandler(cgImage: image, options: [:]).perform([request])
+            } catch {
+                call.reject(error.localizedDescription)
+                return
+            }
+            var lines: [[String: Any]] = []
+            for found in request.results ?? [] {
+                guard let best = found.topCandidates(1).first else { continue }
+                let box = found.boundingBox
+                lines.append(["t": best.string, "x": Double(box.minX), "y": Double(1 - box.maxY), "w": Double(box.width), "h": Double(box.height)])
+            }
+            call.resolve(["lines": lines])
         }
     }
 
