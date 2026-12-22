@@ -57,7 +57,8 @@ async function lookup(isbn){
     const p=html?parseProduct(html):{};if(html.includes(isbn)||(!p.title&&!row)){row=r;prod=p;if(html.includes(isbn))break}}
   if(!row){row=rows[0]}
   const base='https://image.yes24.com/goods/'+row.goods,[front,back,spine]=await Promise.all(['/XL','/BACK/XL','/SIDE/XL'].map(p=>loadCORS(base+p)));
-  return {isbn,goods:row.goods,title:row.title||prod.title,auth:cleanAuth(row.auth||prod.auth),pub:squash(row.pub||prod.pub),mm:prod.mm||null,pages:prod.pages||null,
+  const clean=t=>{const c=squash(String(t||'').replace(/^(\s*\[[^\]]*\]\s*)+/,''));return c||squash(t)};
+  return {isbn,goods:row.goods,title:clean(row.title||prod.title),auth:cleanAuth(row.auth||prod.auth),pub:squash(row.pub||prod.pub),mm:prod.mm||null,pages:prod.pages||null,
     front:noImg(front)?null:front,back:noImg(back)?null:back,spine:noImg(spine)?null:spine}}
 
 // ---------- size, colour, the drawn spine ----------
