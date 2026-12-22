@@ -3,8 +3,8 @@ import sys,re
 import os
 src=os.path.dirname(os.path.abspath(__file__))+'/'
 s=open(src+'../v89.html',encoding='utf-8').read()
-css=open(src+'v67.css',encoding='utf-8').read()+open(src+'v69.css',encoding='utf-8').read()+open(src+'v70.css',encoding='utf-8').read()+open(src+'v71.css',encoding='utf-8').read()
-js=open(src+'v67_ph.js',encoding='utf-8').read()+open(src+'v67.js',encoding='utf-8').read()+open(src+'v68.js',encoding='utf-8').read()+open(src+'v69_ph.js',encoding='utf-8').read()+open(src+'v69.js',encoding='utf-8').read()+open(src+'v70_rwc.js',encoding='utf-8').read()+open(src+'v70_ph.js',encoding='utf-8').read()+open(src+'v70.js',encoding='utf-8').read()+open(src+'v71.js',encoding='utf-8').read()
+css=open(src+'v67.css',encoding='utf-8').read()+open(src+'v69.css',encoding='utf-8').read()+open(src+'v70.css',encoding='utf-8').read()+open(src+'v71.css',encoding='utf-8').read()+'\n/*v72*/\n'+open(src+'v72.css',encoding='utf-8').read()
+js=open(src+'v67_ph.js',encoding='utf-8').read()+open(src+'v67.js',encoding='utf-8').read()+open(src+'v68.js',encoding='utf-8').read()+open(src+'v69_ph.js',encoding='utf-8').read()+open(src+'v69.js',encoding='utf-8').read()+open(src+'v70_rwc.js',encoding='utf-8').read()+open(src+'v70_ph.js',encoding='utf-8').read()+open(src+'v70.js',encoding='utf-8').read()+open(src+'v71.js',encoding='utf-8').read()+open(src+'v72.js',encoding='utf-8').read()
 def rep(a,b,n=None):
     global s
     c=s.count(a)
@@ -12,7 +12,7 @@ def rep(a,b,n=None):
     s=s.replace(a,b)
 i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v94'",1)
+rep("const SAI_VER='v89'","const SAI_VER='v95'",1)
 rep("책 사진, 독후감, 일기는 서버로 전송되지 않습니다. 백업이","책 사진, 독후감, 일기는 서버로 전송되지 않습니다. 바코드로 책을 찾을 때는 바코드 번호만 예스24에 보내 책 정보를 받아 옵니다. 백업이")
 rep("<li><b>저장 위치:</b>","<li><b>바코드로 책 찾기:</b> 바코드 번호(ISBN)만 예스24에 보내 제목·지은이·크기를 받아 와요. 받아 온 정보와 찍은 표지는 이 기기에만 저장돼요.</li>\n  <li><b>저장 위치:</b>",1)
 rep("<li>Phosphor Icons — MIT License</li>","<li>Phosphor Icons — MIT License</li><li>zxing-wasm (바코드 읽기) — MIT License</li><li>책 정보 — 예스24</li>",1)
@@ -28,5 +28,62 @@ rep("앱을 삭제하면 책, 사진, 일기가 함께 삭제되고 광고로 �
 rep("<li><b>일기장 보내기:</b> 에어드롭 등 기기의 공유 기능으로 일기장 파일을 보낼 때, 그 파일은 받는 사람의 기기로만 전달돼요. 보낼 때 사진을 뺄 수 있어요.</li>","<li><b>일기장 보내기:</b> 에어드롭 등 기기의 공유 기능으로 일기장 파일을 보낼 때, 그 파일은 받는 사람의 기기로만 전달돼요. 보낼 때 사진을 뺄 수 있어요. 두 사람이 주고받은 글은 두 기기만 가진 열쇠로 잠가서 보내요. 열쇠는 각 기기 안에만 있고 서버로 가지 않으며, 앱을 지우면 함께 사라져요.</li>",1)
 rep("<li>일기장 파일은 처음 주고받은 두 사람 사이에서만 열려요. 받은 일기장을 제3자에게 전달해도 열리지 않아요.</li>","<li>내가 쓴 일기장은 누구에게나 보낼 수 있어요. 다른 사람과 주고받은 글은 잠겨서 그 두 사람의 기기에서만 열려요. 받은 일기장은 보낸 사람에게만 다시 보낼 수 있고, 제3자에게 전달해도 열리지 않아요.</li>",1)
 rep("<li>OpenCV — Apache License 2.0</li>",'<li>@noble/curves · @noble/hashes · @noble/ciphers (일기장 잠금) — MIT License<details><summary>전문</summary><pre>The MIT License (MIT)\\n\\nCopyright (c) 2022 Paul Miller (https://paulmillr.com)\\nCopyright (c) 2016 Thomas Pornin &lt;pornin@bolet.org&gt; (@noble/ciphers)\\n\\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\\n\\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\\n\\nTHE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></details></li>'+"<li>OpenCV — Apache License 2.0</li>",1)
+
+# v95: the AI look comes off — texts in the base page
+rep("font-family:Arial,'Noto Sans KR',sans-serif}","font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}",1)
+rep('<span aria-hidden="true">⌕</span>','<span class="pi" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></span>',1)
+rep("placeholder=\"책 제목으로 찾기 · '일기장'으로 일기장 모두\"",'placeholder="책 제목으로 찾기"',1)
+rep("b._blank?'아직 독후감이 없습니다 · 탭하면 책장에서 찾아 줍니다':","b._blank?'아직 쓴 글이 없어요':",1)
+rep("b._blank?('꽂은 날 '+(b.added?new Date(b.added).toLocaleDateString(DY_LANG,{month:'numeric',day:'numeric'}):'')):((d?'일기장 · ':'')+(last?new Date(last.at).toLocaleDateString(DY_LANG,{month:'numeric',day:'numeric'}):'')+` · ${n}편`)","b._blank?(b.added?new Date(b.added).toLocaleDateString(DY_LANG,{month:'short',day:'numeric'})+' 꽂음':''):d?`일기 ${n}편`:`독후감 ${n}편`",1)
+rep("card.append(sp,body);card.setAttribute('aria-label',`${b.title} 책장에서 찾기`);","if(b._blank)card.classList.add('blank');card.append(sp,body);card.setAttribute('aria-label',`${b.title} 책장에서 찾기`);",1)
+rep("$('ntCount').textContent=`책 ${all.filter(b=>!isDiary(b)).length} · 일기장 ${all.filter(isDiary).length}`","$('ntCount').textContent=`책 ${all.filter(b=>!isDiary(b)).length}권, 일기장 ${all.filter(isDiary).length}권`",1)
+rep('<small>READING NOTES</small>','<small>독후감</small>',1)
+rep("<h2>${dyEsc(b.title)}</h2><p>독후감</p>","<h2>${dyEsc(b.title)}</h2>",1)
+rep("${n?`기록 ${n}편 · ${usedPages(b)} / ${DY.MAXP}쪽`:'아직 비어 있어요 · 위의 ✎ 독후감으로 써 보세요'}","${n?`${n}편, ${usedPages(b)}/${DY.MAXP}쪽`:'위의 쓰기 버튼으로 첫 글을 써 보세요'}",1)
+rep("$('dvWrite').textContent=J?'✎ 독후감':'✎ 쓰기'","$('dvWrite').textContent='쓰기';$('dvWrite').setAttribute('aria-label',J?'독후감 쓰기':'오늘 일기 쓰기')",1)
+rep('<small>DIARY</small>','<small>일기장</small>',1)
+rep("`일기 ${b.diary.entries.length}편 · ${usedPages(b)} / ${DY.MAXP}쪽`:`아직 비어 있어요 · ${DY.MAXP}쪽`","`일기 ${b.diary.entries.length}편, ${usedPages(b)}/${DY.MAXP}쪽`:`${DY.MAXP}쪽 모두 비어 있어요`",1)
+rep('✎ 그림 넣기','그림 넣기');rep('✎ 그림 고치기','그림 고치기')
+rep("cap===Infinity?`${used}개 · 무제한`:","cap===Infinity?(used?`${used}개`:''):",1)
+rep('귀여움을 팔아라','여름의 색');rep("'#2fb45a','#ffffff',19,232","'#4f7a5b','#f4ecdc',19,232",1)
+# the halo around a new or found book (light that no lamp in the room gives) is gone at the source too
+rep("@keyframes justAdded{0%,35%{filter:brightness(1.35) drop-shadow(0 0 10px #ffe7b0)}100%{filter:brightness(.92)}}","@keyframes justAdded{0%,35%{filter:brightness(1.18)}100%{filter:brightness(.92)}}",1)
+i=s.find('@keyframes foundPulse{');j=s.find('\n',i);assert i>0
+s=s[:i]+re.sub(r'\s*drop-shadow\(0 0 [^()]*\)','',s[i:j])+s[j:]
+for name in ('spotGlow{','spotGlowNew{'):
+    i=s.find('@keyframes '+name);j=s.find('\n',i);assert i>0
+    s=s[:i]+re.sub(r'\s*drop-shadow\(0 0 [^()]*\)','',s[i:j])+s[j:]
+i=s.find('.spot-ring{position:absolute');j=s.find('\n',i);assert i>0;s=s[:i]+'.spot-ring{display:none}'+s[j:]
+i=s.find('.sc-shelve .t3d-bg::after{');j=s.find('\n',i);assert i>0;s=s[:i]+s[j:]
+rep('.obp-vis::before{content:\'\';position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,206,140,.17),rgba(255,206,140,0) 70%);pointer-events:none}','',1)
+rep('background:radial-gradient(130% 75% at 50% 26%,#3b2515 0%,#1f120a 58%,#140a04 100%)','background:#1c130c',1)
+rep("['아끼는 책을 내 서재에','가진 책의 책등을 담으면 나무 책장에 그대로 꽂혀요.']","['아끼는 책을 내 서재에','책 뒤 바코드를 비추면 실제 크기 그대로 책장에 꽂혀요.']",1)
+rep("['앞표지 · 책등 · 뒤표지','세 면을 담으면 손에 든 것처럼 돌려 보는 한 권으로 소장돼요.']","['표지까지 진짜 그 책으로','표지를 찍으면 책등도 같은 색으로 만들어져요. 손에 든 것처럼 돌려 볼 수 있어요.']",1)
+rep("['The books you love, on your shelf','Add a book by its spine and it stands on your wooden shelf.']","['The books you love, on your shelf','Scan the barcode on the back and the book stands on your shelf at its real size.']",1)
+rep("['Front · spine · back','Three sides make one book you can keep and turn in your hand.']","['With its own cover','Photograph the cover and the spine is made to match. Turn the book as if you held it.']",1)
+rep("note:['MY READING NOTE','오늘 마음에 남은 문장']","note:['읽고 나서','오늘 마음에 남은 문장']",1)
+rep("note:['MY READING NOTE','A line that stayed with me']","note:['After reading','A line that stayed with me']",1)
+rep('MY READING NOTE','읽고 나서')
+rep("p.textContent='한 손가락으로 돌려 보고 · 두 손가락으로 크게 봐요'","p.textContent='한 손가락으로 돌리고 두 손가락으로 크게 봐요'",1)
+rep("h.textContent='한 손가락으로 돌려 보기 · 두 손가락으로 키우고 옮기기 · 두 번 톡 치면 원래대로'","h.textContent='한 손가락으로 돌리고 두 손가락으로 크게 봐요'",1)
+rep("h.textContent='책을 톡 치면 독후감 · 한 손가락으로 돌려 보기 · 두 손가락으로 키우고 옮기기 · 옆을 톡 치면 원래대로'","h.textContent='한 손가락으로 돌리고 두 손가락으로 크게 봐요'",1)
+rep('<span>이용약관 · 개인정보 처리방침 · 라이선스</span>','<span>이용약관, 개인정보, 라이선스</span>',1)
+rep('찍은 사진 · 자동 모서리 · 내가 맞춘 모서리','찍은 사진과 자동 모서리, 내가 맞춘 모서리',1)
+# one type scale for the interface (12 13 15 17 20 26) and two weights; what is printed on books and paper keeps its own sizes
+def scale_css(css):
+    keep=re.compile(r't3d|\.dy-(?!top|layer)|\.de-|#de|spine|shelf|\.book|\.page|inside|cal-th|cover|brand|\.tut|\.sc-|obp-vis|dv-paper|measure|\.vt-|\.tz-|@|from|to$|%')
+    def size(v): return '12' if v<=12.5 else '13' if v<=13.9 else '15' if v<=15.6 else '17' if v<=18.5 else '20' if v<=22 else '26' if v<=29 else None
+    def rule(m):
+        sel,body=m.group(1),m.group(2)
+        if keep.search(sel) or 'data:' in body: return m.group(0)
+        def fs(k):
+            v=float(k.group(2)); n=size(v); return k.group(0) if n is None or v<9 else k.group(1)+n+'px'
+        body=re.sub(r'(font-size:\s*)(\d*\.?\d+)px',fs,body)
+        body=re.sub(r'(font:(?:\s*\d{3}\s)?\s*)(\d*\.?\d+)px',fs,body)
+        body=re.sub(r'font-weight:\s*(650|700|750|800|900|bold)\b','font-weight:600',body)
+        return sel+'{'+body+'}'
+    return re.sub(r'([^{}]+)\{([^{}]*)\}',rule,css)
+i=s.find('<style>')+7;j=s.find('\n/*v72*/\n');assert 0<i<j
+s=s[:i]+scale_css(s[i:j])+s[j:]
 
 open(out,'w',encoding='utf-8').write(s);print('ok',len(s))
