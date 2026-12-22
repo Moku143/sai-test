@@ -51,9 +51,14 @@ if(info&&journal&&faces){journal.before(read);journal.after(quotes);quotes.after
 function paintRead(){const b=current;if(!b||!isBookish(b)){read.hidden=quotes.hidden=photosHead.hidden=true;return}read.hidden=quotes.hidden=photosHead.hidden=false;rd(b);
   const st=b.status||'todo';for(const x of read.querySelectorAll('.rw-stat button')){const on=x.dataset.s===st;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)}
   const fav=read.querySelector('.rw-fav');fav.classList.toggle('on',!!b.fav);fav.setAttribute('aria-pressed',!!b.fav);
-  for(const l of read.querySelectorAll('.rw-d')){const k=l.dataset.k,v=b[k]||'',can=k==='started'?(st!=='todo'):(st==='done');l.hidden=st==='todo';l.classList.toggle('off',!can);
-    const sp=l.querySelector('span'),sm=document.createElement('small'),bb=document.createElement('b');sm.textContent=k==='started'?'시작한 날':'완독한 날';bb.textContent=v&&can?String(v).slice(0,10).replace(/-0?/g,'.'):'–';sp.replaceChildren(sm,bb);
-    const inp=l.querySelector('input');inp.value=can?v:'';inp.disabled=!can}
+  // the days in the manner of the 기록 list: "12.1 – 12.9" once read, "12.20 ~" while reading; each day can be tapped to change it
+  const dayTxt=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(String(v||''));return m?((+m[1]===new Date().getFullYear()?'':m[1].slice(2)+'.')+(+m[2])+'.'+(+m[3])):''};
+  for(const l of read.querySelectorAll('.rw-d')){const k=l.dataset.k,v=b[k]||'',can=k==='started'?(st!=='todo'):(st==='done');l.hidden=!can;
+    l.querySelector('span').textContent=dayTxt(v)||(k==='started'?'시작한 날':'다 읽은 날');l.querySelector('input').value=v}
+  {const ds=read.querySelector('.rw-dates');let sep=ds.querySelector('.rw-dsep'),cap=ds.querySelector('.rw-dcap');
+    if(!sep){sep=document.createElement('i');sep.className='rw-dsep';sep.setAttribute('aria-hidden','true');ds.querySelector('.rw-d').after(sep);cap=document.createElement('small');cap.className='rw-dcap';ds.append(cap)}
+    sep.textContent=st==='done'?'–':'~';const span=(a,z)=>Math.max(1,Math.round((Date.parse(z)-Date.parse(a))/864e5)+1);
+    cap.textContent=st==='done'&&b.started&&b.finished?`${span(b.started,b.finished)}일 동안 읽었어요`:st==='reading'&&b.started?`읽기 시작한 지 ${span(b.started,today())}일째`:''}
   read.querySelector('.rw-dates').hidden=st==='todo';
   const qs=b.quotes||[];quotes.querySelector('.rw-sec em').textContent=qs.length||'';const list=quotes.querySelector('.rw-qlist');list.replaceChildren();
   if(!qs.length){const e=document.createElement('p');e.className='rw-qempty';e.textContent='마음에 남은 문장을 모아 두세요';list.append(e)}
