@@ -12,9 +12,11 @@ def rep(a,b,n=None):
     s=s.replace(a,b)
 i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v106'",1)
+rep("const SAI_VER='v89'","const SAI_VER='v107'",1)
 # v106: the words of an opened page were typed too fast ("글씨 다라라락 속도가"): a short page at 14 letters a second, a long one within about 8 seconds
 rep('cps:again?Math.max(95,full.length/0.9):Math.max(38,full.length/2.4)',"cps:again?Math.max(70,full.length/1.2):Math.max(14,full.length/8)",1)
+# v107: a new shelf starts with four books to a bay (\"시작은 4칸에서\"); a reader who chose a number keeps it
+rep("let SAI_GRID=2;try{","let SAI_GRID=4;try{",1)
 # v98: the 기록 list shows the cover beside the words (src/v75.js)
 rep('const sp=document.createElement(\'span\');sp.className=\'nt-spine\';if(b.spine&&!String(b.spine).startsWith(\'<\'))sp.style.backgroundImage=`url("${b.spine}")`;sp.style.backgroundColor=b.color||\'#6d3b2a\';',"const sp=window.ntCover(b);",2)
 rep("책 사진, 독후감, 일기는 서버로 전송되지 않습니다. 백업이","책 사진, 독후감, 일기는 서버로 전송되지 않습니다. 바코드로 책을 찾을 때는 바코드 번호만 예스24에 보내 책 정보를 받아 옵니다. 백업이")
@@ -91,7 +93,7 @@ i=s.find('<style>')+7;j=s.find('\n/*v72*/\n');assert 0<i<j
 s=s[:i]+scale_css(s[i:j])+s[j:]
 
 # the theme is known before the first paint
-THEME_BOOT="<script>(function(){try{var p=localStorage.getItem('rw-theme');document.documentElement.dataset.theme=p==='brown'?'brown':(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}})()</script>"
+THEME_BOOT="<script>(function(){try{var p=localStorage.getItem('rw-theme');document.documentElement.dataset.theme=p==='brown'||p==='light'||p==='dark'?p:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}})()</script>"
 rep('<meta name="theme-color"',THEME_BOOT+'<meta name="theme-color"',1)
 # one voice in every hint and message: 해요체, one sentence at a time, no dots or dashes gluing two halves together
 for a,b in [
@@ -146,4 +148,8 @@ rep("""row.innerHTML='<button data-r="-90" aria-label="왼쪽으로 돌리기">�
 import base64
 a="@font-face{font-family:'Galmuri11';src:url(data:font/woff2;base64,";assert s.count(a)==1
 i=s.index(a)+len(a);j=s.index(')',i);s=s[:i]+base64.b64encode(open(src+'Galmuri11.woff2','rb').read()).decode()+s[j:]
+# v107: the cover of a barcode book is loaded from YES24 when shown — the privacy words say so
+rep('바코드로 책을 찾을 때는 바코드 번호만 예스24에 보내 책 정보를 받아 옵니다.','바코드로 책을 찾을 때는 바코드 번호만 예스24에 보내 책 정보를 받아 오고, 그 책의 표지는 볼 때마다 예스24에서 불러옵니다.',1)
+rep('바코드 번호(ISBN)만 예스24에 보내 제목·지은이·크기를 받아 와요. 받아 온 정보와 찍은 표지는 이 기기에만 저장돼요.','바코드 번호(ISBN)만 예스24에 보내 제목·지은이·크기를 받아 와요. 표지는 볼 때마다 예스24에서 불러오고, 받아 온 정보와 직접 찍은 표지만 이 기기에 저장돼요.',1)
+rep('When you scan a barcode, only its number is sent to the YES24 bookstore to look the book up.','When you scan a barcode, only its number is sent to the YES24 bookstore to look the book up; its cover is then loaded from YES24 whenever it is shown.',2)
 open(out,'w',encoding='utf-8').write(s);print('ok',len(s))

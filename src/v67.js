@@ -11,7 +11,7 @@
 (()=>{
 const BC={stream:null,timer:0,busy:false,on:false,zx:null,frames:0,info:null,isbn:''};
 const UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15';
-const Y_KEYS=['isbn','mm','pages','auth','pub','src','goods','drawn','fdrawn','dsig','est'];
+const Y_KEYS=['isbn','mm','pages','auth','pub','src','goods','drawn','fdrawn','dsig','est','tone'];
 // v94: the store's pictures are no longer used (no permission for them); the reader scans the cover, the spine is drawn
 const STORE_PICS=false;
 
@@ -59,22 +59,24 @@ async function lookup(isbn){
     const p=html?parseProduct(html):{};if(html.includes(isbn)||(!p.title&&!row)){row=r;prod=p;if(html.includes(isbn))break}}
   if(!row){row=rows[0]}
   const base='https://image.yes24.com/goods/'+row.goods,[front,back,spine]=!STORE_PICS?[null,null,null]:await Promise.all(['/XL','/BACK/XL','/SIDE/XL'].map(p=>loadCORS(base+p)));
+  const lv=STORE_PICS?null:await livePics(row.goods).catch(()=>null);
   const clean=t=>{const c=squash(String(t||'').replace(/^(\s*\[[^\]]*\]\s*)+/,''));return c||squash(t)};
   return {isbn,goods:row.goods,title:clean(row.title||prod.title),auth:cleanAuth(row.auth||prod.auth),pub:squash(row.pub||prod.pub),mm:prod.mm||null,pages:prod.pages||null,
-    front:noImg(front)?null:front,back:noImg(back)?null:back,spine:noImg(spine)?null:spine}}
+    front:noImg(front)?null:front,back:noImg(back)?null:back,spine:noImg(spine)?null:spine,lv}}
 
 // ---------- size, colour, the drawn spine ----------
 function sizeOf(info){let [w,h,d]=info.mm||[0,0,0];const est=!(info.mm&&h>=90&&h<=420&&d>=1.5&&d<=95);
   if(!(h>=90&&h<=420))h=210;
-  if(!(w>=60&&w<=340))w=info.front?Math.round(h*info.front.naturalWidth/info.front.naturalHeight):Math.round(h*.68);
-  if(!(d>=1.5&&d<=95)){const sp=info.spine;d=sp?h*sp.naturalWidth/sp.naturalHeight:(info.pages?info.pages*.06+2:16)}
+  const fr0=info.front||(info.lv&&info.lv.front);
+  if(!(w>=60&&w<=340))w=fr0?Math.round(h*fr0.naturalWidth/fr0.naturalHeight):Math.round(h*.68);
+  if(!(d>=1.5&&d<=95)){const sp=info.spine||(info.lv&&info.lv.spine);d=sp?h*sp.naturalWidth/sp.naturalHeight:(info.pages?info.pages*.06+2:16)}
   return {w:Math.round(w),h:Math.round(h),d:Math.round(d*10)/10,est}}
 function avgRGB(im,x0f,x1f){const c=document.createElement('canvas'),W=40,H=60;c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,W,H);
   const d=g.getImageData(0,0,W,H).data;let r=0,gg=0,b=0,n=0;const xa=Math.floor(W*x0f),xb=Math.max(xa+1,Math.ceil(W*x1f));
   for(let y=3;y<H-3;y++)for(let x=xa;x<xb;x++){const o=(y*W+x)*4;r+=d[o];gg+=d[o+1];b+=d[o+2];n++}return [r/n,gg/n,b/n]}
 const hex=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
 const lumOf=c=>.2126*c[0]+.7152*c[1]+.0722*c[2];
-function colours(info){const rgb=info.spine?avgRGB(info.spine,0,1):info.front?avgRGB(info.front,0,.08):[118,84,60];return {color:hex(rgb),ink:lumOf(rgb)>140?'#26231f':'#f4ecdc'}}
+function colours(info){const lv=info.lv||{},sp=info.spine||lv.spine,fr=info.front||lv.front;let rgb=[118,84,60];try{rgb=sp?avgRGB(sp,0,1):fr?avgRGB(fr,0,.08):rgb}catch(e){}return {color:hex(rgb),ink:lumOf(rgb)>140?'#26231f':'#f4ecdc'}}
 async function drawSpine(info,sz,color,ink){
   const H=1200,W=Math.max(30,Math.min(560,Math.round(H*sz.d/sz.h))),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
   g.fillStyle=color;g.fillRect(0,0,W,H);
@@ -190,7 +192,7 @@ async function showResult(isbn){BC.isbn=isbn;BC.info=null;const s=$('bcSheet');s
 function again(){$('bcSheet').hidden=true;BC.isbn='';startCam()}
 // the book as it will stand: the reader's own cover when there is one, drawn faces for the rest
 const PAL=['#7c3f2d','#2f4f4a','#3d4a6b','#8a6a2f','#5b3a52','#4d5b37','#a0563a','#2d3e50','#6b5846','#73343c','#39606b','#b08a4e'];
-function look(info){const sz=sizeOf(info);if(info.spine||info.front)return {sz,...colours(info)};
+function look(info){const sz=sizeOf(info);if(info.spine||info.front||(info.lv&&(info.lv.front||info.lv.spine)))return {sz,...colours(info)};
   let h=0;for(const c of String(info.isbn||info.title||''))h=(h*31+c.charCodeAt(0))>>>0;const color=PAL[h%PAL.length],rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));return {sz,color,ink:lumOf(rgb)>140?'#26231f':'#f4ecdc'}}
 async function drawFront(info,sz,color,ink){const H=1100,W=Math.round(H*Math.max(.45,Math.min(1.3,sz.w/sz.h))),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
   g.fillStyle=color;g.fillRect(0,0,W,H);const gr=g.createLinearGradient(0,0,W,0);gr.addColorStop(0,'rgba(0,0,0,.24)');gr.addColorStop(.045,'rgba(0,0,0,.04)');gr.addColorStop(.06,'rgba(255,255,255,.08)');gr.addColorStop(.1,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.08)');g.fillStyle=gr;g.fillRect(0,0,W,H);
@@ -208,14 +210,16 @@ async function faces(info,L){return {spine:info.spine?jpeg(info.spine,1200,.9):(
 async function sheetOf(info){BC.info=info;const s=$('bcSheet'),L=look(info),F=await faces(info,L),sz=L.sz;if(BC.info!==info)return;s.hidden=false;
   const dup=info.isbn&&liveBooks().some(b=>b.isbn===info.isbn);
   const pg=info.pages?`${info.pages}쪽`:'',sizeLine=sz.est?(pg?pg+', 크기는 어림했어요':'크기는 어림했어요'):[pg,`${Math.round(sz.w)}×${Math.round(sz.h)}×${Math.round(sz.d)}mm`].filter(Boolean).join(', ');
-  const note=info.odd?'찍은 표지가 책 모양과 달라 보여요. 다시 찍어 보세요':dup?'이미 책장에 있는 책이에요':info.front?'책등은 표지 색으로 만들었어요':'표지를 찍으면 책등도 같은 색이 돼요';
+  const lvF=!info.front&&info.lv&&info.lv.front,lvS=!info.spine&&info.lv&&info.lv.spine;
+  const note=info.odd?'찍은 표지가 책 모양과 달라 보여요. 다시 찍어 보세요':dup?'이미 책장에 있는 책이에요':lvF?'표지는 예스24에서 불러와요':info.front?'책등은 표지 색으로 만들었어요':'표지를 찍으면 책등도 같은 색이 돼요';
   s.className='bc-sheet ok';
   s.innerHTML=`<i class="rw-grab"></i><div class="bc-found"><span class="bc-pics"><img class="sp" alt="책등" src="${F.spine}"><img class="cv" alt="앞표지" src="${F.front}"></span>
     <span class="bc-meta"><b></b><small class="who"></small><small class="sz">${sizeLine}</small><small class="note"></small></span></div>
-    ${info.front?`<button type="button" class="rw-primary" id="bcAdd">${pi('books')}<span>책장에 꽂기</span></button><button type="button" class="bc-sec" id="bcCover">표지 다시 찍기</button>`
+    ${info.front||lvF?`<button type="button" class="rw-primary" id="bcAdd">${pi('books')}<span>책장에 꽂기</span></button><button type="button" class="bc-sec" id="bcCover">${lvF?'표지 직접 찍기':'표지 다시 찍기'}</button>`
       :`<button type="button" class="rw-primary" id="bcCover">${pi('camera')}<span>표지 찍기</span></button><p class="bc-tip">앞표지, 뒤표지 순서로 찍어요. 앞표지만 찍어도 돼요.</p><button type="button" class="bc-sec" id="bcAdd"><span>표지 없이 꽂기</span></button>`}
     <button type="button" class="bc-sec" id="bcAgain">다른 책 찾기</button>`;
   {const row=document.createElement('div');row.className='bc-pair';const second=s.querySelector('.bc-sec');second.before(row);row.append(...s.querySelectorAll('.bc-sec'))}
+  if(lvF)s.querySelector('.bc-pics .cv').src=lvF.src;if(lvS)s.querySelector('.bc-pics .sp').src=lvS.src;
   s.querySelector('.bc-meta b').textContent=info.title||'제목 없음';s.querySelector('.bc-meta .who').textContent=[info.auth?`${info.auth} 지음`:'',info.pub].filter(Boolean).join(', ');s.querySelector('.note').textContent=note;
   $('bcAgain').onclick=again;
   $('bcCover').onclick=async()=>{const btn=$('bcCover');btn.disabled=true;s.hidden=true;$('bcCam').hidden=true;let got=null;
@@ -233,7 +237,7 @@ function typeSheet(isbn){const s=$('bcSheet');BC.isbn='';BC.info=null;s.hidden=f
 async function shelve(info,L,F){const {sz,color,ink}=L;
   const height=Math.round(Math.max(120,Math.min(280,sz.h))),width=Math.round(Math.max(5,Math.min(90,sz.d)));
   const rec={uid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:info.title||'새로 꽂은 책',color,ink,width,height,spine:F.spine,front:F.front,back:F.back,added:Date.now(),
-    isbn:info.isbn||null,mm:[sz.w,sz.h,sz.d],est:sz.est?1:null,pages:info.pages||null,auth:info.auth||'',pub:info.pub||'',src:info.own?'own':'isbn',goods:info.goods||null,drawn:!info.spine,dsig:F.spine.length,fdrawn:info.front?null:F.front.length,aspect:sz.h/Math.max(1,sz.d),uni:(typeof UNI!=='undefined'?UNI.v:0)};
+    isbn:info.isbn||null,mm:[sz.w,sz.h,sz.d],est:sz.est?1:null,pages:info.pages||null,auth:info.auth||'',pub:info.pub||'',src:info.own?'own':'isbn',goods:info.goods||null,tone:info.lv&&(info.lv.front||info.lv.spine)?1:null,drawn:!info.spine,dsig:F.spine.length,fdrawn:info.front?null:F.front.length,aspect:sz.h/Math.max(1,sz.d),uni:(typeof UNI!=='undefined'?UNI.v:0)};
   const b=addUserBook(rec);b.aspect=rec.aspect;b.uni=rec.uni;render();fitTitles();const bi=await placeNew(b);if(bi<0)return null;placeDom();savePlaces();wakePhysics();await store.put(userRecord(b));
   const el=bookButtons[b.id];requestAnimationFrame(()=>{el.scrollIntoView({block:'center',behavior:reducedMotionOK()?'auto':'smooth'});el.classList.add('just-added');setTimeout(()=>el.classList.remove('just-added'),2200)});
   return b}
@@ -262,5 +266,40 @@ function noteFaces(b){if(!b)return;const n=document.querySelector('#modal .rw-fn
 {const _o=openBook;openBook=function(b,btn){const r=_o(b,btn);try{noteFaces(b)}catch(e){}return r}}
 {const _u=updatePhoto;updatePhoto=function(){const r=_u();try{noteFaces(current);refreshDrawn(current).catch(e=>console.warn('redraw',e))}catch(e){}return r}}
 
-window.RWBC={cleanAuth,typeSheet,sheetOf,isbnOK,cleanIsbn,parseSearch,parseProduct,lookup,sizeOf,drawSpine,colours,openScanner,closeScanner,showResult,found:i=>{BC.on=true;found(i)},BC};
+// ===== v107 — 예스24 표지를 다시 보여 줌: 저장하지 않고, 볼 때 불러옴 =====
+// The reader, with YES24's Open API answer in hand: "예쓰24 api받았으니까 책표지 풀어주고". The API's terms allow pictures to
+// be cached for a while but not kept, so nothing of them is written to the phone: a barcode book keeps the cover and spine
+// the app drew, and while the app is open (and online) YES24's pictures are shown in their place — in the open book, on
+// the shelf where YES24 has the spine, in the calendar. Only a colour taken from the cover is kept, for the drawn spine.
+// A book whose cover the reader photographed keeps the reader's own picture.
+const Y24PICS=new Map(); // YES24 number → its pictures, this session only
+function livePics(goods){goods=String(goods||'');if(!/^\d+$/.test(goods))return Promise.resolve({front:null,back:null,spine:null});
+  if(!Y24PICS.has(goods)){const base='https://image.yes24.com/goods/'+goods;
+    Y24PICS.set(goods,Promise.all(['/XL','/BACK/XL','/SIDE/XL'].map(p=>loadCORS(base+p))).then(([f,k,sp])=>({front:noImg(f)?null:f,back:noImg(k)?null:k,spine:noImg(sp)?null:sp})))}
+  return Y24PICS.get(goods)}
+const liveBook=b=>!!(b&&b.user&&!b.gone&&b.goods&&b.src==='isbn'&&b.fdrawn&&b.front&&b.front.length===b.fdrawn&&!(typeof isDiary==='function'&&isDiary(b)));
+window.RWLIVE={pics:livePics,is:liveBook};
+// on the shelf: YES24's own spine where it has one; and once, the drawn spine takes the cover's colour
+async function liveShelf(b){if(!liveBook(b))return;const p=await livePics(b.goods);if(!liveBook(b))return;const el=bookButtons[b.id];
+  if(!b.tone&&(p.front||p.spine)){try{const info={title:b.title,auth:b.auth,pub:b.pub,mm:b.mm,lv:p},{color,ink}=colours(info);
+      if(b.dsig&&b.spine&&b.spine.length===b.dsig&&b.mm){b.spine=(await drawSpine(info,{w:b.mm[0],h:b.mm[1],d:b.mm[2]},color,ink)).toDataURL('image/jpeg',.9);b.dsig=b.spine.length}
+      b.color=color;b.ink=ink;b.tone=1;await store.put(userRecord(b));
+      if(el){el.style.setProperty('--color',color);el.style.setProperty('--ink',ink);const sp=el.querySelector('.shelf-spine');if(sp&&b.spine){const img=imageHtml(b.spine);img.className='spine-photo';sp.replaceChildren(img)}}
+      if(current===b){object.style.setProperty('--bc',color);object.style.setProperty('--bi',ink)}}catch(e){console.warn('tone',e)}}
+  if(p.spine&&el){const sp=el.querySelector('.shelf-spine');if(sp){const img=imageHtml(p.spine.src);img.className='spine-photo';sp.replaceChildren(img)}}}
+async function liveAll(){for(const b of books.filter(liveBook)){try{await liveShelf(b)}catch(e){}}}
+setTimeout(liveAll,1800);
+{const _add=addUserBook;addUserBook=function(rec){const b=_add(rec);setTimeout(()=>liveShelf(b).catch(()=>{}),900);return b}}
+// in the open book
+{const _u=updatePhoto;updatePhoto=function(){const r=_u(),b=current;
+  // a book whose details came from YES24 names the source and links to its page there (a condition of the Open API)
+  try{const n=document.querySelector('#modal .rw-fnote');let a=document.querySelector('#modal .rw-y24');const g=b&&b.goods&&/^\d+$/.test(String(b.goods))&&!(typeof isDiary==='function'&&isDiary(b))?String(b.goods):'';
+    if(n&&!a){a=document.createElement('a');a.className='rw-y24';a.target='_blank';a.rel='noopener';a.textContent='도서 정보 제공: 예스24';n.after(a)}if(a){a.hidden=!g;if(g)a.href='https://www.yes24.com/product/goods/'+g}}catch(e){}
+  if(liveBook(b))livePics(b.goods).then(p=>{if(current!==b||!liveBook(b))return;
+    if(p.front){face('front',p.front.src);const t=document.querySelector('#modal .rw-face[data-f="front"] img');if(t)t.src=p.front.src}
+    if(p.back){face('back',p.back.src);const t=document.querySelector('#modal .rw-face[data-f="back"] img');if(t)t.src=p.back.src}
+    if(p.spine)$('left').replaceChildren(imageHtml(p.spine.src));
+    const n=document.querySelector('#modal .rw-fnote');if(n&&p.front)n.textContent='표지는 예스24에서 불러온 사진이에요. 누르면 직접 찍은 사진으로 바꿔요.'}).catch(()=>{});return r}}
+
+window.RWBC={cleanAuth,typeSheet,sheetOf,isbnOK,cleanIsbn,parseSearch,parseProduct,lookup,sizeOf,drawSpine,colours,openScanner,closeScanner,showResult,livePics,liveShelf,found:i=>{BC.on=true;found(i)},BC};
 })();

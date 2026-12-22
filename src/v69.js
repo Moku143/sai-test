@@ -114,7 +114,8 @@ navCal.onclick=()=>{document.querySelector('main').hidden=true;$('notesPanel').h
 function calBooks(){const by={};for(const b of books){if(!isBookish(b))continue;const d=dayOf(b);if(!d)continue;(by[d]=by[d]||[]).push(b)}
   for(const k in by)by[k].sort((a,b)=>(a.status==='done')-(b.status==='done')||(a.added||0)-(b.added||0));return by}
 function thumb(b,cls){const el=document.createElement('span');el.className='cal-th '+(cls||'');
-  if(b.front&&!String(b.front).startsWith('<')){const im=document.createElement('img');im.alt='';im.src=b.front;el.append(im)}
+  if(b.front&&!String(b.front).startsWith('<')){const im=document.createElement('img');im.alt='';im.src=b.front;el.append(im);
+    try{if(window.RWLIVE&&RWLIVE.is(b))RWLIVE.pics(b.goods).then(p=>{if(p.front)im.src=p.front.src}).catch(()=>{})}catch(e){}}
   else{el.classList.add('drawn');el.style.background=b.color||'#5a3d26';el.style.color=b.ink||'#f4ecdc';const t=document.createElement('b');t.textContent=b.title||'';el.append(t)}
   return el}
 function renderCal(){const by=calBooks(),y=calMonth.getFullYear(),m=calMonth.getMonth(),first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),mk=`${y}-${pad(m+1)}`;

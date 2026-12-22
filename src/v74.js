@@ -1,9 +1,10 @@
 
-// ===== v97 — 화면 색: 자동(아이폰의 밝게/어둡게를 따라감) 또는 갈색(예전 그대로) =====
+// ===== v97 — 화면 색: 자동(아이폰의 밝게/어둡게를 따라감), 라이트, 다크, 우드(예전 갈색) =====
 (()=>{
 const mq=matchMedia('(prefers-color-scheme: dark)');
-const pref=()=>{try{return localStorage.getItem('rw-theme')==='brown'?'brown':'auto'}catch(e){return 'auto'}};
-const now=()=>pref()==='brown'?'brown':(mq.matches?'dark':'light');
+// v107: four choices — 자동 (follows the iPhone), 라이트, 다크, 우드 (the brown the app began with)
+const pref=()=>{try{const p=localStorage.getItem('rw-theme');return ['light','dark','brown'].includes(p)?p:'auto'}catch(e){return 'auto'}};
+const now=()=>pref()==='auto'?(mq.matches?'dark':'light'):pref();
 function apply(){const t=now();document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f4f0e7':t==='dark'?'#000000':'#1b0f07';bar()}
 // the clock and battery at the top turn dark when what lies under them is light (native side: BookScan.bar)
 let last=null,tick=0;
@@ -13,10 +14,15 @@ function bar(){clearTimeout(tick);tick=setTimeout(()=>{let dark=false;try{dark=u
 window.RWTHEME={now,pref,apply,bar};
 mq.addEventListener?.('change',apply);apply();
 new MutationObserver(bar).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden','class']});
-// 설정: one row to choose
+// 설정: 화면 색 and, under it, how many books stand in one bay of the shelf
 {const st=$('settings');if(st)new MutationObserver(()=>{const card=st.querySelector('.set-card'),lang=card?.querySelector('#setLang');if(!card||!lang||card.querySelector('#setTheme'))return;
-  const b=document.createElement('button');b.className='set-row set-act';b.id='setTheme';b.type='button';
-  const paint=()=>{b.innerHTML=`<span>화면 색</span><span class="set-val"><span>${pref()==='brown'?'갈색':'자동'}</span>${PH['r-caret-right']||''}</span>`;b.dataset.t='1'};paint();
-  b.onclick=()=>{try{localStorage.setItem('rw-theme',pref()==='brown'?'auto':'brown')}catch(e){}apply();paint();showToast(pref()==='brown'?'예전 갈색으로 보여요':'아이폰의 밝게, 어둡게 설정을 따라가요',1800)};
-  lang.after(b)}).observe(st,{childList:true,subtree:true})}
+  const seg=(id,label,opts,cur,pick)=>{const d=document.createElement('div');d.className='set-row set-pick';d.id=id;d.innerHTML=`<span>${label}</span><div class="set-seg" role="group" aria-label="${label}">${opts.map(o=>`<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`;
+    const paint=()=>{for(const b of d.querySelectorAll('button')){const on=b.dataset.v===String(cur());b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}};
+    for(const b of d.querySelectorAll('button'))b.onclick=()=>{pick(b.dataset.v);paint()};paint();return d};
+  const theme=seg('setTheme','화면 색',[['auto','자동'],['light','라이트'],['dark','다크'],['brown','우드']],pref,v=>{try{v==='auto'?localStorage.removeItem('rw-theme'):localStorage.setItem('rw-theme',v)}catch(e){}apply()});
+  const grid=seg('setGrid','한 단에 놓는 칸',[['2','2칸'],['3','3칸'],['4','4칸']],()=>{try{return SAI_GRID}catch(e){return 4}},v=>{try{setGrid(+v)}catch(e){}});
+  lang.after(theme,grid);
+  // gone: the test tools, and the experimental 45MB outline model (the phone's own scanner finds the edges now)
+  card.querySelector('#setTest')?.closest('.set-group')?.remove();card.querySelector('#setSam')?.closest('.set-row')?.remove()}).observe(st,{childList:true,subtree:true})}
+try{localStorage.removeItem('sai-sam')}catch(e){}
 })();

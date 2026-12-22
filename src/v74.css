@@ -67,3 +67,9 @@ html:is([data-theme=light],[data-theme=dark]) body .set-sw.on,html:is([data-them
 html:is([data-theme=light],[data-theme=dark]) body .set-sw i,html:is([data-theme=light],[data-theme=dark]) body .ss-tog input::after{background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 html[data-theme=light] body #dvStyleSheet .dv-fonts button:not(.on){background:var(--rw-s2)!important}
 html[data-theme=light] body #dvStyleSheet .dv-fonts button:not(.on) span{color:#5d5140!important}
+
+/* v107: a choice set in a row of 설정 (화면 색, 칸 수) */
+.set-row.set-pick{flex-direction:column;align-items:stretch;gap:10px;height:auto;min-height:0;padding-top:14px;padding-bottom:14px;cursor:default}
+.set-seg{display:flex;padding:3px;border-radius:999px;background:var(--rw-s3)}
+.set-seg button{flex:1;min-width:0;height:38px;padding:0 4px;border:0;border-radius:999px;background:none;color:var(--rw-t2);font:inherit;font-size:15px;white-space:nowrap}
+.set-seg button.on{background:var(--rw-on,var(--rw-cream));color:var(--rw-on-ink,var(--rw-ink));font-weight:600}
