@@ -119,7 +119,7 @@ function renderCal(){const by=calBooks(),y=calMonth.getFullYear(),m=calMonth.get
   const grid=cal.querySelector('.cal-grid'),t=today();
   for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(i>=35&&d.getMonth()!==m)break;const key=ymd(d),bs=by[key]||[];
     const c=document.createElement('button');c.type='button';c.className='cal-c'+(d.getMonth()!==m?' out':'')+(key===t?' today':'')+(key===calSel?' sel':'')+(d.getDay()===0?' sun':'')+(bs.length?' has':'');
-    if(bs.length){c.append(thumb(bs[bs.length-1]));if(bs.length>1){const n=document.createElement('i');n.className='cal-n';n.textContent='×'+bs.length;c.append(n)}if(bs.some(b=>b.status==='done')){const k=document.createElement('i');k.className='cal-ok';k.innerHTML=PH.check;c.append(k)}}
+    if(bs.length){c.append(thumb([...bs].reverse().find(b=>b.front)||bs[bs.length-1]));if(bs.length>1){const n=document.createElement('i');n.className='cal-n';n.textContent='×'+bs.length;c.append(n)}if(bs.some(b=>b.status==='done')){const k=document.createElement('i');k.className='cal-ok';k.innerHTML=PH.check;c.append(k)}}
     const n=document.createElement('span');n.className='cal-dn';n.textContent=d.getDate();c.append(n);c.setAttribute('aria-label',`${d.getMonth()+1}월 ${d.getDate()}일${bs.length?` · ${bs.length}권`:''}`);
     c.onclick=()=>{calSel=key;if(d.getMonth()!==m){calMonth=new Date(d.getFullYear(),d.getMonth(),1)}renderCal()};grid.append(c)}
   const day=cal.querySelector('.cal-day'),bs=by[calSel]||[],sd=new Date(calSel+'T00:00:00');
@@ -128,7 +128,7 @@ function renderCal(){const by=calBooks(),y=calMonth.getFullYear(),m=calMonth.get
   for(const b of bs){const card=document.createElement('button');card.type='button';card.className='cal-card';card.append(thumb(b,'big'));
     const tx=document.createElement('span');tx.className='cal-tx';tx.innerHTML='<b></b><small class="a"></small><span class="chips"></span>';tx.querySelector('b').textContent=b.title||'';
     tx.querySelector('.a').textContent=[b.auth,b.pub].filter(Boolean).join(' · ');const ch=tx.querySelector('.chips');const st=b.status||'todo';
-    ch.innerHTML=`<i class="st ${st}">${st==='done'?'완독':b.added&&ymd(new Date(b.added))===calSel?'꽂은 날':STATUS[st]}</i>${b.pages?`<i>${b.pages}쪽</i>`:''}${b.quotes&&b.quotes.length?`<i>문장 ${b.quotes.length}</i>`:''}`;
+    ch.innerHTML=(st==='done'?'<i class="st done">완독</i>':'<i>꽂은 날</i>'+(st==='reading'?'<i class="st reading">읽는 중</i>':''))+`${b.pages?`<i>${b.pages}쪽</i>`:''}${b.quotes&&b.quotes.length?`<i>문장 ${b.quotes.length}</i>`:''}`;
     card.append(tx);card.insertAdjacentHTML('beforeend',pi('caret-right','chev'));card.onclick=()=>openBook(b,bookButtons[b.id]);day.append(card)}}
 // a change in the open book shows up when the calendar is next drawn; closing the book redraws it
 {const _c=$('close').onclick;$('close').onclick=function(e){const r=_c&&_c.call(this,e);if(!cal.hidden)setTimeout(renderCal,50);return r}}
