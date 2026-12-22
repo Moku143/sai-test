@@ -3,8 +3,8 @@ import sys,re
 import os
 src=os.path.dirname(os.path.abspath(__file__))+'/'
 s=open(src+'../v89.html',encoding='utf-8').read()
-css=open(src+'v67.css',encoding='utf-8').read()+open(src+'v69.css',encoding='utf-8').read()+open(src+'v70.css',encoding='utf-8').read()+open(src+'v71.css',encoding='utf-8').read()+'\n/*v72*/\n'+open(src+'v72.css',encoding='utf-8').read()+open(src+'v73.css',encoding='utf-8').read()+open(src+'v74.css',encoding='utf-8').read()+open(src+'v75.css',encoding='utf-8').read()+open(src+'v76.css',encoding='utf-8').read()+open(src+'v77.css',encoding='utf-8').read()+open(src+'v80.css',encoding='utf-8').read()
-js=open(src+'v67_ph.js',encoding='utf-8').read()+open(src+'v67.js',encoding='utf-8').read()+open(src+'v68.js',encoding='utf-8').read()+open(src+'v69_ph.js',encoding='utf-8').read()+open(src+'v69.js',encoding='utf-8').read()+open(src+'v70_rwc.js',encoding='utf-8').read()+open(src+'v70_ph.js',encoding='utf-8').read()+open(src+'v70.js',encoding='utf-8').read()+open(src+'v71.js',encoding='utf-8').read()+open(src+'v72.js',encoding='utf-8').read()+open(src+'v74.js',encoding='utf-8').read()+open(src+'v75.js',encoding='utf-8').read()+open(src+'v76.js',encoding='utf-8').read()+open(src+'v78.js',encoding='utf-8').read()+open(src+'v79.js',encoding='utf-8').read()+open(src+'v80.js',encoding='utf-8').read()
+css=open(src+'v67.css',encoding='utf-8').read()+open(src+'v69.css',encoding='utf-8').read()+open(src+'v70.css',encoding='utf-8').read()+open(src+'v71.css',encoding='utf-8').read()+'\n/*v72*/\n'+open(src+'v72.css',encoding='utf-8').read()+open(src+'v73.css',encoding='utf-8').read()+open(src+'v74.css',encoding='utf-8').read()+open(src+'v75.css',encoding='utf-8').read()+open(src+'v76.css',encoding='utf-8').read()+open(src+'v77.css',encoding='utf-8').read()+open(src+'v80.css',encoding='utf-8').read()+open(src+'v81.css',encoding='utf-8').read()
+js=open(src+'v67_ph.js',encoding='utf-8').read()+open(src+'v67.js',encoding='utf-8').read()+open(src+'v68.js',encoding='utf-8').read()+open(src+'v69_ph.js',encoding='utf-8').read()+open(src+'v69.js',encoding='utf-8').read()+open(src+'v70_rwc.js',encoding='utf-8').read()+open(src+'v70_ph.js',encoding='utf-8').read()+open(src+'v70.js',encoding='utf-8').read()+open(src+'v71.js',encoding='utf-8').read()+open(src+'v72.js',encoding='utf-8').read()+open(src+'v74.js',encoding='utf-8').read()+open(src+'v75.js',encoding='utf-8').read()+open(src+'v76.js',encoding='utf-8').read()+open(src+'v78.js',encoding='utf-8').read()+open(src+'v79.js',encoding='utf-8').read()+open(src+'v80.js',encoding='utf-8').read()+open(src+'v81.js',encoding='utf-8').read()
 def rep(a,b,n=None):
     global s
     c=s.count(a)
@@ -12,7 +12,10 @@ def rep(a,b,n=None):
     s=s.replace(a,b)
 i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v111'",1)
+rep("const SAI_VER='v89'","const SAI_VER='v112'",1)
+# v112: photo stickers on a page (src/v81.js) — an entry may be photos alone, and saving keeps where they were put
+rep("if(!text&&!DE.drawing){$('diaryEdit').hidden=true;return}","if(!text&&!DE.drawing&&!(window.RWSTK&&RWSTK.count())){$('diaryEdit').hidden=true;return}",1)
+rep("e.text=text;e.drawing=DE.drawing;","e.text=text;e.drawing=DE.drawing;if(window.RWSTK)RWSTK.keep(e,text);",1)
 # v111: a book's picture stays inside the app — the test record (a second copy of every spine photo, with a way to hand it out as a file) is switched off for good
 rep("on:(()=>{try{return localStorage.getItem('sai-testlog')!=='0'}catch(e){return true}})()}","on:false}",1)
 rep("async function tlogExport(){const recs=","async function tlogExport(){return 'off';const recs=",1)

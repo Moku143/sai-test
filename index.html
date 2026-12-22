@@ -1971,6 +1971,33 @@ html body #modal .rw-y24[hidden]{display:none}
    brings no "save / copy / share" menu, a picture cannot be dragged out to another app, and it cannot be picked up
    in a text selection. (A screen can still be photographed: no app can stop that.) */
 img,canvas,svg,video,picture{-webkit-touch-callout:none!important;-webkit-user-drag:none!important;-webkit-user-select:none!important;user-select:none!important}
+
+/* ===== v112 — photo stickers on the pages of a diary and of a book's reading notes =====
+   A sticker is the reader's own photo laid on a page: it has a place, a size and a tilt, and one of four edges. */
+.dy-stk{position:absolute;display:block;box-sizing:border-box;background:#fff center/cover no-repeat;border:0 solid #fff;box-shadow:0 1px 3px #0005;z-index:3;pointer-events:none;font-style:normal}
+.dy-stk-f0{border-radius:2px;box-shadow:0 1px 2px #0003}
+.dy-stk-f1{border-width:calc(var(--w)*.035);border-radius:calc(var(--w)*.03)}
+.dy-stk-f2{border-width:calc(var(--w)*.035);border-radius:50%}
+.dy-stk-f3{border-width:calc(var(--w)*.05);border-bottom-width:calc(var(--w)*.2);border-radius:1px}
+/* in the editor the page carries the same stickers, and here they can be moved */
+.de-page{position:relative}
+.de-stk{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;z-index:2}
+.de-stk .dy-stk{pointer-events:auto;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.de-stk .dy-stk.sel{outline:2px dashed var(--rw-amber);outline-offset:3px}
+.de-tools{flex:none;padding:8px 16px 0;display:flex;flex-direction:column;gap:6px}
+.de-trow{display:flex;align-items:center;gap:8px;min-height:44px}
+.de-trow .sp{flex:1}
+.de-tool{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--rw-sep);background:var(--rw-s2);color:var(--rw-t1);font:500 15px/1 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+.de-tool.go{color:var(--rw-amber)}
+.de-tool.del{color:var(--rw-danger,#e5484d)}
+.de-tool[hidden],.de-trow[hidden]{display:none}
+.de-sl{flex:1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--rw-t2);min-width:0}
+.de-sl span{flex:none}
+.de-sl input{flex:1;min-width:0;height:32px;accent-color:var(--rw-amber)}
+.de-thint{font-size:12px;color:var(--rw-t3);margin:0 2px}
+.de-tool{white-space:nowrap}
+.de-thint{word-break:keep-all}
+@media(max-width:360px){.de-tool{padding:0 12px;font-size:14px}.de-tools{padding:6px 12px 0}}
 </style></head><body><main id="library" class="library"><div class="lib-crown" aria-hidden="true"></div><div id="rows" class="lib-rows" aria-label="나의 책장"></div><div class="lib-plinth" aria-hidden="true"></div></main><section id="notesPanel" class="notes-panel" hidden><h2>내가 남긴 기록</h2><div id="notesList"></div></section><nav class="app-nav" aria-label="앱 메뉴"><button id="navShelf" class="active"><span>▤</span>책장</button><button id="navNotes"><span>▧</span>기록</button><button id="navAdd" class="nav-add" aria-label="책 추가: 책등 사진 찍기 또는 고르기"><span>＋</span>책 추가</button><button id="navStyle" aria-haspopup="dialog"><span>◐</span>꾸미기</button></nav><input type="file" accept="image/*" capture="environment" id="addPhoto" hidden><input type="file" accept=".saibook,.txt,application/json,text/plain" id="importCard" hidden><div class="add-menu" id="addMenu" role="menu" hidden><button id="addShoot" role="menuitem"><b>책등 찍기</b><span>카메라로 바로 찍어요. 사진은 이 앱 안에만 저장돼요.</span></button><button id="addCard" role="menuitem"><b>받은 책 열기</b><span>친구가 에어드롭으로 보낸 책 카드(.saibook)를 꽂아요.</span></button></div><div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askMsg"><div class="ask-card"><p id="askMsg"></p><input id="askInput" type="text" maxlength="40" hidden aria-label="이름"><div class="ask-btns"><button id="askNo">취소</button><button id="askYes">확인</button></div></div></div><div class="sheet" id="styleSheet" role="dialog" aria-label="책장 꾸미기" hidden><div class="sheet-head"><h3>책장 꾸미기</h3><button class="sheet-x" id="styleClose" aria-label="닫기">✕</button></div><div class="case-stage" id="caseStage" aria-label="책장 미리보기, 드래그해서 돌려보기"><div class="case3d" id="case3d"></div><span class="case-hint">드래그해서 돌려보기</span></div><div class="style-groups" id="styleGroups"></div><div class="strip"><button class="strip-arrow prev" id="stripPrev" aria-label="이전 디자인">‹</button><div class="style-list" id="styleList" role="listbox" aria-label="책장 디자인"></div><button class="strip-arrow next" id="stripNext" aria-label="다음 디자인">›</button></div><div class="tint"><div class="tint-top"><div class="seg" id="tintParts"><button data-part="ink">무늬색</button><button data-part="base">바탕색</button><button data-part="back">뒷판</button></div><span class="tint-chip" id="tintChip"></span><span class="tint-hex" id="tintHex"></span><button class="tint-reset" id="tintReset">원래 색</button></div><div class="inks" id="tintInks"></div></div><div class="saved"><div class="saved-head"><h4>내 디자인</h4><span class="saved-count" id="savedCount"></span></div><div class="strip saved-strip"><button class="strip-arrow prev" id="savedPrev" aria-label="이전 내 디자인">‹</button><div class="saved-list" id="savedList" aria-label="내 디자인"></div><button class="strip-arrow next" id="savedNext" aria-label="다음 내 디자인">›</button></div></div></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle"><button class="close" id="close" aria-label="책장으로 돌아가기">×</button><div class="viewer-wrap"><div class="stage" id="stage"><div class="object" id="object"><div class="inside-page" id="insidePage"><div class="page-label">읽고 나서</div><h3 id="pageTitle"></h3><p id="pageText"></p><span class="page-number">1</span></div><div class="face front" id="front"></div><div class="face back" id="back"></div><div class="face left" id="left"></div><div class="face right"></div><div class="face top"></div><div class="face bottom"></div></div><div class="hint">누른 채 움직이면 회전 · 짧게 누르면 펼치기<br>휠로 확대 · 방향키로 회전</div></div><div class="info"><span class="eyebrow" id="ordinal"></span><h2 id="bookTitle"></h2><span class="badge" id="photoBadge"></span><p id="description"></p><div class="controls"><button data-view="front">앞표지</button><button data-view="back">뒷표지</button><button data-view="spine">책등</button><button data-view="top">위쪽</button><button data-view="bottom">아래쪽</button><button data-view="reset">기본 각도</button></div><button class="open-btn" id="openToggle" aria-pressed="false">책 펼치기</button><div class="actions"><button id="auto">자동 회전</button><button id="return">책장에 꽂기</button></div><label class="range">확대<input id="zoom" type="range" min="65" max="135" value="100" aria-label="책 확대 비율"></label><label class="note-label" for="note">펼친 페이지에 내 메모 써보기</label><textarea class="page-note" id="note" placeholder="이 책에서 기억하고 싶은 이야기를 적어보세요."></textarea><label class="upload-label">＋ 이 책 앞표지 찍기<input type="file" accept="image/*" capture="environment" id="upload" hidden></label><p style="font-size:11px">사진이 없는 면은 책등과 같은 색으로 채워요.<br>찍은 사진은 이 앱 안에만 저장되고, 휴대폰 사진 앱에는 저장되지 않아요.</p><p class="gift-note" id="giftNote" hidden></p><div class="actions book-extra"><button id="sendBook">친구에게 보내기</button><button id="deleteBook" class="danger">책 지우기</button></div></div></div></div><div class="toast" id="toast"></div><script>/* planck.js 1.4.3 (MIT License, Copyright (c) Erin Catto, Ali Shakiba) - https://github.com/piqnt/planck.js */
 (function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?factory(exports):typeof define==="function"&&define.amd?define(["exports"],factory):(global=typeof globalThis!=="undefined"?globalThis:global||self,factory(global.planck={}))})(this,function(exports2){"use strict";
 /**
@@ -3765,9 +3792,9 @@ $('deDrawDel').onclick=()=>{DE.drawing=null;deDrawShow()};
 $('deCancel').onclick=()=>{$('diaryEdit').hidden=true};
 $('deSave').onclick=async()=>{
   const b=DV.b,e=DE.e,text=$('deText').value.replace(/\s+$/,'');
-  if(!text&&!DE.drawing){$('diaryEdit').hidden=true;return}
+  if(!text&&!DE.drawing&&!(window.RWSTK&&RWSTK.count())){$('diaryEdit').hidden=true;return}
   if(DE.over){showToast(`이 일기장은 ${DY.MAXP}쪽까지 쓸 수 있어요`,2200);return}
-  e.text=text;e.drawing=DE.drawing;e.at=new Date($('deDate').value+'T12:00:00').toISOString();e.edited=Date.now();if(DE.isNew&&typeof ME!=='undefined'){e.by=ME;e.byName=myName()||''}
+  e.text=text;e.drawing=DE.drawing;if(window.RWSTK)RWSTK.keep(e,text);e.at=new Date($('deDate').value+'T12:00:00').toISOString();e.edited=Date.now();if(DE.isNew&&typeof ME!=='undefined'){e.by=ME;e.byName=myName()||''}
   if(DE.isNew)b.diary.entries.push(e);await saveBook(b);$('diaryEdit').hidden=true;
   dvBuild();const pi=DV.pages.findIndex(p=>p.e===e);const to=viewOfPage(pi);
   if(DE.isNew&&to>DV.vi+0&&!reducedMotionOK()){dvShow(Math.max(0,to-1));requestAnimationFrame(()=>dvTurn(1))}else dvShow(to);
@@ -6335,7 +6362,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v111';
+const SAI_VER='v112';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -7349,7 +7376,9 @@ function seal(obj,theirPub,sh){const iv=C.randomBytes(12);return {iv:b64(iv),ct:
 function unseal(box,theirPub,sh){return JSON.parse(td.decode(C.gcm(pairKey(theirPub,sh),unb64(String(box.iv)),aadOf(sh)).decrypt(unb64(String(box.ct)))))}
 
 const byOf=(b,e)=>e.by||b.diary.share?.owner||ME;
-const outEntries=(b,list)=>list.map(e=>({id:e.id,at:e.at,text:e.text,drawing:e.drawing||null,by:byOf(b,e),byName:e.byName||'',edited:e.edited||0}));
+// photo stickers on a page go only when "찍은 사진도 함께 보내기" is on. An entry with none says so ([]), so a sticker taken off is taken off
+// on the other phone too; with the switch off the file says nothing about stickers and the other phone keeps what it had.
+const outEntries=(b,list,withPhotos)=>list.map(e=>({id:e.id,at:e.at,text:e.text,drawing:e.drawing||null,by:byOf(b,e),byName:e.byName||'',edited:e.edited||0,stickers:e.stickers&&e.stickers.length?(withPhotos?e.stickers:undefined):[]}));
 const diaries=()=>liveBooks().filter(b=>isDiary(b)&&b.diary.share);
 async function facesFor(b,withPhotos){let faces={front:b.front,spine:b.spine,back:b.back};
   if(!withPhotos&&b.diary.faces&&Object.values(b.diary.faces).some(f=>f?.img)){const F=b.diary.faces;
@@ -7373,14 +7402,14 @@ async function send3(b,mode,withPhotos){
   if(d.received){
     if(!s.ownerKey||s.pair!==ME)return _sendOld(b,false); // a diary that came before locks: the old way
     const sh={id:s.id,owner:s.owner,ownerName:s.ownerName,pair:ME,pairName:s.pairName};
-    card={...head,share:sh,lock:seal({title:b.title,entries:outEntries(b,d.entries)},s.ownerKey,sh)};
+    card={...head,share:sh,lock:seal({title:b.title,entries:outEntries(b,d.entries,withPhotos)},s.ownerKey,sh)};
   }else if(mode==='pair'&&s.pair){
     if(!s.pairKey)return _sendOld(b,withPhotos);
     const sh={id:s.id,owner:ME,ownerName:s.ownerName,pair:s.pair,pairName:s.pairName};
-    card={...head,share:sh,lock:seal({title:b.title,style:styleOf(b),color:b.color,faces:await facesFor(b,withPhotos),entries:outEntries(b,d.entries)},s.pairKey,sh)};
+    card={...head,share:sh,lock:seal({title:b.title,style:styleOf(b),color:b.color,faces:await facesFor(b,withPhotos),entries:outEntries(b,d.entries,withPhotos)},s.pairKey,sh)};
   }else{
     const mine=d.entries.filter(e=>byOf(b,e)===ME),sh={id:s.id,owner:ME,ownerName:s.ownerName,pair:null,pairName:''};
-    card={...head,share:sh,title:b.title,style:styleOf(b),color:b.color,faces:await facesFor(b,withPhotos),entries:outEntries(b,mine)};
+    card={...head,share:sh,title:b.title,style:styleOf(b),color:b.color,faces:await facesFor(b,withPhotos),entries:outEntries(b,mine,withPhotos)};
     if(mine.length<d.entries.length)note=`내가 쓴 ${mine.length}편만 담아 보냈어요`;
   }
   if(await shareFile(card,b.title)&&note)showToast(note,2400)}
@@ -7391,7 +7420,7 @@ document.querySelector('#sendSheet .ss-info')?.insertAdjacentHTML('beforebegin',
 $('ssGo').insertAdjacentHTML('afterend','<button id="ssOther" class="ss-other" hidden></button>');
 openSendSheet=function(b){
   const d=b.diary,s=d.share,rc=!!d.received,mine=d.entries.filter(e=>byOf(b,e)===ME).length;
-  $('ssName').value=myName();$('ssPhotos').checked=false;$('ssPhotos').closest('.ss-tog').hidden=rc;
+  $('ssName').value=myName();$('ssPhotos').checked=false;$('ssPhotos').closest('.ss-tog').hidden=rc&&!d.entries.some(e=>byOf(b,e)===ME&&e.stickers&&e.stickers.length); // a received diary has no cover of mine to send, but my pages may carry photos
   const pn=s?.pairName||'친구',on=s?.ownerName||'보낸 분';let who,go,lock,other=null;
   if(rc){who=`${on}님에게 받은 일기장이에요. ${on}님에게만 다시 보낼 수 있어요.`;go=[`${on}님에게 보내기`,'back'];lock='잠가서 보내요. 두 사람의 폰에서만 열려요.'}
   else if(s?.pair){who=`${pn}님과 주고받는 일기장이에요.`;go=[`${pn}님에게 보내기`,'pair'];other=[`다른 사람에게 보내기 · 내 글 ${mine}편만`,'other'];
@@ -7870,6 +7899,112 @@ const diaryOnly=b=>!!b&&typeof isDiary==='function'&&isDiary(b)&&!(b.diary&&b.di
 if(typeof sendDiary==='function'){const s0=sendDiary;sendDiary=function(b,w){if(!diaryOnly(b)){showToast('책은 보낼 수 없어요. 일기장만 보낼 수 있어요',2000);return Promise.resolve(false)}return s0.apply(this,arguments)}}
 if(typeof openSendSheet==='function'){const o0=openSendSheet;openSendSheet=function(b){if(!diaryOnly(b)){showToast('책은 보낼 수 없어요. 일기장만 보낼 수 있어요',2000);return}return o0.apply(this,arguments)}}
 window.RWKEEP={diaryOnly};
+})();
+// ===== v112 — photo stickers on the pages of a diary and of a book's reading notes =====
+// An entry may carry `stickers:[{id,src,pg,x,y,w,r,a,f}]`: the picture (a small JPEG), the page of the entry it is on,
+// its centre and width in page units (the page is DY.PW × DY.PH), its tilt in degrees, its height/width, and its edge
+// (0 none, 1 white edge, 2 round, 3 polaroid). They are placed in the editor, which shows the page at reading size.
+// They belong to the entry: they are deleted with it, and with the diary or the book.
+(()=>{
+if(typeof pageHTML!=='function'||typeof openEditor!=='function'||typeof layoutEntry!=='function')return;
+const MAX=8,PX=640,WMIN=30,WMAX=300,FR=[1,3,2,0],FNAME={0:'테두리 없음',1:'흰 테두리',2:'동그라미',3:'폴라로이드'};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const okSrc=s=>typeof s==='string'&&s.length<7e5&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s); // nothing but base64 may follow: the picture is written into a style
+// what comes in a file from someone else is checked field by field; `undefined` means the file said nothing about stickers
+function clean(list){if(!Array.isArray(list))return undefined;
+  return list.slice(0,MAX).filter(s=>s&&okSrc(s.src)).map(s=>({id:(typeof s.id==='string'&&/^[a-z0-9]{1,24}$/i.test(s.id))?s.id:dyUid(),src:s.src,pg:clamp(Math.round(+s.pg)||1,1,40),
+    x:clamp(+s.x||0,0,DY.PW),y:clamp(+s.y||0,0,DY.PH),w:clamp(+s.w||100,WMIN,WMAX),r:clamp(+s.r||0,-180,180),a:clamp(+s.a||1,.2,5),f:[0,1,2,3].includes(+s.f)?+s.f:1}))}
+const hOf=s=>s.f===2?s.w:s.f===3?s.w*s.a+s.w*.15:s.w*s.a;
+const css=(s,k,y)=>`left:${(s.x*k).toFixed(1)}px;top:${(y*k).toFixed(1)}px;width:${(s.w*k).toFixed(1)}px;height:${(hOf(s)*k).toFixed(1)}px;--w:${(s.w*k).toFixed(1)}px;transform:translate(-50%,-50%) rotate(${(+s.r).toFixed(1)}deg);background-image:url(${s.src})`;
+
+// ---------- on the page ----------
+const _page=pageHTML;
+pageHTML=function(p,blank){const h=_page(p,blank),e=p&&p.e;if(!e||!Array.isArray(e.stickers)||!e.stickers.length)return h;
+  const part=p.part||1,parts=p.parts||1,mine=e.stickers.filter(s=>okSrc(s.src)&&Math.min(s.pg||1,parts)===part);if(!mine.length)return h;
+  const i=h.lastIndexOf('</div>');return h.slice(0,i)+mine.map(s=>`<i class="dy-stk dy-stk-f${s.f|0}" style="${css(s,1,s.y)}"></i>`).join('')+h.slice(i)};
+
+// ---------- the editor shows an entry as one long page; a page of the book is cut from it ----------
+// the first page holds the text down to PH-PAD; every page after it holds PH-2·PAD-18 more, under a short heading
+const B1=()=>DY.PH-DY.PAD,HN=()=>DY.PH-DY.PAD*2-18,TOPN=()=>DY.PAD+18;
+const toE=(s,parts)=>{const pg=Math.min(s.pg||1,parts);return pg<=1?s.y:B1()+(pg-2)*HN()+clamp(s.y-TOPN(),0,HN())};
+const fromE=(ye,parts)=>{if(parts<=1||ye<B1())return {pg:1,y:clamp(ye,0,DY.PH)};const rem=ye-B1(),pg=Math.min(parts,2+Math.floor(rem/HN()));return {pg,y:clamp(TOPN()+rem-(pg-2)*HN(),0,DY.PH)}};
+const partsNow=()=>layoutEntry({id:'x',at:new Date().toISOString(),text:$('deText').value,drawing:DE.drawing}).length;
+
+const ED={list:[],sel:null,ptr:new Map(),g:null};
+const page=$('dePage'),layer=document.createElement('div');layer.className='de-stk';layer.id='deStk';page.append(layer);
+document.querySelector('#diaryEdit .de-foot').insertAdjacentHTML('beforebegin',`<div class="de-tools" id="deTools">
+  <div class="de-trow"><button class="de-tool go" id="deStkAdd">사진 붙이기</button><input type="file" id="deStkFile" accept="image/*" hidden><span class="sp"></span><button class="de-tool" id="deStkF" hidden></button><button class="de-tool del" id="deStkDel" hidden>떼기</button></div>
+  <div class="de-trow" id="deStkBar" hidden><label class="de-sl"><span>크기</span><input type="range" id="deStkW" min="${WMIN}" max="${WMAX}" step="1" aria-label="사진 크기"></label><label class="de-sl"><span>기울기</span><input type="range" id="deStkR" min="-90" max="90" step="1" aria-label="사진 기울기"></label></div>
+  <p class="de-thint" id="deStkHint" hidden>끌어서 옮겨요. 두 손가락으로 키우고 돌려요.</p></div>`);
+const K=()=>page.getBoundingClientRect().width/DY.PW||1,maxY=()=>page.getBoundingClientRect().height/K();
+const el=s=>layer.querySelector(`[data-id="${s.id}"]`);
+function place(s){const n=el(s);if(!n)return;s.ye=clamp(s.ye,0,maxY());s.x=clamp(s.x,0,DY.PW);n.className=`dy-stk dy-stk-f${s.f}`+(ED.sel===s?' sel':'');n.style.cssText=css(s,K(),s.ye)+`;z-index:${3+ED.list.indexOf(s)}`}
+function tools(){const s=ED.sel;$('deStkBar').hidden=$('deStkF').hidden=$('deStkDel').hidden=!s;$('deStkHint').hidden=!s;if(!s)return;$('deStkW').value=Math.round(s.w);$('deStkR').value=clamp(Math.round(s.r),-90,90);$('deStkF').textContent=FNAME[s.f]}
+function paint(){layer.innerHTML=ED.list.map(s=>`<i data-id="${s.id}" role="img" aria-label="붙인 사진"></i>`).join('');ED.list.forEach(place);tools()}
+function select(s){if(ED.sel===s)return;ED.sel=s;if(s){ED.list.splice(ED.list.indexOf(s),1);ED.list.push(s)}ED.list.forEach(place);tools()}
+
+const _open=openEditor;
+openEditor=function(e){const r=_open.apply(this,arguments);if($('diaryEdit').hidden)return r;
+  const parts=layoutEntry(DE.e).length;ED.list=(clean(DE.e.stickers)||[]).map(s=>({...s,ye:toE(s,parts)}));ED.sel=null;ED.ptr.clear();ED.g=null;
+  $('deTools').hidden=false;requestAnimationFrame(()=>requestAnimationFrame(paint));return r};
+const _fit=deFit;deFit=function(){_fit.apply(this,arguments);if(ED.list.length)ED.list.forEach(place)};
+
+// ---------- a new sticker ----------
+async function shrink(file){const url=URL.createObjectURL(file);try{const im=await loadImage(url),W=im.naturalWidth,H=im.naturalHeight;if(!W||!H)throw new Error('empty');
+    const k=Math.min(1,PX/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height);
+    let q=.82,src=c.toDataURL('image/jpeg',q);while(src.length>3.2e5&&q>.5){q-=.1;src=c.toDataURL('image/jpeg',q)}const a=c.height/c.width;c.width=c.height=0;return {src,a}}
+  finally{URL.revokeObjectURL(url)}}
+async function add(file){if(ED.list.length>=MAX){showToast(`한 글에 사진은 ${MAX}장까지 붙일 수 있어요`,2200);return}
+  let pic;try{pic=await shrink(file)}catch(e){showToast('이 사진은 열지 못했어요',2000);return}
+  const sc=document.querySelector('#diaryEdit .de-scroll').getBoundingClientRect(),pr=page.getBoundingClientRect(),k=K();
+  const s={id:dyUid(),src:pic.src,a:clamp(pic.a,.2,5),f:1,w:120,r:ED.list.length%2?4:-4,x:DY.PW/2+(ED.list.length%3-1)*18,ye:clamp(((Math.max(sc.top,pr.top)+Math.min(sc.bottom,pr.bottom))/2-pr.top)/k,40,Math.max(40,maxY()-40))};
+  ED.list.push(s);ED.sel=s;paint()}
+$('deStkAdd').onclick=()=>{$('deText').blur();if(ED.list.length>=MAX){showToast(`한 글에 사진은 ${MAX}장까지 붙일 수 있어요`,2200);return}$('deStkFile').click()};
+$('deStkFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)add(f)};
+$('deStkW').oninput=e=>{const s=ED.sel;if(s){s.w=clamp(+e.target.value,WMIN,WMAX);place(s)}};
+$('deStkR').oninput=e=>{const s=ED.sel;if(s){let v=+e.target.value;if(Math.abs(v)<=2)v=0;s.r=v;place(s)}};
+$('deStkF').onclick=()=>{const s=ED.sel;if(s){s.f=FR[(FR.indexOf(s.f)+1)%FR.length];place(s);tools()}};
+$('deStkDel').onclick=()=>{const s=ED.sel;if(s){ED.list.splice(ED.list.indexOf(s),1);ED.sel=null;paint()}};
+
+// ---------- moving it: one finger carries it, two fingers on it change its size and tilt ----------
+const snap=()=>{const s=ED.sel;ED.g=s&&ED.ptr.size?{s0:{x:s.x,ye:s.ye,w:s.w,r:s.r},p:[...ED.ptr.values()].slice(0,2).map(p=>({...p}))}:null};
+layer.addEventListener('pointerdown',e=>{const n=e.target.closest('.dy-stk');if(!n)return;const s=ED.list.find(x=>x.id===n.dataset.id);if(!s)return;e.preventDefault();e.stopPropagation();$('deText').blur();
+  select(s);try{n.setPointerCapture(e.pointerId)}catch(err){}ED.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});snap()});
+layer.addEventListener('pointermove',e=>{const p=ED.ptr.get(e.pointerId),g=ED.g,s=ED.sel;if(!p||!g||!s)return;p.x=e.clientX;p.y=e.clientY;const k=K(),now=[...ED.ptr.values()].slice(0,2);
+  if(now.length<2||g.p.length<2){s.x=g.s0.x+(now[0].x-g.p[0].x)/k;s.ye=g.s0.ye+(now[0].y-g.p[0].y)/k}
+  else{const d=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y),an=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x),m=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+    s.w=clamp(g.s0.w*d(now[0],now[1])/Math.max(8,d(g.p[0],g.p[1])),WMIN,WMAX);let r=g.s0.r+(an(now[0],now[1])-an(g.p[0],g.p[1]))*180/Math.PI;r=((r+540)%360)-180;if(Math.abs(r)<=2)r=0;s.r=r;
+    const c0=m(g.p[0],g.p[1]),c1=m(now[0],now[1]);s.x=g.s0.x+(c1.x-c0.x)/k;s.ye=g.s0.ye+(c1.y-c0.y)/k}
+  place(s)});
+const up=e=>{if(!ED.ptr.delete(e.pointerId))return;snap();tools()};layer.addEventListener('pointerup',up);layer.addEventListener('pointercancel',up);
+page.addEventListener('pointerdown',e=>{if(!e.target.closest('.dy-stk')&&ED.sel)select(null)});
+
+// ---------- keeping them (called from the save button, see build.py) ----------
+const keep=(e,text)=>{const parts=layoutEntry({id:'x',at:new Date().toISOString(),text:text||'',drawing:DE.drawing}).length;
+  if(ED.list.length)e.stickers=ED.list.map(s=>{const {pg,y}=fromE(s.ye,parts);return {id:s.id,src:s.src,pg,x:Math.round(s.x*10)/10,y:Math.round(y*10)/10,w:Math.round(s.w*10)/10,r:Math.round(s.r*10)/10,a:Math.round(s.a*1000)/1000,f:s.f}});else delete e.stickers};
+
+// ---------- a file from someone else: its stickers are checked like everything else in it ----------
+if(typeof v38Entries==='function'){const _v=v38Entries;v38Entries=function(list){const out=_v(list),src=Array.isArray(list)?list.slice(0,2000):[];
+  out.forEach((e,i)=>{const st=clean(src[i]&&src[i].stickers);if(st)e.stickers=st});return out}}
+
+// ---------- a sample book's notes live in localStorage, which is small: its photos go to the phone's database instead ----------
+const idb=()=>new Promise((res,rej)=>{try{const r=indexedDB.open('sai-pages',1);r.onupgradeneeded=()=>r.result.createObjectStore('pics');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+const tx=async(mode,fn)=>{const db=await idb();return new Promise((res,rej)=>{const t=db.transaction('pics',mode),q=fn(t.objectStore('pics'));t.oncomplete=()=>{db.close();res(q&&q.result)};t.onerror=t.onabort=()=>{db.close();rej(t.error)}})};
+const _save=saveBook;
+saveBook=function(b){if(!b||b.user||!b.diary||!Array.isArray(b.diary.entries))return _save.apply(this,arguments);
+  const pics={};let any=false;const full=b.diary;
+  const lean={...full,entries:full.entries.map(e=>{if(e.stickers&&e.stickers.length){pics[e.id]=e.stickers;any=true;const {stickers,...rest}=e;return rest}return e})};
+  if(!any&&!b._pics)return _save.apply(this,arguments);
+  b._pics=1;b.diary=lean;const r=_save.apply(this,arguments);b.diary=full;
+  return Promise.resolve(r).then(()=>tx('readwrite',st=>any?st.put(pics,b.key):st.delete(b.key))).then(()=>true,()=>true)};
+if(typeof openDiary==='function'){const _od=openDiary;openDiary=async function(b){
+  if(b&&!b.user&&b.diary&&!b._picsRead){b._picsRead=1;try{const p=await tx('readonly',st=>st.get(b.key));if(p){b._pics=1;for(const e of b.diary.entries){const st=clean(p[e.id]);if(st&&st.length&&!e.stickers)e.stickers=st}}}catch(e){}}
+  return _od.apply(this,arguments)}}
+if(typeof deleteBook==='function'){const _del=deleteBook;deleteBook=async function(b){const key=b&&!b.user&&b.key;const r=await _del.apply(this,arguments);
+  if(key){try{localStorage.removeItem('sai-journal-'+key)}catch(e){}try{await tx('readwrite',st=>st.delete(key))}catch(e){}}return r}}
+
+window.RWSTK={keep,count:()=>ED.list.length,clean,list:()=>ED.list,add,MAX};
 })();
 
 async function init(){books[0].spine=PHOTO_DATA.spine;{const cb=books.find(b=>b.title==='여름의 색');if(cb){cb.spine=CUTE_DATA.spine;cb.front=CUTE_DATA.front;cb.back=CUTE_DATA.back}}for(let i=1;i<books.length;i++)if(i%3!==0&&i%4!==0)books[i].front=cover(books[i],i);{let j=1;for(const o of SAMPLE_SPINES){while(j<books.length&&books[j].title==='여름의 색')j++;if(j>=books.length)break;const b=books[j++];b.title=o.title;b.color=o.color;b.ink=o.ink;b.width=o.width;b.height=o.height;b.spine=o.spine;b.front=null}}try{[books[0].front,books[0].back,books[0].spine]=await Promise.all([extract(PHOTO_DATA.front,[[153,453],[1171,439],[1205,1961],[183,1961]],600,900),extract(PHOTO_DATA.back,[[169,284],[1240,272],[1272,1847],[196,1868]],600,900),extract(PHOTO_DATA.spine,[[579,237],[833,256],[763,1951],[516,1956]],180,1000)])}catch(e){console.error(e);books[0].front=PHOTO_DATA.front;books[0].back=PHOTO_DATA.back}await loadWoodTextures();await whenSized();await loadUserBooks();libGeometry();buildTiles();render();initShelf();if(!shelfIntact()){shelveInOrder(books.map(b=>b.id));placeDom();savePlaces()}fitTitles();firstDesign();try{if(!localStorage.getItem('sai-hint-v4')){localStorage.setItem('sai-hint-v4','1');$('toast').textContent='짧게 눌러 꺼내고, 길게 눌러 집어서 옮겨보세요';$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}}catch(e){}};init();

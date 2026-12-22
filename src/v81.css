@@ -1,0 +1,27 @@
+
+/* ===== v112 — photo stickers on the pages of a diary and of a book's reading notes =====
+   A sticker is the reader's own photo laid on a page: it has a place, a size and a tilt, and one of four edges. */
+.dy-stk{position:absolute;display:block;box-sizing:border-box;background:#fff center/cover no-repeat;border:0 solid #fff;box-shadow:0 1px 3px #0005;z-index:3;pointer-events:none;font-style:normal}
+.dy-stk-f0{border-radius:2px;box-shadow:0 1px 2px #0003}
+.dy-stk-f1{border-width:calc(var(--w)*.035);border-radius:calc(var(--w)*.03)}
+.dy-stk-f2{border-width:calc(var(--w)*.035);border-radius:50%}
+.dy-stk-f3{border-width:calc(var(--w)*.05);border-bottom-width:calc(var(--w)*.2);border-radius:1px}
+/* in the editor the page carries the same stickers, and here they can be moved */
+.de-page{position:relative}
+.de-stk{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;z-index:2}
+.de-stk .dy-stk{pointer-events:auto;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.de-stk .dy-stk.sel{outline:2px dashed var(--rw-amber);outline-offset:3px}
+.de-tools{flex:none;padding:8px 16px 0;display:flex;flex-direction:column;gap:6px}
+.de-trow{display:flex;align-items:center;gap:8px;min-height:44px}
+.de-trow .sp{flex:1}
+.de-tool{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--rw-sep);background:var(--rw-s2);color:var(--rw-t1);font:500 15px/1 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+.de-tool.go{color:var(--rw-amber)}
+.de-tool.del{color:var(--rw-danger,#e5484d)}
+.de-tool[hidden],.de-trow[hidden]{display:none}
+.de-sl{flex:1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--rw-t2);min-width:0}
+.de-sl span{flex:none}
+.de-sl input{flex:1;min-width:0;height:32px;accent-color:var(--rw-amber)}
+.de-thint{font-size:12px;color:var(--rw-t3);margin:0 2px}
+.de-tool{white-space:nowrap}
+.de-thint{word-break:keep-all}
+@media(max-width:360px){.de-tool{padding:0 12px;font-size:14px}.de-tools{padding:6px 12px 0}}

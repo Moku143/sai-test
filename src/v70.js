@@ -18,7 +18,9 @@ function seal(obj,theirPub,sh){const iv=C.randomBytes(12);return {iv:b64(iv),ct:
 function unseal(box,theirPub,sh){return JSON.parse(td.decode(C.gcm(pairKey(theirPub,sh),unb64(String(box.iv)),aadOf(sh)).decrypt(unb64(String(box.ct)))))}
 
 const byOf=(b,e)=>e.by||b.diary.share?.owner||ME;
-const outEntries=(b,list)=>list.map(e=>({id:e.id,at:e.at,text:e.text,drawing:e.drawing||null,by:byOf(b,e),byName:e.byName||'',edited:e.edited||0}));
+// photo stickers on a page go only when "찍은 사진도 함께 보내기" is on. An entry with none says so ([]), so a sticker taken off is taken off
+// on the other phone too; with the switch off the file says nothing about stickers and the other phone keeps what it had.
+const outEntries=(b,list,withPhotos)=>list.map(e=>({id:e.id,at:e.at,text:e.text,drawing:e.drawing||null,by:byOf(b,e),byName:e.byName||'',edited:e.edited||0,stickers:e.stickers&&e.stickers.length?(withPhotos?e.stickers:undefined):[]}));
 const diaries=()=>liveBooks().filter(b=>isDiary(b)&&b.diary.share);
 async function facesFor(b,withPhotos){let faces={front:b.front,spine:b.spine,back:b.back};
   if(!withPhotos&&b.diary.faces&&Object.values(b.diary.faces).some(f=>f?.img)){const F=b.diary.faces;
@@ -42,14 +44,14 @@ async function send3(b,mode,withPhotos){
   if(d.received){
     if(!s.ownerKey||s.pair!==ME)return _sendOld(b,false); // a diary that came before locks: the old way
     const sh={id:s.id,owner:s.owner,ownerName:s.ownerName,pair:ME,pairName:s.pairName};
-    card={...head,share:sh,lock:seal({title:b.title,entries:outEntries(b,d.entries)},s.ownerKey,sh)};
+    card={...head,share:sh,lock:seal({title:b.title,entries:outEntries(b,d.entries,withPhotos)},s.ownerKey,sh)};
   }else if(mode==='pair'&&s.pair){
     if(!s.pairKey)return _sendOld(b,withPhotos);
     const sh={id:s.id,owner:ME,ownerName:s.ownerName,pair:s.pair,pairName:s.pairName};
-    card={...head,share:sh,lock:seal({title:b.title,style:styleOf(b),color:b.color,faces:await facesFor(b,withPhotos),entries:outEntries(b,d.entries)},s.pairKey,sh)};
+    card={...head,share:sh,lock:seal({title:b.title,style:styleOf(b),color:b.color,faces:await facesFor(b,withPhotos),entries:outEntries(b,d.entries,withPhotos)},s.pairKey,sh)};
   }else{
     const mine=d.entries.filter(e=>byOf(b,e)===ME),sh={id:s.id,owner:ME,ownerName:s.ownerName,pair:null,pairName:''};
-    card={...head,share:sh,title:b.title,style:styleOf(b),color:b.color,faces:await facesFor(b,withPhotos),entries:outEntries(b,mine)};
+    card={...head,share:sh,title:b.title,style:styleOf(b),color:b.color,faces:await facesFor(b,withPhotos),entries:outEntries(b,mine,withPhotos)};
     if(mine.length<d.entries.length)note=`내가 쓴 ${mine.length}편만 담아 보냈어요`;
   }
   if(await shareFile(card,b.title)&&note)showToast(note,2400)}
@@ -60,7 +62,7 @@ document.querySelector('#sendSheet .ss-info')?.insertAdjacentHTML('beforebegin',
 $('ssGo').insertAdjacentHTML('afterend','<button id="ssOther" class="ss-other" hidden></button>');
 openSendSheet=function(b){
   const d=b.diary,s=d.share,rc=!!d.received,mine=d.entries.filter(e=>byOf(b,e)===ME).length;
-  $('ssName').value=myName();$('ssPhotos').checked=false;$('ssPhotos').closest('.ss-tog').hidden=rc;
+  $('ssName').value=myName();$('ssPhotos').checked=false;$('ssPhotos').closest('.ss-tog').hidden=rc&&!d.entries.some(e=>byOf(b,e)===ME&&e.stickers&&e.stickers.length); // a received diary has no cover of mine to send, but my pages may carry photos
   const pn=s?.pairName||'친구',on=s?.ownerName||'보낸 분';let who,go,lock,other=null;
   if(rc){who=`${on}님에게 받은 일기장이에요. ${on}님에게만 다시 보낼 수 있어요.`;go=[`${on}님에게 보내기`,'back'];lock='잠가서 보내요. 두 사람의 폰에서만 열려요.'}
   else if(s?.pair){who=`${pn}님과 주고받는 일기장이에요.`;go=[`${pn}님에게 보내기`,'pair'];other=[`다른 사람에게 보내기 · 내 글 ${mine}편만`,'other'];
