@@ -1900,6 +1900,8 @@ body .nt-card .nt-meta{margin:0;min-height:16px;font-size:12px;line-height:16px;
 .pp-n{flex:1;min-width:0;font-size:12px;color:var(--rw-t3);font-variant-numeric:tabular-nums}
 .pp-go{flex:none;height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--rw-cream);color:var(--rw-ink);font:inherit;font-size:17px;font-weight:600}
 .pp-go:disabled{opacity:.4}
+/* v108: the little diary follows the finger at once while it is held */
+.dm-box.held{transition:none!important}
 
 /* ===== v102 — 책 상세를 상자 없이: 글자와 가는 줄 =====
    The reader sent a screen they find clean (no boxes, words and hairlines), then: "근데 똑같이 말고 좀 우리 특색 살려서".
@@ -6316,7 +6318,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v107';
+const SAI_VER='v108';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -7777,6 +7779,22 @@ if(qs){const add=()=>{const t=qs.querySelector('.rw-qt');if(!t||qs.querySelector
     const box=document.createElement('span');box.className='rw-qtools';plus.before(box);box.append(cam,plus);
     cam.onclick=()=>scan('',r=>{plus.click();if(qs.querySelector('.rw-qt')){fill(qs,r);setTimeout(calm,160)}})}}
 window.RWPAGE={parse,pageFor,hit,frags,read,show:(lines,src)=>{el.hidden=false;if(src)img.src=src;show(lines)}};
+})();
+
+// ===== v108 — 일기장 만들기: 3D 일기장이 손가락을 바로 따라오게 =====
+// The reader: "일기장 만들기 화면에 일기장 3d돌리는거 뻑뻑하네". The little diary turned through a half-second ease on every
+// move of the finger, so it trailed behind and felt stiff. While it is held it now follows at once; let go with a flick and
+// it keeps turning and slows down. The eased turn stays for the 앞면 / 책등 / 뒷면 buttons.
+(()=>{const st=$('dmStage'),bx=$('dmBox');if(!st||!bx)return;let v=0,lastX=0,lastT=0,raf=0,down=false;
+  const rest=()=>{cancelAnimationFrame(raf);raf=0;bx.classList.remove('held')};
+  st.addEventListener('pointerdown',e=>{cancelAnimationFrame(raf);raf=0;down=true;v=0;lastX=e.clientX;lastT=performance.now();bx.classList.add('held')},true);
+  st.addEventListener('pointermove',e=>{if(!down)return;const t=performance.now(),dt=Math.max(1,t-lastT);v=.6*v+.4*((e.clientX-lastX)*.5/dt);lastX=e.clientX;lastT=t});
+  const up=()=>{if(!down)return;down=false;if(performance.now()-lastT>90)v=0;if(Math.abs(v)<.03){rest();return}
+    v=Math.max(-1.2,Math.min(1.2,v));let t0=performance.now();
+    const spin=t=>{const dt=Math.min(40,t-t0);t0=t;DM.ry+=v*dt;v*=Math.pow(.995,dt);bx.style.transform=`rotateX(${DM.rx}deg) rotateY(${DM.ry}deg)`;if(Math.abs(v)>.012)raf=requestAnimationFrame(spin);else rest()};
+    raf=requestAnimationFrame(spin)};
+  st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+  for(const id of ['dmFaces','dmClose','dmSave']){const e=$(id);if(e)e.addEventListener('click',rest,true)}
 })();
 
 async function init(){books[0].spine=PHOTO_DATA.spine;{const cb=books.find(b=>b.title==='여름의 색');if(cb){cb.spine=CUTE_DATA.spine;cb.front=CUTE_DATA.front;cb.back=CUTE_DATA.back}}for(let i=1;i<books.length;i++)if(i%3!==0&&i%4!==0)books[i].front=cover(books[i],i);{let j=1;for(const o of SAMPLE_SPINES){while(j<books.length&&books[j].title==='여름의 색')j++;if(j>=books.length)break;const b=books[j++];b.title=o.title;b.color=o.color;b.ink=o.ink;b.width=o.width;b.height=o.height;b.spine=o.spine;b.front=null}}try{[books[0].front,books[0].back,books[0].spine]=await Promise.all([extract(PHOTO_DATA.front,[[153,453],[1171,439],[1205,1961],[183,1961]],600,900),extract(PHOTO_DATA.back,[[169,284],[1240,272],[1272,1847],[196,1868]],600,900),extract(PHOTO_DATA.spine,[[579,237],[833,256],[763,1951],[516,1956]],180,1000)])}catch(e){console.error(e);books[0].front=PHOTO_DATA.front;books[0].back=PHOTO_DATA.back}await loadWoodTextures();await whenSized();await loadUserBooks();libGeometry();buildTiles();render();initShelf();if(!shelfIntact()){shelveInOrder(books.map(b=>b.id));placeDom();savePlaces()}fitTitles();firstDesign();try{if(!localStorage.getItem('sai-hint-v4')){localStorage.setItem('sai-hint-v4','1');$('toast').textContent='짧게 눌러 꺼내고, 길게 눌러 집어서 옮겨보세요';$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}}catch(e){}};init();

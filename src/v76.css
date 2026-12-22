@@ -31,3 +31,5 @@
 .pp-n{flex:1;min-width:0;font-size:12px;color:var(--rw-t3);font-variant-numeric:tabular-nums}
 .pp-go{flex:none;height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--rw-cream);color:var(--rw-ink);font:inherit;font-size:17px;font-weight:600}
 .pp-go:disabled{opacity:.4}
+/* v108: the little diary follows the finger at once while it is held */
+.dm-box.held{transition:none!important}
