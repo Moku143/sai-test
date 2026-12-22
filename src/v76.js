@@ -10,10 +10,27 @@ const NUM=/^[\s\-–—·.|]*(\d{1,4})[\s\-–—·.|]*$/,TERM='.!?…。？！'
 // a Korean line may end inside a word: after a syllable that usually ends a word a space is put back, otherwise none
 const EOJ=/[은는을를에의도로와과며서다요죠까든게데면만이가고지]$/;
 const wt=c=>{if(c===' ')return .33;if(c.charCodeAt(0)>=0x1100)return 1;if(/[A-Z0-9MWmw@%&]/.test(c))return .62;if(/[a-z]/.test(c))return .5;return .34};
+// the left edge of every character of a line and the right edge of the last (0…1 across the picture). The phone gives each
+// character's place when it can (sometimes one box for all the letters of a word: those are shared out by width);
+// without that, the line's box is shared out by the usual width of each kind of character.
+function edges(l){const n=l.t.length,c=l.c;let xs=null;
+  if(Array.isArray(c)&&c.length===2*n){xs=new Array(n+1);let ok=true,i=0;
+    while(i<n){let j=i+1;while(j<n&&c[2*j]===c[2*i]&&c[2*j+1]===c[2*i+1])j++;const x0=+c[2*i],x1=+c[2*i+1];if(!(x1>x0)||!isFinite(x0+x1)){ok=false;break}
+      let tot=0,acc=0;for(let k=i;k<j;k++)tot+=wt(l.t[k]);for(let k=i;k<j;k++){xs[k]=x0+(x1-x0)*acc/tot;acc+=wt(l.t[k])}i=j}
+    if(ok){xs[n]=+c[2*n-1];for(let k=1;k<=n;k++)if(xs[k]<xs[k-1])xs[k]=xs[k-1];if(xs[n]-xs[0]<l.w*.5)ok=false}
+    if(!ok)xs=null}
+  if(!xs){xs=new Array(n+1);let tot=0,acc=0;for(let k=0;k<n;k++)tot+=wt(l.t[k]);for(let k=0;k<n;k++){xs[k]=l.x+l.w*acc/tot;acc+=wt(l.t[k])}xs[n]=l.x+l.w}
+  return xs}
+// the pieces of the picture that a stretch [a,b) of the text covers, one per line
+function frags(P,a,b){const out=[];for(const m of P.rows){const s=Math.max(a,m.s),e=Math.min(b,m.e);if(e<=s)continue;const x0=m.xs[s-m.s],x1=m.xs[e-m.s];out.push({x:x0,y:m.l.y-m.l.h*.12,w:x1-x0,h:m.l.h*1.24,col:m.col})}return out}
+// the place in the text nearest a point of the picture: g is the gap between characters, ch the character under the point
+function hit(P,x,y){let m=null,bd=1e9;for(const r of P.rows){const n=r.e-r.s,cy=r.l.y+r.l.h/2,dx=x<r.xs[0]?r.xs[0]-x:x>r.xs[n]?x-r.xs[n]:0,d=Math.abs(y-cy)+dx*.5;if(d<bd){bd=d;m=r}}
+  if(!m)return null;const n=m.e-m.s;let k=0;for(let i=1;i<=n;i++)if(Math.abs(m.xs[i]-x)<Math.abs(m.xs[k]-x))k=i;let ch=0;while(ch<n-1&&m.xs[ch+1]<=x)ch++;
+  return {g:m.s+k,ch:m.s+ch,col:m.col,inside:Math.abs(y-(m.l.y+m.l.h/2))<=m.l.h*.95&&x>=m.xs[0]-m.l.h&&x<=m.xs[n]+m.l.h}}
 function parse(raw){
-  const L=(raw||[]).map(l=>({t:String(l.t||'').replace(/\s+/g,' ').trim(),x:+l.x,y:+l.y,w:+l.w,h:+l.h})).filter(l=>l.t&&l.w>0&&l.h>0&&isFinite(l.x+l.y));
+  const L=(raw||[]).map(l=>{const t=String(l.t||'').replace(/\s+/g,' ').trim();return {t,x:+l.x,y:+l.y,w:+l.w,h:+l.h,c:t===String(l.t||'')?l.c:null}}).filter(l=>l.t&&l.w>0&&l.h>0&&isFinite(l.x+l.y));
   let body=L.filter(l=>!NUM.test(l.t));const nums=L.filter(l=>NUM.test(l.t));
-  if(!body.length)return {sentences:[],pages:[],split:null,box:null};
+  if(!body.length)return {sentences:[],pages:[],split:null,box:null,text:'',rows:[]};
   // two pages side by side: a line down the middle that (almost) no line of text crosses
   let split=null,best=null;
   for(let i=36;i<=64;i++){const s=i/100,cross=body.filter(l=>l.x<s-.012&&l.x+l.w>s+.012).length,a=body.filter(l=>l.x+l.w/2<s).length,b=body.length-a;
@@ -38,88 +55,102 @@ function parse(raw){
     map.push({l,s:text.length,e:text.length+l.t.length});text+=l.t});
   const sentences=[],n=text.length;
   const push=(a,b)=>{while(a<b&&text[a]===' ')a++;while(b>a&&text[b-1]===' ')b--;const t=text.slice(a,b);if(b-a<2||!/[0-9A-Za-z\u00c0-\uffff]/.test(t.replace(/[…。？！“”‘’「」『』·—–]/g,'')))return;
-    const frags=[];for(const m of map){const s=Math.max(a,m.s)-m.s,e=Math.min(b,m.e)-m.s;if(e<=s)continue;const cs=[...m.l.t];let tot=0,w0=0,w1=0;cs.forEach((c,k)=>{const w=wt(c);if(k<s)w0+=w;if(k<e)w1+=w;tot+=w});
-      frags.push({x:m.l.x+m.l.w*w0/tot,y:m.l.y-m.l.h*.12,w:m.l.w*(w1-w0)/tot,h:m.l.h*1.24,col:col(m.l)})}
-    if(frags.length)sentences.push({t,frags})};
+    const first=map.find(m=>m.e>a);if(first)sentences.push({t,a,b,col:first.col})};
+  for(const m of map){m.col=col(m.l);m.xs=edges(m.l)}
   let a=0;for(let i=0;i<n;i++){if(forced.has(i)&&i>a){push(a,i);a=i}
     const c=text[i];if(!TERM.includes(c))continue;if(c==='.'&&/\d/.test(text[i-1]||'')&&/\d/.test(text[i+1]||''))continue;
     let j=i+1;while(j<n&&TERM.includes(text[j]))j++;while(j<n&&CLOSE.includes(text[j]))j++;
     if(j>=n||text[j]===' '||forced.has(j)||/[\uac00-\ud7a3“‘「『]/.test(text[j])){push(a,j);a=j;i=j-1}}
   if(a<n)push(a,n);
   const pad=.03,x0=Math.max(0,Math.min(...L.map(l=>l.x))-pad),y0=Math.max(0,Math.min(...L.map(l=>l.y))-pad),x1=Math.min(1,Math.max(...L.map(l=>l.x+l.w))+pad),y1=Math.min(1,Math.max(...L.map(l=>l.y+l.h))+pad);
-  return {sentences,pages,split,box:{x:x0,y:y0,w:x1-x0,h:y1-y0}}}
+  return {sentences,pages,split,box:{x:x0,y:y0,w:x1-x0,h:y1-y0},text,rows:map}}
 // the page a sentence is on: the number on its own side; with only the other side's number, one more or one less
-function pageFor(P,s){if(!P.pages.length||!s)return '';const c=s.frags[0].col,same=P.pages.filter(p=>p.col===c);if(same.length)return same[0].n;
+function pageFor(P,s){if(!P.pages.length||!s)return '';const c=s.col,same=P.pages.filter(p=>p.col===c);if(same.length)return same[0].n;
   if(P.split!=null){const v=+P.pages[0].n+(c===1?1:-1);return v>0?String(v):''}return P.pages[0].n}
 
 const icon=n=>{try{return PH[n]||''}catch(e){return ''}};
+// ----- v104: "글씨를 약간 형광펜 긋듯이 인식하면 좋겠던데 지금은 무슨 쭈글 쭈글 하다가 말다가" -----
+// The page stands still and the reader marks it like paper: a finger drawn over the words colours them, from where it
+// went down to where it is now, in reading order (so a slanting stroke takes whole lines between). A loupe over the finger
+// shows the spot. A tap takes one whole sentence; a tap on a coloured stretch rubs it out.
 const el=document.createElement('div');el.id='pagePick';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-label','찍은 페이지에서 문장 고르기');
-el.innerHTML=`<div class="pp-top"><button type="button" class="pp-x" aria-label="닫기">${icon('x')}</button><b>문장 고르기</b><span class="pp-tools"><button type="button" class="pp-zoom" aria-label="크게 보기" aria-pressed="false">${icon('magnifying-glass')}</button><button type="button" class="pp-again" aria-label="다시 찍기">${icon('camera')}</button></span></div>
-<div class="pp-view"><div class="pp-stage"><img alt="찍은 페이지"><div class="pp-ov"></div></div><p class="pp-msg" hidden></p></div>
+el.innerHTML=`<div class="pp-top"><button type="button" class="pp-x" aria-label="닫기">${icon('x')}</button><b>문장 고르기</b><span class="pp-tools"><button type="button" class="pp-clear" aria-label="칠한 것 모두 지우기" disabled>${icon('arrow-counter-clockwise')}</button><button type="button" class="pp-again" aria-label="다시 찍기">${icon('camera')}</button></span></div>
+<div class="pp-view"><div class="pp-stage"><img alt="찍은 페이지"><div class="pp-ov"></div></div><div class="pp-loupe" hidden></div><p class="pp-msg" hidden></p></div>
 <div class="pp-bar"><p class="pp-pre"></p><div class="pp-row"><label class="pp-pg"><input class="pp-p" inputmode="numeric" maxlength="5" aria-label="쪽수"><span>쪽</span></label><small class="pp-n"></small><button type="button" class="pp-go" disabled>문장 담기</button></div></div>`;
 document.body.append(el);
-const $=s=>el.querySelector(s),img=$('img'),ov=$('.pp-ov'),stage=$('.pp-stage'),msg=$('.pp-msg'),pre=$('.pp-pre'),pg=$('.pp-p'),go=$('.pp-go'),cnt=$('.pp-n');
-const MAX=400;let P=null,picked=[],zoom=1,typed=false,done=null,token=0;
-const chosen=()=>picked.slice().sort((a,b)=>a-b).map(i=>P.sentences[i].t).join(' ');
-function layout(){const U=(P&&P.box)||{x:0,y:0,w:1,h:1},iw=img.naturalWidth||3,ih=img.naturalHeight||4;stage.style.aspectRatio=String((U.w*iw)/(U.h*ih));stage.style.width=(zoom*100)+'%';
-  img.style.width=(100/U.w)+'%';img.style.left=(-U.x/U.w*100)+'%';img.style.top=(-U.y/U.h*100)+'%'}
-function paint(){const t=P?chosen():'';for(const f of ov.children){const on=picked.includes(+f.dataset.s);f.classList.toggle('on',on);if(f.hasAttribute('role'))f.setAttribute('aria-pressed',String(on))}
-  pre.textContent=t||(P&&P.sentences.length?'마음에 남은 문장을 눌러 주세요':'');pre.classList.toggle('empty',!t);cnt.textContent=t?`${t.length} / ${MAX}`:'';go.disabled=!t;
-  if(!typed&&P){const first=picked.length?P.sentences[Math.min(...picked)]:null;pg.value=first?pageFor(P,first):(pg.dataset.keep||'')}}
-function show(lines){P=parse(lines);picked=[];ov.replaceChildren();msg.hidden=true;layout();
+const $=s=>el.querySelector(s),img=$('img'),ov=$('.pp-ov'),stage=$('.pp-stage'),view=$('.pp-view'),loupe=$('.pp-loupe'),msg=$('.pp-msg'),pre=$('.pp-pre'),pg=$('.pp-p'),go=$('.pp-go'),cnt=$('.pp-n'),clear=$('.pp-clear');
+const MAX=400,HINT='형광펜처럼 문장 위를 손가락으로 그어 주세요. 톡 누르면 한 문장이 골라져요.';
+let P=null,sel=[],typed=false,done=null,token=0;
+const tidyUp=r=>{r=r.filter(x=>x[1]>x[0]).sort((p,q)=>p[0]-q[0]);const o=[];for(const x of r){const l=o[o.length-1];if(l&&x[0]<=l[1])l[1]=Math.max(l[1],x[1]);else o.push([x[0],x[1]])}return o};
+const words=r=>P?r.map(([a,b])=>P.text.slice(a,b).trim()).filter(Boolean).join(' '):'';
+const area=()=>(P&&P.box)||{x:0,y:0,w:1,h:1};
+function layout(){const U=area(),iw=img.naturalWidth||3,ih=img.naturalHeight||4,ar=(U.w*iw)/(U.h*ih),vw=view.clientWidth,vh=view.clientHeight;if(!vw||!vh)return;
+  let w=vw,h=w/ar;if(h>vh){h=vh;w=h*ar}stage.style.width=w+'px';stage.style.height=h+'px';img.style.width=(100/U.w)+'%';img.style.left=(-U.x/U.w*100)+'%';img.style.top=(-U.y/U.h*100)+'%'}
+addEventListener('resize',()=>{if(!el.hidden)layout()});
+function paint(r){r=r||sel;const U=area(),t=words(r);for(const h of [...ov.querySelectorAll('.pp-h')])h.remove();
+  if(P)for(const [a,b] of r)for(const f of frags(P,a,b)){const d=document.createElement('i');d.className='pp-h';d.style.cssText=`left:${(f.x-U.x)/U.w*100}%;top:${(f.y-U.y)/U.h*100}%;width:${f.w/U.w*100}%;height:${f.h/U.h*100}%`;ov.prepend(d)}
+  for(const f of ov.querySelectorAll('.pp-f')){const s=P.sentences[+f.dataset.s];f.setAttribute('aria-pressed',String(r.some(x=>x[0]<=s.a&&x[1]>=s.b)))}
+  pre.textContent=t||(P&&P.sentences.length?HINT:'');pre.classList.toggle('empty',!t);cnt.textContent=t?`${t.length} / ${MAX}`:'';go.disabled=!t;clear.disabled=!r.length;
+  if(!typed&&P){const first=r.length?P.rows.find(m=>m.e>r[0][0]):null;pg.value=first?pageFor(P,first):(pg.dataset.keep||'')}}
+const full=()=>{try{showToast(`한 번에 ${MAX}자까지 담을 수 있어요`,1600)}catch(_){}};
+function toggle(s){const k=sel.findIndex(x=>x[0]<=s.a&&x[1]>=s.b);if(k>=0){const [a,b]=sel[k];sel.splice(k,1);if(a<s.a)sel.push([a,s.a]);if(b>s.b)sel.push([s.b,b]);sel=tidyUp(sel)}
+  else{const next=tidyUp(sel.concat([[s.a,s.b]]));if(words(next).length>MAX){full();return}sel=next}paint()}
+function show(lines){P=parse(lines);sel=[];ov.replaceChildren();msg.hidden=true;layout();
   if(!P.sentences.length){msg.textContent='글자를 찾지 못했어요. 밝은 곳에서 글이 또렷하게 보이도록 다시 찍어 주세요.';msg.hidden=false;paint();return}
-  const U=P.box;P.sentences.forEach((s,i)=>s.frags.forEach((f,k)=>{const d=document.createElement('i');d.className='pp-f';d.dataset.s=i;if(!k){d.setAttribute('role','button');d.setAttribute('aria-label',s.t);d.setAttribute('aria-pressed','false')}
-    d.style.cssText=`left:${(f.x-U.x)/U.w*100}%;top:${(f.y-U.y)/U.h*100}%;width:${f.w/U.w*100}%;height:${f.h/U.h*100}%`;ov.append(d)}));paint()}
-ov.addEventListener('click',e=>{const f=e.target.closest('.pp-f');if(!f||!P)return;const i=+f.dataset.s,k=picked.indexOf(i);
-  if(k>=0)picked.splice(k,1);else{const len=chosen().length+P.sentences[i].t.length+(picked.length?1:0);if(len>MAX){try{showToast(`한 번에 ${MAX}자까지 담을 수 있어요`,1600)}catch(_){}return}picked.push(i)}paint()});
+  // one button per sentence for VoiceOver and keyboards; fingers go to the page itself
+  const U=P.box;P.sentences.forEach((s,i)=>{const f=frags(P,s.a,s.b)[0];if(!f)return;const d=document.createElement('i');d.className='pp-f';d.dataset.s=i;d.setAttribute('role','button');d.setAttribute('aria-label',s.t);d.setAttribute('aria-pressed','false');
+    d.style.cssText=`left:${(f.x-U.x)/U.w*100}%;top:${(f.y-U.y)/U.h*100}%;width:${f.w/U.w*100}%;height:${f.h/U.h*100}%`;d.addEventListener('click',()=>toggle(s));ov.append(d)});paint()}
+// finger on the page
+const at=e=>{const r=stage.getBoundingClientRect(),U=area();return {x:U.x+(e.clientX-r.left)/r.width*U.w,y:U.y+(e.clientY-r.top)/r.height*U.h}};
+function lens(e){const r=stage.getBoundingClientRect(),v=view.getBoundingClientRect(),U=area(),Z=1.7,W=168,H=58,dw=r.width/U.w,dh=r.height/U.h,ix=(e.clientX-r.left)+U.x*dw,iy=(e.clientY-r.top)+U.y*dh;
+  let top=e.clientY-v.top-H-34;if(top<4)top=e.clientY-v.top+44;loupe.style.cssText=`left:${Math.max(4,Math.min(v.width-W-4,e.clientX-v.left-W/2))}px;top:${top}px;width:${W}px;height:${H}px;background-image:url("${img.src}");background-size:${dw*Z}px ${dh*Z}px;background-position:${W/2-ix*Z}px ${H/2-iy*Z}px`;loupe.hidden=false}
+let pen=null;
+ov.addEventListener('pointerdown',e=>{if(!P||!P.rows.length||pen)return;const p=at(e),h=hit(P,p.x,p.y);if(!h)return;pen={id:e.pointerId,x:e.clientX,y:e.clientY,h,drawn:false,base:sel.map(x=>x.slice()),cur:null};try{ov.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ov.addEventListener('pointermove',e=>{if(!pen||e.pointerId!==pen.id)return;if(!pen.drawn&&Math.hypot(e.clientX-pen.x,e.clientY-pen.y)<8)return;pen.drawn=true;
+  const p=at(e),h=hit(P,p.x,p.y);if(h){const next=tidyUp(pen.base.concat([[Math.min(pen.h.g,h.g),Math.max(pen.h.g,h.g)]]));if(words(next).length<=MAX){pen.cur=next;paint(next)}else if(!pen.over){pen.over=true;full()}}lens(e);e.preventDefault()});
+function lift(e,cancel){if(!pen||e.pointerId!==pen.id)return;const q=pen;pen=null;loupe.hidden=true;try{ov.releasePointerCapture(e.pointerId)}catch(_){}
+  if(cancel){paint();return}
+  if(q.drawn){if(q.cur)sel=q.cur;paint();return}
+  if(!q.h.inside)return;const k=sel.findIndex(x=>x[0]<=q.h.ch&&x[1]>q.h.ch);if(k>=0){sel.splice(k,1);paint();return}   // a tap on a coloured stretch rubs it out
+  const s=P.sentences.find(x=>x.a<=q.h.ch&&x.b>q.h.ch);if(s)toggle(s)}
+ov.addEventListener('pointerup',e=>lift(e,false));ov.addEventListener('pointercancel',e=>lift(e,true));
+clear.onclick=()=>{sel=[];paint()};
 pg.addEventListener('input',()=>{typed=true;pg.value=pg.value.replace(/\D/g,'').slice(0,5)});
-$('.pp-zoom').onclick=e=>{zoom=zoom>1?1:1.8;e.currentTarget.setAttribute('aria-pressed',String(zoom>1));layout()};
-function close(){token++;el.hidden=true;img.removeAttribute('src');ov.replaceChildren();P=null;picked=[];done=null}
+function close(){token++;el.hidden=true;img.removeAttribute('src');ov.replaceChildren();loupe.hidden=true;loupe.style.backgroundImage='';P=null;sel=[];pen=null;done=null}
 $('.pp-x').onclick=close;
-go.onclick=()=>{const t=chosen();if(!t||!done)return;const d=done,p=pg.value.replace(/\D/g,'');close();d({t,p})};
+go.onclick=()=>{const t=words(sel);if(!t||!done)return;const d=done,p=pg.value.replace(/\D/g,'');close();d({t,p})};
 function busy(t){msg.textContent=t;msg.hidden=false}
 function load(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{try{const k=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
       c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.9))}catch(e){rej(e)}finally{URL.revokeObjectURL(u)}};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('image'))};im.src=u})}
 const langs=()=>{let l='ko';try{l=String(DY_LANG||'ko').slice(0,2)}catch(e){}return l==='ja'?['ja-JP','en-US']:l==='en'?['en-US','ko-KR']:['ko-KR','en-US']};
-async function read(file){const my=++token;P=null;picked=[];ov.replaceChildren();zoom=1;$('.pp-zoom').setAttribute('aria-pressed','false');el.hidden=false;busy('글자를 읽는 중이에요…');paint();
+const native=(m,o)=>{if(!window.Capacitor||!window.Capacitor.nativePromise)return Promise.reject(new Error('none'));return window.Capacitor.nativePromise('BookScan',m,o)};
+async function put(data){img.src=data;await new Promise(r=>{if(img.complete&&img.naturalWidth)r();else{img.onload=r;img.onerror=r}});layout()}
+// a photo from the phone's own camera (the way for phones without the page camera): read here, then marked
+async function read(file){const my=++token;P=null;sel=[];ov.replaceChildren();el.hidden=false;busy('글자를 읽는 중이에요…');paint();
   let data;try{data=await load(file)}catch(e){if(my===token)busy('사진을 열지 못했어요. 다시 찍어 주세요.');return}
-  if(my!==token)return;img.src=data;await new Promise(r=>{if(img.complete&&img.naturalWidth)r();else{img.onload=r;img.onerror=r}});layout();
-  let out=null;try{if(!window.Capacitor||!window.Capacitor.nativePromise)throw new Error('none');out=await window.Capacitor.nativePromise('BookScan','text',{image:data,langs:langs()})}
+  if(my!==token)return;await put(data);
+  let out=null;try{out=await native('text',{image:data,langs:langs()})}
   catch(e){if(my===token)busy(String(e&&e.message)==='none'?'글자 읽기는 아이폰 앱에서 쓸 수 있어요.':'글자를 읽지 못했어요. 다시 찍어 주세요.');return}
   if(my!==token)return;show((out&&out.lines)||[])}
 function shoot(){const f=document.createElement('input');f.type='file';f.accept='image/*';f.capture='environment';f.className='pp-file';f.hidden=true;document.body.append(f);
   f.onchange=()=>{const x=f.files&&f.files[0];f.remove();if(x)read(x)};f.oncancel=()=>f.remove();f.click();return f}
-$('.pp-again').onclick=()=>shoot();
-// ----- v102: "카메라를 올리면 알아서 글씨 인식하고 가져오는건? 거기서 원하는 문장만 드래그 해서" -----
-// The live way (native BookScan.live, iOS 17+): the camera marks the text it sees, a tap freezes the picture and the reader
-// drags over the words they want with Apple's Live Text. The words come back with their line ends; they are joined here.
-function tidy(text,lines){const rows=String(text||'').split(/\n+/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean);if(!rows.length)return '';
-  const all=lines&&lines.length?lines.map(l=>String(l.t||'').trim()).filter(Boolean):rows;let he=0,ht=0;
-  all.forEach((t,i)=>{if(i&&HAN.test(all[i-1].slice(-1))&&HAN.test(t[0])){ht++;if(EOJ.test(all[i-1]))he++}});const wb=ht>=6&&he/ht>=.5;
-  let out=rows[0];for(let i=1;i<rows.length;i++){const p=rows[i-1],l=rows[i],a=p.slice(-1),b=l[0];let sep=' ';
-    if(a==='-'&&/[A-Za-z]/.test(p.slice(-2,-1))&&/[a-z]/.test(b)){out=out.slice(0,-1);sep=''}else if(!wb&&HAN.test(a)&&HAN.test(b)&&!EOJ.test(p))sep='';out+=sep+l}
-  return out}
-function pageOf(text,lines){const Q=parse(lines||[]);if(!Q.pages.length)return '';const key=String(text).replace(/\s+/g,'').slice(0,10);
-  const s=key&&Q.sentences.find(x=>{const t=x.t.replace(/\s+/g,'');return t.includes(key)||key.includes(t.slice(0,10))});
-  return s?pageFor(Q,s):(Q.split==null?Q.pages[0].n:'')}
+// The page camera (native BookScan.live, iOS 17+): a plain steady picture, one button; it hands back the still page and
+// its lines, already read. Where it is missing the phone's own camera is used instead.
 let noLive=false;
-async function live(){if(!window.Capacitor||!window.Capacitor.nativePromise)throw new Error('none');const out=await window.Capacitor.nativePromise('BookScan','live',{langs:langs()});
-  if(!out||out.cancelled)return null;const t=tidy(out.text,out.lines).slice(0,MAX);return t?{t,p:pageOf(t,out.lines)}:null}
+async function scan(keep,after){typed=false;pg.value='';pg.dataset.keep=keep||'';done=after;
+  if(!noLive){let out=null;try{out=await native('live',{langs:langs()})}catch(e){noLive=true}
+    if(!noLive){if(!out||out.cancelled||!out.image){if(el.hidden)done=null;return}const my=++token;P=null;sel=[];ov.replaceChildren();msg.hidden=true;el.hidden=false;await put(out.image);if(my!==token)return;show(out.lines||[]);return}}
+  shoot()}
+$('.pp-again').onclick=()=>scan(pg.dataset.keep,done);
 function fill(sheet,r){const t=sheet.querySelector('.rw-qt'),p=sheet.querySelector('.rw-qp');if(!t||!t.isConnected)return;const cur=t.value.trim();t.value=(cur?cur+' '+r.t:r.t).slice(0,MAX);t.dispatchEvent(new Event('input',{bubbles:true}));if(p&&r.p)p.value=r.p;
   try{showToast('문장을 옮겼어요. 틀린 글자가 있으면 고쳐 주세요',2200)}catch(e){}}
-function photo(sheet){const p=sheet.querySelector('.rw-qp');typed=false;pg.value='';pg.dataset.keep=(p&&p.value)||'';done=r=>fill(sheet,r);shoot()}
-const qs=document.querySelector('.rw-qsheet');
-// from the sheet's own button
-async function fromSheet(){try{document.activeElement&&document.activeElement.blur()}catch(e){}
-  if(!noLive){try{const r=await live();if(r)fill(qs,r);return}catch(e){noLive=true}}photo(qs)}
-// from the camera in the list's heading: the camera first, then the sheet with what was taken
-async function fromList(openSheet){let r=null;if(!noLive){try{r=await live();if(!r)return}catch(e){noLive=true}}
-  openSheet();if(!qs.querySelector('.rw-qt'))return;if(r){fill(qs,r);setTimeout(()=>{try{document.activeElement&&document.activeElement.blur()}catch(e){}},160)}else photo(qs)}
-if(qs){const add=()=>{const t=qs.querySelector('.rw-qt');if(!t||qs.querySelector('.rw-qshot'))return;const b=document.createElement('button');b.type='button';b.className='rw-qshot';b.innerHTML=icon('camera')+'<span>책 페이지 비춰서 가져오기</span>';
-    b.onclick=fromSheet;t.before(b);const h=qs.querySelector('.rw-qhint');if(h)h.textContent='찍은 사진은 남지 않고 고른 글자만 옮겨져요.'};
+const qs=document.querySelector('.rw-qsheet'),calm=()=>{try{document.activeElement&&document.activeElement.blur()}catch(e){}};
+if(qs){const add=()=>{const t=qs.querySelector('.rw-qt');if(!t||qs.querySelector('.rw-qshot'))return;const b=document.createElement('button');b.type='button';b.className='rw-qshot';b.innerHTML=icon('camera')+'<span>책 페이지 찍어서 형광펜으로 긋기</span>';
+    b.onclick=()=>{calm();const p=qs.querySelector('.rw-qp');scan(p&&p.value,r=>fill(qs,r))};t.before(b);const h=qs.querySelector('.rw-qhint');if(h)h.textContent='찍은 사진은 남지 않고 고른 글자만 옮겨져요.'};
   new MutationObserver(add).observe(qs,{childList:true});add()}
 {const plus=document.querySelector('#modal .rw-qadd');if(plus&&qs){plus.setAttribute('aria-label','문장 직접 쓰기');plus.insertAdjacentHTML('afterbegin',icon('plus'));
-    const cam=document.createElement('button');cam.type='button';cam.className='rw-qcam';cam.setAttribute('aria-label','책 페이지 비춰서 문장 가져오기');cam.innerHTML=icon('camera');
-    const box=document.createElement('span');box.className='rw-qtools';plus.before(box);box.append(cam,plus);cam.onclick=()=>fromList(()=>plus.click())}}
-window.RWPAGE={parse,pageFor,tidy,pageOf,read,show:(lines,src)=>{el.hidden=false;if(src)img.src=src;show(lines)}};
+    const cam=document.createElement('button');cam.type='button';cam.className='rw-qcam';cam.setAttribute('aria-label','책 페이지 찍어서 문장 가져오기');cam.innerHTML=icon('camera');
+    const box=document.createElement('span');box.className='rw-qtools';plus.before(box);box.append(cam,plus);
+    cam.onclick=()=>scan('',r=>{plus.click();if(qs.querySelector('.rw-qt')){fill(qs,r);setTimeout(calm,160)}})}}
+window.RWPAGE={parse,pageFor,hit,frags,read,show:(lines,src)=>{el.hidden=false;if(src)img.src=src;show(lines)}};
 })();

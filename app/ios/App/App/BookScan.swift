@@ -73,14 +73,24 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
         for found in request.results ?? [] {
             guard let best = found.topCandidates(1).first else { continue }
             let box = found.boundingBox
-            lines.append(["t": best.string, "x": Double(box.minX), "y": Double(1 - box.maxY), "w": Double(box.width), "h": Double(box.height)])
+            // where each character sits across the line, when Vision can say (left and right edge, one pair per character)
+            var places: [Double] = []
+            let words = best.string
+            var at = words.startIndex
+            while at < words.endIndex {
+                let next = words.index(after: at)
+                guard let part = try? best.boundingBox(for: at..<next) else { places = []; break }
+                places.append(Double(part.boundingBox.minX))
+                places.append(Double(part.boundingBox.maxX))
+                at = next
+            }
+            lines.append(["t": words, "x": Double(box.minX), "y": Double(1 - box.maxY), "w": Double(box.width), "h": Double(box.height), "c": places])
         }
         return lines
     }
 
-    // The live way: the camera shows the page and marks the text it sees; a tap freezes the picture, and on it the reader
-    // drags over the words they want (Apple's Live Text). The chosen words come back, with the lines of the whole page so
-    // the page number can be found. Nothing is written anywhere.
+    // The page camera: a plain, steady picture and one button. The still page goes back to the web page as a JPEG together
+    // with its lines, read here; there the reader marks the words they want. Nothing is written anywhere.
     @objc func live(_ call: CAPPluginCall) {
         let wanted = (call.getArray("langs") ?? []).compactMap { $0 as? String }
         let start: () -> Void = {
@@ -88,15 +98,26 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
                 if #available(iOS 17.0, *) {
                     guard DataScannerViewController.isSupported, DataScannerViewController.isAvailable else { call.reject("unsupported"); return }
                     guard let host = self.bridge?.viewController, host.presentedViewController == nil else { call.reject("busy"); return }
-                    let page = PageTextController(langs: wanted)
+                    let page = PageTextController()
                     page.modalPresentationStyle = .fullScreen
-                    page.onDone = { [weak host] text, photo in
-                        host?.dismiss(animated: true)
-                        guard let text = text, !text.isEmpty else { call.resolve(["cancelled": true]); return }
+                    page.onDone = { [weak host] photo in
+                        guard let photo = photo else {
+                            host?.dismiss(animated: true)
+                            call.resolve(["cancelled": true])
+                            return
+                        }
                         DispatchQueue.global(qos: .userInitiated).async {
-                            var lines: [[String: Any]] = []
-                            if let photo = photo { lines = (try? BookScanPlugin.readLines(photo, wanted: wanted)) ?? [] }
-                            call.resolve(["cancelled": false, "text": text, "lines": lines])
+                            let small = BookScanPlugin.shrink(photo, longest: 2400)
+                            let lines = (try? BookScanPlugin.readLines(small, wanted: wanted)) ?? []
+                            let jpeg = small.jpegData(compressionQuality: 0.88)?.base64EncodedString() ?? ""
+                            DispatchQueue.main.async {
+                                host?.dismiss(animated: true)
+                                if jpeg.isEmpty {
+                                    call.reject("no picture")
+                                } else {
+                                    call.resolve(["cancelled": false, "image": "data:image/jpeg;base64," + jpeg, "lines": lines])
+                                }
+                            }
                         }
                     }
                     host.present(page, animated: true)
@@ -173,34 +194,16 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
     }
 }
 
-// The page camera for collecting sentences. Live: the camera marks the text it sees. Frozen: the picture stands still and
-// the words on it can be selected by dragging, the way text is selected anywhere on the phone.
+// The page camera for collecting sentences: a steady picture of what the phone sees and one button that takes the page.
+// (The system's own moving text marks are switched off: they redraw with every small shake of the hand.)
 @available(iOS 17.0, *)
 final class PageTextController: UIViewController {
-    var onDone: ((String?, UIImage?) -> Void)?
-    private let langs: [String]
+    var onDone: ((UIImage?) -> Void)?
     private var scanner: DataScannerViewController?
-    private let picture = UIImageView()
-    private let liveText = ImageAnalysisInteraction()
-    private let analyzer = ImageAnalyzer()
-    private let bar = UIView()
     private let hint = UILabel()
     private let shutter = UIButton(type: .custom)
-    private let again = UIButton(type: .system)
-    private let take = UIButton(type: .system)
-    private var frozen: UIImage?
-    private var watch: Timer?
+    private let waiting = UIActivityIndicatorView(style: .large)
     private var finished = false
-    private let liveHint = "책 페이지를 비추고 아래 단추를 누르세요"
-
-    init(langs: [String]) {
-        self.langs = langs
-        super.init(nibName: nil, bundle: nil)
-    }
-
-    required init?(coder: NSCoder) {
-        fatalError("init(coder:) is not used")
-    }
 
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .portrait }
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
@@ -209,16 +212,14 @@ final class PageTextController: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = .black
 
-        let readable = DataScannerViewController.supportedTextRecognitionLanguages
-        let spoken = langs.filter { readable.contains($0) }
         let camera = DataScannerViewController(
-            recognizedDataTypes: [.text(languages: spoken)],
+            recognizedDataTypes: [.text()],
             qualityLevel: .accurate,
-            recognizesMultipleItems: true,
+            recognizesMultipleItems: false,
             isHighFrameRateTrackingEnabled: false,
             isPinchToZoomEnabled: true,
             isGuidanceEnabled: false,
-            isHighlightingEnabled: true)
+            isHighlightingEnabled: false)
         addChild(camera)
         camera.view.frame = view.bounds
         camera.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -226,18 +227,12 @@ final class PageTextController: UIViewController {
         camera.didMove(toParent: self)
         scanner = camera
 
-        picture.contentMode = .scaleAspectFit
-        picture.isUserInteractionEnabled = true
-        picture.isHidden = true
-        picture.addInteraction(liveText)
-        picture.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(picture)
-
+        let bar = UIView()
         bar.backgroundColor = UIColor(white: 0, alpha: 0.72)
         bar.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(bar)
 
-        hint.text = liveHint
+        hint.text = "책 페이지가 화면에 다 들어오게 비추고 단추를 누르세요"
         hint.textColor = .white
         hint.font = .systemFont(ofSize: 15)
         hint.textAlignment = .center
@@ -249,35 +244,15 @@ final class PageTextController: UIViewController {
         shutter.layer.cornerRadius = 34
         shutter.layer.borderWidth = 4
         shutter.layer.borderColor = UIColor(white: 0, alpha: 0.35).cgColor
-        shutter.accessibilityLabel = "멈추고 글자 고르기"
+        shutter.accessibilityLabel = "이 페이지 찍기"
         shutter.addTarget(self, action: #selector(holdStill), for: .touchUpInside)
         shutter.translatesAutoresizingMaskIntoConstraints = false
         bar.addSubview(shutter)
 
-        var back = UIButton.Configuration.filled()
-        back.title = "다시 비추기"
-        back.cornerStyle = .capsule
-        back.baseBackgroundColor = UIColor(white: 0.2, alpha: 1)
-        back.baseForegroundColor = .white
-        back.contentInsets = NSDirectionalEdgeInsets(top: 14, leading: 20, bottom: 14, trailing: 20)
-        again.configuration = back
-        again.isHidden = true
-        again.addTarget(self, action: #selector(showCamera), for: .touchUpInside)
-        again.translatesAutoresizingMaskIntoConstraints = false
-        bar.addSubview(again)
-
-        var keep = UIButton.Configuration.filled()
-        keep.title = "고른 부분 담기"
-        keep.cornerStyle = .capsule
-        keep.baseBackgroundColor = .white
-        keep.baseForegroundColor = .black
-        keep.contentInsets = NSDirectionalEdgeInsets(top: 14, leading: 22, bottom: 14, trailing: 22)
-        take.configuration = keep
-        take.isHidden = true
-        take.isEnabled = false
-        take.addTarget(self, action: #selector(takeWords), for: .touchUpInside)
-        take.translatesAutoresizingMaskIntoConstraints = false
-        bar.addSubview(take)
+        waiting.color = .white
+        waiting.hidesWhenStopped = true
+        waiting.translatesAutoresizingMaskIntoConstraints = false
+        bar.addSubview(waiting)
 
         let close = UIButton(type: .system)
         close.setImage(UIImage(systemName: "xmark", withConfiguration: UIImage.SymbolConfiguration(pointSize: 16, weight: .semibold)), for: .normal)
@@ -310,113 +285,48 @@ final class PageTextController: UIViewController {
             shutter.heightAnchor.constraint(equalToConstant: 68),
             shutter.bottomAnchor.constraint(equalTo: safe.bottomAnchor, constant: -14),
 
-            again.leadingAnchor.constraint(equalTo: bar.leadingAnchor, constant: 20),
-            again.centerYAnchor.constraint(equalTo: shutter.centerYAnchor),
-            take.trailingAnchor.constraint(equalTo: bar.trailingAnchor, constant: -20),
-            take.centerYAnchor.constraint(equalTo: shutter.centerYAnchor),
-
-            picture.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            picture.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            picture.topAnchor.constraint(equalTo: close.bottomAnchor, constant: 8),
-            picture.bottomAnchor.constraint(equalTo: bar.topAnchor)
+            waiting.centerXAnchor.constraint(equalTo: shutter.centerXAnchor),
+            waiting.centerYAnchor.constraint(equalTo: shutter.centerYAnchor)
         ])
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        if frozen == nil { try? scanner?.startScanning() }
-        watch?.invalidate()
-        watch = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
-            Task { @MainActor in self?.refresh() }
-        }
+        if !finished { try? scanner?.startScanning() }
     }
 
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
-        watch?.invalidate()
-        watch = nil
         scanner?.stopScanning()
     }
 
-    private func refresh() {
-        guard frozen != nil else { return }
-        take.isEnabled = liveText.hasActiveTextSelection
-    }
-
-    private func finish(_ text: String?) {
+    private func finish(_ photo: UIImage?) {
         guard !finished else { return }
         finished = true
-        watch?.invalidate()
-        scanner?.stopScanning()
-        onDone?(text, frozen)
+        onDone?(photo)
     }
 
     @objc private func leave() {
+        scanner?.stopScanning()
         finish(nil)
     }
 
     @objc private func holdStill() {
-        guard let camera = scanner, frozen == nil else { return }
+        guard let camera = scanner, !finished, shutter.isEnabled else { return }
         shutter.isEnabled = false
         Task { @MainActor in
             do {
                 let photo = try await camera.capturePhoto()
                 camera.stopScanning()
-                self.show(photo)
+                self.shutter.isHidden = true
+                self.waiting.startAnimating()
+                self.hint.text = "글자를 읽는 중이에요…"
+                self.finish(photo)
             } catch {
                 self.shutter.isEnabled = true
-                self.hint.text = "멈추지 못했어요. 한 번 더 눌러 주세요"
+                self.hint.text = "찍지 못했어요. 한 번 더 눌러 주세요"
             }
         }
-    }
-
-    private func show(_ photo: UIImage) {
-        frozen = photo
-        picture.image = photo
-        picture.isHidden = false
-        scanner?.view.isHidden = true
-        shutter.isHidden = true
-        again.isHidden = false
-        take.isHidden = false
-        take.isEnabled = false
-        hint.text = "글자를 읽는 중이에요…"
-        Task { @MainActor in
-            var setup = ImageAnalyzer.Configuration([.text])
-            let readable = ImageAnalyzer.supportedTextRecognitionLanguages
-            let spoken = self.langs.filter { readable.contains($0) }
-            if !spoken.isEmpty { setup.locales = spoken }
-            do {
-                let found = try await self.analyzer.analyze(photo, configuration: setup)
-                guard self.frozen === photo else { return }
-                self.liveText.analysis = found
-                self.liveText.preferredInteractionTypes = .textSelection
-                self.liveText.selectableItemsHighlighted = true
-                self.hint.text = found.hasResults(for: .text) ? "가져올 문장을 손가락으로 끌어서 고르세요" : "글자를 찾지 못했어요. 다시 비춰 주세요"
-            } catch {
-                self.hint.text = "글자를 읽지 못했어요. 다시 비춰 주세요"
-            }
-        }
-    }
-
-    @objc private func showCamera() {
-        frozen = nil
-        liveText.analysis = nil
-        liveText.preferredInteractionTypes = []
-        picture.image = nil
-        picture.isHidden = true
-        scanner?.view.isHidden = false
-        shutter.isHidden = false
-        shutter.isEnabled = true
-        again.isHidden = true
-        take.isHidden = true
-        hint.text = liveHint
-        try? scanner?.startScanning()
-    }
-
-    @objc private func takeWords() {
-        let words = liveText.selectedText.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !words.isEmpty else { return }
-        finish(words)
     }
 }
 
