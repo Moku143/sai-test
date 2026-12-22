@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       runner:
-        description: 'macOS machine (try macos-15 when macos-26 is busy)'
+        description: 'macOS machine (try macos-15 when macos-26 is busy; macos-15-intel when both arm64 kinds are short)'
         type: choice
         default: macos-26
-        options: [macos-26, macos-15]
+        options: [macos-26, macos-15, macos-15-intel]
 jobs:
   ios:
     runs-on: ${{ inputs.runner || 'macos-26' }}
