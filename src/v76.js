@@ -90,13 +90,36 @@ async function read(file){const my=++token;P=null;picked=[];ov.replaceChildren()
 function shoot(){const f=document.createElement('input');f.type='file';f.accept='image/*';f.capture='environment';f.className='pp-file';f.hidden=true;document.body.append(f);
   f.onchange=()=>{const x=f.files&&f.files[0];f.remove();if(x)read(x)};f.oncancel=()=>f.remove();f.click();return f}
 $('.pp-again').onclick=()=>shoot();
-// the button in the sentence sheet
-function open(sheet){const t=sheet.querySelector('.rw-qt'),p=sheet.querySelector('.rw-qp');typed=false;pg.value='';pg.dataset.keep=(p&&p.value)||'';
-  done=({t:words,p:page})=>{if(!t.isConnected)return;const cur=t.value.trim();t.value=(cur?cur+' '+words:words).slice(0,MAX);t.dispatchEvent(new Event('input',{bubbles:true}));if(p&&page)p.value=page;try{showToast('문장을 옮겼어요. 틀린 글자가 있으면 고쳐 주세요',2200)}catch(e){}};
-  shoot()}
+// ----- v102: "카메라를 올리면 알아서 글씨 인식하고 가져오는건? 거기서 원하는 문장만 드래그 해서" -----
+// The live way (native BookScan.live, iOS 17+): the camera marks the text it sees, a tap freezes the picture and the reader
+// drags over the words they want with Apple's Live Text. The words come back with their line ends; they are joined here.
+function tidy(text,lines){const rows=String(text||'').split(/\n+/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean);if(!rows.length)return '';
+  const all=lines&&lines.length?lines.map(l=>String(l.t||'').trim()).filter(Boolean):rows;let he=0,ht=0;
+  all.forEach((t,i)=>{if(i&&HAN.test(all[i-1].slice(-1))&&HAN.test(t[0])){ht++;if(EOJ.test(all[i-1]))he++}});const wb=ht>=6&&he/ht>=.5;
+  let out=rows[0];for(let i=1;i<rows.length;i++){const p=rows[i-1],l=rows[i],a=p.slice(-1),b=l[0];let sep=' ';
+    if(a==='-'&&/[A-Za-z]/.test(p.slice(-2,-1))&&/[a-z]/.test(b)){out=out.slice(0,-1);sep=''}else if(!wb&&HAN.test(a)&&HAN.test(b)&&!EOJ.test(p))sep='';out+=sep+l}
+  return out}
+function pageOf(text,lines){const Q=parse(lines||[]);if(!Q.pages.length)return '';const key=String(text).replace(/\s+/g,'').slice(0,10);
+  const s=key&&Q.sentences.find(x=>{const t=x.t.replace(/\s+/g,'');return t.includes(key)||key.includes(t.slice(0,10))});
+  return s?pageFor(Q,s):(Q.split==null?Q.pages[0].n:'')}
+let noLive=false;
+async function live(){if(!window.Capacitor||!window.Capacitor.nativePromise)throw new Error('none');const out=await window.Capacitor.nativePromise('BookScan','live',{langs:langs()});
+  if(!out||out.cancelled)return null;const t=tidy(out.text,out.lines).slice(0,MAX);return t?{t,p:pageOf(t,out.lines)}:null}
+function fill(sheet,r){const t=sheet.querySelector('.rw-qt'),p=sheet.querySelector('.rw-qp');if(!t||!t.isConnected)return;const cur=t.value.trim();t.value=(cur?cur+' '+r.t:r.t).slice(0,MAX);t.dispatchEvent(new Event('input',{bubbles:true}));if(p&&r.p)p.value=r.p;
+  try{showToast('문장을 옮겼어요. 틀린 글자가 있으면 고쳐 주세요',2200)}catch(e){}}
+function photo(sheet){const p=sheet.querySelector('.rw-qp');typed=false;pg.value='';pg.dataset.keep=(p&&p.value)||'';done=r=>fill(sheet,r);shoot()}
 const qs=document.querySelector('.rw-qsheet');
-if(qs){const add=()=>{const t=qs.querySelector('.rw-qt');if(!t||qs.querySelector('.rw-qshot'))return;const b=document.createElement('button');b.type='button';b.className='rw-qshot';b.innerHTML=icon('camera')+'<span>책 페이지 찍어서 고르기</span>';
-    b.onclick=()=>open(qs);t.before(b);const h=qs.querySelector('.rw-qhint');if(h)h.textContent='찍은 사진은 남지 않고 고른 글자만 옮겨져요.'};
+// from the sheet's own button
+async function fromSheet(){try{document.activeElement&&document.activeElement.blur()}catch(e){}
+  if(!noLive){try{const r=await live();if(r)fill(qs,r);return}catch(e){noLive=true}}photo(qs)}
+// from the camera in the list's heading: the camera first, then the sheet with what was taken
+async function fromList(openSheet){let r=null;if(!noLive){try{r=await live();if(!r)return}catch(e){noLive=true}}
+  openSheet();if(!qs.querySelector('.rw-qt'))return;if(r){fill(qs,r);setTimeout(()=>{try{document.activeElement&&document.activeElement.blur()}catch(e){}},160)}else photo(qs)}
+if(qs){const add=()=>{const t=qs.querySelector('.rw-qt');if(!t||qs.querySelector('.rw-qshot'))return;const b=document.createElement('button');b.type='button';b.className='rw-qshot';b.innerHTML=icon('camera')+'<span>책 페이지 비춰서 가져오기</span>';
+    b.onclick=fromSheet;t.before(b);const h=qs.querySelector('.rw-qhint');if(h)h.textContent='찍은 사진은 남지 않고 고른 글자만 옮겨져요.'};
   new MutationObserver(add).observe(qs,{childList:true});add()}
-window.RWPAGE={parse,pageFor,read,show:(lines,src)=>{el.hidden=false;if(src)img.src=src;show(lines)}};
+{const plus=document.querySelector('#modal .rw-qadd');if(plus&&qs){plus.setAttribute('aria-label','문장 직접 쓰기');plus.insertAdjacentHTML('afterbegin',icon('plus'));
+    const cam=document.createElement('button');cam.type='button';cam.className='rw-qcam';cam.setAttribute('aria-label','책 페이지 비춰서 문장 가져오기');cam.innerHTML=icon('camera');
+    const box=document.createElement('span');box.className='rw-qtools';plus.before(box);box.append(cam,plus);cam.onclick=()=>fromList(()=>plus.click())}}
+window.RWPAGE={parse,pageFor,tidy,pageOf,read,show:(lines,src)=>{el.hidden=false;if(src)img.src=src;show(lines)}};
 })();

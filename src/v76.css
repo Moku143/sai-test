@@ -15,7 +15,8 @@
 .pp-stage img{position:absolute;display:block;max-width:none;height:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pp-ov{position:absolute;inset:0}
 .pp-f{position:absolute;display:block;border-radius:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pp-f.on{background:rgba(245,190,90,.45);box-shadow:0 0 0 1px rgba(245,190,90,.7)}
+/* chosen words: a highlighter over the page, no outline; multiply keeps the letters as sharp as they were */
+.pp-f{border-radius:1px}.pp-f.on{background:#ffdf80;mix-blend-mode:multiply}
 .pp-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(300px,80%);margin:0;padding:14px 18px;border-radius:22px;background:rgba(20,20,19,.82);color:var(--rw-t1);font-size:15px;line-height:1.5;text-align:center}
 .pp-bar{flex:none;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--rw-s1)}
 .pp-pre{margin:0 0 10px;min-height:48px;max-height:72px;overflow:auto;font-family:var(--rw-serif);font-size:15px;line-height:1.6;color:var(--rw-t1)}

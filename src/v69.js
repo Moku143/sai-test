@@ -51,8 +51,9 @@ if(info&&journal&&faces){journal.before(read);journal.after(quotes);quotes.after
 function paintRead(){const b=current;if(!b||!isBookish(b)){read.hidden=quotes.hidden=photosHead.hidden=true;return}read.hidden=quotes.hidden=photosHead.hidden=false;rd(b);
   const st=b.status||'todo';for(const x of read.querySelectorAll('.rw-stat button')){const on=x.dataset.s===st;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)}
   const fav=read.querySelector('.rw-fav');fav.classList.toggle('on',!!b.fav);fav.setAttribute('aria-pressed',!!b.fav);
-  for(const l of read.querySelectorAll('.rw-d')){const k=l.dataset.k,v=b[k]||'';const show=k==='started'?(st!=='todo'):(st==='done');l.hidden=!show;
-    l.querySelector('span').textContent=v?`${md(v)} ${k==='started'?'시작':'완독'}`:(k==='started'?'시작한 날 넣기':'다 읽은 날 넣기');l.querySelector('input').value=v}
+  for(const l of read.querySelectorAll('.rw-d')){const k=l.dataset.k,v=b[k]||'',can=k==='started'?(st!=='todo'):(st==='done');l.hidden=st==='todo';l.classList.toggle('off',!can);
+    const sp=l.querySelector('span'),sm=document.createElement('small'),bb=document.createElement('b');sm.textContent=k==='started'?'시작한 날':'완독한 날';bb.textContent=v&&can?String(v).slice(0,10).replace(/-0?/g,'.'):'–';sp.replaceChildren(sm,bb);
+    const inp=l.querySelector('input');inp.value=can?v:'';inp.disabled=!can}
   read.querySelector('.rw-dates').hidden=st==='todo';
   const qs=b.quotes||[];quotes.querySelector('.rw-sec em').textContent=qs.length||'';const list=quotes.querySelector('.rw-qlist');list.replaceChildren();
   if(!qs.length){const e=document.createElement('p');e.className='rw-qempty';e.textContent='마음에 남은 문장을 모아 두세요';list.append(e)}

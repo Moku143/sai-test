@@ -1,0 +1,45 @@
+
+/* ===== v102 — 책 상세를 상자 없이: 글자와 가는 줄 =====
+   The reader sent a screen they find clean: no boxes, words and hairlines, steps as dots on a line, the two days side by
+   side, a camera and a plus beside the heading. The open book follows that manner with this app's own type and colours. */
+html body #modal .rw-read{display:block;margin:26px 0 0}
+html body #modal .rw-stat{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:0;margin:0 4px;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html body #modal .rw-stat::before{content:"";position:absolute;left:6px;right:6px;top:6px;height:1px;background:var(--rw-s3)}
+html body #modal .rw-stat button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;height:auto;min-height:48px;padding:0;border:0;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--rw-t3)!important;font-size:13px;font-weight:400}
+html body #modal .rw-stat button:first-child{align-items:flex-start}html body #modal .rw-stat button:last-child{align-items:flex-end}
+html body #modal .rw-stat button::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;background:var(--rw-s3);transition:background .2s,transform .2s}
+html body #modal .rw-stat button:has(~ button.on)::before{background:var(--rw-t3)}
+html body #modal .rw-stat button.on{color:var(--rw-amber)!important;font-weight:600}
+html body #modal .rw-stat button.on::before{background:var(--rw-amber);transform:scale(1.25)}
+/* the heart sits by the menu at the top */
+html body #modal .rw-fav{position:fixed;z-index:14;top:calc(14px + env(safe-area-inset-top));right:calc(max(16px,env(safe-area-inset-right)) + 52px);width:44px;height:44px;background:var(--rw-glass)!important;-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);color:var(--rw-t1)}
+.modal:not(.open) .rw-fav{display:none!important}
+html body #modal .rw-fav .pi{width:20px;height:20px}
+/* the two days, side by side between hairlines */
+html body #modal .rw-dates{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:22px 0 0;padding:18px 0;border-top:.5px solid var(--rw-sep);border-bottom:.5px solid var(--rw-sep)}
+html body #modal .rw-dates[hidden]{display:none}
+html body #modal .rw-d{display:block;height:auto;padding:0 0 0 18px;border-radius:0;background:none;overflow:hidden;text-align:left}
+html body #modal .rw-d:first-child{padding-left:0}html body #modal .rw-d+.rw-d{border-left:.5px solid var(--rw-sep)}
+html body #modal .rw-d span{display:flex;flex-direction:column;gap:6px;border:0;line-height:1.3}
+html body #modal .rw-d small{font-size:13px;color:var(--rw-t3)}
+html body #modal .rw-d b{font-family:var(--rw-serif);font-size:20px;font-weight:500;color:var(--rw-t1);font-variant-numeric:tabular-nums}
+html body #modal .rw-d.off b{color:var(--rw-t3)}
+/* writing a note: a row, not a big button */
+html body #modal #rwJournal.rw-primary{height:58px;margin:0;padding:0;justify-content:flex-start;gap:10px;border:0!important;border-bottom:.5px solid var(--rw-sep)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--rw-t1)!important;font-size:17px;font-weight:500}
+html body #modal .rw-read:has(.rw-dates[hidden])~#rwJournal.rw-primary{margin-top:20px;border-top:.5px solid var(--rw-sep)!important}
+html body #modal #rwJournal.rw-primary::after{content:"";margin-left:auto;margin-right:4px;width:8px;height:8px;border-right:1.5px solid var(--rw-t3);border-top:1.5px solid var(--rw-t3);transform:rotate(45deg)}
+html body #modal #rwJournal.rw-primary:active{transform:none;opacity:.6}
+/* headings with their tools on the right */
+html body #modal .rw-sec{margin:26px 0 4px;min-height:44px}
+html body #modal .rw-sec-ph{margin-top:24px;padding-top:22px;border-top:.5px solid var(--rw-sep)}
+.rw-qtools{display:flex;align-items:center;gap:2px;margin-right:-10px}
+html body #modal :is(.rw-qcam,.rw-qadd){width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--rw-t1);display:grid;place-items:center}
+html body #modal :is(.rw-qcam,.rw-qadd) svg{width:24px;height:24px}html body #modal .rw-qadd span{display:none}
+html body #modal :is(.rw-qcam,.rw-qadd):active{opacity:.5}
+/* collected sentences: words on the page, a hairline between */
+html body #modal .rw-qlist{gap:0}
+html body #modal .rw-q{gap:8px;padding:16px 0;border:0;border-bottom:.5px solid var(--rw-sep);border-radius:0;background:none!important;box-shadow:none!important;color:var(--rw-t1)!important}
+html body #modal .rw-q .t{color:var(--rw-t1)}
+html body #modal .rw-q .m{color:var(--rw-t3)!important}
+html body #modal .rw-qempty{padding:2px 0 8px}
+html body #modal .rw-q:last-child{border-bottom:0}
