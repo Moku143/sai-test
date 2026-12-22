@@ -10,7 +10,8 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
     public let jsName = "BookScan"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "available", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "scan", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "scan", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "bar", returnType: CAPPluginReturnPromise)
     ]
     private var pending: CAPPluginCall?
     private var maxPages = 2
@@ -18,6 +19,18 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
     @objc func available(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             call.resolve(["value": VNDocumentCameraViewController.isSupported])
+        }
+    }
+
+    // The clock and battery at the top: dark on a light page, light otherwise (the page decides, src/v74.js).
+    @objc func bar(_ call: CAPPluginCall) {
+        let dark = call.getBool("dark") ?? false
+        DispatchQueue.main.async {
+            if let host = self.bridge?.viewController as? CAPBridgeViewController {
+                host.statusBarStyle = dark ? .darkContent : .lightContent
+                host.setNeedsStatusBarAppearanceUpdate()
+            }
+            call.resolve()
         }
     }
 

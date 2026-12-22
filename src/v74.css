@@ -1,0 +1,69 @@
+
+/* ===== v97 — light and dark follow the iPhone; the old brown stays as its own choice =====
+   The reader: "기존 갈색은 따로두고 라이트모드 나이트모드 자동으로 아이폰에 맞게 변환 되는거랑 갈색만 남기자".
+   html[data-theme] is light, dark or brown (src/v74.js sets it). Brown is everything before this file, untouched.
+   The bookcase itself is the reader's own design and does not change with the mode. Cameras stay dark. */
+html[data-theme=light]{color-scheme:light;--rw-ground:#f4f0e7;--rw-s0:#f4f0e7;--rw-s1:#fbf8f1;--rw-s2:#ebe5d8;--rw-s3:#ddd5c4;--rw-bar:#fbf8f1;--rw-menu:#fdfbf6;
+  --rw-t1:#27211a;--rw-t2:rgba(39,33,26,.74);--rw-t3:#6c5f4c;--rw-cream:#27211a;--rw-ink:#fbf8f1;--rw-amber:#96591b;--rw-on:#e2ad55;--rw-on-ink:#27211a;
+  --rw-sep:rgba(60,45,25,.14);--rw-paper:#fffdf8;--rw-paper-ink:#2b231c;--rw-paper-t2:#6b5842;--rw-glass:rgba(250,246,238,.68);--rw-glass-edge:rgba(60,45,25,.14);
+  --rw-nav-t:rgba(30,22,14,.78);--rw-nav-on:rgba(0,0,0,.09);--rw-sun:#a83c28;--rw-danger:#b3402f;--rw-dim:rgba(40,30,20,.32);
+  --rw-rim:inset 0 0 0 .5px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.04)}
+html[data-theme=dark]{color-scheme:dark;--rw-ground:#0e0e0d;--rw-s0:#0e0e0d;--rw-s1:#181817;--rw-s2:#242422;--rw-s3:#32322f;--rw-bar:#181817;--rw-menu:#262624;
+  --rw-t1:#f2efe8;--rw-t2:rgba(242,239,232,.7);--rw-t3:#a29e94;--rw-cream:#f2efe8;--rw-ink:#181817;--rw-amber:#ebbb72;--rw-on:#ebbb72;--rw-on-ink:#181817;
+  --rw-sep:rgba(255,255,255,.1);--rw-paper:#f6f1e6;--rw-glass:rgba(42,42,40,.42);--rw-glass-edge:rgba(255,255,255,.14);
+  --rw-nav-t:rgba(255,255,255,.8);--rw-nav-on:rgba(255,255,255,.13);--rw-sun:#f0a48f;--rw-danger:#ff8a75;--rw-dim:rgba(0,0,0,.5)}
+html:is([data-theme=light],[data-theme=dark]) body{background:var(--rw-ground);color:var(--rw-t1)}
+/* floating glass */
+html:is([data-theme=light],[data-theme=dark]) body .app-nav .rw-tab{color:var(--rw-nav-t)!important}
+html[data-theme=light] body .app-nav .rw-tab,html[data-theme=light] body .grid-btn{text-shadow:none!important}
+html:is([data-theme=light],[data-theme=dark]) body .app-nav .rw-tab.active{background:var(--rw-nav-on)!important;color:var(--rw-t1)!important}
+html:is([data-theme=light],[data-theme=dark]) body :is(.grid-btn,.set-btn,#close,.rw-more,.toast){color:var(--rw-t1)!important}
+html:is([data-theme=light],[data-theme=dark]) body .app-nav .rw-add{background:var(--rw-cream)!important;color:var(--rw-ink)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.25),0 10px 28px rgba(0,0,0,.28)!important}
+/* pages */
+html:is([data-theme=light],[data-theme=dark]) body #modal{background:var(--rw-ground)!important;color:var(--rw-t1)!important}
+html:is([data-theme=light],[data-theme=dark]) body :is(#modal #bookTitle,#modal h2,.cal-head h2,.nt-head h2){color:var(--rw-t1)!important}
+html:is([data-theme=light],[data-theme=dark]) body .add-menu #addBarcode small{color:var(--rw-ink)!important;opacity:.88}
+html:is([data-theme=light],[data-theme=dark]) body :is(.rw-stat button[aria-pressed=true],.rw-stat button.on){background:var(--rw-on)!important;color:var(--rw-on-ink)!important}
+html:is([data-theme=light],[data-theme=dark]) body :is(.cal-ok,.cal-n,.rw-mk.done){background:var(--rw-on)!important;color:var(--rw-on-ink)!important}
+html:is([data-theme=light],[data-theme=dark]) body .nt-chips button[aria-pressed=true]{background:var(--rw-cream)!important;color:var(--rw-ink)!important}
+html:is([data-theme=light],[data-theme=dark]) body :is(.cal-c.sun:not(.has) .cal-dn,.cal-wd span:first-child){color:var(--rw-sun)!important}
+html:is([data-theme=light],[data-theme=dark]) body .cal-c.out:not(.has) .cal-dn{color:var(--rw-t3)!important}
+html:is([data-theme=light],[data-theme=dark]) body .cal-c.has .cal-dn{color:#fff!important}
+/* menus and dialogs */
+html:is([data-theme=light],[data-theme=dark]) body :is(.rw-menu,.dv-menu,#dvStyleSheet,.ask-card){background:var(--rw-menu)!important;color:var(--rw-t1)!important}
+/* cameras, the corner screen and "이렇게 꽂을까요?" keep a dark room in light mode: their own tokens */
+html[data-theme=light] :is(#bcCam,#cam,.cam,#quadFix,#shotOk,.guide-box,.guide-card,#drawPad){--rw-ground:#0e0e0d;--rw-s1:#181817;--rw-s2:#242422;--rw-s3:#32322f;--rw-t1:#f2efe8;--rw-t2:rgba(242,239,232,.7);--rw-t3:#a29e94;
+  --rw-cream:#f2efe8;--rw-ink:#181817;--rw-amber:#ebbb72;--rw-sep:rgba(255,255,255,.1);--rw-rim:inset 0 0 0 .5px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.07);color:var(--rw-t1)}
+html:is([data-theme=light],[data-theme=dark]) body :is(#shotOk,#drawPad){background:#0e0e0d!important}
+html:is([data-theme=light],[data-theme=dark]) body .guide-card{background:#181817!important}
+html:is([data-theme=light],[data-theme=dark]) body .guide-item{background:#242422!important;border-color:transparent!important}
+/* words that were painted cream by hand */
+html:is([data-theme=light],[data-theme=dark]) body :is(.set-row,.set-row>span:first-child,.dy-top h3,.dv-menu button,.dv-font b,#dmTitle,.ss-name input,.ss-tog b,.set-top h2,.legal-card,.legal-card h2,.legal-card h3,.sheet-head h3,.rw-sheet-head b,.bc-head b,.saved-head h4){color:var(--rw-t1)!important}
+html:is([data-theme=light],[data-theme=dark]) body :is(.dv-font span,.dm-tint-label,.tint-hex,.case-hint,.saved-count,.set-sub,.tt-sub,#dvPage,.dv-sheet h4+*,.dp-row label){color:var(--rw-t3)!important}
+html:is([data-theme=light],[data-theme=dark]) body :is(.dv-sheet h4,#dvStyleSheet h4,.dv-paper span,.dv-paper){color:var(--rw-t1)!important}
+html:is([data-theme=light],[data-theme=dark]) body :is(.dv-menu .danger,#rwMoreMenu .danger,#rwMoreMenu .danger .lb,#rwMoreMenu .danger .pi,.rw-qdel,#deDelete){color:var(--rw-danger)!important}
+html:is([data-theme=light],[data-theme=dark]) body .sheet-save:disabled{background:none!important;color:var(--rw-t3)!important}
+html:is([data-theme=light],[data-theme=dark]) body #dvStyleSheet .dv-fonts button.on{background:var(--rw-cream)!important}
+html:is([data-theme=light],[data-theme=dark]) body #dvStyleSheet .dv-fonts button.on :is(b,span){color:var(--rw-ink)!important}
+html:is([data-theme=light],[data-theme=dark]) body :is(.sheet,#styleSheet){background:var(--rw-s1)!important;color:var(--rw-t1)!important}
+html:is([data-theme=light],[data-theme=dark]) body .dy-layer:not(#drawPad){background:var(--rw-ground)!important;color:var(--rw-t1)!important}
+/* first run */
+html:is([data-theme=light],[data-theme=dark]) body .obp{background:var(--rw-s1)!important;color:var(--rw-t1)!important}
+html:is([data-theme=light],[data-theme=dark]) body .obp :is(h1,h2,h3,b,.obp-langs button,.fw-opt,.obp-tips li::before){color:var(--rw-t1)!important}
+html:is([data-theme=light],[data-theme=dark]) body .obp :is(.obp-item small,.obp-tips span,.obp-text p,.obp-skip){color:var(--rw-t2)!important}
+html:is([data-theme=light],[data-theme=dark]) body :is(.obp-go,.ob-go,.fw-go):disabled{background:var(--rw-s2)!important;color:var(--rw-t3)!important}
+html:is([data-theme=light],[data-theme=dark]) body .obp-ck{border-color:var(--rw-t3)!important}
+html:is([data-theme=light],[data-theme=dark]) body .obp-item input:checked+.obp-ck{background:var(--rw-on)!important;border-color:var(--rw-on)!important;color:var(--rw-on-ink)!important}
+html:is([data-theme=light],[data-theme=dark]) body .obp-dots i{background:var(--rw-s3)!important}
+html:is([data-theme=light],[data-theme=dark]) body .obp-dots i.on{background:var(--rw-amber)!important}
+html:is([data-theme=light],[data-theme=dark]) body .obp .fw-opt{border-color:var(--rw-sep)!important;background:var(--rw-s2)!important}
+html:is([data-theme=light],[data-theme=dark]) body .obp .fw-opt[aria-pressed=true]{border-color:var(--rw-t1)!important}
+html:is([data-theme=light],[data-theme=dark]) body .obp-langs button{border-top-color:var(--rw-sep)!important}
+html:is([data-theme=light],[data-theme=dark]) body .obp-langs button[aria-checked=true]{background:var(--rw-s3)!important}
+html:is([data-theme=light],[data-theme=dark]) body .ob-link{color:var(--rw-amber)!important}
+/* switches */
+html:is([data-theme=light],[data-theme=dark]) body .set-sw,html:is([data-theme=light],[data-theme=dark]) body .ss-tog input{background:var(--rw-s3)!important}
+html:is([data-theme=light],[data-theme=dark]) body .set-sw.on,html:is([data-theme=light],[data-theme=dark]) body .ss-tog input:checked{background:var(--rw-on)!important}
+html:is([data-theme=light],[data-theme=dark]) body .set-sw i,html:is([data-theme=light],[data-theme=dark]) body .ss-tog input::after{background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+html[data-theme=light] body #dvStyleSheet .dv-fonts button:not(.on){background:var(--rw-s2)!important}
+html[data-theme=light] body #dvStyleSheet .dv-fonts button:not(.on) span{color:#5d5140!important}
