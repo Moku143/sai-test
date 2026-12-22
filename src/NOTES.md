@@ -37,3 +37,9 @@
 - 라이브러리: @noble/curves·hashes·ciphers 2.4.0 (MIT, src/v70_rwc.js로 묶음, /home/claude/noble에서 esbuild).
 - 동의 화면·튜토리얼·처리방침·약관 문구 갱신.
 - 다음: 일기장 무제한 한 번 결제(애플 인앱 결제) — 유료 앱 계약과 가격 정해지면.
+
+## v94 (0.9.4) — 표지는 아이폰 스캐너로, 책등은 그려서
+- 애플 문서 스캐너(VisionKit) 플러그인 `BookScan`(app/ios/App/App/BookScan.swift, MainViewController에서 등록). openCamera('front'|'back')도 이걸 씀. 없으면 옛 카메라.
+- 바코드 → 표지 스캔(앞·뒤) → 책등은 제목 + 표지 왼쪽 색으로 그림. 표지를 안 찍으면 앞표지도 그림(fdrawn). 나중에 찍으면 책등 색도 다시 맞춤(dsig).
+- 예스24 사진은 더 안 받음(STORE_PICS=false, 허락 없음). 제목·지은이·크기는 아직 예스24. v93까지 꽂은 책의 사진은 그대로.
+- 바코드 없는 책: 제목 쓰고 추가(src 'own').
