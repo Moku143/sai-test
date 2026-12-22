@@ -3546,7 +3546,7 @@ function typePages(start=true){
     // a drawing on the page is sketched in first, band by band, then the words follow
     const im=sl.querySelector('img.dy-draw');if(im&&!im.hidden){const cv=document.createElement('canvas');cv.className='dy-draw dy-drawing';cv.style.height=im.style.height;im.before(cv);im.hidden=true;TY.q.push({kind:'draw',img:im,cv,p:0,again,dur:again?520:1400,sfx:0})}
     const full=t.dataset.full??t.textContent;if(!full)return;t.textContent='';const node=document.createTextNode('');const cur=document.createElement('span');cur.className='dy-cursor'+(pixelOn(styleOf(DV.b))?'':' thin');t.append(node,cur);
-    TY.q.push({t,node,cur,full,n:0,again,cps:again?Math.max(95,full.length/0.9):Math.max(38,full.length/2.4)})});
+    TY.q.push({t,node,cur,full,n:0,again,cps:again?Math.max(70,full.length/1.2):Math.max(14,full.length/8)})});
   if(start)typeGo();
 }
 function typeGo(){if(TY.q.length&&!TY.raf){TY.last=performance.now();TY.raf=requestAnimationFrame(typeTick)}}
@@ -6307,7 +6307,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v105';
+const SAI_VER='v106';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};

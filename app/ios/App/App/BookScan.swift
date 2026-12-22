@@ -194,9 +194,8 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
     }
 }
 
-// The page camera for collecting sentences: what the phone sees, with the text it recognises marked as if with a
-// highlighter, and one button that takes the page. The system's own text marks are switched off (they shiver and blink
-// with every small shake of the hand); the marks here ease toward each new place and fade in and out.
+// The page camera for collecting sentences: a plain, steady picture of what the phone sees and one button that takes the
+// page. Nothing is marked or read while the camera is moving; the reader marks the still page afterwards.
 @available(iOS 17.0, *)
 final class PageTextController: UIViewController {
     var onDone: ((UIImage?) -> Void)?
@@ -205,8 +204,6 @@ final class PageTextController: UIViewController {
     private let shutter = UIButton(type: .custom)
     private let waiting = UIActivityIndicatorView(style: .large)
     private var finished = false
-    private var marks: [UUID: CAShapeLayer] = [:]
-    private var corners: [UUID: [CGPoint]] = [:]
 
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .portrait }
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
@@ -218,12 +215,11 @@ final class PageTextController: UIViewController {
         let camera = DataScannerViewController(
             recognizedDataTypes: [.text()],
             qualityLevel: .accurate,
-            recognizesMultipleItems: true,
+            recognizesMultipleItems: false,
             isHighFrameRateTrackingEnabled: false,
             isPinchToZoomEnabled: true,
             isGuidanceEnabled: false,
             isHighlightingEnabled: false)
-        camera.delegate = self
         addChild(camera)
         camera.view.frame = view.bounds
         camera.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -236,7 +232,7 @@ final class PageTextController: UIViewController {
         bar.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(bar)
 
-        hint.text = "글자가 노랗게 칠해지면 단추를 눌러 주세요"
+        hint.text = "책 페이지가 화면에 다 들어오게 비추고 단추를 누르세요"
         hint.textColor = .white
         hint.font = .systemFont(ofSize: 15)
         hint.textAlignment = .center
@@ -310,59 +306,6 @@ final class PageTextController: UIViewController {
         onDone?(photo)
     }
 
-    // one highlighter mark per piece of text the camera recognises
-    fileprivate func mark(_ item: RecognizedItem, on camera: DataScannerViewController) {
-        let bounds = item.bounds
-        let target = [bounds.topLeft, bounds.topRight, bounds.bottomRight, bounds.bottomLeft]
-        var quad = target
-        if let before = corners[item.id], before.count == 4 {
-            quad = []
-            for index in 0..<4 {
-                quad.append(CGPoint(x: before[index].x + (target[index].x - before[index].x) * 0.3,
-                                    y: before[index].y + (target[index].y - before[index].y) * 0.3))
-            }
-        }
-        corners[item.id] = quad
-        let path = UIBezierPath()
-        path.move(to: quad[0])
-        path.addLine(to: quad[1])
-        path.addLine(to: quad[2])
-        path.addLine(to: quad[3])
-        path.close()
-
-        let layer: CAShapeLayer
-        if let have = marks[item.id] {
-            layer = have
-        } else {
-            layer = CAShapeLayer()
-            layer.fillColor = UIColor(red: 1, green: 0.84, blue: 0.25, alpha: 0.42).cgColor
-            layer.strokeColor = nil
-            layer.opacity = 0
-            camera.overlayContainerView.layer.addSublayer(layer)
-            marks[item.id] = layer
-        }
-        CATransaction.begin()
-        CATransaction.setDisableActions(true)
-        layer.path = path.cgPath
-        CATransaction.commit()
-        if layer.opacity < 1 {
-            CATransaction.begin()
-            CATransaction.setAnimationDuration(0.2)
-            layer.opacity = 1
-            CATransaction.commit()
-        }
-    }
-
-    fileprivate func unmark(_ id: UUID) {
-        corners[id] = nil
-        guard let layer = marks.removeValue(forKey: id) else { return }
-        CATransaction.begin()
-        CATransaction.setAnimationDuration(0.3)
-        CATransaction.setCompletionBlock { layer.removeFromSuperlayer() }
-        layer.opacity = 0
-        CATransaction.commit()
-    }
-
     @objc private func leave() {
         scanner?.stopScanning()
         finish(nil)
@@ -384,21 +327,6 @@ final class PageTextController: UIViewController {
                 self.hint.text = "찍지 못했어요. 한 번 더 눌러 주세요"
             }
         }
-    }
-}
-
-@available(iOS 17.0, *)
-extension PageTextController: DataScannerViewControllerDelegate {
-    func dataScanner(_ dataScanner: DataScannerViewController, didAdd addedItems: [RecognizedItem], allItems: [RecognizedItem]) {
-        for item in addedItems { mark(item, on: dataScanner) }
-    }
-
-    func dataScanner(_ dataScanner: DataScannerViewController, didUpdate updatedItems: [RecognizedItem], allItems: [RecognizedItem]) {
-        for item in updatedItems { mark(item, on: dataScanner) }
-    }
-
-    func dataScanner(_ dataScanner: DataScannerViewController, didRemove removedItems: [RecognizedItem], allItems: [RecognizedItem]) {
-        for item in removedItems { unmark(item.id) }
     }
 }
 
