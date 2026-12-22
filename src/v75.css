@@ -1,18 +1,14 @@
 
 /* ===== v98 — 기록: its cover beside the words ===== */
-/* v99: two books to a row, and the cards take the colour of the mode (dark in dark, brown in brown) instead of cream paper */
-:root{--nt-bg:var(--rw-s2);--nt-shadow:none}
-html[data-theme=light]{--nt-bg:var(--rw-s1);--nt-shadow:0 1px 3px rgba(60,45,25,.1)}
-body .nt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media(max-width:350px){body .nt-grid{grid-template-columns:minmax(0,1fr)}}
-body .nt-card,body .nt-card.diary{aspect-ratio:auto;align-items:flex-start;gap:10px;padding:10px;min-height:110px;border-radius:var(--r-card);background:var(--nt-bg);color:var(--rw-t1);box-shadow:var(--nt-shadow)}
-.nt-cover{flex:none;width:62px;height:90px;border-radius:2px 4px 4px 2px;overflow:hidden;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.3),0 4px 10px rgba(0,0,0,.18)}
-.nt-cover img{display:block;width:100%;height:100%;object-fit:cover}
-.nt-cover::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18),inset 3px 0 3px -2px rgba(255,255,255,.28);pointer-events:none}
-body .nt-card .nt-body{padding:1px 0 0;gap:4px;align-self:stretch;min-height:90px}
-body .nt-card .nt-title{-webkit-line-clamp:2;color:var(--rw-t1)}
-body .nt-card .nt-text{-webkit-line-clamp:2;max-height:3em;color:var(--rw-t2)}
-body .nt-card.blank .nt-text,body .nt-card .nt-meta{color:var(--rw-t3)}
+/* v100: covers only, three to a row, standing on one line; no boxes, no marks. The days a book was read sit under it. */
+body .nt-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px;align-items:start}
+body .nt-card,body .nt-card.diary{aspect-ratio:auto;display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:0;min-height:0;border-radius:0;background:none;box-shadow:none;color:var(--rw-t2);overflow:visible}
+body .nt-card .nt-body{display:contents}
+body .nt-card :is(.nt-title,.nt-text){display:none}
+.nt-cover{flex:none;width:100%;aspect-ratio:.69;display:flex;align-items:flex-end;justify-content:flex-start;position:relative}
+.nt-cover img{display:block;position:absolute;left:0;bottom:0;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:2px 4px 4px 2px;box-shadow:0 1px 2px rgba(0,0,0,.3),0 5px 12px rgba(0,0,0,.2)}
+.nt-cover.drawn{border-radius:2px 4px 4px 2px;box-shadow:0 1px 2px rgba(0,0,0,.3),0 5px 12px rgba(0,0,0,.2),inset 3px 0 3px -2px rgba(255,255,255,.28)}
+body .nt-card .nt-meta{margin:0;min-height:16px;font-size:12px;line-height:16px;color:var(--rw-t2);white-space:normal;overflow:visible;text-align:left;font-variant-numeric:tabular-nums}
 .nt-credit{grid-column:1/-1;margin:6px 2px 0;font-size:12px;line-height:1.4;color:var(--rw-t3);text-align:center}
-.nt-cover.drawn{display:flex;align-items:center;justify-content:center;padding:6px 5px;box-sizing:border-box}
-.nt-cover.drawn b{font:600 10px/1.25 'MaruBuri',serif;text-align:center;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.nt-cover.drawn{display:flex;align-items:center;justify-content:center;padding:10px 8px;box-sizing:border-box}
+.nt-cover.drawn b{font:600 13px/1.3 'MaruBuri',serif;text-align:center;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}

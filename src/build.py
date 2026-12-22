@@ -12,7 +12,7 @@ def rep(a,b,n=None):
     s=s.replace(a,b)
 i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v99'",1)
+rep("const SAI_VER='v89'","const SAI_VER='v100'",1)
 # v98: the 기록 list shows the cover beside the words (src/v75.js)
 rep('const sp=document.createElement(\'span\');sp.className=\'nt-spine\';if(b.spine&&!String(b.spine).startsWith(\'<\'))sp.style.backgroundImage=`url("${b.spine}")`;sp.style.backgroundColor=b.color||\'#6d3b2a\';',"const sp=window.ntCover(b);",2)
 rep("책 사진, 독후감, 일기는 서버로 전송되지 않습니다. 백업이","책 사진, 독후감, 일기는 서버로 전송되지 않습니다. 바코드로 책을 찾을 때는 바코드 번호만 예스24에 보내 책 정보를 받아 옵니다. 백업이")
@@ -36,7 +36,7 @@ rep("font-family:Arial,'Noto Sans KR',sans-serif}","font-family:-apple-system,Bl
 rep('<span aria-hidden="true">⌕</span>','<span class="pi" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></span>',1)
 rep("placeholder=\"책 제목으로 찾기 · '일기장'으로 일기장 모두\"",'placeholder="책 제목으로 찾기"',1)
 rep("b._blank?'아직 독후감이 없습니다 · 탭하면 책장에서 찾아 줍니다':","b._blank?'아직 쓴 글이 없어요':",1)
-rep("b._blank?('꽂은 날 '+(b.added?new Date(b.added).toLocaleDateString(DY_LANG,{month:'numeric',day:'numeric'}):'')):((d?'일기장 · ':'')+(last?new Date(last.at).toLocaleDateString(DY_LANG,{month:'numeric',day:'numeric'}):'')+` · ${n}편`)","b._blank?(b.added?new Date(b.added).toLocaleDateString(DY_LANG,{month:'short',day:'numeric'})+' 꽂음':''):d?`일기 ${n}편`:`독후감 ${n}편`",1)
+rep("b._blank?('꽂은 날 '+(b.added?new Date(b.added).toLocaleDateString(DY_LANG,{month:'numeric',day:'numeric'}):'')):((d?'일기장 · ':'')+(last?new Date(last.at).toLocaleDateString(DY_LANG,{month:'numeric',day:'numeric'}):'')+` · ${n}편`)","d?`일기 ${n}편`:'';if(!d)window.ntStatus(b,body.querySelector('.nt-meta'))",1)
 rep("card.append(sp,body);card.setAttribute('aria-label',`${b.title} 책장에서 찾기`);","if(b._blank)card.classList.add('blank');card.append(sp,body);card.setAttribute('aria-label',`${b.title} 책장에서 찾기`);",1)
 rep("$('ntCount').textContent=`책 ${all.filter(b=>!isDiary(b)).length} · 일기장 ${all.filter(isDiary).length}`","$('ntCount').textContent=`책 ${all.filter(b=>!isDiary(b)).length}권, 일기장 ${all.filter(isDiary).length}권`",1)
 rep('<small>READING NOTES</small>','<small>독후감</small>',1)

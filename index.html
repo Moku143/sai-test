@@ -1788,7 +1788,7 @@ html[data-theme=light]{color-scheme:light;--rw-ground:#f4f0e7;--rw-s0:#f4f0e7;--
   --rw-sep:rgba(60,45,25,.14);--rw-paper:#fffdf8;--rw-paper-ink:#2b231c;--rw-paper-t2:#6b5842;--rw-glass:rgba(250,246,238,.68);--rw-glass-edge:rgba(60,45,25,.14);
   --rw-nav-t:rgba(30,22,14,.78);--rw-nav-on:rgba(0,0,0,.09);--rw-sun:#a83c28;--rw-danger:#b3402f;--rw-dim:rgba(40,30,20,.32);
   --rw-rim:inset 0 0 0 .5px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.04)}
-html[data-theme=dark]{color-scheme:dark;--rw-ground:#0e0e0d;--rw-s0:#0e0e0d;--rw-s1:#181817;--rw-s2:#242422;--rw-s3:#32322f;--rw-bar:#181817;--rw-menu:#262624;
+html[data-theme=dark]{color-scheme:dark;--rw-ground:#000;--rw-s0:#000;--rw-s1:#131312;--rw-s2:#1d1d1c;--rw-s3:#2a2a28;--rw-bar:#131312;--rw-menu:#1f1f1e;
   --rw-t1:#f2efe8;--rw-t2:rgba(242,239,232,.7);--rw-t3:#a29e94;--rw-cream:#f2efe8;--rw-ink:#181817;--rw-amber:#ebbb72;--rw-on:#ebbb72;--rw-on-ink:#181817;
   --rw-sep:rgba(255,255,255,.1);--rw-paper:#f6f1e6;--rw-glass:rgba(42,42,40,.42);--rw-glass-edge:rgba(255,255,255,.14);
   --rw-nav-t:rgba(255,255,255,.8);--rw-nav-on:rgba(255,255,255,.13);--rw-sun:#f0a48f;--rw-danger:#ff8a75;--rw-dim:rgba(0,0,0,.5)}
@@ -1849,22 +1849,18 @@ html[data-theme=light] body #dvStyleSheet .dv-fonts button:not(.on){background:v
 html[data-theme=light] body #dvStyleSheet .dv-fonts button:not(.on) span{color:#5d5140!important}
 
 /* ===== v98 — 기록: its cover beside the words ===== */
-/* v99: two books to a row, and the cards take the colour of the mode (dark in dark, brown in brown) instead of cream paper */
-:root{--nt-bg:var(--rw-s2);--nt-shadow:none}
-html[data-theme=light]{--nt-bg:var(--rw-s1);--nt-shadow:0 1px 3px rgba(60,45,25,.1)}
-body .nt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media(max-width:350px){body .nt-grid{grid-template-columns:minmax(0,1fr)}}
-body .nt-card,body .nt-card.diary{aspect-ratio:auto;align-items:flex-start;gap:10px;padding:10px;min-height:110px;border-radius:var(--r-card);background:var(--nt-bg);color:var(--rw-t1);box-shadow:var(--nt-shadow)}
-.nt-cover{flex:none;width:62px;height:90px;border-radius:2px 4px 4px 2px;overflow:hidden;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.3),0 4px 10px rgba(0,0,0,.18)}
-.nt-cover img{display:block;width:100%;height:100%;object-fit:cover}
-.nt-cover::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18),inset 3px 0 3px -2px rgba(255,255,255,.28);pointer-events:none}
-body .nt-card .nt-body{padding:1px 0 0;gap:4px;align-self:stretch;min-height:90px}
-body .nt-card .nt-title{-webkit-line-clamp:2;color:var(--rw-t1)}
-body .nt-card .nt-text{-webkit-line-clamp:2;max-height:3em;color:var(--rw-t2)}
-body .nt-card.blank .nt-text,body .nt-card .nt-meta{color:var(--rw-t3)}
+/* v100: covers only, three to a row, standing on one line; no boxes, no marks. The days a book was read sit under it. */
+body .nt-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px;align-items:start}
+body .nt-card,body .nt-card.diary{aspect-ratio:auto;display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:0;min-height:0;border-radius:0;background:none;box-shadow:none;color:var(--rw-t2);overflow:visible}
+body .nt-card .nt-body{display:contents}
+body .nt-card :is(.nt-title,.nt-text){display:none}
+.nt-cover{flex:none;width:100%;aspect-ratio:.69;display:flex;align-items:flex-end;justify-content:flex-start;position:relative}
+.nt-cover img{display:block;position:absolute;left:0;bottom:0;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:2px 4px 4px 2px;box-shadow:0 1px 2px rgba(0,0,0,.3),0 5px 12px rgba(0,0,0,.2)}
+.nt-cover.drawn{border-radius:2px 4px 4px 2px;box-shadow:0 1px 2px rgba(0,0,0,.3),0 5px 12px rgba(0,0,0,.2),inset 3px 0 3px -2px rgba(255,255,255,.28)}
+body .nt-card .nt-meta{margin:0;min-height:16px;font-size:12px;line-height:16px;color:var(--rw-t2);white-space:normal;overflow:visible;text-align:left;font-variant-numeric:tabular-nums}
 .nt-credit{grid-column:1/-1;margin:6px 2px 0;font-size:12px;line-height:1.4;color:var(--rw-t3);text-align:center}
-.nt-cover.drawn{display:flex;align-items:center;justify-content:center;padding:6px 5px;box-sizing:border-box}
-.nt-cover.drawn b{font:600 10px/1.25 'MaruBuri',serif;text-align:center;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.nt-cover.drawn{display:flex;align-items:center;justify-content:center;padding:10px 8px;box-sizing:border-box}
+.nt-cover.drawn b{font:600 13px/1.3 'MaruBuri',serif;text-align:center;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
 </style></head><body><main id="library" class="library"><div class="lib-crown" aria-hidden="true"></div><div id="rows" class="lib-rows" aria-label="나의 책장"></div><div class="lib-plinth" aria-hidden="true"></div></main><section id="notesPanel" class="notes-panel" hidden><h2>내가 남긴 기록</h2><div id="notesList"></div></section><nav class="app-nav" aria-label="앱 메뉴"><button id="navShelf" class="active"><span>▤</span>책장</button><button id="navNotes"><span>▧</span>기록</button><button id="navAdd" class="nav-add" aria-label="책 추가: 책등 사진 찍기 또는 고르기"><span>＋</span>책 추가</button><button id="navStyle" aria-haspopup="dialog"><span>◐</span>꾸미기</button></nav><input type="file" accept="image/*" capture="environment" id="addPhoto" hidden><input type="file" accept=".saibook,.txt,application/json,text/plain" id="importCard" hidden><div class="add-menu" id="addMenu" role="menu" hidden><button id="addShoot" role="menuitem"><b>책등 찍기</b><span>카메라로 바로 찍어요. 사진은 이 앱 안에만 저장돼요.</span></button><button id="addCard" role="menuitem"><b>받은 책 열기</b><span>친구가 에어드롭으로 보낸 책 카드(.saibook)를 꽂아요.</span></button></div><div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askMsg"><div class="ask-card"><p id="askMsg"></p><input id="askInput" type="text" maxlength="40" hidden aria-label="이름"><div class="ask-btns"><button id="askNo">취소</button><button id="askYes">확인</button></div></div></div><div class="sheet" id="styleSheet" role="dialog" aria-label="책장 꾸미기" hidden><div class="sheet-head"><h3>책장 꾸미기</h3><button class="sheet-x" id="styleClose" aria-label="닫기">✕</button></div><div class="case-stage" id="caseStage" aria-label="책장 미리보기, 드래그해서 돌려보기"><div class="case3d" id="case3d"></div><span class="case-hint">드래그해서 돌려보기</span></div><div class="style-groups" id="styleGroups"></div><div class="strip"><button class="strip-arrow prev" id="stripPrev" aria-label="이전 디자인">‹</button><div class="style-list" id="styleList" role="listbox" aria-label="책장 디자인"></div><button class="strip-arrow next" id="stripNext" aria-label="다음 디자인">›</button></div><div class="tint"><div class="tint-top"><div class="seg" id="tintParts"><button data-part="ink">무늬색</button><button data-part="base">바탕색</button><button data-part="back">뒷판</button></div><span class="tint-chip" id="tintChip"></span><span class="tint-hex" id="tintHex"></span><button class="tint-reset" id="tintReset">원래 색</button></div><div class="inks" id="tintInks"></div></div><div class="saved"><div class="saved-head"><h4>내 디자인</h4><span class="saved-count" id="savedCount"></span></div><div class="strip saved-strip"><button class="strip-arrow prev" id="savedPrev" aria-label="이전 내 디자인">‹</button><div class="saved-list" id="savedList" aria-label="내 디자인"></div><button class="strip-arrow next" id="savedNext" aria-label="다음 내 디자인">›</button></div></div></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle"><button class="close" id="close" aria-label="책장으로 돌아가기">×</button><div class="viewer-wrap"><div class="stage" id="stage"><div class="object" id="object"><div class="inside-page" id="insidePage"><div class="page-label">읽고 나서</div><h3 id="pageTitle"></h3><p id="pageText"></p><span class="page-number">1</span></div><div class="face front" id="front"></div><div class="face back" id="back"></div><div class="face left" id="left"></div><div class="face right"></div><div class="face top"></div><div class="face bottom"></div></div><div class="hint">누른 채 움직이면 회전 · 짧게 누르면 펼치기<br>휠로 확대 · 방향키로 회전</div></div><div class="info"><span class="eyebrow" id="ordinal"></span><h2 id="bookTitle"></h2><span class="badge" id="photoBadge"></span><p id="description"></p><div class="controls"><button data-view="front">앞표지</button><button data-view="back">뒷표지</button><button data-view="spine">책등</button><button data-view="top">위쪽</button><button data-view="bottom">아래쪽</button><button data-view="reset">기본 각도</button></div><button class="open-btn" id="openToggle" aria-pressed="false">책 펼치기</button><div class="actions"><button id="auto">자동 회전</button><button id="return">책장에 꽂기</button></div><label class="range">확대<input id="zoom" type="range" min="65" max="135" value="100" aria-label="책 확대 비율"></label><label class="note-label" for="note">펼친 페이지에 내 메모 써보기</label><textarea class="page-note" id="note" placeholder="이 책에서 기억하고 싶은 이야기를 적어보세요."></textarea><label class="upload-label">＋ 이 책 앞표지 찍기<input type="file" accept="image/*" capture="environment" id="upload" hidden></label><p style="font-size:11px">사진이 없는 면은 책등과 같은 색으로 채워요.<br>찍은 사진은 이 앱 안에만 저장되고, 휴대폰 사진 앱에는 저장되지 않아요.</p><p class="gift-note" id="giftNote" hidden></p><div class="actions book-extra"><button id="sendBook">친구에게 보내기</button><button id="deleteBook" class="danger">책 지우기</button></div></div></div></div><div class="toast" id="toast"></div><script>/* planck.js 1.4.3 (MIT License, Copyright (c) Erin Catto, Ali Shakiba) - https://github.com/piqnt/planck.js */
 (function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?factory(exports):typeof define==="function"&&define.amd?define(["exports"],factory):(global=typeof globalThis!=="undefined"?globalThis:global||self,factory(global.planck={}))})(this,function(exports2){"use strict";
 /**
@@ -5440,7 +5436,7 @@ renderNotes38=function(){const list=$('notesList'),q=notesQ.toLowerCase();const 
     const body=document.createElement('span');body.className='nt-body';body.innerHTML=`<b class="nt-title"></b><span class="nt-text"></span><span class="nt-meta"></span>`;
     body.querySelector('.nt-title').textContent=b.title;
     body.querySelector('.nt-text').textContent=b._blank?'아직 쓴 글이 없어요':(last?.text||'(그림만 있어요)');
-    body.querySelector('.nt-meta').textContent=b._blank?(b.added?new Date(b.added).toLocaleDateString(DY_LANG,{month:'short',day:'numeric'})+' 꽂음':''):d?`일기 ${n}편`:`독후감 ${n}편`;
+    body.querySelector('.nt-meta').textContent=d?`일기 ${n}편`:'';if(!d)window.ntStatus(b,body.querySelector('.nt-meta'));
     if(b._blank)card.classList.add('blank');card.append(sp,body);card.setAttribute('aria-label',`${b.title} 책장에서 찾기`);
     const target=Object.getPrototypeOf(b)===Object.prototype||!b._blank?b:Object.getPrototypeOf(b);
     card.onclick=()=>{const el=bookButtons[target.id];if(!el){if(d)openDiary(target,null);else openJournal(target);return}$('navShelf').click();setTimeout(()=>spotlightBook(el,'find'),120)};list.append(card)}};
@@ -6229,7 +6225,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v99';
+const SAI_VER='v100';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -7432,7 +7428,7 @@ $('deDrawDel').onclick=async()=>{if(!await sure('그림을 뺄까요?','빼기',
 const mq=matchMedia('(prefers-color-scheme: dark)');
 const pref=()=>{try{return localStorage.getItem('rw-theme')==='brown'?'brown':'auto'}catch(e){return 'auto'}};
 const now=()=>pref()==='brown'?'brown':(mq.matches?'dark':'light');
-function apply(){const t=now();document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f4f0e7':t==='dark'?'#0e0e0d':'#1b0f07';bar()}
+function apply(){const t=now();document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f4f0e7':t==='dark'?'#000000':'#1b0f07';bar()}
 // the clock and battery at the top turn dark when what lies under them is light (native side: BookScan.bar)
 let last=null,tick=0;
 function lum(c){const m=/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/.exec(c);if(!m||(m[4]!==undefined&&+m[4]<.5))return null;return (.299*m[1]+.587*m[2]+.114*m[3])/255}
@@ -7465,10 +7461,22 @@ async function store(goods){if(seen.has(goods))return seen.get(goods);const base
 const own=b=>{const f=b.front;if(!f)return null;const s=String(f);return s.startsWith('<')?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s):s};
 function credit(){const list=document.getElementById('notesList');if(!list||list.querySelector('.nt-credit')||!list.querySelector('.nt-cover.y24'))return;
   const p=document.createElement('p');p.className='nt-credit';p.textContent='도서 정보 제공: 예스24';list.append(p)}
-window.ntCover=function(b){const el=document.createElement('span');el.className='nt-cover';el.style.backgroundColor=b.color||'#6d3b2a';
-  const im=document.createElement('img');im.alt='';im.decoding='async';const o=own(b);if(o){im.src=o;el.append(im)}else{el.classList.add('drawn');el.style.color=b.ink||'#f4ecdc';const t=document.createElement('b');t.setAttribute('aria-hidden','true');t.textContent=b.title||'';el.append(t)}
+// v100: "22일 꽂음 이런거 말고 … 읽었으면 - 해서 읽은 날짜까지, 읽는중이면 ~", then "도형 들어가니까 너무 못생겼는데 … 그냥 책
+// 표지만 보여주는것도 괜찮을수도": the list is covers only, no boxes and no marks. Under a cover, in plain figures, the days
+// it was read: "12.1 – 12.9" read, "12.20 ~" being read, nothing for a book not read yet. A diary keeps "일기 2편".
+function days(a,z){const m=s=>/^(\d{4})-(\d\d)-(\d\d)/.exec(String(s||'')),A=m(a),Z=m(z),now=new Date().getFullYear();
+  const f=(x,y)=>(y?String(x[1]).slice(2)+'.':'')+(+x[2])+'.'+(+x[3]);
+  if(A&&Z){if(a.slice(0,10)===z.slice(0,10))return f(Z,+Z[1]!==now);return f(A,+A[1]!==now)+' – '+f(Z,+Z[1]!==now&&Z[1]!==A[1])}
+  const x=A||Z;return x?f(x,+x[1]!==now):''}
+window.ntStatus=function(b,el){try{window.RWREAD&&window.RWREAD.rd(b)}catch(e){}
+  const s=b.status==='done'||b.status==='reading'?b.status:'todo';
+  const txt=s==='done'?days(b.started,b.finished):s==='reading'?(days(b.started,null)+' ~').trim():'';
+  el.textContent=txt;el.classList.add('st');
+  if(s!=='todo')queueMicrotask(()=>{const card=el.closest('.nt-card');if(card)card.setAttribute('aria-label',(b.title||'')+(s==='done'?', 다 읽음 ':', 읽는 중 ')+txt+', 책장에서 찾기')})};
+window.ntCover=function(b){const el=document.createElement('span');el.className='nt-cover';
+  const im=document.createElement('img');im.alt='';im.decoding='async';const o=own(b);if(o){im.src=o;el.append(im)}else{el.classList.add('drawn');el.style.backgroundColor=b.color||'#6d3b2a';el.style.color=b.ink||'#f4ecdc';const t=document.createElement('b');t.setAttribute('aria-hidden','true');t.textContent=b.title||'';el.append(t)}
   const diary=!!(b.diary&&!b.diary.journal);
-  if(b.goods&&!diary&&/^\d+$/.test(String(b.goods))&&navigator.onLine!==false)store(String(b.goods)).then(u=>{if(!u)return;const t=new Image();t.onload=()=>{im.src=u;el.replaceChildren(im);el.classList.remove('drawn');el.classList.add('y24');credit()};t.src=u});
+  if(b.goods&&!diary&&/^\d+$/.test(String(b.goods))&&navigator.onLine!==false)store(String(b.goods)).then(u=>{if(!u)return;const t=new Image();t.onload=()=>{im.src=u;el.replaceChildren(im);el.classList.remove('drawn');el.style.backgroundColor='';el.classList.add('y24');credit()};t.src=u});
   return el}
 })();
 
