@@ -5,9 +5,15 @@
 name: TestFlight
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'macOS machine (try macos-15 when macos-26 is busy)'
+        type: choice
+        default: macos-26
+        options: [macos-26, macos-15]
 jobs:
   ios:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 45
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
@@ -27,7 +33,7 @@ jobs:
       - name: Xcode
         run: |
           ls -d /Applications/Xcode*.app
-          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1); [ -n "$X" ] && sudo xcode-select -s "$X"
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1); [ -n "$X" ] || { echo "::error::Xcode 26 is not on this machine"; exit 1; }; sudo xcode-select -s "$X"
           xcodebuild -version
       - name: Web content → iOS project
         working-directory: app
