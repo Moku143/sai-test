@@ -1,0 +1,6 @@
+
+/* ===== v111 — a book's picture stays inside the app =====
+   A photo of a book the reader owns is a private copy: it is shown, never handed out. Pressing long on a picture
+   brings no "save / copy / share" menu, a picture cannot be dragged out to another app, and it cannot be picked up
+   in a text selection. (A screen can still be photographed: no app can stop that.) */
+img,canvas,svg,video,picture{-webkit-touch-callout:none!important;-webkit-user-drag:none!important;-webkit-user-select:none!important;user-select:none!important}

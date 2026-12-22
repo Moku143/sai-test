@@ -3,8 +3,8 @@ import sys,re
 import os
 src=os.path.dirname(os.path.abspath(__file__))+'/'
 s=open(src+'../v89.html',encoding='utf-8').read()
-css=open(src+'v67.css',encoding='utf-8').read()+open(src+'v69.css',encoding='utf-8').read()+open(src+'v70.css',encoding='utf-8').read()+open(src+'v71.css',encoding='utf-8').read()+'\n/*v72*/\n'+open(src+'v72.css',encoding='utf-8').read()+open(src+'v73.css',encoding='utf-8').read()+open(src+'v74.css',encoding='utf-8').read()+open(src+'v75.css',encoding='utf-8').read()+open(src+'v76.css',encoding='utf-8').read()+open(src+'v77.css',encoding='utf-8').read()
-js=open(src+'v67_ph.js',encoding='utf-8').read()+open(src+'v67.js',encoding='utf-8').read()+open(src+'v68.js',encoding='utf-8').read()+open(src+'v69_ph.js',encoding='utf-8').read()+open(src+'v69.js',encoding='utf-8').read()+open(src+'v70_rwc.js',encoding='utf-8').read()+open(src+'v70_ph.js',encoding='utf-8').read()+open(src+'v70.js',encoding='utf-8').read()+open(src+'v71.js',encoding='utf-8').read()+open(src+'v72.js',encoding='utf-8').read()+open(src+'v74.js',encoding='utf-8').read()+open(src+'v75.js',encoding='utf-8').read()+open(src+'v76.js',encoding='utf-8').read()+open(src+'v78.js',encoding='utf-8').read()+open(src+'v79.js',encoding='utf-8').read()
+css=open(src+'v67.css',encoding='utf-8').read()+open(src+'v69.css',encoding='utf-8').read()+open(src+'v70.css',encoding='utf-8').read()+open(src+'v71.css',encoding='utf-8').read()+'\n/*v72*/\n'+open(src+'v72.css',encoding='utf-8').read()+open(src+'v73.css',encoding='utf-8').read()+open(src+'v74.css',encoding='utf-8').read()+open(src+'v75.css',encoding='utf-8').read()+open(src+'v76.css',encoding='utf-8').read()+open(src+'v77.css',encoding='utf-8').read()+open(src+'v80.css',encoding='utf-8').read()
+js=open(src+'v67_ph.js',encoding='utf-8').read()+open(src+'v67.js',encoding='utf-8').read()+open(src+'v68.js',encoding='utf-8').read()+open(src+'v69_ph.js',encoding='utf-8').read()+open(src+'v69.js',encoding='utf-8').read()+open(src+'v70_rwc.js',encoding='utf-8').read()+open(src+'v70_ph.js',encoding='utf-8').read()+open(src+'v70.js',encoding='utf-8').read()+open(src+'v71.js',encoding='utf-8').read()+open(src+'v72.js',encoding='utf-8').read()+open(src+'v74.js',encoding='utf-8').read()+open(src+'v75.js',encoding='utf-8').read()+open(src+'v76.js',encoding='utf-8').read()+open(src+'v78.js',encoding='utf-8').read()+open(src+'v79.js',encoding='utf-8').read()+open(src+'v80.js',encoding='utf-8').read()
 def rep(a,b,n=None):
     global s
     c=s.count(a)
@@ -12,7 +12,12 @@ def rep(a,b,n=None):
     s=s.replace(a,b)
 i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v110'",1)
+rep("const SAI_VER='v89'","const SAI_VER='v111'",1)
+# v111: a book's picture stays inside the app — the test record (a second copy of every spine photo, with a way to hand it out as a file) is switched off for good
+rep("on:(()=>{try{return localStorage.getItem('sai-testlog')!=='0'}catch(e){return true}})()}","on:false}",1)
+rep("async function tlogExport(){const recs=","async function tlogExport(){return 'off';const recs=",1)
+rep("window.openTestTools=open;","window.openTestTools=()=>{};",1)
+rep("<li>책 사진은 사용자 본인만 보는 개인 사본이며, 앱 밖으로 내보내는 기능은 제공하지 않아요. 타인의 저작물을 찍어 배포하는 데 쓰지 말아 주세요.</li>","<li>책 사진은 사용자 본인만 보는 개인 사본이에요. 내가 가진 책만 찍어 주세요(빌리거나 대여한 책은 찍지 말아 주세요).</li><li>책 사진은 이 기기 안에만 있고 앱 밖으로 내보낼 수 없어요. 길게 눌러도 저장·복사·공유되지 않고, 책은 다른 사람에게 보낼 수 없어요. 타인의 저작물을 찍어 나누거나 영리·업무 목적으로 쓰지 말아 주세요.</li>",1)
 # v106: the words of an opened page were typed too fast ("글씨 다라라락 속도가"): a short page at 14 letters a second, a long one within about 8 seconds
 rep('cps:again?Math.max(95,full.length/0.9):Math.max(38,full.length/2.4)',"cps:again?Math.max(70,full.length/1.2):Math.max(14,full.length/8)",1)
 # v107: a new shelf starts with four books to a bay (\"시작은 4칸에서\"); a reader who chose a number keeps it
