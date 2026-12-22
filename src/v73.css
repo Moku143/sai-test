@@ -1,0 +1,47 @@
+
+/* ===== v96 — glass where things float, capsules everywhere (the look iOS 26 and the big apps moved to) =====
+   The reader, showing X and the iOS app library: "보면 다 저정도 투명도에 저런 스타일로 바뀌더라고".
+   Glass only for what floats over the bookcase or the camera; pages that are read stay solid. Shapes: circle for
+   an icon, capsule for a button or a one-line field, 22 for a group, 34 for a sheet. */
+:root{--r-sheet:34px;--r-card:22px;--r-in:999px;--rw-glass:rgba(52,38,28,.34);
+  --rw-rim:inset 0 0 0 .5px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.07)}
+/* ---------- floating over the bookcase ---------- */
+html body .grid-btn,html body .set-btn,html body .toast,html body .app-nav.rw-nav::before,html body #gridPop{
+  background:var(--rw-glass)!important;border:0!important;-webkit-backdrop-filter:blur(18px) saturate(1.7)!important;backdrop-filter:blur(18px) saturate(1.7)!important;
+  box-shadow:var(--rw-rim),0 10px 28px rgba(0,0,0,.32)!important}
+html body .app-nav.rw-nav::before{border-radius:999px!important}
+html body .grid-btn{border-radius:999px!important;padding:0 16px 0 13px!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+html body .set-btn{border-radius:50%!important}
+html body .toast{border-radius:999px!important;padding:12px 20px!important}
+html body #gridPop{border-radius:26px!important}
+html body .app-nav .rw-tab{border-radius:999px!important;color:rgba(255,248,236,.82)!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+html body .app-nav .rw-tab.active{background:rgba(255,255,255,.13)!important;color:#fff!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14)!important}
+html body .app-nav .rw-add{border-radius:50%!important;background:rgba(244,232,210,.9)!important;-webkit-backdrop-filter:blur(18px) saturate(1.7)!important;backdrop-filter:blur(18px) saturate(1.7)!important;
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.9),0 10px 28px rgba(0,0,0,.32)!important}
+/* over the live camera and a photo */
+html body :is(#camX,#camHelp,#camSkip,#camTitle,#camHint,.qf-hint,.bc-x,.bc-hint),html body .bc-alt .pi,html body .qf-btns .rw-c{
+  background:rgba(30,22,16,.36)!important;-webkit-backdrop-filter:blur(18px) saturate(1.7)!important;backdrop-filter:blur(18px) saturate(1.7)!important;box-shadow:var(--rw-rim)!important;border:0!important}
+html body :is(#camX,#camHelp,.bc-x){border-radius:50%!important}
+html body :is(#camSkip,#camTitle,#camHint,.qf-hint,.bc-hint){border-radius:999px!important}
+html body .qf-hint{border-radius:20px!important}
+/* ---------- icon buttons: circles with a thin rim ---------- */
+html body :is(#close,.rw-more,#dvClose,#dvStyle,#dvMore,#dvPrev,#dvNext,#deCancel,#dmClose,#dpCancel,.rw-fav,.strip-arrow){border-radius:50%!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12)!important}
+html body #dvMode{border-radius:999px!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12)!important}
+/* ---------- buttons and one-line fields: capsules ---------- */
+html body :is(.rw-primary,.so-main,#qfOk,.obp-go,.ob-go,.fw-go,.guide-go,.ss-go,.ss-other,#dvWrite,#deSave,#dmSave,#dpDone,.sheet-save,.dp-t,.obp-alt,.bc-sec){border-radius:999px!important}
+html body .so-rot button,html body .ask-card button{border-radius:999px!important}
+html body :is(.bc-in,.bc-num,.rw-qp,.ss-name input,.nt-search,#dmTitle,.so-title input,.ask-card input){border-radius:999px!important;padding-left:18px!important;padding-right:18px!important}
+html body .rw-qt{border-radius:22px!important}
+html body :is(.rw-stat,.nt-chips,.style-groups,.seg){border-radius:999px!important;padding:4px!important}
+html body :is(.rw-stat,.nt-chips,.style-groups,.seg) button{border-radius:999px!important}
+/* ---------- groups, menus, dialogs ---------- */
+html body .add-menu #addBarcode{border-radius:26px!important}
+html body :is(.rw-menu,.dv-menu,#dvStyleSheet){border-radius:22px!important;padding:6px!important}
+html body :is(.rw-menu,.dv-menu) button,html body #rwMoreMenu button{border-radius:16px!important}
+html body #dvStyleSheet .dv-fonts button{border-radius:16px!important}
+html body .ask-card{border-radius:30px!important;padding:22px 20px 18px!important}
+html body :is(#dmShoot,#dmDraw,#dmClear){border-radius:22px!important}
+html body .obp-wood [role=radio],html body .obp-wood .obp-woods button{border-radius:22px!important}
+html body .grid-pop button{border-radius:18px!important}
+/* the book's close and ⋯ stay put while the page scrolls under them: glass */
+html body #modal :is(#close,.rw-more),html body :is(#close,.rw-more){background:var(--rw-glass)!important;-webkit-backdrop-filter:blur(18px) saturate(1.7)!important;backdrop-filter:blur(18px) saturate(1.7)!important;box-shadow:var(--rw-rim),0 6px 18px rgba(0,0,0,.25)!important}
