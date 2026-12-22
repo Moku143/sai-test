@@ -1,0 +1,27 @@
+name: YES24 API check
+# Calls the official YES24 Open API once with the repository secret and prints what comes back (never the key).
+on:
+  workflow_dispatch:
+    inputs:
+      isbn:
+        description: ISBN13 to look up
+        default: "9788936434120"
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Look one book up
+        env:
+          YES24_API_KEY: ${{ secrets.YES24_API_KEY }}
+          ISBN: ${{ inputs.isbn }}
+        run: |
+          test -n "$YES24_API_KEY" || { echo "secret missing"; exit 1; }
+          case "$ISBN" in (*[!0-9]*|"") echo "bad isbn"; exit 1;; esac
+          curl -sS -m 20 -D headers.txt -o body.json -H "X-Api-Key: $YES24_API_KEY" "https://apis.yes24.com/v1/goods/itemDetail?searchType=ISBN13&query=$ISBN&detail=Y"
+          grep -iE "^HTTP|ratelimit|retry-after|content-type" headers.txt || true
+          python3 -c "
+          import json
+          d=json.load(open('body.json'));print('success',d.get('success'),d.get('message'),d.get('errorCode'))
+          for it in (d.get('data') or {}).get('items',[])[:2]:
+              it.pop('contentDetail',None);print(json.dumps(it,ensure_ascii=False,indent=1))
+          "
