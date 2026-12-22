@@ -1415,15 +1415,15 @@ body{font-family:var(--rw-sans)}
 :is(.rw-primary,.so-main,#qfOk,.obp-go,.ob-go,.fw-go,#dmSave,.sheet-save,.guide-go,.ss-go,#dvWrite,#deSave):not(:disabled){box-shadow:none!important}
 :is(.rw-primary,.so-main,#qfOk,.obp-go,.ob-go,.fw-go,.guide-go,.ss-go){height:52px!important;border-radius:var(--r-card)!important;font-size:17px!important;font-weight:600!important;box-shadow:none!important}
 .rw-primary>.pi,#qfOk>.pi,#dvWrite>.pi{display:none!important}
-#dvWrite,#deSave,#dmSave{height:44px!important;padding:0 16px!important;border-radius:var(--r-card)!important;font-size:15px!important;font-weight:600!important;box-shadow:none!important}
+#dvWrite,#deSave,#dmSave,#dpDone{height:44px!important;padding:0 16px!important;border-radius:var(--r-card)!important;font-size:15px!important;font-weight:600!important;box-shadow:none!important}
 .sheet-save{height:36px!important;padding:0 14px!important;border-radius:var(--r-in)!important;font-size:15px!important;font-weight:600!important;box-shadow:none!important}
 .bc-sec,.ss-no{height:44px!important;margin:4px 0 0!important;font-size:15px!important;font-weight:500!important;color:var(--rw-t2)!important;opacity:1!important}
 .ss-other{border-radius:var(--r-card);height:52px;border:0;background:var(--rw-s2);font-size:17px;font-weight:500}
 .rw-qdel{color:#ff9f8c!important}
 .bc-pair{display:flex;gap:8px;margin-top:4px}.bc-pair .bc-sec{flex:1}
 /* round buttons on a flat screen are flat too */
-#close,.rw-more,#dvClose,#dvStyle,#dvMore,#dvPrev,#dvNext,#dvMode,#deCancel,#dmClose{background:var(--rw-s2)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:var(--r-card)!important}
-#dvClose,#dvStyle,#dvMore,#deCancel,#dmClose{width:44px!important;height:44px!important}
+#close,.rw-more,#dvClose,#dvStyle,#dvMore,#dvPrev,#dvNext,#dvMode,#deCancel,#dmClose,#dpCancel{background:var(--rw-s2)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:var(--r-card)!important}
+#dvClose,#dvStyle,#dvMore,#deCancel,#dmClose,#dpCancel{width:44px!important;height:44px!important}
 #dvPrev,#dvNext{width:52px!important;height:44px!important;display:grid;place-items:center}#dvMode{height:44px!important;padding:0 16px!important;font-size:15px!important}
 #dvPrev svg,#dvNext svg{width:18px;height:18px;fill:currentColor}
 .add-menu .rw-x,.set-card .set-x{width:44px!important;height:44px!important;border:0!important;border-radius:var(--r-card)!important;background:none!important;color:var(--rw-t2)!important;display:grid!important;place-items:center!important;padding:0!important}
@@ -1702,6 +1702,35 @@ body{font-family:var(--rw-sans)}
 #shotOk{background:#1b110a!important}
 .ask-card{background:#24170e!important}
 #modal,#dvMenu,#gridPop,#shotOk,#quadFix{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* ---------- the screens the first pass missed ---------- */
+/* 그리기: colours in one row, thickness in the next, then three equal buttons */
+#dpCancel{display:grid!important;place-items:center;padding:0!important}#dpCancel svg{width:18px;height:18px;fill:currentColor}
+.dp-tools{padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:10px}
+.dp-row:first-child{justify-content:space-between;flex-wrap:nowrap}
+.dp-ink{position:relative;border:0}.dp-ink::after{content:'';position:absolute;inset:-8px -4px}
+.dp-ink.on{box-shadow:0 0 0 2px var(--rw-ground),0 0 0 4px var(--rw-cream)}
+.dp-row:not(:first-child){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#dpSizes{grid-column:1/-1}#dpSizes button{min-height:40px}
+.dp-t{height:44px;padding:0;border:0;border-radius:var(--r-card);background:var(--rw-s2);color:var(--rw-t1);font-size:15px;font-weight:500}
+.dp-t.on{background:var(--rw-cream);color:var(--rw-ink)}
+/* 이름 바꾸기: one outline, and the button that saves looks like it */
+.ask-card input{height:48px;padding:0 14px!important;border:1px solid transparent!important;border-radius:var(--r-card)!important;background:var(--rw-s2)!important;color:var(--rw-t1)!important;outline:0!important}
+.ask-card input:focus{border-color:var(--rw-amber)!important}
+#askYes:not(.danger){background:var(--rw-cream)!important;color:var(--rw-ink)!important}
+/* over the live camera and the photo: plain dark, no glass */
+#camX,#camHelp,#camSkip,#camTitle,#camHint,.qf-hint,.bc-alt .pi,.qf-btns .rw-c{background:rgba(31,20,12,.84)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#camTitle,#camHint,.qf-hint{border-radius:var(--r-card)!important}
+#camHint:empty,#camTitle:empty{display:none!important}
+.qf-hint{font-size:13px}
+/* 꾸미기: a finger swipes the strips, the arrows only hid the names under them */
+@media(hover:none) and (pointer:coarse){.strip-arrow{display:none!important}}
+.saved-del,.saved-edit{display:grid;place-items:center;width:24px;height:24px;border:0;background:var(--rw-s3);color:var(--rw-t1)}
+.saved-del::after,.saved-edit::after{content:'';position:absolute;inset:-10px}
+.saved-del svg,.saved-edit svg{width:12px;height:12px;fill:currentColor}
+/* 이렇게 꽂을까요? */
+.so-rot button{min-width:44px;display:grid;place-items:center;padding:0 12px}.so-rot svg{width:20px;height:20px;fill:currentColor}
+.so-covers .none i{border-color:rgba(255,236,210,.28);font-size:12px;color:var(--rw-t3)}.so-covers figcaption{font-size:12px}
 </style></head><body><main id="library" class="library"><div class="lib-crown" aria-hidden="true"></div><div id="rows" class="lib-rows" aria-label="나의 책장"></div><div class="lib-plinth" aria-hidden="true"></div></main><section id="notesPanel" class="notes-panel" hidden><h2>내가 남긴 기록</h2><div id="notesList"></div></section><nav class="app-nav" aria-label="앱 메뉴"><button id="navShelf" class="active"><span>▤</span>책장</button><button id="navNotes"><span>▧</span>기록</button><button id="navAdd" class="nav-add" aria-label="책 추가: 책등 사진 찍기 또는 고르기"><span>＋</span>책 추가</button><button id="navStyle" aria-haspopup="dialog"><span>◐</span>꾸미기</button></nav><input type="file" accept="image/*" capture="environment" id="addPhoto" hidden><input type="file" accept=".saibook,.txt,application/json,text/plain" id="importCard" hidden><div class="add-menu" id="addMenu" role="menu" hidden><button id="addShoot" role="menuitem"><b>책등 찍기</b><span>카메라로 바로 찍어요. 사진은 이 앱 안에만 저장돼요.</span></button><button id="addCard" role="menuitem"><b>받은 책 열기</b><span>친구가 에어드롭으로 보낸 책 카드(.saibook)를 꽂아요.</span></button></div><div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askMsg"><div class="ask-card"><p id="askMsg"></p><input id="askInput" type="text" maxlength="40" hidden aria-label="이름"><div class="ask-btns"><button id="askNo">취소</button><button id="askYes">확인</button></div></div></div><div class="sheet" id="styleSheet" role="dialog" aria-label="책장 꾸미기" hidden><div class="sheet-head"><h3>책장 꾸미기</h3><button class="sheet-x" id="styleClose" aria-label="닫기">✕</button></div><div class="case-stage" id="caseStage" aria-label="책장 미리보기, 드래그해서 돌려보기"><div class="case3d" id="case3d"></div><span class="case-hint">드래그해서 돌려보기</span></div><div class="style-groups" id="styleGroups"></div><div class="strip"><button class="strip-arrow prev" id="stripPrev" aria-label="이전 디자인">‹</button><div class="style-list" id="styleList" role="listbox" aria-label="책장 디자인"></div><button class="strip-arrow next" id="stripNext" aria-label="다음 디자인">›</button></div><div class="tint"><div class="tint-top"><div class="seg" id="tintParts"><button data-part="ink">무늬색</button><button data-part="base">바탕색</button><button data-part="back">뒷판</button></div><span class="tint-chip" id="tintChip"></span><span class="tint-hex" id="tintHex"></span><button class="tint-reset" id="tintReset">원래 색</button></div><div class="inks" id="tintInks"></div></div><div class="saved"><div class="saved-head"><h4>내 디자인</h4><span class="saved-count" id="savedCount"></span></div><div class="strip saved-strip"><button class="strip-arrow prev" id="savedPrev" aria-label="이전 내 디자인">‹</button><div class="saved-list" id="savedList" aria-label="내 디자인"></div><button class="strip-arrow next" id="savedNext" aria-label="다음 내 디자인">›</button></div></div></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle"><button class="close" id="close" aria-label="책장으로 돌아가기">×</button><div class="viewer-wrap"><div class="stage" id="stage"><div class="object" id="object"><div class="inside-page" id="insidePage"><div class="page-label">읽고 나서</div><h3 id="pageTitle"></h3><p id="pageText"></p><span class="page-number">1</span></div><div class="face front" id="front"></div><div class="face back" id="back"></div><div class="face left" id="left"></div><div class="face right"></div><div class="face top"></div><div class="face bottom"></div></div><div class="hint">누른 채 움직이면 회전 · 짧게 누르면 펼치기<br>휠로 확대 · 방향키로 회전</div></div><div class="info"><span class="eyebrow" id="ordinal"></span><h2 id="bookTitle"></h2><span class="badge" id="photoBadge"></span><p id="description"></p><div class="controls"><button data-view="front">앞표지</button><button data-view="back">뒷표지</button><button data-view="spine">책등</button><button data-view="top">위쪽</button><button data-view="bottom">아래쪽</button><button data-view="reset">기본 각도</button></div><button class="open-btn" id="openToggle" aria-pressed="false">책 펼치기</button><div class="actions"><button id="auto">자동 회전</button><button id="return">책장에 꽂기</button></div><label class="range">확대<input id="zoom" type="range" min="65" max="135" value="100" aria-label="책 확대 비율"></label><label class="note-label" for="note">펼친 페이지에 내 메모 써보기</label><textarea class="page-note" id="note" placeholder="이 책에서 기억하고 싶은 이야기를 적어보세요."></textarea><label class="upload-label">＋ 이 책 앞표지 찍기<input type="file" accept="image/*" capture="environment" id="upload" hidden></label><p style="font-size:11px">사진이 없는 면은 책등과 같은 색으로 채워요.<br>찍은 사진은 이 앱 안에만 저장되고, 휴대폰 사진 앱에는 저장되지 않아요.</p><p class="gift-note" id="giftNote" hidden></p><div class="actions book-extra"><button id="sendBook">친구에게 보내기</button><button id="deleteBook" class="danger">책 지우기</button></div></div></div></div><div class="toast" id="toast"></div><script>/* planck.js 1.4.3 (MIT License, Copyright (c) Erin Catto, Ali Shakiba) - https://github.com/piqnt/planck.js */
 (function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?factory(exports):typeof define==="function"&&define.amd?define(["exports"],factory):(global=typeof globalThis!=="undefined"?globalThis:global||self,factory(global.planck={}))})(this,function(exports2){"use strict";
 /**
@@ -3476,7 +3505,7 @@ function deFit(){
   const f=pages[0].font;page.style.setProperty('--f',(f*k)+'px');page.style.setProperty('--lh',(f*lhOf(LS)*k)+'px');
   const ta=$('deText'),h1=(DY.PH-DY.PAD*2-DY.HEAD-(DE.drawing?Math.round(DY.PH*DY.DRAW)+10:0))*k;ta.style.height='0px';ta.style.height=Math.max(h1,ta.scrollHeight)+'px';
   const left=DY.MAXP-usedPages(DV.b,DE.e);DE.over=pages.length>left;
-  $('deInfo').textContent=DE.over?`일기장이 ${DY.MAXP}쪽까지라 ${pages.length-left}쪽이 넘쳐요. 조금 줄여 주세요`:pages.length>1?`길어서 ${pages.length}장에 이어져요 · 남은 ${left-pages.length}쪽`:(f<DY.FMAX?`글이 길어져 글씨가 작아졌어요 · 남은 ${left-1}쪽`:(left<=20?`남은 ${left-1}쪽`:''));
+  $('deInfo').textContent=DE.over?`일기장이 ${DY.MAXP}쪽까지라 ${pages.length-left}쪽이 넘쳐요. 조금 줄여 주세요`:pages.length>1?`길어서 ${pages.length}장에 이어져요. ${left-pages.length}쪽 남았어요`:(f<DY.FMAX?`글이 길어서 글씨를 줄였어요. ${left-1}쪽 남았어요`:(left<=20?`${left-1}쪽 남았어요`:''));
   $('deInfo').classList.toggle('over',DE.over);
 }
 function deDateShow(){const v=$('deDate').value;$('deDateText').textContent=dyDate(new Date(v+'T12:00:00').toISOString())}
@@ -3618,7 +3647,7 @@ const OB_T={
       ['일기장은 두 사람만 주고받아요','일기장은 처음 받은 사람과만 계속 주고받을 수 있어요. 다른 사람의 책 표지나 그림을 찍어 넣지 말아 주세요.',1],
       ['광고를 볼지는 내가 정해요','칸을 더 열 때만 원하는 경우 광고를 봐요. 광고 회사가 기기 식별자를 쓰려면 따로 허락을 물어요.',1]]},
   en:{pick:'Choose your language',next:'Next',dl:'Getting the fonts and letters for this language',dlDone:'Ready',agreeT:'Before you start',all:'Agree to all',go:'Agree and continue',terms:'Terms of use · Privacy policy',
-    items:[['Your records stay on this phone','Book photos, reading notes and diaries are never uploaded. Deleting the app deletes them, and they cannot be moved to another phone.',1],
+    items:[['Your records stay on this phone','Book photos, reading notes and diaries are never uploaded. When you scan a barcode, only its number is sent to the YES24 bookstore to look the book up. Deleting the app deletes them, and they cannot be moved to another phone.',1],
       ['Only photograph books you own','Your book photos are a private copy for you alone. Books cannot be sent to anyone.',1],
       ['A diary is shared between two people','A diary can only go back and forth with the first person who receives it. Please do not add photos of other people\'s covers or artwork.',1],
       ['Ads are your choice','You only watch an ad when you want another shelf bay. Ad companies must ask separately before using your device identifier.',1]]},
@@ -3640,7 +3669,7 @@ const OB_T={
 const obT=l=>OB_T[l]||OB_T[(l||'').split('-')[0]]||OB_T.en;
 function obShell(){let o=$('ob');if(!o){o=document.createElement('div');o.id='ob';o.className='ob';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.append(o)}o.hidden=false;return o}
 function obLang(){return new Promise(res=>{
-  const o=obShell(),guess=(navigator.language||'ko').toLowerCase();let pick=(OB_LANGS.find(([c])=>guess.startsWith(c.toLowerCase()))||OB_LANGS[0])[0];
+  const o=obShell(),guess=((()=>{try{return localStorage.getItem('sai-lang')}catch(e){}})()||navigator.language||'ko').toLowerCase();let pick=(OB_LANGS.find(([c])=>guess.startsWith(c.toLowerCase()))||OB_LANGS[0])[0];
   const draw=()=>{const t=obT(pick);o.innerHTML=`<div class="ob-card"><small class="ob-step">1 / 3</small><h2>${t.pick}</h2><div class="ob-langs" role="radiogroup" aria-label="${t.pick}">${OB_LANGS.map(([c,n])=>`<button role="radio" aria-checked="${c===pick}" data-c="${c}" lang="${c}">${v38esc(n)}</button>`).join('')}</div><button class="ob-go">${t.next}</button></div>`;
     o.querySelectorAll('.ob-langs button').forEach(b=>b.onclick=()=>{pick=b.dataset.c;const sc=o.querySelector('.ob-langs').scrollTop;draw();o.querySelector('.ob-langs').scrollTop=sc});
     o.querySelector('.ob-go').onclick=()=>{try{localStorage.setItem('sai-lang',pick)}catch(e){}res(pick)}};
@@ -3709,7 +3738,7 @@ function camDraw(){
   const ok=CAM.lock>2,col=ok?'#9fe0a8':'#f3e3c4',L=Math.min(28,w/3,h/3);g.strokeStyle=col;g.lineWidth=3;g.lineCap='round';
   for(const [cx,cy,dx,dy] of [[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]]){g.beginPath();g.moveTo(cx,cy+dy*L);g.lineTo(cx,cy);g.lineTo(cx+dx*L,cy);g.stroke()}
   if(ok){g.globalAlpha=.5;g.lineWidth=1;g.strokeRect(x,y,w,h);g.globalAlpha=1}
-  $('camHint').textContent=ok?`${CAM_NAME[CAM.mode]}을(를) 찾았어요 · 찍어 주세요`:CAM.mode==='spine'?'책등을 세로로 비춰 주세요 · 틀이 책에 맞춰져요':'표지 전체가 보이게 비춰 주세요 · 틀이 표지에 맞춰져요';
+  $('camHint').textContent=ok?`${CAM_NAME[CAM.mode]}${CAM.mode==='spine'?'을':'를'} 찾았어요. 찍어 주세요`:CAM.mode==='spine'?'책등을 세로로 비춰 주세요. 틀이 책에 맞춰져요':'표지 전체가 보이게 비춰 주세요. 틀이 표지에 맞춰져요';
   $('camHint').classList.toggle('ok',ok);
   const now=performance.now();if(now-CAM.lastDet>75){CAM.lastDet=now;camDetect()}
   CAM.raf=requestAnimationFrame(camDraw);
@@ -4115,12 +4144,12 @@ function rotateCut(cut,deg){return new Promise(res=>{const im=new Image();im.onl
 {const _confirm=confirmSpine;
  confirmSpine=function(cut){const p=_confirm(cut);
    const info=$('soInfo'),note=document.createElement('span');note.className='so-ocr';note.textContent='책등의 글자를 읽는 중…';info.append(note);
-   const row=document.createElement('div');row.className='so-rot';row.innerHTML='<button data-r="-90" aria-label="왼쪽으로 돌리기">↺</button><button data-r="180" aria-label="위아래 뒤집기">⟲ 뒤집기</button><button data-r="90" aria-label="오른쪽으로 돌리기">↻</button>';info.prepend(row);
+   const row=document.createElement('div');row.className='so-rot';row.innerHTML=`<button data-r="-90" aria-label="왼쪽으로 돌리기">${PH['arrow-counter-clockwise']}</button><button data-r="180" aria-label="위아래 뒤집기">뒤집기</button><button data-r="90" aria-label="오른쪽으로 돌리기">${PH['arrow-clockwise']}</button>`;info.prepend(row);
    const refresh=()=>{$('soImg').src=cut.spine;const sp=[...info.querySelectorAll('span')].find(x=>/세로:가로/.test(x.textContent));if(sp)sp.textContent=`세로:가로 약 ${cut.aspect.toFixed(1)} : 1`};
    for(const b of row.querySelectorAll('button'))b.onclick=async()=>{row.classList.add('busy');await rotateCut(cut,+b.dataset.r);refresh();row.classList.remove('busy')};
    ocrSpineTitle(cut.spine,async(t,conf,extra)=>{if($('shotOk').hidden)return;const f=$('soTitle');
      if(extra&&extra.upsideDown&&!cut.rotated){await rotateCut(cut,180);refresh();showToast('거꾸로 찍혀서 바로 세웠어요',1600)}
-     if(!f.value.trim()){f.value=t;note.textContent=extra&&extra.by==='claude'?'표지를 보고 읽은 제목이에요 · 틀리면 고쳐 주세요':'책등에서 읽은 제목이에요 · 틀리면 고쳐 주세요'}else note.textContent=`읽은 글자: ${t}`}).then(()=>{if(note.textContent.endsWith('중…'))note.textContent='글자를 읽지 못했어요. 제목을 직접 적어 주세요'}).catch(()=>{note.textContent=''});
+     if(!f.value.trim()){f.value=t;note.textContent=extra&&extra.by==='claude'?'표지를 보고 읽은 제목이에요. 틀리면 고쳐 주세요':'책등에서 읽은 제목이에요. 틀리면 고쳐 주세요'}else note.textContent=`읽은 글자: ${t}`}).then(()=>{if(note.textContent.endsWith('중…'))note.textContent='글자를 읽지 못했어요. 제목을 직접 적어 주세요'}).catch(()=>{note.textContent=''});
    // a quarter-turned spine has new proportions: the shelved book takes them
    return p.then(ok=>{if(ok&&ok!=='retake'&&cut.rot90)Object.assign(ok,bookSizeFrom(cut.aspect));return ok})}}
 
@@ -4381,14 +4410,14 @@ camDraw=function(){
   const L=Math.min(30,w/3,h/3);g.strokeStyle='#f3e3c4';g.lineWidth=3;g.lineCap='round';
   for(const [cx,cy,dx,dy] of [[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]]){g.beginPath();g.moveTo(cx,cy+dy*L);g.lineTo(cx,cy);g.lineTo(cx+dx*L,cy);g.stroke()}
   g.globalAlpha=.35;g.lineWidth=1;g.strokeRect(x,y,w,h);g.globalAlpha=1;
-  $('camHint').textContent=CAM.mode==='spine'?'책등을 틀 안에 세로로 맞춰 찍어 주세요 · 틀보다 조금 작아도 괜찮아요':'표지가 틀 안에 들어오게 찍어 주세요 · 찍은 뒤에 네 모서리를 맞출 수 있어요';
+  $('camHint').textContent=CAM.mode==='spine'?'책등을 틀 안에 세로로 맞춰 찍어 주세요. 틀보다 조금 작아도 괜찮아요':'표지가 틀 안에 들어오게 찍어 주세요. 찍은 뒤에 네 모서리를 맞출 수 있어요';
   $('camHint').classList.remove('ok');
   CAM.raf=requestAnimationFrame(camDraw)};
 {const _open=openCamera;openCamera=function(mode,o){QF.opts=o;QF.mode=mode;return _open(mode,o)}}
 
 // ---------- after the shot: find the book on the still, let the corners be adjusted, straighten ----------
 (()=>{const d=document.createElement('div');d.id='quadFix';d.className='quad-fix';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-label','모서리 맞추기');
-  d.innerHTML=`<div class="qf-top"><h2 id="qfTitle">모서리를 맞춰 주세요</h2><p id="qfNote">자동으로 찾은 자리예요 · 점을 끌어서 책 모서리에 맞추세요</p></div>
+  d.innerHTML=`<div class="qf-top"><h2 id="qfTitle">모서리를 맞춰 주세요</h2><p id="qfNote">자동으로 찾은 자리예요. 점을 끌어 책 모서리에 맞춰 주세요.</p></div>
   <div class="qf-stage" id="qfStage"><img id="qfImg" alt=""><svg id="qfSvg"></svg><div class="qf-loupe" id="qfLoupe" hidden><canvas id="qfLoupeC" width="160" height="160"></canvas></div></div>
   <div class="qf-btns"><button id="qfRetake">다시 찍기</button><button id="qfAuto">자동</button><button id="qfGuide">틀대로</button><button id="qfOk" class="qf-main">이대로</button></div>`;document.body.append(d)})();
 // the auto find on a still: OpenCV lines when loaded, else the line finder of v44 (a plain rectangle)
@@ -4477,7 +4506,7 @@ Object.assign(OB_T,{
       ['일기장은 처음 주고받은 두 사람만 열어요','일기장을 보내면 처음 받은 사람과 나 사이에서만 오가요. 그 사람이 다른 사람에게 보내면 열리지 않아요.'],
       ['광고와 이용권은 내가 고를 때만','책장 칸을 더 열고 싶을 때 광고를 보거나 이용권을 살 수 있어요. 광고는 \'광고 보기\'를 눌렀을 때만 나와요.']]},
   en:{pick:'Choose your language',next:'Next',agreeT:'Before you start',intro:'Sai keeps your bookshelf and diaries on this phone only. Please read these four points.',all:'I have read all four',go:'Agree and start',terms:'Terms of use · Privacy policy',termsAgree:'I agree to the terms of use and the privacy policy',
-    items:[['Everything is stored on this phone only','Book photos, reading notes and diaries are never uploaded. There is no backup: deleting the app or changing phones loses them. A diary can be kept separately with \'Send\'.'],
+    items:[['Everything is stored on this phone only','Book photos, reading notes and diaries are never uploaded. When you scan a barcode, only its number is sent to the YES24 bookstore to look the book up. There is no backup: deleting the app or changing phones loses them. A diary can be kept separately with \'Send\'.'],
       ['Book photos are a private copy for you','You photograph the covers and spines of books you own and shelve them. Book photos cannot leave the app, and the app is not for sharing other people\'s books or artwork.'],
       ['A diary opens only for the first two people','When you send a diary, it travels only between you and the first person who receives it. If they pass it on, it will not open.'],
       ['Ads and the pass are your choice','When you want more shelf bays you can watch an ad or buy the pass. An ad appears only when you tap \'Watch an ad\'.']]},
@@ -4512,7 +4541,7 @@ obConsent=function(l){return new Promise(res=>{
   go.onclick=()=>{try{localStorage.setItem('sai-consent',JSON.stringify({v:2,lang:l,at:new Date().toISOString()}))}catch(e){}o.hidden=true;o.innerHTML='';res()}})};
 // the language step (1 / 2)
 obLang=function(){return new Promise(res=>{
-  const o=obShell(),guess=(navigator.language||'ko').toLowerCase();let pick=(OB_LANGS.find(([c])=>guess.startsWith(c.toLowerCase()))||OB_LANGS[0])[0];
+  const o=obShell(),guess=((()=>{try{return localStorage.getItem('sai-lang')}catch(e){}})()||navigator.language||'ko').toLowerCase();let pick=(OB_LANGS.find(([c])=>guess.startsWith(c.toLowerCase()))||OB_LANGS[0])[0];
   const draw=()=>{const t=obT(pick);o.innerHTML=`<div class="ob-card"><small class="ob-step">1 / 2</small><h2>${t.pick}</h2><div class="ob-langs" role="radiogroup" aria-label="${t.pick}">${OB_LANGS.map(([c,n])=>`<button role="radio" aria-checked="${c===pick}" data-c="${c}" lang="${c}">${v38esc(n)}</button>`).join('')}</div><button class="ob-go">${t.next}</button></div>`;
     o.querySelectorAll('.ob-langs button').forEach(b=>b.onclick=()=>{pick=b.dataset.c;const sc=o.querySelector('.ob-langs').scrollTop;draw();o.querySelector('.ob-langs').scrollTop=sc});
     o.querySelector('.ob-go').onclick=()=>{try{localStorage.setItem('sai-lang',pick)}catch(e){}res(pick)}};
@@ -4529,7 +4558,7 @@ TUT_EN[3]=['Reading notes and diaries','Tap a book to open its reading notes, wi
 
 // ---------- legal text (placeholder wording clearly marked until the real documents exist) ----------
 function showLegal(){const box=$('legalBox')||(()=>{const d=document.createElement('div');d.id='legalBox';d.className='legal';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-label','약관과 개인정보 처리방침');document.body.append(d);return d})();
-  box.innerHTML=`<div class="legal-card"><div class="legal-top"><h2>이용약관 · 개인정보 처리방침</h2><button class="legal-x" aria-label="닫기">✕</button></div><div class="legal-body">
+  box.innerHTML=`<div class="legal-card"><div class="legal-top"><h2>이용약관과 개인정보 처리방침</h2><button class="legal-x" aria-label="닫기">✕</button></div><div class="legal-body">
   <p class="legal-note">출시 전 초안이에요. 최종 문서는 법률 검토 후 바뀔 수 있어요.</p>
   <h3>개인정보 처리방침 (요약)</h3>
   <ul><li><b>수집하는 정보:</b> 없어요. 책 사진·독후감·일기·책장 설정은 모두 이 기기 안에만 저장되고, 앱 운영자에게 전송되지 않아요.</li>
@@ -4577,12 +4606,12 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
       <button class="set-row set-act" id="setLegal"><span>이용약관, 개인정보, 라이선스</span><span class="set-val">›</span></button>
       <button class="set-row set-act" id="setRestore"><span>구매 복원</span><span class="set-val">›</span></button>
     </div>
-    <div class="set-info"><b>모든 기록은 이 기기에만 저장됩니다</b><span>앱을 삭제하면 책, 사진, 일기가 함께 삭제됩니다. 일기장은 보내기로 따로 보관할 수 있습니다.</span></div>
+    <div class="set-info"><b>모든 기록은 이 기기에만 저장돼요</b><span>앱을 지우면 책, 사진, 일기도 함께 지워져요. 일기장은 보내기로 따로 보관할 수 있어요.</span></div>
     <small class="set-ver">사이 · 시험판 v50</small></div>`;
     sheet.querySelector('.set-x').onclick=close;sheet.onclick=e=>{if(e.target===sheet)close()};
     $('setFx').onchange=e=>{const on=e.target.checked;try{localStorage.setItem('sai-type-sound',on?'1':'0');localStorage.setItem('sai-sfx',on?'1':'0')}catch(err){}e.target.parentElement.classList.toggle('on',on);if(on)bookSfx('drop')};
     $('setBgm').onchange=e=>{e.target.parentElement.classList.toggle('on',e.target.checked);bgmSet(e.target.checked)};
-    $('setLang').onclick=async()=>{close();requestAnimationFrame(()=>{const st=document.querySelector('#ob .ob-step');if(st)st.remove()});const l=await obLang();$('ob').hidden=true;$('ob').innerHTML='';showToast('언어를 바꿨습니다. 다음 실행부터 적용됩니다',2000)};
+    $('setLang').onclick=async()=>{close();requestAnimationFrame(()=>{const st=document.querySelector('#ob .ob-step');if(st)st.remove()});const l=await obLang();$('ob').hidden=true;$('ob').innerHTML='';showToast('언어를 바꿨어요. 앱을 다시 열면 적용돼요',2000)};
     $('setImport').onclick=()=>{close();if($('addDiaryOpen'))$('addDiaryOpen').click();else $('importDiary')?.click()};
     $('setLegal').onclick=()=>showLegal();
     $('setRestore').onclick=()=>showToast('구매 복원은 App Store 연결 후 동작합니다',1800);
@@ -4739,14 +4768,14 @@ TUT[2][0]='책장 보기';TUT[2][1]='두 손가락으로 벌리면 확대, 한 �
 TUT[3][0]='독후감과 일기장';TUT[3][1]='책을 탭하면 독후감을 씁니다. 날짜별로 여러 장 쓸 수 있습니다. 일기장은 ＋ 추가에서 만들고 표지를 꾸밉니다.';
 TUT_BTN.ko=['건너뛰기','다음','시작'];
 // camera guide
-Object.assign(GUIDE_TEXT,{spine:[['light','밝고 고른 빛','창가나 밝은 실내. 책 위로 그림자가 지지 않게 합니다.'],['glare','반사와 기울기 주의','조명이 비치면 글자가 날아갑니다. 기기를 책과 나란히 둡니다.'],['center','찍을 책을 틀 가운데에','여러 권이 붙어 있어도 됩니다. 찍을 책만 틀 한가운데에 둡니다.'],['corners','촬영 후 네 점 확인','자동으로 잡힌 네 점을 책 모서리에 맞추면 반듯하게 들어갑니다.']],
-  cover:[['light','밝고 고른 빛','창가나 밝은 실내. 표지에 그림자가 지지 않게 합니다.'],['glare','반사 주의','코팅 표지는 조명이 비치기 쉽습니다. 비치면 각도를 바꿉니다.'],['corners','표지와 나란히','기기를 표지와 평행하게 들고 틀 안에 채웁니다.'],['center','촬영 후 네 점 확인','네 점을 표지 모서리에 맞추면 배경은 잘려 나갑니다.']]});
+Object.assign(GUIDE_TEXT,{spine:[['light','밝고 고른 빛','창가나 밝은 실내에서 찍어 주세요. 책 위에 그림자가 없어야 잘 나와요.'],['glare','반사와 기울기 주의','조명이 비치면 글자가 안 보여요. 폰을 책과 나란히 들어 주세요.'],['center','찍을 책을 틀 가운데에','여러 권이 붙어 있어도 괜찮아요. 찍을 책만 틀 한가운데에 맞춰 주세요.'],['corners','촬영 후 네 점 확인','자동으로 잡힌 네 점을 책 모서리에 맞추면 반듯하게 들어가요.']],
+  cover:[['light','밝고 고른 빛','창가나 밝은 실내에서 찍어 주세요. 표지에 그림자가 없어야 잘 나와요.'],['glare','반사 주의','코팅된 표지는 조명이 잘 비쳐요. 비치면 각도를 바꿔 주세요.'],['corners','표지와 나란히','폰을 표지와 나란히 들고 틀 안을 채워 주세요.'],['center','촬영 후 네 점 확인','네 점을 표지 모서리에 맞추면 배경은 잘려 나가요.']]});
 // camera hints
 camDraw=(d=>function(){d();if($('cam').hidden)return;$('camHint').textContent=CAM.mode==='spine'?'책등을 틀 안에 세로로 맞춰 촬영':'표지를 틀 안에 채워 촬영'})(camDraw);
 {const sm=document.querySelector('#cam .cam-bot small');if(sm)sm.remove()}
-{const h=document.querySelector('#quadFix #qfNote');if(h)h.textContent='점을 끌어 책 모서리에 맞춥니다. 두 손가락으로 확대할 수 있습니다.'}
+{const h=document.querySelector('#quadFix #qfNote');if(h)h.textContent='점을 끌어 책 모서리에 맞춰 주세요. 두 손가락으로 크게 볼 수 있어요.'}
 // corner-screen notes
-{const notes={found:'자동으로 찾은 위치입니다. 점을 끌어 맞추거나 두 손가락으로 확대해 확인하세요.',none:'모서리를 찾지 못했습니다. 점을 끌어 맞춰 주세요.',guide:'촬영 틀 위치입니다. 점을 끌어 책 모서리에 맞춰 주세요.',drag:'점을 놓으면 그 위치로 자릅니다.'};window.QF_NOTES=notes}
+{const notes={found:'자동으로 찾은 자리예요. 점을 끌어 맞추거나 두 손가락으로 크게 보세요.',none:'모서리를 찾지 못했어요. 점을 끌어 맞춰 주세요.',guide:'찍을 때 쓴 틀 자리예요. 점을 끌어 책 모서리에 맞춰 주세요.',drag:'점을 놓으면 그 자리로 잘라요.'};window.QF_NOTES=notes}
 // add menu: no explanations; the received-diary item moves to settings
 {for(const id of ['addShoot','addDiary']){const b=$(id);if(!b)continue;const span=b.querySelector('span:not(.menu-ico)');if(span)span.remove()}
  for(const id of ['addCard','addDiaryOpen']){const cd=$(id);if(cd)cd.style.display='none'}}
@@ -4994,7 +5023,7 @@ const PEND={crop:null,q:undefined};
 stillFindQuad=(f=>function(crop,mode,guide){if(SAMC.crop===crop&&SAMC.q)return SAMC.q;
   if(PEND.crop===crop)return PEND.q===undefined?provisional(guide):PEND.q;
   PEND.crop=crop;PEND.mode=mode;PEND.guide=guide;PEND.q=undefined;SAMC.touched=false;SAMC.q=null;SAMC.crop=null;document.documentElement.classList.add('qf-busy');
-  setTimeout(()=>{const n=$('qfNote');if(n&&PEND.crop===crop)n.textContent=mode==='spine'?'책등의 윤곽을 찾는 중입니다…':'표지의 윤곽을 찾는 중입니다…'},0);
+  setTimeout(()=>{const n=$('qfNote');if(n&&PEND.crop===crop)n.textContent=mode==='spine'?'책등의 윤곽을 찾는 중이에요…':'표지의 윤곽을 찾는 중이에요…'},0);
   setTimeout(()=>{if(PEND.crop!==crop)return;let q=null;try{q=f(crop,mode,guide)}catch(e){q=null}PEND.q=q;document.documentElement.classList.remove('qf-busy');
     if(!$('quadFix').hidden&&!SAMC.touched&&$('qfAuto').onclick)$('qfAuto').onclick();
     samRefine(crop,mode,guide,q)},40);
@@ -5004,10 +5033,10 @@ function provisional(g){g=g||{x:.1,y:.06,w:.8,h:.88};return [{x:g.x,y:g.y},{x:g.
 async function samRefine(crop,mode,guide,q0){if(!samOK())return;if(SAMC.crop===crop&&SAMC.run)return;SAMC.crop=crop;SAMC.q=null;SAMC.touched=false;
   const note=$('qfNote'),alive=()=>SAMC.crop===crop&&!$('quadFix').hidden&&!SAMC.touched;
   SAMC.run=(async()=>{try{if(!CV.m){try{await loadCV()}catch(e){}}if(!CV.m)return;
-      if(!SAM.enc){if(alive())note.textContent='정밀 인식 모델을 준비하는 중입니다 (처음 한 번, 약 45MB)…';await samLoad()}
+      if(!SAM.enc){if(alive())note.textContent='정밀 찾기를 준비하는 중이에요 (처음 한 번, 45MB)…';await samLoad()}
       if(!alive())return;note.textContent='책 윤곽을 정밀하게 찾는 중…';
       const q=await samQuad(crop,mode,guide,q0);if(!alive())return;
-      if(q){SAMC.q=q;$('qfAuto').onclick&&$('qfAuto').onclick();note.textContent='윤곽을 정밀하게 찾았습니다. 점을 끌어 다듬거나 두 손가락으로 확대해 확인하세요.'}
+      if(q){SAMC.q=q;$('qfAuto').onclick&&$('qfAuto').onclick();note.textContent='윤곽을 정밀하게 찾았어요. 점을 끌어 다듬거나 두 손가락으로 크게 보세요.'}
       else note.textContent=(window.QF_NOTES||{}).found||'자동으로 찾은 위치입니다'}
     catch(e){console.warn('sam',e);if(alive())note.textContent=(window.QF_NOTES||{}).found||'자동으로 찾은 위치입니다'}
     finally{SAMC.run=null}})()}
@@ -5129,7 +5158,7 @@ grabQuad=function(cv,crop,mode,guide){const spine=mode==='spine',g=guide||{x:.1,
 {const st=document.createElement('style');st.textContent='#qfLoupe{display:none!important}';document.head.append(st)}
 // an error inside a photo step must not vanish silently: it shows as a toast so it can be reported
 window.addEventListener('unhandledrejection',e=>{try{const r=e.reason;showToast('오류: '+(r&&r.message||String(r)).slice(0,80),3200)}catch(err){}});
-for(const id of ['upload','uploadBack']){const inp=$(id);if(!inp||!inp.onchange)continue;const o=inp.onchange;inp.onchange=async e=>{try{await o.call(inp,e)}catch(err){showToast('표지를 넣지 못했습니다: '+(err&&err.message||err).toString().slice(0,60),3000)}}}
+for(const id of ['upload','uploadBack']){const inp=$(id);if(!inp||!inp.onchange)continue;const o=inp.onchange;inp.onchange=async e=>{try{await o.call(inp,e)}catch(err){showToast('표지를 넣지 못했어요. '+(err&&err.message||err).toString().slice(0,60),3000)}}}
 
 // ===== v53: our own spine net — a small U-Net (≈0.9M weights, ~3.7MB ONNX) trained on synthetic spine scenes paints
 // the printed face of the spine; the strip logic turns the mask into four corners. Runs in onnxruntime-web (wasm),
@@ -5154,9 +5183,9 @@ const snetOK=()=>(location.protocol!=='file:'||window.SAM_CFG)&&!window.claude?.
 // after GrabCut's instant answer, the net's answer replaces it (unless the corners were touched meanwhile)
 async function snetRefine(crop,mode,guide,q0){if(mode!=='spine'||!snetOK())return false;const note=$('qfNote'),alive=()=>PEND.crop===crop&&!$('quadFix').hidden&&!SAMC.touched;
   try{if(!CV.m){try{await loadCV()}catch(e){}}if(!CV.m)return false;
-    if(!SNET.sess){if(alive())note.textContent='책등 인식 모델을 준비하는 중입니다…';await snetLoad()}
+    if(!SNET.sess){if(alive())note.textContent='책등 찾기를 준비하는 중이에요…';await snetLoad()}
     if(!alive())return false;const q=await snetQuad(crop,guide,q0);if(!alive())return false;
-    if(q){SAMC.crop=crop;SAMC.q=q;$('qfAuto').onclick&&$('qfAuto').onclick();note.textContent='책등을 찾았습니다. 점을 끌어 다듬거나 두 손가락으로 확대해 확인하세요.';return true}
+    if(q){SAMC.crop=crop;SAMC.q=q;$('qfAuto').onclick&&$('qfAuto').onclick();note.textContent='책등을 찾았어요. 점을 끌어 다듬거나 두 손가락으로 크게 보세요.';return true}
     return false}
   catch(e){console.warn('spine net',e);return false}}
 // hook into the pending search: GrabCut → (spine) net → (if chosen in settings) SAM
@@ -5166,7 +5195,7 @@ async function snetRefine(crop,mode,guide,q0){if(mode!=='spine'||!snetOK())retur
 // new, tighter search — the finders run inside that box only and the corners jump to what they find =====
 {const svg=$('qfSvg'),stage=$('qfStage'),img=$('qfImg');if(svg&&stage&&img){
   let box=null,rectEl=null;const geo=()=>{const r=img.getBoundingClientRect(),s=stage.getBoundingClientRect();return {x:r.left-s.left,y:r.top-s.top,w:r.width,h:r.height,sx:s.left,sy:s.top}};
-  const hint=document.createElement('div');hint.className='qf-hint';hint.textContent='틀리면 책 둘레에 네모를 그려 보세요 — 그 안에서 다시 찾습니다';stage.append(hint);
+  const hint=document.createElement('div');hint.className='qf-hint';hint.textContent='틀리면 책 둘레에 네모를 그려 주세요. 그 안에서 다시 찾아요.';stage.append(hint);
   svg.addEventListener('pointerdown',e=>{if(e.target.closest('.qf-hit')||img.style.transform)return;const g=geo();box={id:e.pointerId,x0:e.clientX-g.sx,y0:e.clientY-g.sy,x1:e.clientX-g.sx,y1:e.clientY-g.sy};svg.setPointerCapture(e.pointerId)},true);
   svg.addEventListener('pointermove',e=>{if(!box||e.pointerId!==box.id)return;const g=geo();box.x1=e.clientX-g.sx;box.y1=e.clientY-g.sy;const x=Math.min(box.x0,box.x1),y=Math.min(box.y0,box.y1),w=Math.abs(box.x1-box.x0),h=Math.abs(box.y1-box.y0);
     if(w<6&&h<6)return;if(!rectEl||!rectEl.isConnected){rectEl=document.createElementNS('http://www.w3.org/2000/svg','rect');rectEl.setAttribute('class','qf-box');svg.append(rectEl)}
@@ -5176,7 +5205,7 @@ async function snetRefine(crop,mode,guide,q0){if(mode!=='spine'||!snetOK())retur
     const r={x:Math.max(0,(x-g.x)/g.w),y:Math.max(0,(y-g.y)/g.h)};r.w=Math.min(1-r.x,w/g.w);r.h=Math.min(1-r.y,h/g.h);redetectIn(r)};
   svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end)}}
 async function redetectIn(r){const crop=PEND.crop,mode=PEND.mode||'spine';if(!crop||$('quadFix').hidden)return;const note=$('qfNote');
-  note.textContent='그 안에서 다시 찾는 중입니다…';document.documentElement.classList.add('qf-busy');
+  note.textContent='그 안에서 다시 찾는 중이에요…';document.documentElement.classList.add('qf-busy');
   try{if(!CV.m){try{await loadCV()}catch(e){}}
     const mx=r.w*.1,my=r.h*.05,X0=Math.max(0,r.x-mx),Y0=Math.max(0,r.y-my),X1=Math.min(1,r.x+r.w+mx),Y1=Math.min(1,r.y+r.h+my);
     const sub=document.createElement('canvas');sub.width=Math.max(8,Math.round((X1-X0)*crop.width));sub.height=Math.max(8,Math.round((Y1-Y0)*crop.height));
@@ -5188,7 +5217,7 @@ async function redetectIn(r){const crop=PEND.crop,mode=PEND.mode||'spine';if(!cr
     if(!q)q=[{x:g2.x,y:g2.y},{x:g2.x+g2.w,y:g2.y},{x:g2.x+g2.w,y:g2.y+g2.h},{x:g2.x,y:g2.y+g2.h}];
     const back=q.map(p=>({x:X0+p.x*(X1-X0),y:Y0+p.y*(Y1-Y0)}));
     SAMC.crop=crop;SAMC.q=back;SAMC.touched=false;if($('qfAuto').onclick)$('qfAuto').onclick();
-    note.textContent='네모 안에서 다시 찾았습니다. 아니면 네모를 더 좁게 그리거나 점을 끌어 맞추세요.'}
+    note.textContent='네모 안에서 다시 찾았어요. 아니면 네모를 더 좁게 그리거나 점을 끌어 맞춰 주세요.'}
   finally{document.documentElement.classList.remove('qf-busy')}}
 
 // ===== 자동 = look again inside the frame the user set: after the corners have been moved, pressing 자동 searches
@@ -5271,7 +5300,7 @@ renderNotes38=function(){const list=$('notesList'),q=notesQ.toLowerCase();const 
   $('ntCount').textContent=`책 ${all.filter(b=>!isDiary(b)).length}권, 일기장 ${all.filter(isDiary).length}권`;
   document.querySelectorAll('.nt-chips button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===notesF)));
   list.replaceChildren();
-  if(!items.length){const e=document.createElement('p');e.className='nt-empty';e.textContent=q?'찾는 기록이 없습니다':'아직 기록이 없습니다. 책을 꽂거나 독후감을 쓰면 여기에 모입니다.';list.append(e);return}
+  if(!items.length){const e=document.createElement('p');e.className='nt-empty';e.textContent=q?'찾는 기록이 없어요':'아직 기록이 없어요. 책을 꽂거나 독후감을 쓰면 여기에 모여요.';list.append(e);return}
   for(const {b,last,n} of items){const d=isDiary(b),card=document.createElement('button');card.className='nt-card'+(d?' diary':'');
     const sp=document.createElement('span');sp.className='nt-spine';if(b.spine&&!String(b.spine).startsWith('<'))sp.style.backgroundImage=`url("${b.spine}")`;sp.style.backgroundColor=b.color||'#6d3b2a';
     const body=document.createElement('span');body.className='nt-body';body.innerHTML=`<b class="nt-title"></b><span class="nt-text"></span><span class="nt-meta"></span>`;
@@ -5565,9 +5594,9 @@ async function cnetQuad(crop,guide,q0){const {mask,canvas,on}=await cnetMask(cro
   return q}
 async function cnetRefine(crop,mode,guide,q0){if(mode==='spine'||!cnetOK())return false;const note=$('qfNote'),alive=()=>PEND.crop===crop&&!$('quadFix').hidden&&!SAMC.touched;
   try{if(!CV.m){try{await loadCV()}catch(e){}}if(!CV.m)return false;
-    if(!CNET.sess){if(alive())note.textContent='표지 인식 모델을 준비하는 중입니다…';await cnetLoad()}
+    if(!CNET.sess){if(alive())note.textContent='표지 찾기를 준비하는 중이에요…';await cnetLoad()}
     if(!alive())return false;const q=await cnetQuad(crop,guide,q0);if(!alive())return false;
-    if(q){SAMC.crop=crop;SAMC.q=q;$('qfAuto').onclick&&$('qfAuto').onclick();note.textContent='표지를 찾았습니다. 점을 끌어 다듬거나 두 손가락으로 확대해 확인하세요.';return true}
+    if(q){SAMC.crop=crop;SAMC.q=q;$('qfAuto').onclick&&$('qfAuto').onclick();note.textContent='표지를 찾았어요. 점을 끌어 다듬거나 두 손가락으로 크게 보세요.';return true}
     return false}
   catch(e){console.warn('cover net',e);return false}}
 {const _ref=samRefine;samRefine=async function(crop,mode,guide,q0){if(mode!=='spine'){const ok=await cnetRefine(crop,mode,guide,q0);if(ok)return}return _ref(crop,mode,guide,q0)}}
@@ -5635,7 +5664,7 @@ function linesQuad(cv,crop,guide){const L=560,k=Math.min(1,L/Math.max(crop.width
 // covers: the line figure, when found, replaces the first answer (GrabCut) right after it
 async function linesRefine(crop,mode,guide,q0){if(mode==='spine')return false;const alive=()=>PEND.crop===crop&&!$('quadFix').hidden&&!SAMC.touched;
   try{if(!CV.m){try{await loadCV()}catch(e){}}if(!CV.m||!alive())return false;const q=linesQuad(CV.m,crop,guide);if(!q||!alive())return false;
-    SAMC.crop=crop;SAMC.q=q;$('qfAuto').onclick&&$('qfAuto').onclick();$('qfNote').textContent='표지 모서리를 찾았습니다. 점을 끌어 다듬거나 두 손가락으로 확대해 확인하세요.';return true}
+    SAMC.crop=crop;SAMC.q=q;$('qfAuto').onclick&&$('qfAuto').onclick();$('qfNote').textContent='표지 모서리를 찾았어요. 점을 끌어 다듬거나 두 손가락으로 크게 보세요.';return true}
   catch(e){console.warn('lines',e);return false}}
 // (linesRefine is not hooked in: printed artwork has strong straight edges of its own, so the tightest supported figure is not reliably the cover)
 {const _cq=cnetQuad;cnetQuad=async function(crop,guide,q0){const {mask,canvas,on}=await cnetMask(crop);if(on<CNET.W*CNET.H*.03)return null;
@@ -5754,22 +5783,22 @@ function ynetSelect(r,mode,g,gcx,gcy){const {lb,keep,W,H}=r;
   return {q,conf:inst.conf,inside,all,pick:keep.indexOf(inst)}}
 // ----- the corner screen: the book net answers first; the older nets and GrabCut stay as the fallback -----
 async function ynetRefine(crop,mode,guide,q0){if(!ynetOK())return false;const note=$('qfNote'),alive=()=>PEND.crop===crop&&!$('quadFix').hidden&&!SAMC.touched;
-  try{if(!YNET.sess){if(alive())note.textContent='책 인식 모델을 준비하는 중입니다…';await ynetLoad()}if(!alive())return false;
+  try{if(!YNET.sess){if(alive())note.textContent='책 찾기를 준비하는 중이에요…';await ynetLoad()}if(!alive())return false;
     const r=await ynetQuad(crop,mode,guide,(window.PICK&&PICK.crop===crop)?PICK:null);if(!alive())return false;
-    if(r&&(mode==='spine'||r.conf>=.3)){SAMC.crop=crop;SAMC.q=r.q;$('qfAuto').onclick&&$('qfAuto').onclick();note.textContent=(mode==='spine'?'책등을 찾았습니다.':'표지를 찾았습니다.')+' 점을 끌어 다듬거나 두 손가락으로 확대해 확인하세요.';return true}
+    if(r&&(mode==='spine'||r.conf>=.3)){SAMC.crop=crop;SAMC.q=r.q;$('qfAuto').onclick&&$('qfAuto').onclick();note.textContent=(mode==='spine'?'책등을 찾았어요.':'표지를 찾았어요.')+' 점을 끌어 다듬거나 두 손가락으로 확대해 확인하세요.';return true}
     return false}
   catch(e){console.warn('book net',e);return false}}
 {const _ref=samRefine;samRefine=async function(crop,mode,guide,q0){const ok=await ynetRefine(crop,mode,guide,q0);if(ok)return;return _ref(crop,mode,guide,q0)}}
 // the box-draw re-detect uses it too
 {const _rd=redetectIn;redetectIn=async function(r){const crop=PEND.crop,mode=PEND.mode||'spine';if(!crop||$('quadFix').hidden||!ynetOK())return _rd(r);const note=$('qfNote');
-  note.textContent='그 안에서 다시 찾는 중입니다…';document.documentElement.classList.add('qf-busy');
+  note.textContent='그 안에서 다시 찾는 중이에요…';document.documentElement.classList.add('qf-busy');
   try{const mx=r.w*.1,my=r.h*.05,X0=Math.max(0,r.x-mx),Y0=Math.max(0,r.y-my),X1=Math.min(1,r.x+r.w+mx),Y1=Math.min(1,r.y+r.h+my);
     const sub=document.createElement('canvas');sub.width=Math.max(8,Math.round((X1-X0)*crop.width));sub.height=Math.max(8,Math.round((Y1-Y0)*crop.height));sub.getContext('2d').drawImage(crop,X0*crop.width,Y0*crop.height,(X1-X0)*crop.width,(Y1-Y0)*crop.height,0,0,sub.width,sub.height);
     const g2={x:(r.x-X0)/(X1-X0),y:(r.y-Y0)/(Y1-Y0),w:r.w/(X1-X0),h:r.h/(Y1-Y0)};let res=null;try{if(!YNET.sess)await ynetLoad();res=await ynetQuad(sub,mode,g2)}catch(e){}
     if(PEND.crop!==crop||$('quadFix').hidden)return;
     if(!res){document.documentElement.classList.remove('qf-busy');return _rd(r)}
     const back=res.q.map(p=>({x:X0+p.x*(X1-X0),y:Y0+p.y*(Y1-Y0)}));SAMC.crop=crop;SAMC.q=back;SAMC.touched=false;if($('qfAuto').onclick)$('qfAuto').onclick();
-    note.textContent='네모 안에서 다시 찾았습니다. 아니면 네모를 더 좁게 그리거나 점을 끌어 맞추세요.'}
+    note.textContent='네모 안에서 다시 찾았어요. 아니면 네모를 더 좁게 그리거나 점을 끌어 맞춰 주세요.'}
   finally{document.documentElement.classList.remove('qf-busy')}}}
 
 // ===== the viewfinder: the same net runs on the live picture (in a worker when the runtime allows, so the preview
@@ -5817,7 +5846,7 @@ liveTick=async function(){if(!CAM.stream||$('cam').hidden||LIVE.busy||!ynetOK())
 {const _draw=camDraw;camDraw=function(){_draw();try{if(!CAM.stream)return;const c=$('camO'),dpr=Math.min(2,devicePixelRatio||1),g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const f=camFit();
     const fresh=performance.now()-LIVE.at<2500;
     if(LIVE.all&&fresh){for(const b of LIVE.all){if(b.chosen||b.conf<.3)continue;g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=1.5;g.setLineDash([5,5]);g.strokeRect(f.ox+b.a.x*f.s,f.oy+b.a.y*f.s,(b.b.x-b.a.x)*f.s,(b.b.y-b.a.y)*f.s);g.setLineDash([])}
-      if(LIVE.all.filter(b=>b.conf>=.3).length>1&&LIVE.stable>=1)$('camHint').textContent=(CAM.mode==='spine'?'책등을 찾았어요':'표지를 찾았어요')+' · 다른 책을 원하면 그 책을 톡 치세요'}
+      if(LIVE.all.filter(b=>b.conf>=.3).length>1&&LIVE.stable>=1)$('camHint').textContent=(CAM.mode==='spine'?'책등을 찾았어요':'표지를 찾았어요')+'. 다른 책이면 그 책을 톡 치세요'}
     if(LIVE.pick&&performance.now()-LIVE.pick.at<1200){const x=f.ox+LIVE.pick.x*f.s,y=f.oy+LIVE.pick.y*f.s,r=14+10*(performance.now()-LIVE.pick.at)/1200;g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=2;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.stroke()}
     if(YNET.fail>=2&&!ynetOK()){$('camHint').textContent='책 인식 모델을 불러오지 못해 기본 방식으로 찍어요';$('camHint').classList.remove('ok')}}catch(e){}}}
 {const cam=$('cam');let t=null;
@@ -5837,7 +5866,7 @@ liveTick=async function(){if(!CAM.stream||$('cam').hidden||LIVE.busy||!ynetOK())
 async function ynetRepick(p){const crop=PEND.crop,mode=PEND.mode||'spine',L=YNET.last;if(!crop||$('quadFix').hidden||!L||L.crop!==crop||!CV.m)return false;
   const {lb}=L.r;const res=ynetSelect(L.r,mode,L.g,lb.px+p.x*lb.nw,lb.py+p.y*lb.nh);if(!res||!res.inside)return false;
   SAMC.crop=crop;SAMC.q=res.q;SAMC.touched=false;if($('qfAuto').onclick)$('qfAuto').onclick();
-  $('qfNote').textContent=(mode==='spine'?'그 책등으로 바꿨습니다.':'그 표지로 바꿨습니다.')+' 점을 끌어 다듬거나 두 손가락으로 확대해 확인하세요.';return true}
+  $('qfNote').textContent=(mode==='spine'?'그 책등으로 바꿨어요.':'그 표지로 바꿨어요.')+' 점을 끌어 다듬거나 두 손가락으로 확대해 확인하세요.';return true}
 {const svg=$('qfSvg'),stage=$('qfStage'),img=$('qfImg');if(svg&&stage&&img){let t=null;
   svg.addEventListener('pointerdown',e=>{if(e.target.closest('.qf-hit,.qf-mid-hit')||img.style.transform){t=null;return}t={id:e.pointerId,x:e.clientX,y:e.clientY,at:performance.now()}},true);
   svg.addEventListener('pointerup',e=>{if(!t||e.pointerId!==t.id)return;const d=Math.hypot(e.clientX-t.x,e.clientY-t.y),dt=performance.now()-t.at;t=null;if(d>10||dt>500)return;
@@ -5846,7 +5875,7 @@ async function ynetRepick(p){const crop=PEND.crop,mode=PEND.mode||'spine',L=YNET
     ynetRepick(p)},true)}}
 
 // ---------- 3. the model's status, said once when it fails ----------
-function ynetSay(e){YNET.err=String(e&&e.message||e);if(YNET.said)return;YNET.said=true;showToast('책 인식 모델을 불러오지 못했어요 · '+YNET.err.slice(0,60),3200)}
+function ynetSay(e){YNET.err=String(e&&e.message||e);if(YNET.said)return;YNET.said=true;showToast('책 찾기를 준비하지 못했어요. '+YNET.err.slice(0,60),3200)}
 {const _load=ynetLoad;ynetLoad=function(){const p=_load();p.catch(e=>ynetSay(e));return p}}
 
 // ---------- 4. the 3D book: proportions from its own photos; binding on the left (default) or the right ----------
@@ -5954,7 +5983,7 @@ camDraw=function(){
     if(LIVE.pick&&now-LIVE.pick.at<1200){const x=f.ox+LIVE.pick.x*f.s,y=f.oy+LIVE.pick.y*f.s,rr=14+10*(now-LIVE.pick.at)/1200;g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=2;g.beginPath();g.arc(x,y,rr,0,Math.PI*2);g.stroke()}
     const hint=$('camHint'),sp=CAM.mode==='spine';
     if(YNET.fail>=2&&!ynetOK()){hint.textContent='책 인식 모델을 불러오지 못해 기본 방식으로 찍어요';hint.classList.remove('ok')}
-    else if(fresh&&LIVE.stable>=1){const many=LIVE.all&&LIVE.all.filter(b=>b.conf>=.3).length>1;hint.textContent=(sp?'책등을 찾았어요':'표지를 찾았어요')+(many?' · 다른 책은 톡 치세요':' · 이대로 찍으세요');hint.classList.add('ok')}
+    else if(fresh&&LIVE.stable>=1){const many=LIVE.all&&LIVE.all.filter(b=>b.conf>=.3).length>1;hint.textContent=(sp?'책등을 찾았어요':'표지를 찾았어요')+(many?'. 다른 책이면 톡 치세요':'. 이대로 찍으세요');hint.classList.add('ok')}
     else{hint.textContent=sp?'책등을 화면 가운데에 세로로 비춰 주세요':'표지 전체가 화면에 들어오게 비춰 주세요';hint.classList.remove('ok')}
   }catch(e){}
   CAM.raf=requestAnimationFrame(camDraw)};
@@ -6151,7 +6180,7 @@ async function tlogExport(){const recs=(await tlogAll()).sort((a,b)=>a.id-b.id);
   const set=$('settings');if(set)new MutationObserver(()=>{const card=set.querySelector('.set-card');if(!card||card.querySelector('#setTest'))return;
     const g=document.createElement('div');g.className='set-group';g.innerHTML=`<button class="set-row set-act" id="setTest"><span>테스트 도구</span><span class="set-val">기록 · 모델 상태 ›</span></button>`;
     const info=card.querySelector('.set-info');if(info)info.before(g);else card.append(g);
-    g.querySelector('#setTest').onclick=()=>{set.hidden=true;open()};const v=card.querySelector('.set-ver');if(v)v.textContent='Readwood · 시험판 '+SAI_VER}).observe(set,{childList:true})})();
+    g.querySelector('#setTest').onclick=()=>{set.hidden=true;open()};const v=card.querySelector('.set-ver');if(v)v.textContent='Readwood 시험판 '+SAI_VER}).observe(set,{childList:true})})();
 
 // v61 — the first run, cleaned up: every step is one page of the same shape (a moving picture on top, a short title and
 // one line under it, page dots, one wide button), and the tutorial's pictures are the app's own 3D book — the same
@@ -6224,7 +6253,7 @@ function t61Dress(root){const {front}=t61Book();t61CoverPic().then(u=>{if(u)root
   try{if(window.WOOD_TEX){t.style.setProperty('--oak',`url("${WOOD_TEX.oak}")`);t.style.setProperty('--panel',`url("${WOOD_TEX.back}")`)}}catch(e){}})}
 
 // ---------- the steps ----------
-obLang=function(){return new Promise(res=>{const o=obShell(),guess=(navigator.language||'ko').toLowerCase();let pick=(OB_LANGS.find(([c])=>guess.startsWith(c.toLowerCase()))||OB_LANGS[0])[0];
+obLang=function(){return new Promise(res=>{const o=obShell(),guess=((()=>{try{return localStorage.getItem('sai-lang')}catch(e){}})()||navigator.language||'ko').toLowerCase();let pick=(OB_LANGS.find(([c])=>guess.startsWith(c.toLowerCase()))||OB_LANGS[0])[0];
   const draw=keep=>{const t=obT(pick),sc=keep&&o.querySelector('.obp-scroll')?o.querySelector('.obp-scroll').scrollTop:0;
     const pg=obpPage(o,{list:true,title:t.pick,body:`<div class="obp-scroll"><div class="obp-langs" role="radiogroup" aria-label="${t61esc(t.pick)}">${OB_LANGS.map(([c,n])=>`<button role="radio" aria-checked="${c===pick}" data-c="${c}" lang="${c}" type="button"><span>${v38esc(n)}</span>${CHECK61}</button>`).join('')}</div></div>`,go:t.next});
     if(keep)pg.style.animation='none';o.querySelector('.obp-scroll').scrollTop=sc;
@@ -6307,14 +6336,14 @@ try{document.title='Readwood'}catch(e){}
 // ---------- 2. the covers, straight after the spine ----------
 async function shootCoverPair(){const out={front:null,back:null};
   for(const [face,step] of [['front','2/3'],['back','3/3']]){
-    const r=await openCamera(face,{title:`${CAM_NAME[face]} 찍기 · ${step}`,modes:[face],skip:true});
+    const r=await openCamera(face,{title:`${CAM_NAME[face]} 찍기 ${step}`,modes:[face],skip:true});
     if(r==='skip')continue;
     if(!r||r==='fallback')break; // closed: the spine is kept, the covers can be taken later from the book
     if(r.img)out[face]=r.img}
   return out}
 shootNewBook=async function(){
   for(;;){
-    const r=await openCamera('spine',{title:'책등 찍기 · 1/3'});
+    const r=await openCamera('spine',{title:'책등 찍기 1/3'});
     if(r==='fallback'){$('addPhoto').click();return}
     if(!r)return;
     let cut=r.cut;
@@ -6369,7 +6398,7 @@ liveTick=async function(){LIVE.q=null;LIVE.all=null;LIVE.stable=0};
 // ---------- 2. the corner screen: the chosen book is coloured in, the others are outlined, a tap switches ----------
 {const _q=ynetQuad;ynetQuad=async function(crop,mode,guide,pick){const r=await _q(crop,mode,guide,pick);if(!YNET.live)YNET.sel=r?{crop,all:(r.all||[]).filter(b=>b.conf>=.3)}:null;return r}}
 {const _r=ynetRefine;ynetRefine=async function(crop,mode,guide,q0){const ok=await _r(crop,mode,guide,q0);
-  try{if(ok&&YNET.sel&&YNET.sel.crop===crop&&YNET.sel.all.length>1)$('qfNote').textContent=(mode==='spine'?'칠해진 책등을 찾았어요':'칠해진 표지를 찾았어요')+' · 다른 책이면 그 책을 톡 치세요'}catch(e){}
+  try{if(ok&&YNET.sel&&YNET.sel.crop===crop&&YNET.sel.all.length>1)$('qfNote').textContent=(mode==='spine'?'칠해진 책등을 찾았어요':'칠해진 표지를 찾았어요')+'. 다른 책이면 그 책을 톡 치세요'}catch(e){}
   return ok}}
 {const svg=$('qfSvg'),stage=$('qfStage'),img=$('qfImg');if(svg&&stage&&img){const NS='http://www.w3.org/2000/svg';
   const others=()=>{if(svg.querySelector('.qf-other'))return;const S=YNET.sel;if(!S||S.crop!==PEND.crop||S.all.length<2||!SAMC.q)return;
@@ -6551,6 +6580,8 @@ $('navNotes').onclick=showNotes;$('navShelf').onclick=()=>{document.querySelecto
 
 // Phosphor Icons (MIT): the barcode screen
 Object.assign(PH,{"numpad": "<svg aria-hidden=\"true\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M80,48A16,16,0,1,1,64,32,16,16,0,0,1,80,48Zm48-16a16,16,0,1,0,16,16A16,16,0,0,0,128,32Zm64,32a16,16,0,1,0-16-16A16,16,0,0,0,192,64ZM64,88a16,16,0,1,0,16,16A16,16,0,0,0,64,88Zm64,0a16,16,0,1,0,16,16A16,16,0,0,0,128,88Zm64,0a16,16,0,1,0,16,16A16,16,0,0,0,192,88ZM64,144a16,16,0,1,0,16,16A16,16,0,0,0,64,144Zm64,0a16,16,0,1,0,16,16A16,16,0,0,0,128,144Zm0,56a16,16,0,1,0,16,16A16,16,0,0,0,128,200Zm64-56a16,16,0,1,0,16,16A16,16,0,0,0,192,144Z\"/></svg>", "magnifying-glass": "<svg aria-hidden=\"true\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/></svg>", "barcode": "<svg aria-hidden=\"true\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M232,48V88a8,8,0,0,1-16,0V56H184a8,8,0,0,1,0-16h40A8,8,0,0,1,232,48ZM72,200H40V168a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16Zm152-40a8,8,0,0,0-8,8v32H184a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V168A8,8,0,0,0,224,160ZM32,96a8,8,0,0,0,8-8V56H72a8,8,0,0,0,0-16H32a8,8,0,0,0-8,8V88A8,8,0,0,0,32,96ZM80,80a8,8,0,0,0-8,8v80a8,8,0,0,0,16,0V88A8,8,0,0,0,80,80Zm104,88V88a8,8,0,0,0-16,0v80a8,8,0,0,0,16,0ZM144,80a8,8,0,0,0-8,8v80a8,8,0,0,0,16,0V88A8,8,0,0,0,144,80Zm-32,0a8,8,0,0,0-8,8v80a8,8,0,0,0,16,0V88A8,8,0,0,0,112,80Z\"/></svg>"});
+// v95: 자동 맞춤 (was a magic wand)
+Object.assign(PH,{"bounding-box":"<svg aria-hidden=\"true\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,96a16,16,0,0,0,16-16V48a16,16,0,0,0-16-16H176a16,16,0,0,0-16,16v8H96V48A16,16,0,0,0,80,32H48A16,16,0,0,0,32,48V80A16,16,0,0,0,48,96h8v64H48a16,16,0,0,0-16,16v32a16,16,0,0,0,16,16H80a16,16,0,0,0,16-16v-8h64v8a16,16,0,0,0,16,16h32a16,16,0,0,0,16-16V176a16,16,0,0,0-16-16h-8V96ZM176,48h32V80H176ZM48,48H80V63.9a.51.51,0,0,0,0,.2V80H48ZM80,208H48V176H80v15.9a.51.51,0,0,0,0,.2V208Zm128,0H176V176h32Zm-24-48h-8a16,16,0,0,0-16,16v8H96v-8a16,16,0,0,0-16-16H72V96h8A16,16,0,0,0,96,80V72h64v8a16,16,0,0,0,16,16h8Z\"/></svg>"});
 
 // ===== v90 — 바코드로 책 추가 =====
 // The reader: "바코드로 책 추가 어때? … 다른 앱들은 책 크기랑 다 인식해서 이렇게 들어가던데" (with a screenshot of another app
@@ -6927,11 +6958,13 @@ function quoteSheet(b,i){const q=i>=0?b.quotes[i]:{t:'',p:''};qs.hidden=qdim.hid
   ${i>=0?'<button type="button" class="bc-sec rw-qdel">이 문장 지우기</button>':'<button type="button" class="bc-sec rw-qcancel">취소</button>'}`;
   qs.querySelector('.bc-head span').textContent=b.title||'';
   const t=qs.querySelector('.rw-qt'),p=qs.querySelector('.rw-qp'),n=qs.querySelector('.rw-qn');t.value=q.t||'';p.value=q.p||'';const cnt=()=>n.textContent=`${t.value.length} / 400`;cnt();t.oninput=cnt;setTimeout(()=>t.focus(),80);
-  const close=()=>{qs.hidden=qdim.hidden=true};qdim.onclick=close;
+  const close=()=>{qs.hidden=qdim.hidden=true};
+  // words typed but not saved are not lost to a tap beside the sheet
+  const leave=async()=>{const v=t.value.trim();if(v&&v!==(q.t||'').trim()&&!await askDialog('저장하지 않은 문장이 있어요. 닫으면 사라져요.',{ok:'닫기',cancel:'계속 쓰기',danger:true}))return;close()};qdim.onclick=leave;
   qs.querySelector('.rw-qsave').onclick=()=>{const v=t.value.trim();if(!v){t.focus();return}rd(b);b.quotes=b.quotes||[];const item={t:v,p:p.value.replace(/\D/g,'').slice(0,5),at:q.at||today()};
     if(i>=0)b.quotes[i]=item;else b.quotes.push(item);rdSave(b);close();paintRead();showToast(i>=0?'문장을 고쳤어요':'문장을 모았어요',1200)};
-  const del=qs.querySelector('.rw-qdel');if(del)del.onclick=()=>{b.quotes.splice(i,1);if(!b.quotes.length)delete b.quotes;rdSave(b);close();paintRead()};
-  const cc=qs.querySelector('.rw-qcancel');if(cc)cc.onclick=close}
+  const del=qs.querySelector('.rw-qdel');if(del)del.onclick=async()=>{if(!await askConfirm('이 문장을 지울까요?','지우기'))return;b.quotes.splice(i,1);if(!b.quotes.length)delete b.quotes;rdSave(b);close();paintRead()};
+  const cc=qs.querySelector('.rw-qcancel');if(cc)cc.onclick=leave}
 {const _o=openBook;openBook=function(b,btn){const r=_o(b,btn);try{paintRead()}catch(e){console.warn(e)}return r}}
 
 // ---------- 3. the shelf: a ribbon while reading, a check when finished ----------
@@ -7222,7 +7255,11 @@ const seen=(k,n)=>{let v=0;try{v=+localStorage.getItem(k)||0;localStorage.setIte
 // ---------- 꾸미기: only its own tab is lit; the turning hint goes after two visits ----------
 {const _t=toggleStyleSheet;toggleStyleSheet=function(open){const r=_t(open);const on=!$('styleSheet').hidden;const m=document.querySelector('main');if(m&&!m.hidden)$('navShelf').classList.toggle('active',!on);
   const h=document.querySelector('.case-hint');if(on&&h&&!h.dataset.n){h.dataset.n='1';h.textContent='밀어서 돌려 보기';h.hidden=seen('rw-hint-case',2)}return r}}
-{const x=$('styleClose');if(x)x.innerHTML=svg('x')}
+for(const id of ['styleClose','dpCancel']){const x=$(id);if(x)x.innerHTML=svg('x')}
+// a wand with sparkles says "AI inside"; this button only finds the corners again
+{const p=document.querySelector('#qfAuto .rw-c');if(p)p.innerHTML=svg('bounding-box')}
+// my designs: rename and delete with the one icon set
+{const l=$('savedList');if(l){const f=()=>{for(const b of l.querySelectorAll('.saved-del,.saved-edit'))if(!b.querySelector('svg'))b.innerHTML=svg(b.classList.contains('saved-del')?'x':'pencil-simple-line')};f();new MutationObserver(f).observe(l,{childList:true,subtree:true})}}
 for(const [id,k] of [['stripPrev','r-caret-left'],['stripNext','r-caret-right'],['savedPrev','r-caret-left'],['savedNext','r-caret-right'],['dvPrev','r-caret-left'],['dvNext','r-caret-right']]){const b=$(id);if(b)b.innerHTML=svg(k)}
 
 // ---------- 설정: icons from the one set, no notes that repeat the row ----------
@@ -7230,11 +7267,29 @@ for(const [id,k] of [['stripPrev','r-caret-left'],['stripNext','r-caret-right'],
     const x=c.querySelector('.set-x');if(x)x.innerHTML=svg('x');
     for(const v of c.querySelectorAll('.set-val')){const keep=v.closest('#setLang');v.innerHTML=(keep?`<span></span>`:'')+svg('r-caret-right');if(keep)v.firstChild.textContent=keep.dataset.name||(keep.dataset.name=(()=>{let l='ko';try{l=localStorage.getItem('sai-lang')||'ko'}catch(e){}return (OB_LANGS.find(([k])=>k===l)||OB_LANGS[0])[1]})())}
     };
-  new MutationObserver(()=>{tidy();const v=st.querySelectorAll('.set-row:not([data-t]) .set-val');for(const e of v){e.closest('.set-row').dataset.t='1';if(!e.querySelector('svg')){e.innerHTML=svg('r-caret-right')}}
+  new MutationObserver(()=>{tidy();{const x=st.querySelector('.set-x');if(x&&!x.querySelector('svg'))x.innerHTML=svg('x')}const v=st.querySelectorAll('.set-row:not([data-t]) .set-val');for(const e of v){e.closest('.set-row').dataset.t='1';if(!e.querySelector('svg')){e.innerHTML=svg('r-caret-right')}}
     for(const s of st.querySelectorAll('.set-sub:not([data-t])')){s.dataset.t='1';if(/45MB/.test(s.textContent))s.textContent='처음 한 번 45MB를 내려받아요'}}).observe(st,{childList:true,subtree:true})}}
 
+{const t=$('testTools');if(t)new MutationObserver(()=>{const x=t.querySelector('.set-x');if(x&&!x.querySelector('svg'))x.innerHTML=svg('x')}).observe(t,{childList:true,subtree:true})}
 $('deText')?.setAttribute('aria-label','일기 본문');
 {const _l=showLegal;showLegal=function(){const r=_l.apply(this,arguments);const x=document.querySelector('#legalBox .legal-x');if(x&&!x.querySelector('svg'))x.innerHTML=svg('x');return r}}
+
+// ---------- nothing the reader made disappears on one tap ----------
+// (the checker's rule: no destructive action without a question or a way back)
+const sure=(msg,ok,cancel)=>askDialog(msg,{ok,cancel,danger:true});
+// leaving the writing page with words or a drawing that are not saved
+const unsaved=()=>!!DE.e&&($('deText').value.trimEnd()!==(DE.e.text||'').trimEnd()||(DE.drawing||null)!==(DE.e.drawing||null));
+$('deCancel').onclick=async()=>{if(unsaved()&&!await sure('저장하지 않은 글이 있어요. 닫으면 사라져요.','닫기','계속 쓰기'))return;$('diaryEdit').hidden=true};
+$('deDrawDel').onclick=async()=>{if(!await sure('그림을 뺄까요?','빼기','취소'))return;DE.drawing=null;deDrawShow()};
+// the drawing pad: closing asks, and "wipe" can be undone
+{const wipe0=()=>{DP.wiped=null},_d=drawPad;drawPad=function(o){wipe0();return _d(o)};
+  $('dpWipe').onclick=()=>{if(!DP.strokes.length&&!DP.base)return;DP.wiped={s:DP.strokes,b:DP.base};DP.strokes=[];DP.base=null;dpPaint()};
+  $('dpUndo').onclick=()=>{if(!DP.strokes.length&&DP.wiped){DP.strokes=DP.wiped.s;DP.base=DP.wiped.b;DP.wiped=null}else DP.strokes.pop();dpPaint()};
+  $('dpCancel').onclick=async()=>{if((DP.strokes.length||DP.wiped)&&!await sure('저장하지 않은 그림이 있어요. 닫으면 사라져요.','닫기','계속 그리기'))return;dpFinish(false)}}
+// the diary's cover: only a photo or a drawing is worth a question, a colour is not
+{const pics=()=>['front','spine','back'].map(k=>DM.faces?.[k]?.img||null),_o=openMaker;openMaker=function(b){const r=_o(b);DM.was=pics();return r};
+  $('dmClose').onclick=async()=>{const n=pics();if(n.some((x,i)=>x&&x!==DM.was?.[i])&&!await sure('저장하지 않은 표지가 있어요. 닫으면 사라져요.','닫기','계속 꾸미기'))return;$('diaryMaker').hidden=true};
+  $('dmClear').onclick=async()=>{const f=DM.faces[DM.face];if(f.img&&!await sure('이 면의 사진이나 그림을 지울까요?','지우기','취소'))return;f.img=null;dmPreview()}}
 
 })();
 

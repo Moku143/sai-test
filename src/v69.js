@@ -78,11 +78,13 @@ function quoteSheet(b,i){const q=i>=0?b.quotes[i]:{t:'',p:''};qs.hidden=qdim.hid
   ${i>=0?'<button type="button" class="bc-sec rw-qdel">이 문장 지우기</button>':'<button type="button" class="bc-sec rw-qcancel">취소</button>'}`;
   qs.querySelector('.bc-head span').textContent=b.title||'';
   const t=qs.querySelector('.rw-qt'),p=qs.querySelector('.rw-qp'),n=qs.querySelector('.rw-qn');t.value=q.t||'';p.value=q.p||'';const cnt=()=>n.textContent=`${t.value.length} / 400`;cnt();t.oninput=cnt;setTimeout(()=>t.focus(),80);
-  const close=()=>{qs.hidden=qdim.hidden=true};qdim.onclick=close;
+  const close=()=>{qs.hidden=qdim.hidden=true};
+  // words typed but not saved are not lost to a tap beside the sheet
+  const leave=async()=>{const v=t.value.trim();if(v&&v!==(q.t||'').trim()&&!await askDialog('저장하지 않은 문장이 있어요. 닫으면 사라져요.',{ok:'닫기',cancel:'계속 쓰기',danger:true}))return;close()};qdim.onclick=leave;
   qs.querySelector('.rw-qsave').onclick=()=>{const v=t.value.trim();if(!v){t.focus();return}rd(b);b.quotes=b.quotes||[];const item={t:v,p:p.value.replace(/\D/g,'').slice(0,5),at:q.at||today()};
     if(i>=0)b.quotes[i]=item;else b.quotes.push(item);rdSave(b);close();paintRead();showToast(i>=0?'문장을 고쳤어요':'문장을 모았어요',1200)};
-  const del=qs.querySelector('.rw-qdel');if(del)del.onclick=()=>{b.quotes.splice(i,1);if(!b.quotes.length)delete b.quotes;rdSave(b);close();paintRead()};
-  const cc=qs.querySelector('.rw-qcancel');if(cc)cc.onclick=close}
+  const del=qs.querySelector('.rw-qdel');if(del)del.onclick=async()=>{if(!await askConfirm('이 문장을 지울까요?','지우기'))return;b.quotes.splice(i,1);if(!b.quotes.length)delete b.quotes;rdSave(b);close();paintRead()};
+  const cc=qs.querySelector('.rw-qcancel');if(cc)cc.onclick=leave}
 {const _o=openBook;openBook=function(b,btn){const r=_o(b,btn);try{paintRead()}catch(e){console.warn(e)}return r}}
 
 // ---------- 3. the shelf: a ribbon while reading, a check when finished ----------

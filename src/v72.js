@@ -28,7 +28,11 @@ const seen=(k,n)=>{let v=0;try{v=+localStorage.getItem(k)||0;localStorage.setIte
 // ---------- 꾸미기: only its own tab is lit; the turning hint goes after two visits ----------
 {const _t=toggleStyleSheet;toggleStyleSheet=function(open){const r=_t(open);const on=!$('styleSheet').hidden;const m=document.querySelector('main');if(m&&!m.hidden)$('navShelf').classList.toggle('active',!on);
   const h=document.querySelector('.case-hint');if(on&&h&&!h.dataset.n){h.dataset.n='1';h.textContent='밀어서 돌려 보기';h.hidden=seen('rw-hint-case',2)}return r}}
-{const x=$('styleClose');if(x)x.innerHTML=svg('x')}
+for(const id of ['styleClose','dpCancel']){const x=$(id);if(x)x.innerHTML=svg('x')}
+// a wand with sparkles says "AI inside"; this button only finds the corners again
+{const p=document.querySelector('#qfAuto .rw-c');if(p)p.innerHTML=svg('bounding-box')}
+// my designs: rename and delete with the one icon set
+{const l=$('savedList');if(l){const f=()=>{for(const b of l.querySelectorAll('.saved-del,.saved-edit'))if(!b.querySelector('svg'))b.innerHTML=svg(b.classList.contains('saved-del')?'x':'pencil-simple-line')};f();new MutationObserver(f).observe(l,{childList:true,subtree:true})}}
 for(const [id,k] of [['stripPrev','r-caret-left'],['stripNext','r-caret-right'],['savedPrev','r-caret-left'],['savedNext','r-caret-right'],['dvPrev','r-caret-left'],['dvNext','r-caret-right']]){const b=$(id);if(b)b.innerHTML=svg(k)}
 
 // ---------- 설정: icons from the one set, no notes that repeat the row ----------
@@ -36,10 +40,28 @@ for(const [id,k] of [['stripPrev','r-caret-left'],['stripNext','r-caret-right'],
     const x=c.querySelector('.set-x');if(x)x.innerHTML=svg('x');
     for(const v of c.querySelectorAll('.set-val')){const keep=v.closest('#setLang');v.innerHTML=(keep?`<span></span>`:'')+svg('r-caret-right');if(keep)v.firstChild.textContent=keep.dataset.name||(keep.dataset.name=(()=>{let l='ko';try{l=localStorage.getItem('sai-lang')||'ko'}catch(e){}return (OB_LANGS.find(([k])=>k===l)||OB_LANGS[0])[1]})())}
     };
-  new MutationObserver(()=>{tidy();const v=st.querySelectorAll('.set-row:not([data-t]) .set-val');for(const e of v){e.closest('.set-row').dataset.t='1';if(!e.querySelector('svg')){e.innerHTML=svg('r-caret-right')}}
+  new MutationObserver(()=>{tidy();{const x=st.querySelector('.set-x');if(x&&!x.querySelector('svg'))x.innerHTML=svg('x')}const v=st.querySelectorAll('.set-row:not([data-t]) .set-val');for(const e of v){e.closest('.set-row').dataset.t='1';if(!e.querySelector('svg')){e.innerHTML=svg('r-caret-right')}}
     for(const s of st.querySelectorAll('.set-sub:not([data-t])')){s.dataset.t='1';if(/45MB/.test(s.textContent))s.textContent='처음 한 번 45MB를 내려받아요'}}).observe(st,{childList:true,subtree:true})}}
 
+{const t=$('testTools');if(t)new MutationObserver(()=>{const x=t.querySelector('.set-x');if(x&&!x.querySelector('svg'))x.innerHTML=svg('x')}).observe(t,{childList:true,subtree:true})}
 $('deText')?.setAttribute('aria-label','일기 본문');
 {const _l=showLegal;showLegal=function(){const r=_l.apply(this,arguments);const x=document.querySelector('#legalBox .legal-x');if(x&&!x.querySelector('svg'))x.innerHTML=svg('x');return r}}
+
+// ---------- nothing the reader made disappears on one tap ----------
+// (the checker's rule: no destructive action without a question or a way back)
+const sure=(msg,ok,cancel)=>askDialog(msg,{ok,cancel,danger:true});
+// leaving the writing page with words or a drawing that are not saved
+const unsaved=()=>!!DE.e&&($('deText').value.trimEnd()!==(DE.e.text||'').trimEnd()||(DE.drawing||null)!==(DE.e.drawing||null));
+$('deCancel').onclick=async()=>{if(unsaved()&&!await sure('저장하지 않은 글이 있어요. 닫으면 사라져요.','닫기','계속 쓰기'))return;$('diaryEdit').hidden=true};
+$('deDrawDel').onclick=async()=>{if(!await sure('그림을 뺄까요?','빼기','취소'))return;DE.drawing=null;deDrawShow()};
+// the drawing pad: closing asks, and "wipe" can be undone
+{const wipe0=()=>{DP.wiped=null},_d=drawPad;drawPad=function(o){wipe0();return _d(o)};
+  $('dpWipe').onclick=()=>{if(!DP.strokes.length&&!DP.base)return;DP.wiped={s:DP.strokes,b:DP.base};DP.strokes=[];DP.base=null;dpPaint()};
+  $('dpUndo').onclick=()=>{if(!DP.strokes.length&&DP.wiped){DP.strokes=DP.wiped.s;DP.base=DP.wiped.b;DP.wiped=null}else DP.strokes.pop();dpPaint()};
+  $('dpCancel').onclick=async()=>{if((DP.strokes.length||DP.wiped)&&!await sure('저장하지 않은 그림이 있어요. 닫으면 사라져요.','닫기','계속 그리기'))return;dpFinish(false)}}
+// the diary's cover: only a photo or a drawing is worth a question, a colour is not
+{const pics=()=>['front','spine','back'].map(k=>DM.faces?.[k]?.img||null),_o=openMaker;openMaker=function(b){const r=_o(b);DM.was=pics();return r};
+  $('dmClose').onclick=async()=>{const n=pics();if(n.some((x,i)=>x&&x!==DM.was?.[i])&&!await sure('저장하지 않은 표지가 있어요. 닫으면 사라져요.','닫기','계속 꾸미기'))return;$('diaryMaker').hidden=true};
+  $('dmClear').onclick=async()=>{const f=DM.faces[DM.face];if(f.img&&!await sure('이 면의 사진이나 그림을 지울까요?','지우기','취소'))return;f.img=null;dmPreview()}}
 
 })();
