@@ -4,15 +4,16 @@
    html[data-theme] is light, dark or brown (src/v74.js sets it). Brown is everything before this file, untouched.
    The bookcase itself is the reader's own design and does not change with the mode. Cameras stay dark. */
 /* v119 — "다크랑 라이트는 좀 더 흑 백 느낌으로 … 라이트는 채광이 높지는 않은 화이트, 다크도 너무 낮지는 않은 다크":
-   both are neutral now (no cream, no brown): a soft white that does not glare, and a dark that is not black. Amber stays the one colour. */
-html[data-theme=light]{color-scheme:light;--rw-ground:#ededeb;--rw-s0:#ededeb;--rw-s1:#f5f5f3;--rw-s2:#e2e2df;--rw-s3:#d3d3cf;--rw-bar:#f5f5f3;--rw-menu:#f7f7f5;
-  --rw-t1:#1e1e1d;--rw-t2:rgba(30,30,29,.72);--rw-t3:#5c5c58;--rw-cream:#1e1e1d;--rw-ink:#f5f5f3;--rw-amber:#8c5118;--rw-on:#e2ad55;--rw-on-ink:#1e1e1d;
-  --rw-sep:rgba(0,0,0,.12);--rw-paper:#fffdf8;--rw-paper-ink:#2b231c;--rw-paper-t2:#6b5842;--rw-glass:rgba(243,243,241,.7);--rw-glass-edge:rgba(0,0,0,.12);
+   both are neutral now (no cream, no brown). v120, after the reader showed the App Store in both modes ("보통 이정도 느낌인듯? 그리고
+   유리 동글 ui반투명"): nearly white and nearly black, grey fills, and what floats is clearer glass (less tint, less blur, a bright rim). */
+html[data-theme=light]{color-scheme:light;--rw-ground:#f5f5f6;--rw-s0:#f5f5f6;--rw-s1:#fcfcfd;--rw-s2:#e9e9eb;--rw-s3:#dcdcdf;--rw-bar:#fcfcfd;--rw-menu:#fcfcfd;
+  --rw-t1:#141415;--rw-t2:rgba(20,20,21,.7);--rw-t3:#5e5e62;--rw-cream:#141415;--rw-ink:#fcfcfd;--rw-amber:#8c5118;--rw-on:#e2ad55;--rw-on-ink:#141415;
+  --rw-sep:rgba(0,0,0,.12);--rw-paper:#fffdf8;--rw-paper-ink:#2b231c;--rw-paper-t2:#6b5842;--rw-glass:rgba(250,250,251,.52);--rw-glass-edge:rgba(0,0,0,.1);
   --rw-nav-t:rgba(20,20,20,.78);--rw-nav-on:rgba(0,0,0,.09);--rw-sun:#a83c28;--rw-danger:#b3402f;--rw-dim:rgba(20,20,20,.32);
   --rw-rim:inset 0 0 0 .5px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.04)}
-html[data-theme=dark]{color-scheme:dark;--rw-ground:#171717;--rw-s0:#171717;--rw-s1:#212121;--rw-s2:#2b2b2b;--rw-s3:#373737;--rw-bar:#212121;--rw-menu:#292929;
-  --rw-t1:#ececea;--rw-t2:rgba(236,236,234,.7);--rw-t3:#a0a09c;--rw-cream:#ececea;--rw-ink:#1b1b1b;--rw-amber:#ebbb72;--rw-on:#ebbb72;--rw-on-ink:#1b1b1b;
-  --rw-sep:rgba(255,255,255,.1);--rw-paper:#f6f1e6;--rw-glass:rgba(52,52,52,.46);--rw-glass-edge:rgba(255,255,255,.14);
+html[data-theme=dark]{color-scheme:dark;--rw-ground:#0d0d0e;--rw-s0:#0d0d0e;--rw-s1:#19191b;--rw-s2:#232326;--rw-s3:#303033;--rw-bar:#19191b;--rw-menu:#222225;
+  --rw-t1:#f2f2f3;--rw-t2:rgba(242,242,243,.7);--rw-t3:#a3a3a8;--rw-cream:#f2f2f3;--rw-ink:#141415;--rw-amber:#ebbb72;--rw-on:#ebbb72;--rw-on-ink:#141415;
+  --rw-sep:rgba(255,255,255,.1);--rw-paper:#f6f1e6;--rw-glass:rgba(44,44,47,.44);--rw-glass-edge:rgba(255,255,255,.16);
   --rw-nav-t:rgba(255,255,255,.8);--rw-nav-on:rgba(255,255,255,.13);--rw-sun:#f0a48f;--rw-danger:#ff8a75;--rw-dim:rgba(0,0,0,.5)}
 html:is([data-theme=light],[data-theme=dark]) body{background:var(--rw-ground);color:var(--rw-t1)}
 /* floating glass */
@@ -75,3 +76,9 @@ html[data-theme=light] body #dvStyleSheet .dv-fonts button:not(.on) span{color:#
 .set-seg{display:flex;padding:3px;border-radius:999px;background:var(--rw-s3)}
 .set-seg button{flex:1;min-width:0;height:38px;padding:0 4px;border:0;border-radius:999px;background:none;color:var(--rw-t2);font:inherit;font-size:15px;white-space:nowrap}
 .set-seg button.on{background:var(--rw-on,var(--rw-cream));color:var(--rw-on-ink,var(--rw-ink));font-weight:600}
+
+/* v120 — clearer glass for what floats (the bar, the round buttons, the pop-ups): the page shows through, as in iOS 26 */
+html:is([data-theme=light],[data-theme=dark]) body :is(.grid-btn,.set-btn,.toast,#gridPop),html:is([data-theme=light],[data-theme=dark]) body .app-nav.rw-nav::before{
+  -webkit-backdrop-filter:blur(12px) saturate(1.8)!important;backdrop-filter:blur(12px) saturate(1.8)!important}
+html[data-theme=light] body :is(.grid-btn,.set-btn,.toast,#gridPop),html[data-theme=light] body .app-nav.rw-nav::before{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.8),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.18)!important}
+html[data-theme=dark] body :is(.grid-btn,.set-btn,.toast,#gridPop),html[data-theme=dark] body .app-nav.rw-nav::before{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.4)!important}

@@ -102,11 +102,11 @@ html body #quadFix .qf-other{fill:none!important;stroke:rgba(242,239,232,.45)!im
 /* --- v118: the bottom sheets over the shelf and the camera are glass, like the bar and the round buttons --- */
 html body .nb-wrap{background:rgba(0,0,0,.16)}
 html body .nb-wrap .nb-sheet,html body #bcSheet.bc-sheet{background:rgba(42,28,17,.62)!important;border:.5px solid var(--rw-glass-edge)!important;border-bottom:0!important;
-  box-shadow:inset 0 .5px 0 rgba(255,255,255,.3),0 -10px 34px rgba(0,0,0,.32)!important;-webkit-backdrop-filter:blur(30px) saturate(1.8)!important;backdrop-filter:blur(30px) saturate(1.8)!important}
+  box-shadow:inset 0 .5px 0 rgba(255,255,255,.3),0 -10px 34px rgba(0,0,0,.32)!important;-webkit-backdrop-filter:blur(22px) saturate(1.8)!important;backdrop-filter:blur(22px) saturate(1.8)!important}
 html body :is(.nb-sheet,#bcSheet) :is(.bc-in,.bc-num){background:rgba(127,127,127,.16)!important;border:.5px solid var(--rw-glass-edge)!important}
 html body :is(.nb-sheet,#bcSheet) :is(.bc-in,.bc-num):focus{border-color:var(--rw-amber)!important}
 html body .nb-kinds button{background:rgba(127,127,127,.16);border:.5px solid var(--rw-glass-edge)}
 html body .nb-kinds button[aria-checked=true]{border:1px solid var(--rw-amber);background:rgba(235,187,114,.14)}
-html[data-theme=light] body .nb-wrap .nb-sheet,html[data-theme=light] body #bcSheet.bc-sheet{background:rgba(243,243,241,.76)!important}
-html[data-theme=dark] body .nb-wrap .nb-sheet,html[data-theme=dark] body #bcSheet.bc-sheet{background:rgba(40,40,40,.66)!important}
+html[data-theme=light] body .nb-wrap .nb-sheet,html[data-theme=light] body #bcSheet.bc-sheet{background:rgba(250,250,251,.6)!important}
+html[data-theme=dark] body .nb-wrap .nb-sheet,html[data-theme=dark] body #bcSheet.bc-sheet{background:rgba(30,30,32,.56)!important}
 html body .bc-cam.bc-up.bc-up.bc-up .bc-alt{display:none!important}
