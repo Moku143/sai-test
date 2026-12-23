@@ -6451,7 +6451,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v114';
+const SAI_VER='v115';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -8155,6 +8155,37 @@ if(typeof openCamera==='function'&&$('cam')){
 }
 // ---------- the barcode: while a sheet is up the camera's buttons are put away ----------
 {const sh=$('bcSheet'),bc=$('bcCam');if(sh&&bc){const sync=()=>bc.classList.toggle('bc-up',!sh.hidden);new MutationObserver(sync).observe(sh,{attributes:true,attributeFilter:['hidden']});sync()}}
+})();
+
+// ===== v115 — no "이렇게 꽂을까요?" =====
+// The corner screen is already the check: "이대로 쓰기" there puts the book on the shelf (after the covers, when they
+// are asked for). A spine taken lying down is stood up by itself. What that screen was for moves into the open book's
+// ⋯ menu: giving the book its name, and turning a spine that came out upside down.
+(()=>{
+if(typeof confirmSpine==='function'&&typeof bookSizeFrom==='function'){
+  confirmSpine=async function(cut){try{if(cut&&cut.aspect<1&&typeof rotateCut==='function')await rotateCut(cut,90)}catch(e){}
+    const {height,width}=bookSizeFrom(cut.aspect);return {title:'',covers:false,height,width}}}
+const menu=$('rwMoreMenu');if(!menu)return;
+const ico=n=>{try{return typeof pi==='function'?pi(n):''}catch(e){return ''}};
+const mk=(id,icon,label,fn)=>{const b=document.createElement('button');b.type='button';b.id=id;b.innerHTML=`${ico(icon)}<span class="lb">${label}</span>`;b.onclick=e=>{e.stopPropagation();menu.hidden=true;fn()};return b};
+// a book whose spine is the reader's own photo (not one drawn by the app from its title, and not a diary)
+const shot=b=>!!b&&b.user&&!(typeof isDiary==='function'&&isDiary(b))&&!b.drawn&&!b.fdrawn&&!b.dsig&&!b.isbn&&typeof b.spine==='string'&&b.spine.startsWith('data:image');
+const rename=mk('rwRename','pencil-simple-line','제목 바꾸기',async()=>{const b=current;if(!shot(b))return;const t=await askText('제목',b.title);if(typeof t!=='string')return;const v=t.trim().slice(0,40);if(!v||v===b.title)return;
+  b.title=v;try{await store.put(userRecord(b))}catch(e){}
+  for(const id of ['bookTitle','pageTitle']){const el=$(id);if(el)el.textContent=v}
+  try{const btn=bookButtons[b.id];if(btn&&btn.getAttribute('aria-label'))btn.setAttribute('aria-label',btn.getAttribute('aria-label').replace(/^[^,·]*/,v))}catch(e){}
+  showToast('제목을 바꿨어요',1400)});
+const flip=mk('rwFlip','arrow-clockwise','책등 위아래 뒤집기',async()=>{const b=current;if(!shot(b))return;
+  try{const im=await loadImage(b.spine),c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.translate(c.width/2,c.height/2);g.rotate(Math.PI);g.drawImage(im,-c.width/2,-c.height/2);
+    b.spine=c.toDataURL('image/jpeg',.92);c.width=c.height=0;await store.put(userRecord(b));
+    const left=$('left');if(left&&current===b)left.replaceChildren(imageHtml(b.spine));
+    const sp=bookButtons[b.id]&&bookButtons[b.id].querySelector('.shelf-spine');if(sp){const img=imageHtml(b.spine);img.className='spine-photo';sp.replaceChildren(img)}
+    try{if(typeof updatePhoto==='function')updatePhoto()}catch(e){}
+    showToast('책등을 뒤집었어요',1400)}catch(e){showToast('뒤집지 못했어요',1600)}});
+const del=$('deleteBook');if(del&&del.parentElement===menu)del.before(rename,flip);else menu.append(rename,flip);
+const show=()=>{const ok=shot(typeof current!=='undefined'?current:null);rename.hidden=flip.hidden=!ok};
+if(typeof openBook==='function'){const _o=openBook;openBook=function(b,btn){const r=_o.apply(this,arguments);try{show()}catch(e){}return r}}
+window.RWBOOKMENU={shot,show};
 })();
 
 async function init(){books[0].spine=PHOTO_DATA.spine;{const cb=books.find(b=>b.title==='여름의 색');if(cb){cb.spine=CUTE_DATA.spine;cb.front=CUTE_DATA.front;cb.back=CUTE_DATA.back}}for(let i=1;i<books.length;i++)if(i%3!==0&&i%4!==0)books[i].front=cover(books[i],i);{let j=1;for(const o of SAMPLE_SPINES){while(j<books.length&&books[j].title==='여름의 색')j++;if(j>=books.length)break;const b=books[j++];b.title=o.title;b.color=o.color;b.ink=o.ink;b.width=o.width;b.height=o.height;b.spine=o.spine;b.front=null}}try{[books[0].front,books[0].back,books[0].spine]=await Promise.all([extract(PHOTO_DATA.front,[[153,453],[1171,439],[1205,1961],[183,1961]],600,900),extract(PHOTO_DATA.back,[[169,284],[1240,272],[1272,1847],[196,1868]],600,900),extract(PHOTO_DATA.spine,[[579,237],[833,256],[763,1951],[516,1956]],180,1000)])}catch(e){console.error(e);books[0].front=PHOTO_DATA.front;books[0].back=PHOTO_DATA.back}await loadWoodTextures();await whenSized();await loadUserBooks();libGeometry();buildTiles();render();initShelf();if(!shelfIntact()){shelveInOrder(books.map(b=>b.id));placeDom();savePlaces()}fitTitles();firstDesign();try{if(!localStorage.getItem('sai-hint-v4')){localStorage.setItem('sai-hint-v4','1');$('toast').textContent='짧게 눌러 꺼내고, 길게 눌러 집어서 옮겨보세요';$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}}catch(e){}};init();

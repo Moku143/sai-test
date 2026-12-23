@@ -40,3 +40,34 @@ if(typeof openCamera==='function'&&$('cam')){
 // ---------- the barcode: while a sheet is up the camera's buttons are put away ----------
 {const sh=$('bcSheet'),bc=$('bcCam');if(sh&&bc){const sync=()=>bc.classList.toggle('bc-up',!sh.hidden);new MutationObserver(sync).observe(sh,{attributes:true,attributeFilter:['hidden']});sync()}}
 })();
+
+// ===== v115 — no "이렇게 꽂을까요?" =====
+// The corner screen is already the check: "이대로 쓰기" there puts the book on the shelf (after the covers, when they
+// are asked for). A spine taken lying down is stood up by itself. What that screen was for moves into the open book's
+// ⋯ menu: giving the book its name, and turning a spine that came out upside down.
+(()=>{
+if(typeof confirmSpine==='function'&&typeof bookSizeFrom==='function'){
+  confirmSpine=async function(cut){try{if(cut&&cut.aspect<1&&typeof rotateCut==='function')await rotateCut(cut,90)}catch(e){}
+    const {height,width}=bookSizeFrom(cut.aspect);return {title:'',covers:false,height,width}}}
+const menu=$('rwMoreMenu');if(!menu)return;
+const ico=n=>{try{return typeof pi==='function'?pi(n):''}catch(e){return ''}};
+const mk=(id,icon,label,fn)=>{const b=document.createElement('button');b.type='button';b.id=id;b.innerHTML=`${ico(icon)}<span class="lb">${label}</span>`;b.onclick=e=>{e.stopPropagation();menu.hidden=true;fn()};return b};
+// a book whose spine is the reader's own photo (not one drawn by the app from its title, and not a diary)
+const shot=b=>!!b&&b.user&&!(typeof isDiary==='function'&&isDiary(b))&&!b.drawn&&!b.fdrawn&&!b.dsig&&!b.isbn&&typeof b.spine==='string'&&b.spine.startsWith('data:image');
+const rename=mk('rwRename','pencil-simple-line','제목 바꾸기',async()=>{const b=current;if(!shot(b))return;const t=await askText('제목',b.title);if(typeof t!=='string')return;const v=t.trim().slice(0,40);if(!v||v===b.title)return;
+  b.title=v;try{await store.put(userRecord(b))}catch(e){}
+  for(const id of ['bookTitle','pageTitle']){const el=$(id);if(el)el.textContent=v}
+  try{const btn=bookButtons[b.id];if(btn&&btn.getAttribute('aria-label'))btn.setAttribute('aria-label',btn.getAttribute('aria-label').replace(/^[^,·]*/,v))}catch(e){}
+  showToast('제목을 바꿨어요',1400)});
+const flip=mk('rwFlip','arrow-clockwise','책등 위아래 뒤집기',async()=>{const b=current;if(!shot(b))return;
+  try{const im=await loadImage(b.spine),c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.translate(c.width/2,c.height/2);g.rotate(Math.PI);g.drawImage(im,-c.width/2,-c.height/2);
+    b.spine=c.toDataURL('image/jpeg',.92);c.width=c.height=0;await store.put(userRecord(b));
+    const left=$('left');if(left&&current===b)left.replaceChildren(imageHtml(b.spine));
+    const sp=bookButtons[b.id]&&bookButtons[b.id].querySelector('.shelf-spine');if(sp){const img=imageHtml(b.spine);img.className='spine-photo';sp.replaceChildren(img)}
+    try{if(typeof updatePhoto==='function')updatePhoto()}catch(e){}
+    showToast('책등을 뒤집었어요',1400)}catch(e){showToast('뒤집지 못했어요',1600)}});
+const del=$('deleteBook');if(del&&del.parentElement===menu)del.before(rename,flip);else menu.append(rename,flip);
+const show=()=>{const ok=shot(typeof current!=='undefined'?current:null);rename.hidden=flip.hidden=!ok};
+if(typeof openBook==='function'){const _o=openBook;openBook=function(b,btn){const r=_o.apply(this,arguments);try{show()}catch(e){}return r}}
+window.RWBOOKMENU={shot,show};
+})();
