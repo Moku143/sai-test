@@ -203,6 +203,10 @@ final class PageTextController: UIViewController {
     private let hint = UILabel()
     private let shutter = UIButton(type: .custom)
     private let waiting = UIActivityIndicatorView(style: .large)
+    private let lamp = UIButton(type: .system)
+    private let close = UIButton(type: .system)
+    private let near = UIButton(type: .system)
+    private let far = UIButton(type: .system)
     private var finished = false
 
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .portrait }
@@ -227,67 +231,144 @@ final class PageTextController: UIViewController {
         camera.didMove(toParent: self)
         scanner = camera
 
-        let bar = UIView()
-        bar.backgroundColor = UIColor(white: 0, alpha: 0.72)
-        bar.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(bar)
+        // The same light camera as the rest of the app: the flash at the top left, the close button at the top right,
+        // one word saying what is being taken, and at the bottom the zoom and one button.
+        let cream = UIColor(red: 0.949, green: 0.937, blue: 0.910, alpha: 1)
+        let glass = UIColor(red: 0.165, green: 0.165, blue: 0.157, alpha: 0.5)
+        let edge = UIColor(white: 1, alpha: 0.14).cgColor
 
-        hint.text = "책 페이지가 화면에 다 들어오게 비추고 단추를 누르세요"
-        hint.textColor = .white
-        hint.font = .systemFont(ofSize: 15)
+        hint.text = "문장"
+        hint.textColor = cream
+        if let serif = UIFont.systemFont(ofSize: 17, weight: .semibold).fontDescriptor.withDesign(.serif) {
+            hint.font = UIFont(descriptor: serif, size: 17)
+        } else {
+            hint.font = .systemFont(ofSize: 17, weight: .semibold)
+        }
         hint.textAlignment = .center
         hint.numberOfLines = 2
+        hint.layer.shadowColor = UIColor.black.cgColor
+        hint.layer.shadowOpacity = 0.8
+        hint.layer.shadowRadius = 5
+        hint.layer.shadowOffset = CGSize(width: 0, height: 1)
         hint.translatesAutoresizingMaskIntoConstraints = false
-        bar.addSubview(hint)
+        view.addSubview(hint)
 
-        shutter.backgroundColor = .white
-        shutter.layer.cornerRadius = 34
-        shutter.layer.borderWidth = 4
-        shutter.layer.borderColor = UIColor(white: 0, alpha: 0.35).cgColor
+        let symbol = UIImage.SymbolConfiguration(pointSize: 17, weight: .semibold)
+        for (button, name, label) in [(lamp, "bolt.fill", "플래시"), (close, "xmark", "닫기")] {
+            button.setImage(UIImage(systemName: name, withConfiguration: symbol), for: .normal)
+            button.tintColor = cream
+            button.backgroundColor = glass
+            button.layer.cornerRadius = 22
+            button.layer.borderWidth = 1
+            button.layer.borderColor = edge
+            button.accessibilityLabel = label
+            button.translatesAutoresizingMaskIntoConstraints = false
+            view.addSubview(button)
+        }
+        lamp.addTarget(self, action: #selector(switchLamp), for: .touchUpInside)
+        lamp.isHidden = !(AVCaptureDevice.default(for: .video)?.hasTorch ?? false)
+        close.addTarget(self, action: #selector(leave), for: .touchUpInside)
+
+        for (button, factor) in [(near, 1), (far, 2)] {
+            button.tag = factor
+            button.titleLabel?.font = .systemFont(ofSize: 15, weight: .medium)
+            button.layer.cornerRadius = 19
+            button.layer.borderColor = edge
+            button.accessibilityLabel = "\(factor)배"
+            button.addTarget(self, action: #selector(pickZoom(_:)), for: .touchUpInside)
+            button.translatesAutoresizingMaskIntoConstraints = false
+            view.addSubview(button)
+        }
+        showZoom(1)
+
+        shutter.backgroundColor = .clear
+        shutter.layer.cornerRadius = 40
+        shutter.layer.borderWidth = 3
+        shutter.layer.borderColor = cream.withAlphaComponent(0.8).cgColor
         shutter.accessibilityLabel = "이 페이지 찍기"
         shutter.addTarget(self, action: #selector(holdStill), for: .touchUpInside)
         shutter.translatesAutoresizingMaskIntoConstraints = false
-        bar.addSubview(shutter)
+        view.addSubview(shutter)
+        let disc = UIView()
+        disc.backgroundColor = cream
+        disc.layer.cornerRadius = 33
+        disc.isUserInteractionEnabled = false
+        disc.translatesAutoresizingMaskIntoConstraints = false
+        shutter.addSubview(disc)
 
-        waiting.color = .white
+        waiting.color = cream
         waiting.hidesWhenStopped = true
         waiting.translatesAutoresizingMaskIntoConstraints = false
-        bar.addSubview(waiting)
-
-        let close = UIButton(type: .system)
-        close.setImage(UIImage(systemName: "xmark", withConfiguration: UIImage.SymbolConfiguration(pointSize: 16, weight: .semibold)), for: .normal)
-        close.tintColor = .white
-        close.backgroundColor = UIColor(white: 0.1, alpha: 0.7)
-        close.layer.cornerRadius = 22
-        close.accessibilityLabel = "닫기"
-        close.addTarget(self, action: #selector(leave), for: .touchUpInside)
-        close.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(close)
+        view.addSubview(waiting)
 
         let safe = view.safeAreaLayoutGuide
         NSLayoutConstraint.activate([
-            close.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 16),
-            close.topAnchor.constraint(equalTo: safe.topAnchor, constant: 10),
+            lamp.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 16),
+            lamp.topAnchor.constraint(equalTo: safe.topAnchor, constant: 12),
+            lamp.widthAnchor.constraint(equalToConstant: 44),
+            lamp.heightAnchor.constraint(equalToConstant: 44),
+
+            close.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -16),
+            close.topAnchor.constraint(equalTo: safe.topAnchor, constant: 12),
             close.widthAnchor.constraint(equalToConstant: 44),
             close.heightAnchor.constraint(equalToConstant: 44),
 
-            bar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            bar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            bar.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            hint.centerYAnchor.constraint(equalTo: close.centerYAnchor),
+            hint.leadingAnchor.constraint(equalTo: lamp.trailingAnchor, constant: 12),
+            hint.trailingAnchor.constraint(equalTo: close.leadingAnchor, constant: -12),
 
-            hint.topAnchor.constraint(equalTo: bar.topAnchor, constant: 14),
-            hint.leadingAnchor.constraint(equalTo: bar.leadingAnchor, constant: 20),
-            hint.trailingAnchor.constraint(equalTo: bar.trailingAnchor, constant: -20),
+            shutter.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            shutter.widthAnchor.constraint(equalToConstant: 80),
+            shutter.heightAnchor.constraint(equalToConstant: 80),
+            shutter.bottomAnchor.constraint(equalTo: safe.bottomAnchor, constant: -24),
+            disc.centerXAnchor.constraint(equalTo: shutter.centerXAnchor),
+            disc.centerYAnchor.constraint(equalTo: shutter.centerYAnchor),
+            disc.widthAnchor.constraint(equalToConstant: 66),
+            disc.heightAnchor.constraint(equalToConstant: 66),
 
-            shutter.topAnchor.constraint(equalTo: hint.bottomAnchor, constant: 14),
-            shutter.centerXAnchor.constraint(equalTo: bar.centerXAnchor),
-            shutter.widthAnchor.constraint(equalToConstant: 68),
-            shutter.heightAnchor.constraint(equalToConstant: 68),
-            shutter.bottomAnchor.constraint(equalTo: safe.bottomAnchor, constant: -14),
+            near.trailingAnchor.constraint(equalTo: view.centerXAnchor, constant: -7),
+            far.leadingAnchor.constraint(equalTo: view.centerXAnchor, constant: 7),
+            near.bottomAnchor.constraint(equalTo: shutter.topAnchor, constant: -22),
+            far.centerYAnchor.constraint(equalTo: near.centerYAnchor),
+            near.widthAnchor.constraint(equalToConstant: 38),
+            near.heightAnchor.constraint(equalToConstant: 38),
+            far.widthAnchor.constraint(equalToConstant: 38),
+            far.heightAnchor.constraint(equalToConstant: 38),
 
             waiting.centerXAnchor.constraint(equalTo: shutter.centerXAnchor),
             waiting.centerYAnchor.constraint(equalTo: shutter.centerYAnchor)
         ])
+    }
+
+    // the chosen zoom is amber on a dark disc, as in the web cameras
+    private func showZoom(_ factor: Int) {
+        let cream = UIColor(red: 0.949, green: 0.937, blue: 0.910, alpha: 1)
+        let amber = UIColor(red: 0.922, green: 0.733, blue: 0.447, alpha: 1)
+        for button in [near, far] {
+            let on = button.tag == factor
+            button.setTitle(on ? "\(button.tag)×" : "\(button.tag)", for: .normal)
+            button.setTitleColor(on ? amber : cream, for: .normal)
+            button.backgroundColor = on ? UIColor(red: 0.11, green: 0.106, blue: 0.098, alpha: 0.8) : .clear
+            button.layer.borderWidth = on ? 1 : 0
+        }
+    }
+
+    @objc private func pickZoom(_ sender: UIButton) {
+        guard let camera = scanner else { return }
+        let wanted = Double(sender.tag)
+        camera.zoomFactor = min(max(wanted, camera.minZoomFactor), camera.maxZoomFactor)
+        showZoom(sender.tag)
+    }
+
+    @objc private func switchLamp() {
+        guard let device = AVCaptureDevice.default(for: .video), device.hasTorch else { return }
+        do {
+            try device.lockForConfiguration()
+            let lit = device.torchMode == .on
+            device.torchMode = lit ? .off : .on
+            device.unlockForConfiguration()
+            lamp.tintColor = lit ? UIColor(red: 0.949, green: 0.937, blue: 0.910, alpha: 1) : UIColor(red: 0.922, green: 0.733, blue: 0.447, alpha: 1)
+        } catch {}
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -319,6 +400,8 @@ final class PageTextController: UIViewController {
                 let photo = try await camera.capturePhoto()
                 camera.stopScanning()
                 self.shutter.isHidden = true
+                self.near.isHidden = true
+                self.far.isHidden = true
                 self.waiting.startAnimating()
                 self.hint.text = "글자를 읽는 중이에요…"
                 self.finish(photo)

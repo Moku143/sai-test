@@ -122,8 +122,9 @@ fixStoredWidths=async function(){try{let changed=false;const seen=[];
 // ---------- the scanner ----------
 (()=>{const d=document.createElement('div');d.id='bcCam';d.className='bc-cam';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-label','바코드로 추가');
   d.innerHTML=`<video id="bcV" playsinline muted autoplay></video><img id="bcStill" class="bc-still" alt="" hidden><div class="bc-frame" id="bcFrame"><i class="bc-c tl"></i><i class="bc-c tr"></i><i class="bc-c bl"></i><i class="bc-c br"></i><i class="bc-line"></i></div>
-  <button type="button" class="bc-x" id="bcX" aria-label="닫기">${PH.x}</button><div class="bc-title">바코드로 추가</div>
-  <p class="bc-hint" id="bcHint">책 뒤 바코드를 틀 안에 비춰 주세요</p>
+  <button type="button" class="cam-g bc-torch" id="bcTorch" aria-label="플래시" aria-pressed="false" hidden></button><button type="button" class="bc-x" id="bcX" aria-label="닫기">${PH.x}</button><div class="bc-title">바코드</div>
+  <p class="bc-hint" id="bcHint">비추면 바로 읽어요</p>
+  <div class="cam-zoom bc-zoom" id="bcZoom"></div><button type="button" class="bc-shot" id="bcShot" aria-label="지금 화면에서 바코드 읽기"><i></i></button>
   <div class="bc-alt"><button type="button" id="bcType">${pi('numpad')}<span>번호 입력</span></button><button type="button" id="bcPick">${pi('image')}<span>사진에서 읽기</span></button><button type="button" id="bcShoot">${pi('pencil-simple-line')}<span>제목 쓰기</span></button></div>
   <input type="file" id="bcFile" accept="image/*" hidden>`;document.body.append(d);
   const s=document.createElement('div');s.id='bcSheet';s.className='bc-sheet';s.hidden=true;s.setAttribute('role','dialog');s.setAttribute('aria-label','찾은 책');document.body.append(s)})();
@@ -149,11 +150,12 @@ async function scanTick(){if(!BC.on||BC.busy)return;const v=$('bcV');if(!v.video
   catch(e){console.warn('scan',e);if(/불러오지/.test(String(e&&e.message))){$('bcHint').textContent=e.message;BC.on=false}}
   finally{BC.busy=false}}
 function stopCam(){BC.on=false;clearInterval(BC.timer);BC.timer=0;BC.stream?.getTracks().forEach(t=>t.stop());BC.stream=null;const v=$('bcV');if(v)v.srcObject=null}
-async function startCam(){$('bcStill').hidden=true;const h=$('bcHint');h.classList.remove('warn');h.textContent='책 뒤 바코드를 틀 안에 비춰 주세요';$('bcCam').classList.remove('nocam','hit','typed');
+async function startCam(){$('bcStill').hidden=true;const h=$('bcHint');h.classList.remove('warn');h.textContent='비추면 바로 읽어요';$('bcCam').classList.remove('nocam','hit','typed');
   try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('no camera');
     BC.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
     const v=$('bcV');v.srcObject=BC.stream;await v.play().catch(()=>{});
     try{const tr=BC.stream.getVideoTracks()[0],cap=tr.getCapabilities?.()||{};if(cap.focusMode&&cap.focusMode.includes('continuous'))await tr.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
+    try{window.RWCAM&&RWCAM.attach(BC.stream,v,$('bcTorch'),$('bcZoom'))}catch(e){}
     BC.on=true;BC.frames=0;clearInterval(BC.timer);BC.timer=setInterval(scanTick,130)}
   catch(e){console.warn('bc cam',e);$('bcCam').classList.add('nocam');h.textContent='카메라를 열 수 없어요. 번호를 입력하거나 바코드 사진을 골라 주세요.'}}
 async function openScanner(){$('addMenu').hidden=true;$('bcSheet').hidden=true;$('bcCam').hidden=false;document.body.style.overflow='hidden';loadZX().catch(()=>{});await startCam()}
@@ -163,6 +165,18 @@ function found(isbn){if(!BC.on)return;BC.on=false;clearInterval(BC.timer);$('bcC
   try{if(typeof bookSfx==='function')bookSfx('drop')}catch(e){}
   setTimeout(()=>{stopCam();showResult(isbn)},260)}
 $('bcX').onclick=closeScanner;
+$('bcShot').onclick=async()=>{const v=$('bcV');if(!v.videoWidth||!BC.on||BC.shooting)return;BC.shooting=true;
+  try{$('bcCam').classList.add('flash');setTimeout(()=>$('bcCam').classList.remove('flash'),180);
+    const z=Math.min(1,2400/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*z);c.height=Math.round(v.videoHeight*z);
+    const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(v,0,0,c.width,c.height);const img=g.getImageData(0,0,c.width,c.height);c.width=c.height=0;
+    let got={};try{const Z=await loadZX();got=pickIsbn(await Z.readBarcodes(img,{...ZOPT,maxNumberOfSymbols:5}))}catch(e){console.warn('shot',e)}
+    if(!BC.on)return;if(got.isbn){found(got.isbn);return}
+    missSheet()}
+  finally{BC.shooting=false}};
+function missSheet(){stopCam();const s=$('bcSheet');s.hidden=false;s.className='bc-sheet miss';
+  s.innerHTML=`<i class="rw-grab"></i><div class="bc-head"><b>바코드를 읽지 못했어요</b><span>바코드가 화면에 크게, 또렷하게 보이도록 다시 비춰 주세요. 번호를 직접 넣거나 제목만 써서 꽂을 수도 있어요.</span></div>
+  <button type="button" class="rw-primary" id="bcAgain">${pi('barcode')}<span>다시 비추기</span></button><div class="bc-pair"><button type="button" class="bc-sec" id="bcMissNum">번호 입력</button><button type="button" class="bc-sec" id="bcMissName">제목 쓰고 추가</button></div>`;
+  $('bcAgain').onclick=again;$('bcMissNum').onclick=()=>$('bcType').onclick();$('bcMissName').onclick=()=>typeSheet()}
 $('bcShoot').onclick=()=>{stopCam();typeSheet()};
 $('bcPick').onclick=()=>$('bcFile').click();
 $('bcFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const h=$('bcHint');h.textContent='사진에서 바코드를 찾는 중…';

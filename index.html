@@ -1366,7 +1366,7 @@ button:focus-visible,:focus-visible{outline:2px solid rgba(235,187,114,.7);outli
 .cal-c .cal-pile{position:absolute;inset:3px;display:block}
 .cal-c .cal-pile .cal-th{inset:auto;left:calc((1 - var(--s))*100%*var(--i)/var(--k));top:calc((1 - var(--s))*100%*var(--i)/var(--k));width:calc(var(--s)*100%);height:calc(var(--s)*100%);box-shadow:0 0 0 1px var(--rw-ground,#000),0 2px 5px rgba(0,0,0,.4)}
 .cal-c .cal-pile .cal-th.drawn b{font-size:8px;-webkit-line-clamp:3}
-.cal-cnt{position:absolute;left:3px;bottom:3px;z-index:2;font-style:normal;font-size:12px;font-weight:600;line-height:16px;padding:0 4px;border-radius:2px;background:rgba(20,12,6,.72);color:#fff;font-variant-numeric:tabular-nums}
+.cal-cnt{position:absolute;left:4px;bottom:2px;z-index:2;font-style:normal;font-size:12px;font-weight:600;line-height:14px;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.95),0 1px 2px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
 
 /* ===== v93 — the diary lock ===== */
 .ss-lock{margin:0;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:#1b110a;font-size:13px;line-height:1.5;color:#e9dcc4}
@@ -2004,6 +2004,88 @@ img,canvas,svg,video,picture{-webkit-touch-callout:none!important;-webkit-user-d
 .de-tool{white-space:nowrap}
 .de-thint{word-break:keep-all}
 @media(max-width:360px){.de-tool{padding:0 12px;font-size:14px}.de-tools{padding:6px 12px 0}}
+
+/* ===== v114 — the cameras, light: the flash at the top left, the close button at the top right, one word saying what
+   is being taken, and at the bottom only the zoom and one button. No dimmed bands, no frame, no reading while the
+   camera moves: a cover or a spine is taken as it is and fitted to its four corners afterwards. ===== */
+.cam-g{width:44px;height:44px;border-radius:50%;padding:0;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);background:rgba(42,42,40,.46);color:var(--rw-cream,#f2efe8);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+.cam-g svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cam-g[aria-pressed=true]{color:var(--rw-amber,#ebbb72)}
+.cam-g[hidden]{display:grid!important;visibility:hidden}
+.cam-zoom{display:flex;gap:14px;align-items:center;justify-content:center}
+.cam-zoom button{width:38px;height:38px;border-radius:50%;padding:0;border:0;background:none;color:#f2efe8;font:500 15px/1 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
+.cam-zoom button[aria-pressed=true]{background:rgba(28,27,25,.8);color:#ebbb72;border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);text-shadow:none}
+/* --- covers and spines --- */
+html body #cam #camO,html body #cam .cam-hint,html body #cam #camHelp,html body #cam #camSkip,html body #cam .cam-modes,html body #cam .cam-sp{display:none!important}
+html body #cam video{transform-origin:50% 50%;transition:transform .18s ease-out}
+html body #cam .cam-top{padding:calc(12px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 44px max(16px,env(safe-area-inset-left));background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,0));pointer-events:none}
+html body #cam .cam-top>*{pointer-events:auto}
+html body #cam #camTorch{order:1}html body #cam #camTitle{order:2}html body #cam #camX{order:3}
+html body #cam #camX{width:44px!important;height:44px!important;border:1px solid rgba(255,255,255,.14)!important;background:rgba(42,42,40,.46)!important;color:#f2efe8!important;-webkit-backdrop-filter:blur(18px) saturate(1.4)!important;backdrop-filter:blur(18px) saturate(1.4)!important;box-shadow:none!important}
+html body #cam #camTitle{height:auto!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;
+  font-family:var(--rw-serif,'MaruBuri',serif)!important;font-size:17px!important;font-weight:600!important;color:#f2efe8!important;text-shadow:0 1px 10px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.6)}
+html body #cam .cam-bot{gap:22px!important;padding:60px 16px calc(24px + env(safe-area-inset-bottom))!important;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.72))!important;pointer-events:none}
+html body #cam .cam-bot>*{pointer-events:auto}
+html body #cam .cam-row{display:flex!important;justify-content:center}
+html body #cam .cam-row>span{display:none}
+html body #cam #camShot,.bc-shot{width:80px!important;height:80px!important;border-radius:50%!important;border:3px solid rgba(242,239,232,.8)!important;background:none!important;box-shadow:none!important;display:grid!important;place-items:center!important;padding:0!important}
+html body #cam #camShot i,.bc-shot i{width:66px!important;height:66px!important;border-radius:50%!important;background:#f2efe8!important;box-shadow:inset 0 -3px 8px rgba(0,0,0,.12)!important;display:block}
+html body #cam #camShot:active i,.bc-shot:active i{transform:scale(.94)}
+/* --- the corner screen after the shot: two buttons --- */
+html body #quadFix #qfGuide,html body #quadFix #qfAuto{display:none!important}
+html body #quadFix #qfTitle{font-family:var(--rw-serif,'MaruBuri',serif)!important;font-size:17px!important;font-weight:600!important;text-align:center!important}
+html body #quadFix #qfNote{text-align:center!important;font-size:13px!important;color:var(--rw-t2)!important}
+html body #quadFix .qf-top{text-align:center}
+/* --- the barcode --- */
+html body .bc-cam video{transform-origin:50% 50%;transition:transform .18s ease-out}
+html body .bc-cam::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,0));pointer-events:none;z-index:1}
+html body .bc-cam::after{content:"";position:absolute;left:0;right:0;bottom:0;height:250px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.72));pointer-events:none;z-index:1}
+html body .bc-cam.flash::after{top:0;height:auto;background:#fff;opacity:.6}
+html body .bc-cam>:is(.bc-x,.bc-torch,.bc-title,.bc-hint,.bc-zoom,.bc-shot,.bc-alt,.bc-frame){z-index:2}
+html body .bc-cam .bc-x{left:auto!important;right:max(16px,env(safe-area-inset-right))!important;border:1px solid rgba(255,255,255,.14)!important;background:rgba(42,42,40,.46)!important;color:#f2efe8!important;box-shadow:none!important;-webkit-backdrop-filter:blur(18px) saturate(1.4)!important;backdrop-filter:blur(18px) saturate(1.4)!important}
+.bc-torch{position:absolute;left:max(16px,env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top))}
+html body .bc-cam .bc-title{top:calc(22px + env(safe-area-inset-top))!important;font-family:var(--rw-serif,'MaruBuri',serif)!important;font-size:17px!important;font-weight:600!important;letter-spacing:0!important;color:#f2efe8!important;text-shadow:0 1px 10px rgba(0,0,0,.8)!important}
+html body .bc-cam .bc-hint{top:calc(50px + env(safe-area-inset-top))!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;font-size:13px!important;color:rgba(242,239,232,.78)!important;text-shadow:0 1px 6px rgba(0,0,0,.8);box-shadow:none!important;outline:0!important}
+html body .bc-cam .bc-hint.warn{color:#ffd9a0!important}
+html body .bc-cam.nocam .bc-hint{top:38%!important;font-size:15px!important;max-width:calc(100vw - 64px)}
+html body .bc-cam .bc-frame{width:min(62vw,260px)!important;box-shadow:none!important;background:none!important;border:0!important}
+html body .bc-cam .bc-line{display:none!important}
+html body .bc-cam .bc-c{width:26px!important;height:26px!important}
+html body .bc-cam .bc-c.tl{border-width:2.5px 0 0 2.5px!important}html body .bc-cam .bc-c.tr{border-width:2.5px 2.5px 0 0!important}html body .bc-cam .bc-c.bl{border-width:0 0 2.5px 2.5px!important}html body .bc-cam .bc-c.br{border-width:0 2.5px 2.5px 0!important}
+html body .bc-cam .bc-alt{display:none!important}
+html body .bc-cam.nocam:not(.typed) .bc-alt{display:grid!important}
+.bc-zoom{position:absolute;left:0;right:0;bottom:calc(126px + env(safe-area-inset-bottom))}
+.bc-shot{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%)}
+.bc-cam:is(.nocam,.typed,.hit,.bc-up) :is(.bc-zoom,.bc-shot,.bc-torch){display:none!important}
+/* --- the corner screen: the photo, a line at the top, two buttons --- */
+html body #quadFix .qf-hint{display:none!important}
+html body #quadFix .qf-top{left:0;right:0;padding:calc(14px + env(safe-area-inset-top)) 20px 34px!important;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,0))!important;pointer-events:none}
+html body #quadFix .qf-btns{display:flex!important;align-items:center;gap:12px;padding:44px max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))!important;height:auto!important;top:auto!important;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.72))!important;pointer-events:none}
+html body #quadFix .qf-btns>*{pointer-events:auto}
+html body #quadFix #qfRetake{flex:none!important;width:auto!important;height:56px!important;padding:0 22px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.14)!important;background:rgba(42,42,40,.5)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);display:grid!important;place-items:center!important}
+html body #quadFix #qfRetake .rw-c{display:none!important}
+html body #quadFix #qfRetake .lb{font-size:15px!important;font-weight:500!important;color:#f2efe8!important;margin:0!important;text-shadow:none!important}
+html body #quadFix #qfOk{flex:1!important;height:56px!important;margin:0!important;font-size:17px!important}
+/* --- "이렇게 꽂을까요?": the spine as it will stand on the shelf, then the covers, the name, one button --- */
+html body #shotOk .so-top h2{font-family:var(--rw-serif,'MaruBuri',serif)!important;font-size:20px!important;font-weight:600!important;text-align:center!important}
+html body #shotOk .so-body{position:relative!important;display:block!important;height:auto!important;flex:none!important;min-height:0!important;padding:0!important}
+html body #shotOk .so-body::before{content:"";display:block;height:372px;border-radius:22px;background:linear-gradient(180deg,#17120d,#221910 70%,#2a1e13)}
+html body #shotOk .so-body::after{content:"";position:absolute;left:0;right:0;top:338px;height:34px;border-radius:0 0 22px 22px;background:repeating-linear-gradient(91deg,rgba(0,0,0,0) 0 60px,rgba(42,23,11,.2) 60px 61px,rgba(0,0,0,0) 61px 140px),linear-gradient(180deg,#8a5d36,#6d4526 55%,#4a2e18);box-shadow:0 -1px 0 rgba(255,255,255,.1)}
+html body #shotOk #soImg{position:absolute!important;left:0!important;right:0!important;top:60px!important;margin:0 auto!important;height:278px!important;width:auto!important;max-width:44%!important;max-height:none!important;object-fit:contain!important;border-radius:2px!important;box-shadow:0 10px 26px rgba(0,0,0,.6)!important;z-index:1}
+html body #shotOk .so-rot{position:absolute!important;right:10px;top:10px;z-index:2;gap:0!important;height:40px;padding:0 4px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(42,42,40,.5);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);align-items:center}
+html body #shotOk .so-rot button{height:32px!important;min-width:38px!important;width:auto!important;padding:0 10px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;font-size:13px!important;font-weight:500!important;color:#f2efe8!important}
+html body #shotOk .so-rot button+button{border-left:1px solid rgba(255,255,255,.14)!important}
+html body #shotOk .so-rot svg{width:19px;height:19px}
+html body #shotOk .so-info{position:static!important;display:grid!important;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;width:auto!important;max-width:none!important;margin:12px 0 0!important;padding:12px 16px!important;border-radius:22px;background:var(--rw-s1,#131312);border:1px solid var(--rw-sep,rgba(255,255,255,.1))}
+html body #shotOk .so-covers{grid-column:1;grid-row:1/3;gap:8px!important}
+html body #shotOk .so-covers figure{width:52px!important;gap:3px!important}
+html body #shotOk .so-covers img,html body #shotOk .so-covers .none i{width:52px!important;height:72px!important}
+html body #shotOk .so-covers .none i{border:1px solid var(--rw-sep,rgba(255,255,255,.14))!important;border-radius:3px 6px 6px 3px!important;background:var(--rw-s2,#1d1d1c);color:var(--rw-t3)!important;font-size:11px!important}
+html body #shotOk .so-later{grid-column:2;grid-row:1/3;font-size:13px!important;line-height:1.45!important;color:var(--rw-t2)!important;word-break:keep-all}
+html body #shotOk .so-ocr{display:none!important}
+html body #shotOk .so-title{flex-direction:row!important;align-items:center!important;gap:12px!important;height:60px;margin:12px 0 0!important;padding:0 18px!important;border-radius:22px;background:var(--rw-s1,#131312);border:1px solid var(--rw-sep,rgba(255,255,255,.1));font-size:13px!important;color:var(--rw-t2)!important;white-space:nowrap}
+html body #shotOk .so-title input{flex:1!important;min-width:0;height:auto!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;font-family:var(--rw-serif,'MaruBuri',serif)!important;font-size:17px!important;color:var(--rw-t1)!important;box-shadow:none!important}
+html body #shotOk .so-title input:focus{outline:none}
 </style></head><body><main id="library" class="library"><div class="lib-crown" aria-hidden="true"></div><div id="rows" class="lib-rows" aria-label="나의 책장"></div><div class="lib-plinth" aria-hidden="true"></div></main><section id="notesPanel" class="notes-panel" hidden><h2>내가 남긴 기록</h2><div id="notesList"></div></section><nav class="app-nav" aria-label="앱 메뉴"><button id="navShelf" class="active"><span>▤</span>책장</button><button id="navNotes"><span>▧</span>기록</button><button id="navAdd" class="nav-add" aria-label="책 추가: 책등 사진 찍기 또는 고르기"><span>＋</span>책 추가</button><button id="navStyle" aria-haspopup="dialog"><span>◐</span>꾸미기</button></nav><input type="file" accept="image/*" capture="environment" id="addPhoto" hidden><input type="file" accept=".saibook,.txt,application/json,text/plain" id="importCard" hidden><div class="add-menu" id="addMenu" role="menu" hidden><button id="addShoot" role="menuitem"><b>책등 찍기</b><span>카메라로 바로 찍어요. 사진은 이 앱 안에만 저장돼요.</span></button><button id="addCard" role="menuitem"><b>받은 책 열기</b><span>친구가 에어드롭으로 보낸 책 카드(.saibook)를 꽂아요.</span></button></div><div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askMsg"><div class="ask-card"><p id="askMsg"></p><input id="askInput" type="text" maxlength="40" hidden aria-label="이름"><div class="ask-btns"><button id="askNo">취소</button><button id="askYes">확인</button></div></div></div><div class="sheet" id="styleSheet" role="dialog" aria-label="책장 꾸미기" hidden><div class="sheet-head"><h3>책장 꾸미기</h3><button class="sheet-x" id="styleClose" aria-label="닫기">✕</button></div><div class="case-stage" id="caseStage" aria-label="책장 미리보기, 드래그해서 돌려보기"><div class="case3d" id="case3d"></div><span class="case-hint">드래그해서 돌려보기</span></div><div class="style-groups" id="styleGroups"></div><div class="strip"><button class="strip-arrow prev" id="stripPrev" aria-label="이전 디자인">‹</button><div class="style-list" id="styleList" role="listbox" aria-label="책장 디자인"></div><button class="strip-arrow next" id="stripNext" aria-label="다음 디자인">›</button></div><div class="tint"><div class="tint-top"><div class="seg" id="tintParts"><button data-part="ink">무늬색</button><button data-part="base">바탕색</button><button data-part="back">뒷판</button></div><span class="tint-chip" id="tintChip"></span><span class="tint-hex" id="tintHex"></span><button class="tint-reset" id="tintReset">원래 색</button></div><div class="inks" id="tintInks"></div></div><div class="saved"><div class="saved-head"><h4>내 디자인</h4><span class="saved-count" id="savedCount"></span></div><div class="strip saved-strip"><button class="strip-arrow prev" id="savedPrev" aria-label="이전 내 디자인">‹</button><div class="saved-list" id="savedList" aria-label="내 디자인"></div><button class="strip-arrow next" id="savedNext" aria-label="다음 내 디자인">›</button></div></div></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle"><button class="close" id="close" aria-label="책장으로 돌아가기">×</button><div class="viewer-wrap"><div class="stage" id="stage"><div class="object" id="object"><div class="inside-page" id="insidePage"><div class="page-label">읽고 나서</div><h3 id="pageTitle"></h3><p id="pageText"></p><span class="page-number">1</span></div><div class="face front" id="front"></div><div class="face back" id="back"></div><div class="face left" id="left"></div><div class="face right"></div><div class="face top"></div><div class="face bottom"></div></div><div class="hint">누른 채 움직이면 회전 · 짧게 누르면 펼치기<br>휠로 확대 · 방향키로 회전</div></div><div class="info"><span class="eyebrow" id="ordinal"></span><h2 id="bookTitle"></h2><span class="badge" id="photoBadge"></span><p id="description"></p><div class="controls"><button data-view="front">앞표지</button><button data-view="back">뒷표지</button><button data-view="spine">책등</button><button data-view="top">위쪽</button><button data-view="bottom">아래쪽</button><button data-view="reset">기본 각도</button></div><button class="open-btn" id="openToggle" aria-pressed="false">책 펼치기</button><div class="actions"><button id="auto">자동 회전</button><button id="return">책장에 꽂기</button></div><label class="range">확대<input id="zoom" type="range" min="65" max="135" value="100" aria-label="책 확대 비율"></label><label class="note-label" for="note">펼친 페이지에 내 메모 써보기</label><textarea class="page-note" id="note" placeholder="이 책에서 기억하고 싶은 이야기를 적어보세요."></textarea><label class="upload-label">＋ 이 책 앞표지 찍기<input type="file" accept="image/*" capture="environment" id="upload" hidden></label><p style="font-size:11px">사진이 없는 면은 책등과 같은 색으로 채워요.<br>찍은 사진은 이 앱 안에만 저장되고, 휴대폰 사진 앱에는 저장되지 않아요.</p><p class="gift-note" id="giftNote" hidden></p><div class="actions book-extra"><button id="sendBook">친구에게 보내기</button><button id="deleteBook" class="danger">책 지우기</button></div></div></div></div><div class="toast" id="toast"></div><script>/* planck.js 1.4.3 (MIT License, Copyright (c) Erin Catto, Ali Shakiba) - https://github.com/piqnt/planck.js */
 (function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?factory(exports):typeof define==="function"&&define.amd?define(["exports"],factory):(global=typeof globalThis!=="undefined"?globalThis:global||self,factory(global.planck={}))})(this,function(exports2){"use strict";
 /**
@@ -6284,6 +6366,7 @@ $('camShot').onclick=async()=>{
     let x0=Math.max(0,r.x*vw-r.w*vw*(mode==='spine'?.6:.1)),x1=Math.min(vw,(r.x+r.w)*vw+r.w*vw*(mode==='spine'?.6:.1)),y0=Math.max(0,r.y*vh-r.h*vh*.06),y1=Math.min(vh,(r.y+r.h)*vh+r.h*vh*.06);
     if(lq){const xs=lq.map(p=>p.x),ys=lq.map(p=>p.y),bw=Math.max(...xs)-Math.min(...xs),bh=Math.max(...ys)-Math.min(...ys),ex=Math.max(bw*(mode==='spine'?.5:.08),vw*.02),ey=Math.max(bh*.05,vh*.015);
       x0=Math.max(0,Math.min(x0,Math.min(...xs)-ex));x1=Math.min(vw,Math.max(x1,Math.max(...xs)+ex));y0=Math.max(0,Math.min(y0,Math.min(...ys)-ey));y1=Math.min(vh,Math.max(y1,Math.max(...ys)+ey))}
+    if(window.RWCAMV){const V=RWCAMV(vw,vh);x0=V.x0;x1=V.x1;y0=V.y0;y1=V.y1}
     x0=Math.floor(x0);y0=Math.floor(y0);x1=Math.ceil(x1);y1=Math.ceil(y1);
     const cw=x1-x0,ch=y1-y0,ks=Math.min(1,QCAP/Math.max(cw,ch)),crop=document.createElement('canvas');crop.width=Math.round(cw*ks);crop.height=Math.round(ch*ks);
     const cg=crop.getContext('2d');cg.imageSmoothingQuality='high';cg.drawImage(full,x0,y0,cw,ch,0,0,crop.width,crop.height);
@@ -6368,7 +6451,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v113';
+const SAI_VER='v114';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -6979,8 +7062,9 @@ fixStoredWidths=async function(){try{let changed=false;const seen=[];
 // ---------- the scanner ----------
 (()=>{const d=document.createElement('div');d.id='bcCam';d.className='bc-cam';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-label','바코드로 추가');
   d.innerHTML=`<video id="bcV" playsinline muted autoplay></video><img id="bcStill" class="bc-still" alt="" hidden><div class="bc-frame" id="bcFrame"><i class="bc-c tl"></i><i class="bc-c tr"></i><i class="bc-c bl"></i><i class="bc-c br"></i><i class="bc-line"></i></div>
-  <button type="button" class="bc-x" id="bcX" aria-label="닫기">${PH.x}</button><div class="bc-title">바코드로 추가</div>
-  <p class="bc-hint" id="bcHint">책 뒤 바코드를 틀 안에 비춰 주세요</p>
+  <button type="button" class="cam-g bc-torch" id="bcTorch" aria-label="플래시" aria-pressed="false" hidden></button><button type="button" class="bc-x" id="bcX" aria-label="닫기">${PH.x}</button><div class="bc-title">바코드</div>
+  <p class="bc-hint" id="bcHint">비추면 바로 읽어요</p>
+  <div class="cam-zoom bc-zoom" id="bcZoom"></div><button type="button" class="bc-shot" id="bcShot" aria-label="지금 화면에서 바코드 읽기"><i></i></button>
   <div class="bc-alt"><button type="button" id="bcType">${pi('numpad')}<span>번호 입력</span></button><button type="button" id="bcPick">${pi('image')}<span>사진에서 읽기</span></button><button type="button" id="bcShoot">${pi('pencil-simple-line')}<span>제목 쓰기</span></button></div>
   <input type="file" id="bcFile" accept="image/*" hidden>`;document.body.append(d);
   const s=document.createElement('div');s.id='bcSheet';s.className='bc-sheet';s.hidden=true;s.setAttribute('role','dialog');s.setAttribute('aria-label','찾은 책');document.body.append(s)})();
@@ -7006,11 +7090,12 @@ async function scanTick(){if(!BC.on||BC.busy)return;const v=$('bcV');if(!v.video
   catch(e){console.warn('scan',e);if(/불러오지/.test(String(e&&e.message))){$('bcHint').textContent=e.message;BC.on=false}}
   finally{BC.busy=false}}
 function stopCam(){BC.on=false;clearInterval(BC.timer);BC.timer=0;BC.stream?.getTracks().forEach(t=>t.stop());BC.stream=null;const v=$('bcV');if(v)v.srcObject=null}
-async function startCam(){$('bcStill').hidden=true;const h=$('bcHint');h.classList.remove('warn');h.textContent='책 뒤 바코드를 틀 안에 비춰 주세요';$('bcCam').classList.remove('nocam','hit','typed');
+async function startCam(){$('bcStill').hidden=true;const h=$('bcHint');h.classList.remove('warn');h.textContent='비추면 바로 읽어요';$('bcCam').classList.remove('nocam','hit','typed');
   try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('no camera');
     BC.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
     const v=$('bcV');v.srcObject=BC.stream;await v.play().catch(()=>{});
     try{const tr=BC.stream.getVideoTracks()[0],cap=tr.getCapabilities?.()||{};if(cap.focusMode&&cap.focusMode.includes('continuous'))await tr.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
+    try{window.RWCAM&&RWCAM.attach(BC.stream,v,$('bcTorch'),$('bcZoom'))}catch(e){}
     BC.on=true;BC.frames=0;clearInterval(BC.timer);BC.timer=setInterval(scanTick,130)}
   catch(e){console.warn('bc cam',e);$('bcCam').classList.add('nocam');h.textContent='카메라를 열 수 없어요. 번호를 입력하거나 바코드 사진을 골라 주세요.'}}
 async function openScanner(){$('addMenu').hidden=true;$('bcSheet').hidden=true;$('bcCam').hidden=false;document.body.style.overflow='hidden';loadZX().catch(()=>{});await startCam()}
@@ -7020,6 +7105,18 @@ function found(isbn){if(!BC.on)return;BC.on=false;clearInterval(BC.timer);$('bcC
   try{if(typeof bookSfx==='function')bookSfx('drop')}catch(e){}
   setTimeout(()=>{stopCam();showResult(isbn)},260)}
 $('bcX').onclick=closeScanner;
+$('bcShot').onclick=async()=>{const v=$('bcV');if(!v.videoWidth||!BC.on||BC.shooting)return;BC.shooting=true;
+  try{$('bcCam').classList.add('flash');setTimeout(()=>$('bcCam').classList.remove('flash'),180);
+    const z=Math.min(1,2400/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*z);c.height=Math.round(v.videoHeight*z);
+    const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(v,0,0,c.width,c.height);const img=g.getImageData(0,0,c.width,c.height);c.width=c.height=0;
+    let got={};try{const Z=await loadZX();got=pickIsbn(await Z.readBarcodes(img,{...ZOPT,maxNumberOfSymbols:5}))}catch(e){console.warn('shot',e)}
+    if(!BC.on)return;if(got.isbn){found(got.isbn);return}
+    missSheet()}
+  finally{BC.shooting=false}};
+function missSheet(){stopCam();const s=$('bcSheet');s.hidden=false;s.className='bc-sheet miss';
+  s.innerHTML=`<i class="rw-grab"></i><div class="bc-head"><b>바코드를 읽지 못했어요</b><span>바코드가 화면에 크게, 또렷하게 보이도록 다시 비춰 주세요. 번호를 직접 넣거나 제목만 써서 꽂을 수도 있어요.</span></div>
+  <button type="button" class="rw-primary" id="bcAgain">${pi('barcode')}<span>다시 비추기</span></button><div class="bc-pair"><button type="button" class="bc-sec" id="bcMissNum">번호 입력</button><button type="button" class="bc-sec" id="bcMissName">제목 쓰고 추가</button></div>`;
+  $('bcAgain').onclick=again;$('bcMissNum').onclick=()=>$('bcType').onclick();$('bcMissName').onclick=()=>typeSheet()}
 $('bcShoot').onclick=()=>{stopCam();typeSheet()};
 $('bcPick').onclick=()=>$('bcFile').click();
 $('bcFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const h=$('bcHint');h.textContent='사진에서 바코드를 찾는 중…';
@@ -7324,7 +7421,7 @@ function renderCal(){const by=calBooks(),y=calMonth.getFullYear(),m=calMonth.get
       // several books on one day lie on one another, fronts showing, the newest on top; a small "2권" says how many
       if(bs.length>1){const pile=[top,...[...bs].reverse().filter(b=>b!==top)].slice(0,3),st=document.createElement('span');st.className='cal-pile';st.style.setProperty('--k',pile.length-1);st.style.setProperty('--s',pile.length>2?.68:.76);
         for(let i=pile.length-1;i>=0;i--){const th=thumb(pile[i]);th.style.setProperty('--i',pile.length-1-i);st.append(th)}c.append(st);
-        const n=document.createElement('i');n.className='cal-cnt';n.textContent=bs.length+'권';c.append(n)}
+        const n=document.createElement('i');n.className='cal-cnt';n.textContent=bs.length+'권';st.lastElementChild.append(n)}
       else c.append(thumb(top));if(bs.some(b=>b.status==='done')){const k=document.createElement('i');k.className='cal-ok';k.innerHTML=PH.check;c.append(k)}}
     const n=document.createElement('span');n.className='cal-dn';n.textContent=d.getDate();c.append(n);c.setAttribute('aria-label',`${d.getMonth()+1}월 ${d.getDate()}일${bs.length?` · ${bs.length}권`:''}`);
     c.onclick=()=>{calSel=key;if(d.getMonth()!==m){calMonth=new Date(d.getFullYear(),d.getMonth(),1)}renderCal()};grid.append(c)}
@@ -8016,6 +8113,48 @@ if(typeof deleteBook==='function'){const _del=deleteBook;deleteBook=async functi
   if(key){try{localStorage.removeItem('sai-journal-'+key)}catch(e){}try{await tx('readwrite',st=>st.delete(key))}catch(e){}}return r}}
 
 window.RWSTK={keep,count:()=>ED.list.length,clean,list:()=>ED.list,add,MAX};
+})();
+// ===== v114 — the cameras, light =====
+// What the two web cameras share: the flash (shown only when the phone lets a page switch it) and the zoom (the lens
+// itself when the phone allows, otherwise the picture is enlarged and the shot cut to what is seen).
+(()=>{
+const BOLT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13.5h6L10 22l9-12.5h-6.2z"/></svg>';
+const S=new WeakMap(); // per video: {track,real,z,min,max}
+function attach(stream,video,torchBtn,zoomBox){const track=stream&&stream.getVideoTracks&&stream.getVideoTracks()[0];if(!track||!video)return;
+  let cap={};try{cap=track.getCapabilities?track.getCapabilities():{}}catch(e){}
+  const st={track,z:1,real:!!(cap.zoom&&cap.zoom.max>=2&&cap.zoom.min<=1),min:cap.zoom?cap.zoom.min:1,max:cap.zoom?cap.zoom.max:1};S.set(video,st);video.style.transform='';
+  if(torchBtn){torchBtn.innerHTML=BOLT;torchBtn.hidden=!cap.torch;torchBtn.setAttribute('aria-pressed','false');
+    torchBtn.onclick=async()=>{const on=torchBtn.getAttribute('aria-pressed')!=='true';try{await track.applyConstraints({advanced:[{torch:on}]});torchBtn.setAttribute('aria-pressed',String(on))}catch(e){torchBtn.hidden=true}}}
+  if(zoomBox){const paint=()=>{zoomBox.innerHTML=[1,2].map(z=>`<button type="button" data-z="${z}" aria-pressed="${st.z===z}" aria-label="${z}배">${z}${st.z===z?'×':''}</button>`).join('');
+      zoomBox.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();set(+b.dataset.z)})};
+    const set=async z=>{st.z=z;if(st.real){try{await track.applyConstraints({advanced:[{zoom:Math.min(st.max,Math.max(st.min,z))}]})}catch(e){st.real=false}}
+      video.style.transform=st.real||z===1?'':`scale(${z})`;paint()};
+    paint()}}
+// how much the picture is enlarged on the screen without the lens (1 when the lens does the zooming)
+const scaleOf=video=>{const st=S.get(video);return st&&!st.real?st.z:1};
+window.RWCAM={attach,scaleOf,state:v=>S.get(v)};
+
+// ---------- covers and spines ----------
+if(typeof openCamera==='function'&&$('cam')){
+  const top=document.querySelector('#cam .cam-top'),bot=document.querySelector('#cam .cam-bot'),row=document.querySelector('#cam .cam-row')||$('camShot');
+  const torch=document.createElement('button');torch.type='button';torch.id='camTorch';torch.className='cam-g';torch.hidden=true;torch.setAttribute('aria-label','플래시');torch.innerHTML=BOLT;top.prepend(torch);
+  const zoom=document.createElement('div');zoom.id='camZoom';zoom.className='cam-zoom';row.before(zoom);
+  // the first-time pages explained the frame; there is no frame any more
+  try{localStorage.setItem('sai-guide-spine','1');localStorage.setItem('sai-guide-cover','1')}catch(e){}
+  const _open=openCamera;
+  openCamera=function(mode,o){const p=_open.apply(this,arguments);let n=0;const t=setInterval(()=>{if(++n>400){clearInterval(t);return}
+      if(typeof CAM==='undefined'||!CAM.stream||$('cam').hidden)return;clearInterval(t);
+      attach(CAM.stream,$('camV'),torch,zoom);$('camTitle').textContent=CAM_NAME[CAM.mode]||'';
+      // nothing is read while the camera moves, so the model that finds the book on the still photo is made ready now
+      try{if(typeof ynetOK==='function'&&ynetOK()&&typeof YNET!=='undefined'&&!YNET.sess&&typeof ynetLoad==='function')ynetLoad().catch(()=>{})}catch(e){}},50);return p};
+  if(typeof liveTick==='function')liveTick=async function(){};
+  // what is taken is what is seen: the part of the camera's picture that is on the screen (see build.py, the shutter)
+  window.RWCAMV=(vw,vh)=>{const W=innerWidth,H=innerHeight,s=Math.max(W/vw,H/vh)*scaleOf($('camV')),w=Math.min(vw,W/s),h=Math.min(vh,H/s);return {x0:(vw-w)/2,x1:(vw+w)/2,y0:(vh-h)/2,y1:(vh+h)/2}};
+  // the corner screen says what to do in the same voice
+  try{const N=window.QF_NOTES;if(N){N.guide='책을 찾지 못했어요. 점을 끌어 책 모서리에 맞춰 주세요.';N.none='책을 찾지 못했어요. 점을 끌어 책 모서리에 맞춰 주세요.'}}catch(e){}
+}
+// ---------- the barcode: while a sheet is up the camera's buttons are put away ----------
+{const sh=$('bcSheet'),bc=$('bcCam');if(sh&&bc){const sync=()=>bc.classList.toggle('bc-up',!sh.hidden);new MutationObserver(sync).observe(sh,{attributes:true,attributeFilter:['hidden']});sync()}}
 })();
 
 async function init(){books[0].spine=PHOTO_DATA.spine;{const cb=books.find(b=>b.title==='여름의 색');if(cb){cb.spine=CUTE_DATA.spine;cb.front=CUTE_DATA.front;cb.back=CUTE_DATA.back}}for(let i=1;i<books.length;i++)if(i%3!==0&&i%4!==0)books[i].front=cover(books[i],i);{let j=1;for(const o of SAMPLE_SPINES){while(j<books.length&&books[j].title==='여름의 색')j++;if(j>=books.length)break;const b=books[j++];b.title=o.title;b.color=o.color;b.ink=o.ink;b.width=o.width;b.height=o.height;b.spine=o.spine;b.front=null}}try{[books[0].front,books[0].back,books[0].spine]=await Promise.all([extract(PHOTO_DATA.front,[[153,453],[1171,439],[1205,1961],[183,1961]],600,900),extract(PHOTO_DATA.back,[[169,284],[1240,272],[1272,1847],[196,1868]],600,900),extract(PHOTO_DATA.spine,[[579,237],[833,256],[763,1951],[516,1956]],180,1000)])}catch(e){console.error(e);books[0].front=PHOTO_DATA.front;books[0].back=PHOTO_DATA.back}await loadWoodTextures();await whenSized();await loadUserBooks();libGeometry();buildTiles();render();initShelf();if(!shelfIntact()){shelveInOrder(books.map(b=>b.id));placeDom();savePlaces()}fitTitles();firstDesign();try{if(!localStorage.getItem('sai-hint-v4')){localStorage.setItem('sai-hint-v4','1');$('toast').textContent='짧게 눌러 꺼내고, 길게 눌러 집어서 옮겨보세요';$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}}catch(e){}};init();
