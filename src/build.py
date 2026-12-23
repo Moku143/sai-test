@@ -4,7 +4,7 @@ import os
 src=os.path.dirname(os.path.abspath(__file__))+'/'
 s=open(src+'../v89.html',encoding='utf-8').read()
 css=open(src+'v67.css',encoding='utf-8').read()+open(src+'v69.css',encoding='utf-8').read()+open(src+'v70.css',encoding='utf-8').read()+open(src+'v71.css',encoding='utf-8').read()+'\n/*v72*/\n'+open(src+'v72.css',encoding='utf-8').read()+open(src+'v73.css',encoding='utf-8').read()+open(src+'v74.css',encoding='utf-8').read()+open(src+'v75.css',encoding='utf-8').read()+open(src+'v76.css',encoding='utf-8').read()+open(src+'v77.css',encoding='utf-8').read()+open(src+'v80.css',encoding='utf-8').read()+open(src+'v81.css',encoding='utf-8').read()+open(src+'v82.css',encoding='utf-8').read()+open(src+'v83.css',encoding='utf-8').read()
-js=open(src+'v67_ph.js',encoding='utf-8').read()+open(src+'v67.js',encoding='utf-8').read()+open(src+'v68.js',encoding='utf-8').read()+open(src+'v69_ph.js',encoding='utf-8').read()+open(src+'v69.js',encoding='utf-8').read()+open(src+'v70_rwc.js',encoding='utf-8').read()+open(src+'v70_ph.js',encoding='utf-8').read()+open(src+'v70.js',encoding='utf-8').read()+open(src+'v71.js',encoding='utf-8').read()+open(src+'v72.js',encoding='utf-8').read()+open(src+'v74.js',encoding='utf-8').read()+open(src+'v75.js',encoding='utf-8').read()+open(src+'v76.js',encoding='utf-8').read()+open(src+'v78.js',encoding='utf-8').read()+open(src+'v79.js',encoding='utf-8').read()+open(src+'v80.js',encoding='utf-8').read()+open(src+'v81.js',encoding='utf-8').read()+open(src+'v82.js',encoding='utf-8').read()+open(src+'v83.js',encoding='utf-8').read()
+js=open(src+'v67_ph.js',encoding='utf-8').read()+open(src+'v67.js',encoding='utf-8').read()+open(src+'v68.js',encoding='utf-8').read()+open(src+'v69_ph.js',encoding='utf-8').read()+open(src+'v69.js',encoding='utf-8').read()+open(src+'v70_rwc.js',encoding='utf-8').read()+open(src+'v70_ph.js',encoding='utf-8').read()+open(src+'v70.js',encoding='utf-8').read()+open(src+'v71.js',encoding='utf-8').read()+open(src+'v72.js',encoding='utf-8').read()+open(src+'v74.js',encoding='utf-8').read()+open(src+'v75.js',encoding='utf-8').read()+open(src+'v76.js',encoding='utf-8').read()+open(src+'v78.js',encoding='utf-8').read()+open(src+'v79.js',encoding='utf-8').read()+open(src+'v80.js',encoding='utf-8').read()+open(src+'v81.js',encoding='utf-8').read()+open(src+'v82.js',encoding='utf-8').read()+open(src+'v83.js',encoding='utf-8').read()+open(src+'v84.js',encoding='utf-8').read()
 def rep(a,b,n=None):
     global s
     c=s.count(a)
@@ -12,7 +12,7 @@ def rep(a,b,n=None):
     s=s.replace(a,b)
 i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v123'",1)
+rep("const SAI_VER='v89'","const SAI_VER='v124'",1)
 # v114: the light camera has no frame — the shot is cut to what is on the screen, and the old frame's place is only where the book is looked for first
 rep("    x0=Math.floor(x0);y0=Math.floor(y0);x1=Math.ceil(x1);y1=Math.ceil(y1);\n    const cw=x1-x0,ch=y1-y0,ks=Math.min(1,QCAP/Math.max(cw,ch))","    if(window.RWCAMV){const V=RWCAMV(vw,vh);x0=V.x0;x1=V.x1;y0=V.y0;y1=V.y1}\n    x0=Math.floor(x0);y0=Math.floor(y0);x1=Math.ceil(x1);y1=Math.ceil(y1);\n    const cw=x1-x0,ch=y1-y0,ks=Math.min(1,QCAP/Math.max(cw,ch))",1)
 # v112: photo stickers on a page (src/v81.js) — an entry may be photos alone, and saving keeps where they were put
@@ -152,7 +152,9 @@ for a,b in [
  ('찾는 기록이 없습니다','찾는 기록이 없어요'),('아직 기록이 없습니다. 책을 꽂거나 독후감을 쓰면 여기에 모입니다.','아직 기록이 없어요. 책을 꽂거나 독후감을 쓰면 여기에 모여요.'),
  ('언어를 바꿨습니다. 다음 실행부터 적용됩니다','언어를 바꿨어요. 앱을 다시 열면 적용돼요'),
  ('<b>모든 기록은 이 기기에만 저장됩니다</b><span>앱을 삭제하면 책, 사진, 일기가 함께 삭제됩니다. 일기장은 보내기로 따로 보관할 수 있습니다.</span>','<b>모든 기록은 이 기기에만 저장돼요</b><span>앱을 지우면 책, 사진, 일기도 함께 지워져요. 일기장은 보내기로 따로 보관할 수 있어요.</span>'),
- ('Readwood · 시험판 ','Readwood 시험판 '),('<h2>이용약관 · 개인정보 처리방침</h2>','<h2>이용약관과 개인정보 처리방침</h2>'),
+ ('Readwood · 시험판 ','Readwood 시험판 '),
+  # v124: a saved design's 3D picture that fails no longer leaves a promise nobody holds
+  ('.then(u=>{if(u)el.style.backgroundImage=`url("${u}")`})}\nconst isDraft','.then(u=>{if(u)el.style.backgroundImage=`url("${u}")`}).catch(e=>{window.RWERR&&RWERR("thumb2",e)})}\nconst isDraft'),('<h2>이용약관 · 개인정보 처리방침</h2>','<h2>이용약관과 개인정보 처리방침</h2>'),
  # the language list opens on the language in use, not on the phone's
  ("guess=(navigator.language||'ko').toLowerCase()","guess=((()=>{try{return localStorage.getItem('sai-lang')}catch(e){}})()||navigator.language||'ko').toLowerCase()"),
  # the English consent did not say what the Korean one says about barcodes

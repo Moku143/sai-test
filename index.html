@@ -2133,19 +2133,34 @@ html.native-nav .rw-ng{background:transparent!important;border-color:transparent
   -webkit-text-fill-color:transparent!important;text-shadow:none!important}
 html.native-nav .rw-ng>*,html.native-nav .rw-ng::before,html.native-nav .rw-ng::after{opacity:0!important}
 
-/* ===== v123 — every sheet, card and menu that comes up over a page is glass too (사용자: "아직 전부 유리 옵젝으로 안 변했어 모든 ui가").
-   The page behind shows through, blurred; the fills inside turn translucent with it (the two fill tokens are re-pointed here). ===== */
-html body :is(#addMenu.rw-sheet,.ask-card,#styleSheet,.rw-menu,#dvStyleSheet,#dvMenu,.ss-card,.set-card,.bc-sheet.rw-qsheet){
-  background:rgba(42,28,17,.7)!important;-webkit-backdrop-filter:blur(24px) saturate(1.8)!important;backdrop-filter:blur(24px) saturate(1.8)!important;
-  border:.5px solid var(--rw-glass-edge)!important;--rw-s2:rgba(255,255,255,.08);--rw-s3:rgba(255,255,255,.15)}
-html[data-theme=light] body :is(#addMenu.rw-sheet,.ask-card,#styleSheet,.rw-menu,#dvStyleSheet,#dvMenu,.ss-card,.set-card,.bc-sheet.rw-qsheet){
-  background:rgba(250,250,251,.74)!important;--rw-s2:rgba(118,118,128,.13);--rw-s3:rgba(118,118,128,.24);
-  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.95),0 18px 50px rgba(0,0,0,.22)!important}
-html[data-theme=dark] body :is(#addMenu.rw-sheet,.ask-card,#styleSheet,.rw-menu,#dvStyleSheet,#dvMenu,.ss-card,.set-card,.bc-sheet.rw-qsheet){
-  background:rgba(30,30,32,.68)!important;--rw-s3:rgba(255,255,255,.11);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.22),0 18px 50px rgba(0,0,0,.5)!important}
+/* ===== v123–v124 — every sheet, card and menu that comes up over a page is glass too.
+   v124 (사용자, 아이폰 캡처: "유리라기보단 좀 탁하다"): the white wash was too thick (.74) — it read as frosted plastic. Now the wash is thin and
+   the page behind is brightened and kept colourful instead, a bright rim and a soft sheen along the top mark the edge, and the fills inside
+   are lighter panes of the same glass, not grey patches. Small print inside is set a step stronger, because less wash means less help. ===== */
+html body :is(#addMenu.rw-sheet,.ask-card,#styleSheet,.rw-menu,#dvStyleSheet,#dvMenu,.ss-card,.set-card,.bc-sheet.rw-qsheet,.nb-wrap .nb-sheet,#bcSheet.bc-sheet){
+  background:linear-gradient(180deg,rgba(255,244,228,.13),rgba(255,244,228,0) 90px),rgba(44,29,18,.5)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(1.5) brightness(.82)!important;backdrop-filter:blur(30px) saturate(1.5) brightness(.82)!important;
+  border:0!important;box-shadow:inset 0 0 0 .5px rgba(255,240,220,.22),inset 0 1px 0 rgba(255,240,220,.38),0 22px 60px rgba(0,0,0,.5)!important;
+  --rw-s2:rgba(255,240,220,.09);--rw-s3:rgba(255,240,220,.17)}
+html[data-theme=light] body :is(#addMenu.rw-sheet,.ask-card,#styleSheet,.rw-menu,#dvStyleSheet,#dvMenu,.ss-card,.set-card,.bc-sheet.rw-qsheet,.nb-wrap .nb-sheet,#bcSheet.bc-sheet){
+  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 90px),rgba(255,255,255,.5)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(1.7) brightness(1.22)!important;backdrop-filter:blur(30px) saturate(1.7) brightness(1.22)!important;
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.75),inset 0 1.5px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,.35),0 22px 60px rgba(0,0,0,.28)!important;
+  --rw-s2:rgba(255,255,255,.34);--rw-s3:rgba(255,255,255,.66);--rw-t2:#232326;--rw-t3:#303034;--rw-amber:#6f3c0b;--rw-sep:rgba(0,0,0,.14)}
+html[data-theme=dark] body :is(#addMenu.rw-sheet,.ask-card,#styleSheet,.rw-menu,#dvStyleSheet,#dvMenu,.ss-card,.set-card,.bc-sheet.rw-qsheet,.nb-wrap .nb-sheet,#bcSheet.bc-sheet){
+  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 90px),rgba(28,28,30,.5)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(1.6) brightness(.78)!important;backdrop-filter:blur(30px) saturate(1.6) brightness(.78)!important;
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.34),0 22px 60px rgba(0,0,0,.55)!important;
+  --rw-s2:rgba(255,255,255,.09);--rw-s3:rgba(255,255,255,.17);--rw-t3:#c6c6ca;--rw-sep:rgba(255,255,255,.14)}
 /* the dimming behind a card is lighter, so the glass has something to show */
-html[data-theme=light] body :is(#ask,#sendSheet,#settings){background:rgba(0,0,0,.28)!important}
-html[data-theme=dark] body :is(#ask,#sendSheet,#settings),html[data-theme=brown] body :is(#ask,#sendSheet,#settings){background:rgba(0,0,0,.44)!important}
+html[data-theme=light] body :is(#ask,#sendSheet,#settings){background:rgba(0,0,0,.24)!important}
+html[data-theme=dark] body :is(#ask,#sendSheet,#settings),html[data-theme=brown] body :is(#ask,#sendSheet,#settings){background:rgba(0,0,0,.4)!important}
+/* a scrolling row no longer ends in a painted block of the old sheet colour */
+html body #styleSheet .strip.fade-r::before,html body #styleSheet .strip.fade-r::after{content:none!important}
+/* its arrow is drawn in the sheet's own ink (it was cream on a light circle in light) */
+html body #styleSheet .strip-arrow{color:var(--rw-t1)!important}
+/* v124 — the last error, small, at the foot of 설정 (so it can be read off a capture) */
+.rw-lasterr{margin-top:6px;font-size:10.5px;line-height:1.4;color:var(--rw-t3);word-break:break-all;user-select:text;-webkit-user-select:text}
 </style></head><body><main id="library" class="library"><div class="lib-crown" aria-hidden="true"></div><div id="rows" class="lib-rows" aria-label="나의 책장"></div><div class="lib-plinth" aria-hidden="true"></div></main><section id="notesPanel" class="notes-panel" hidden><h2>내가 남긴 기록</h2><div id="notesList"></div></section><nav class="app-nav" aria-label="앱 메뉴"><button id="navShelf" class="active"><span>▤</span>책장</button><button id="navNotes"><span>▧</span>기록</button><button id="navAdd" class="nav-add" aria-label="책 추가: 책등 사진 찍기 또는 고르기"><span>＋</span>책 추가</button><button id="navStyle" aria-haspopup="dialog"><span>◐</span>꾸미기</button></nav><input type="file" accept="image/*" capture="environment" id="addPhoto" hidden><input type="file" accept=".saibook,.txt,application/json,text/plain" id="importCard" hidden><div class="add-menu" id="addMenu" role="menu" hidden><button id="addShoot" role="menuitem"><b>책등 찍기</b><span>카메라로 바로 찍어요. 사진은 이 앱 안에만 저장돼요.</span></button><button id="addCard" role="menuitem"><b>받은 책 열기</b><span>친구가 에어드롭으로 보낸 책 카드(.saibook)를 꽂아요.</span></button></div><div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askMsg"><div class="ask-card"><p id="askMsg"></p><input id="askInput" type="text" maxlength="40" hidden aria-label="이름"><div class="ask-btns"><button id="askNo">취소</button><button id="askYes">확인</button></div></div></div><div class="sheet" id="styleSheet" role="dialog" aria-label="책장 꾸미기" hidden><div class="sheet-head"><h3>책장 꾸미기</h3><button class="sheet-x" id="styleClose" aria-label="닫기">✕</button></div><div class="case-stage" id="caseStage" aria-label="책장 미리보기, 드래그해서 돌려보기"><div class="case3d" id="case3d"></div><span class="case-hint">드래그해서 돌려보기</span></div><div class="style-groups" id="styleGroups"></div><div class="strip"><button class="strip-arrow prev" id="stripPrev" aria-label="이전 디자인">‹</button><div class="style-list" id="styleList" role="listbox" aria-label="책장 디자인"></div><button class="strip-arrow next" id="stripNext" aria-label="다음 디자인">›</button></div><div class="tint"><div class="tint-top"><div class="seg" id="tintParts"><button data-part="ink">무늬색</button><button data-part="base">바탕색</button><button data-part="back">뒷판</button></div><span class="tint-chip" id="tintChip"></span><span class="tint-hex" id="tintHex"></span><button class="tint-reset" id="tintReset">원래 색</button></div><div class="inks" id="tintInks"></div></div><div class="saved"><div class="saved-head"><h4>내 디자인</h4><span class="saved-count" id="savedCount"></span></div><div class="strip saved-strip"><button class="strip-arrow prev" id="savedPrev" aria-label="이전 내 디자인">‹</button><div class="saved-list" id="savedList" aria-label="내 디자인"></div><button class="strip-arrow next" id="savedNext" aria-label="다음 내 디자인">›</button></div></div></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle"><button class="close" id="close" aria-label="책장으로 돌아가기">×</button><div class="viewer-wrap"><div class="stage" id="stage"><div class="object" id="object"><div class="inside-page" id="insidePage"><div class="page-label">읽고 나서</div><h3 id="pageTitle"></h3><p id="pageText"></p><span class="page-number">1</span></div><div class="face front" id="front"></div><div class="face back" id="back"></div><div class="face left" id="left"></div><div class="face right"></div><div class="face top"></div><div class="face bottom"></div></div><div class="hint">누른 채 움직이면 회전 · 짧게 누르면 펼치기<br>휠로 확대 · 방향키로 회전</div></div><div class="info"><span class="eyebrow" id="ordinal"></span><h2 id="bookTitle"></h2><span class="badge" id="photoBadge"></span><p id="description"></p><div class="controls"><button data-view="front">앞표지</button><button data-view="back">뒷표지</button><button data-view="spine">책등</button><button data-view="top">위쪽</button><button data-view="bottom">아래쪽</button><button data-view="reset">기본 각도</button></div><button class="open-btn" id="openToggle" aria-pressed="false">책 펼치기</button><div class="actions"><button id="auto">자동 회전</button><button id="return">책장에 꽂기</button></div><label class="range">확대<input id="zoom" type="range" min="65" max="135" value="100" aria-label="책 확대 비율"></label><label class="note-label" for="note">펼친 페이지에 내 메모 써보기</label><textarea class="page-note" id="note" placeholder="이 책에서 기억하고 싶은 이야기를 적어보세요."></textarea><label class="upload-label">＋ 이 책 앞표지 찍기<input type="file" accept="image/*" capture="environment" id="upload" hidden></label><p style="font-size:11px">사진이 없는 면은 책등과 같은 색으로 채워요.<br>찍은 사진은 이 앱 안에만 저장되고, 휴대폰 사진 앱에는 저장되지 않아요.</p><p class="gift-note" id="giftNote" hidden></p><div class="actions book-extra"><button id="sendBook">친구에게 보내기</button><button id="deleteBook" class="danger">책 지우기</button></div></div></div></div><div class="toast" id="toast"></div><script>/* planck.js 1.4.3 (MIT License, Copyright (c) Erin Catto, Ali Shakiba) - https://github.com/piqnt/planck.js */
 (function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?factory(exports):typeof define==="function"&&define.amd?define(["exports"],factory):(global=typeof globalThis!=="undefined"?globalThis:global||self,factory(global.planck={}))})(this,function(exports2){"use strict";
 /**
@@ -3184,7 +3199,7 @@ const sameTint=(a,b)=>JSON.stringify(a||null)===JSON.stringify(b||null);
 const isCurrent=d=>{const t=normTint(d.tint);return (OLD_STYLES[d.style]||d.style)===shelfStyle&&['ink','base','back'].every(k=>sameTint(t[k],shelfTint[k]))};
 let savedStrip=null;
 function savedThumbInto(el,styleKey,tint){const k=OLD_STYLES[styleKey]||styleKey;if(!SHELF_STYLES[k])return;
-  ensurePattern(SHELF_STYLES[k].pat).then(()=>caseThumb(lookOf(k,normTint(tint)))).then(u=>{if(u)el.style.backgroundImage=`url("${u}")`})}
+  ensurePattern(SHELF_STYLES[k].pat).then(()=>caseThumb(lookOf(k,normTint(tint)))).then(u=>{if(u)el.style.backgroundImage=`url("${u}")`}).catch(e=>{window.RWERR&&RWERR("thumb2",e)})}
 const isDraft=d=>{const t=normTint(d.tint);return (OLD_STYLES[d.style]||d.style)===draft.style&&['ink','base','back'].every(k=>sameTint(t[k],draft.tint[k]))};
 const customLooks=()=>savedLooks.filter(d=>!d.base);
 const designCap=()=>unlock.pass?Infinity:FREE_DESIGNS+unlock.designs;
@@ -6511,7 +6526,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v123';
+const SAI_VER='v124';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -8368,6 +8383,48 @@ addEventListener('scroll',soon,true);
 // the moment something is put over a control (a sheet shown, a book opened) its glass goes, without waiting for the next look
 try{new MutationObserver(soon).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class']})}catch(e){}
 setTimeout(sync,400);
+})();
+
+// ===== v124 — the 3D pictures of saved designs: kept, made ahead, retried; and the last error is written down =====
+// 사용자(아이폰): "오류가 또 뜨던데 꾸미기 누르면 그리고 밑에 디자인이 계속3d로 안나오다가 엄청 늦게 3d로 나와".
+// The picture of a saved design is drawn from two textures the wood renderer hands back. When one of them does not arrive
+// (seen on the phone only), the drawing threw inside a promise nobody held: the "오류: …" toast, and a flat swatch that
+// stayed until something redrew the row. Now: a failed picture is tried again with the textures made afresh; a finished
+// picture is kept on the device and shown at once the next time; missing ones are made shortly after the app starts,
+// not when 꾸미기 opens. And whatever error does happen is written down where it can be read: the foot of 설정.
+(()=>{
+const LKEY='rw-lasterr';
+window.RWERR=(where,e)=>{try{const m=(e&&(e.message||e.name))||String(e);localStorage.setItem(LKEY,JSON.stringify({t:Date.now(),w:where,m:String(m).slice(0,160),v:typeof SAI_VER==='string'?SAI_VER:''}))}catch(x){}};
+addEventListener('unhandledrejection',e=>RWERR('promise',e.reason));
+addEventListener('error',e=>{if(e&&e.message)RWERR('script',{message:e.message+' @'+(e.lineno||0)})});
+function showLast(){try{const box=document.getElementById('settings');if(!box||box.hidden)return;const old=box.querySelector('.rw-lasterr');if(old)old.remove();
+    const d=JSON.parse(localStorage.getItem(LKEY)||'null');if(!d||Date.now()-d.t>14*864e5)return;
+    const foot=[...box.querySelectorAll('*')].reverse().find(n=>!n.children.length&&/^Readwood/.test((n.textContent||'').trim()));if(!foot)return;
+    const p=document.createElement('div'),t=new Date(d.t),z=n=>String(n).padStart(2,'0');p.className='rw-lasterr';
+    p.textContent=`최근 오류 ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} ${d.v} · ${d.w} · ${d.m}`;foot.after(p)}catch(e){}}
+addEventListener('click',()=>setTimeout(showLast,350),true);
+
+if(typeof caseThumb!=='function')return;
+const TKEY='rw-thumbs1';let store={};try{store=JSON.parse(localStorage.getItem(TKEY)||'{}')||{}}catch(e){store={}}
+const save=()=>{const ks=Object.keys(store).sort((a,b)=>store[b].t-store[a].t);for(const k of ks.slice(24))delete store[k];
+  for(let n=0;n<5;n++){try{localStorage.setItem(TKEY,JSON.stringify(store));return}catch(e){const old=Object.keys(store).sort((a,b)=>store[a].t-store[b].t);if(!old.length)return;for(const k of old.slice(0,Math.ceil(old.length/2)))delete store[k]}}};
+const keyOf=(look,size)=>JSON.stringify([look.pat,look.fc,look.fb,look.bc,look.lh,size]),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const _ct=caseThumb,running=new Map();
+caseThumb=function(look,size=128){let k;try{k=keyOf(look,size)}catch(e){return Promise.resolve(null)}
+  const hit=store[k];if(hit&&hit.u){hit.t=Date.now();return Promise.resolve(hit.u)}
+  if(running.has(k))return running.get(k);
+  const job=(async()=>{let u=null;
+    for(let i=0;i<4&&!u;i++){let threw=false;
+      try{u=await _ct(look,size)}catch(e){threw=true;RWERR('thumb',e);try{faceCache.clear();thumbCache.delete(k)}catch(x){}}
+      if(!u){if(!threw&&!woodGL)break;await wait(350+i*650)}}                 // no renderer at all: nothing to wait for
+    if(u&&u.length<400000){store[k]={u,t:Date.now()};save()}return u||null})();
+  running.set(k,job);job.then(()=>running.delete(k),()=>running.delete(k));return job};
+// the ones not kept yet are made a little after the start, one at a time
+const warm=async()=>{try{if(!woodGL||typeof savedLooks==='undefined')return;
+    for(const d of savedLooks.slice(0,12)){const k=OLD_STYLES[d.style]||d.style;if(!SHELF_STYLES[k])continue;const look=lookOf(k,normTint(d.tint));if(store[keyOf(look,128)])continue;
+      await ensurePattern(SHELF_STYLES[k].pat);await caseThumb(look);await wait(260)}}catch(e){}};
+setTimeout(warm,4200);
+window.RWTHUMB={warm,count:()=>Object.keys(store).length};
 })();
 
 async function init(){books[0].spine=PHOTO_DATA.spine;{const cb=books.find(b=>b.title==='여름의 색');if(cb){cb.spine=CUTE_DATA.spine;cb.front=CUTE_DATA.front;cb.back=CUTE_DATA.back}}for(let i=1;i<books.length;i++)if(i%3!==0&&i%4!==0)books[i].front=cover(books[i],i);{let j=1;for(const o of SAMPLE_SPINES){while(j<books.length&&books[j].title==='여름의 색')j++;if(j>=books.length)break;const b=books[j++];b.title=o.title;b.color=o.color;b.ink=o.ink;b.width=o.width;b.height=o.height;b.spine=o.spine;b.front=null}}try{[books[0].front,books[0].back,books[0].spine]=await Promise.all([extract(PHOTO_DATA.front,[[153,453],[1171,439],[1205,1961],[183,1961]],600,900),extract(PHOTO_DATA.back,[[169,284],[1240,272],[1272,1847],[196,1868]],600,900),extract(PHOTO_DATA.spine,[[579,237],[833,256],[763,1951],[516,1956]],180,1000)])}catch(e){console.error(e);books[0].front=PHOTO_DATA.front;books[0].back=PHOTO_DATA.back}await loadWoodTextures();await whenSized();await loadUserBooks();libGeometry();buildTiles();render();initShelf();if(!shelfIntact()){shelveInOrder(books.map(b=>b.id));placeDom();savePlaces()}fitTitles();firstDesign();try{if(!localStorage.getItem('sai-hint-v4')){localStorage.setItem('sai-hint-v4','1');$('toast').textContent='짧게 눌러 꺼내고, 길게 눌러 집어서 옮겨보세요';$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}}catch(e){}};init();

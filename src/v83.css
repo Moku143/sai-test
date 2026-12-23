@@ -6,16 +6,31 @@ html.native-nav .rw-ng{background:transparent!important;border-color:transparent
   -webkit-text-fill-color:transparent!important;text-shadow:none!important}
 html.native-nav .rw-ng>*,html.native-nav .rw-ng::before,html.native-nav .rw-ng::after{opacity:0!important}
 
-/* ===== v123 — every sheet, card and menu that comes up over a page is glass too (사용자: "아직 전부 유리 옵젝으로 안 변했어 모든 ui가").
-   The page behind shows through, blurred; the fills inside turn translucent with it (the two fill tokens are re-pointed here). ===== */
-html body :is(#addMenu.rw-sheet,.ask-card,#styleSheet,.rw-menu,#dvStyleSheet,#dvMenu,.ss-card,.set-card,.bc-sheet.rw-qsheet){
-  background:rgba(42,28,17,.7)!important;-webkit-backdrop-filter:blur(24px) saturate(1.8)!important;backdrop-filter:blur(24px) saturate(1.8)!important;
-  border:.5px solid var(--rw-glass-edge)!important;--rw-s2:rgba(255,255,255,.08);--rw-s3:rgba(255,255,255,.15)}
-html[data-theme=light] body :is(#addMenu.rw-sheet,.ask-card,#styleSheet,.rw-menu,#dvStyleSheet,#dvMenu,.ss-card,.set-card,.bc-sheet.rw-qsheet){
-  background:rgba(250,250,251,.74)!important;--rw-s2:rgba(118,118,128,.13);--rw-s3:rgba(118,118,128,.24);
-  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.95),0 18px 50px rgba(0,0,0,.22)!important}
-html[data-theme=dark] body :is(#addMenu.rw-sheet,.ask-card,#styleSheet,.rw-menu,#dvStyleSheet,#dvMenu,.ss-card,.set-card,.bc-sheet.rw-qsheet){
-  background:rgba(30,30,32,.68)!important;--rw-s3:rgba(255,255,255,.11);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.22),0 18px 50px rgba(0,0,0,.5)!important}
+/* ===== v123–v124 — every sheet, card and menu that comes up over a page is glass too.
+   v124 (사용자, 아이폰 캡처: "유리라기보단 좀 탁하다"): the white wash was too thick (.74) — it read as frosted plastic. Now the wash is thin and
+   the page behind is brightened and kept colourful instead, a bright rim and a soft sheen along the top mark the edge, and the fills inside
+   are lighter panes of the same glass, not grey patches. Small print inside is set a step stronger, because less wash means less help. ===== */
+html body :is(#addMenu.rw-sheet,.ask-card,#styleSheet,.rw-menu,#dvStyleSheet,#dvMenu,.ss-card,.set-card,.bc-sheet.rw-qsheet,.nb-wrap .nb-sheet,#bcSheet.bc-sheet){
+  background:linear-gradient(180deg,rgba(255,244,228,.13),rgba(255,244,228,0) 90px),rgba(44,29,18,.5)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(1.5) brightness(.82)!important;backdrop-filter:blur(30px) saturate(1.5) brightness(.82)!important;
+  border:0!important;box-shadow:inset 0 0 0 .5px rgba(255,240,220,.22),inset 0 1px 0 rgba(255,240,220,.38),0 22px 60px rgba(0,0,0,.5)!important;
+  --rw-s2:rgba(255,240,220,.09);--rw-s3:rgba(255,240,220,.17)}
+html[data-theme=light] body :is(#addMenu.rw-sheet,.ask-card,#styleSheet,.rw-menu,#dvStyleSheet,#dvMenu,.ss-card,.set-card,.bc-sheet.rw-qsheet,.nb-wrap .nb-sheet,#bcSheet.bc-sheet){
+  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 90px),rgba(255,255,255,.5)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(1.7) brightness(1.22)!important;backdrop-filter:blur(30px) saturate(1.7) brightness(1.22)!important;
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.75),inset 0 1.5px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,.35),0 22px 60px rgba(0,0,0,.28)!important;
+  --rw-s2:rgba(255,255,255,.34);--rw-s3:rgba(255,255,255,.66);--rw-t2:#232326;--rw-t3:#303034;--rw-amber:#6f3c0b;--rw-sep:rgba(0,0,0,.14)}
+html[data-theme=dark] body :is(#addMenu.rw-sheet,.ask-card,#styleSheet,.rw-menu,#dvStyleSheet,#dvMenu,.ss-card,.set-card,.bc-sheet.rw-qsheet,.nb-wrap .nb-sheet,#bcSheet.bc-sheet){
+  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 90px),rgba(28,28,30,.5)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(1.6) brightness(.78)!important;backdrop-filter:blur(30px) saturate(1.6) brightness(.78)!important;
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.34),0 22px 60px rgba(0,0,0,.55)!important;
+  --rw-s2:rgba(255,255,255,.09);--rw-s3:rgba(255,255,255,.17);--rw-t3:#c6c6ca;--rw-sep:rgba(255,255,255,.14)}
 /* the dimming behind a card is lighter, so the glass has something to show */
-html[data-theme=light] body :is(#ask,#sendSheet,#settings){background:rgba(0,0,0,.28)!important}
-html[data-theme=dark] body :is(#ask,#sendSheet,#settings),html[data-theme=brown] body :is(#ask,#sendSheet,#settings){background:rgba(0,0,0,.44)!important}
+html[data-theme=light] body :is(#ask,#sendSheet,#settings){background:rgba(0,0,0,.24)!important}
+html[data-theme=dark] body :is(#ask,#sendSheet,#settings),html[data-theme=brown] body :is(#ask,#sendSheet,#settings){background:rgba(0,0,0,.4)!important}
+/* a scrolling row no longer ends in a painted block of the old sheet colour */
+html body #styleSheet .strip.fade-r::before,html body #styleSheet .strip.fade-r::after{content:none!important}
+/* its arrow is drawn in the sheet's own ink (it was cream on a light circle in light) */
+html body #styleSheet .strip-arrow{color:var(--rw-t1)!important}
+/* v124 — the last error, small, at the foot of 설정 (so it can be read off a capture) */
+.rw-lasterr{margin-top:6px;font-size:10.5px;line-height:1.4;color:var(--rw-t3);word-break:break-all;user-select:text;-webkit-user-select:text}
