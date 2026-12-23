@@ -40,10 +40,12 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
         let barFrame = BookScanPlugin.frame(call.getObject("bar"))
         let addFrame = BookScanPlugin.frame(call.getObject("add"))
         let tabs: [[String: Any]] = (call.getArray("tabs") ?? []).compactMap { $0 as? [String: Any] }
+        let icons: [[String: Any]] = (call.getArray("icons") ?? []).compactMap { $0 as? [String: Any] }
         DispatchQueue.main.async {
             if #available(iOS 26.0, *), let web = self.bridge?.webView {
                 let glass = (self.glassNav as? GlassNav) ?? GlassNav(web: web)
                 self.glassNav = glass
+                if !icons.isEmpty { glass.setIcons(icons) }
                 glass.update(show: show, theme: theme, active: active, bar: barFrame, add: addFrame, tabs: tabs)
                 call.resolve(["native": true])
             } else {
@@ -456,6 +458,7 @@ final class GlassNav: NSObject {
     private var buttons: [UIButton] = []
     private var names: [String] = []
     private var lastTheme = ""
+    private var drawn: [(off: UIImage?, on: UIImage?)] = []
     private static let symbols = ["books.vertical", "calendar", "note.text", "paintbrush"]
 
     init(web: WKWebView) {
@@ -474,6 +477,15 @@ final class GlassNav: NSObject {
         plus.tag = 4
         plus.addTarget(self, action: #selector(pressed(_:)), for: .touchUpInside)
         add.contentView.addSubview(plus)
+    }
+
+    // The page's own icons, sent once as small pictures, so the glass bar shows the same drawings as the rest of the app.
+    func setIcons(_ list: [[String: Any]]) {
+        func picture(_ value: Any?) -> UIImage? {
+            guard let text = value as? String, let data = Data(base64Encoded: text.components(separatedBy: ",").last ?? text, options: .ignoreUnknownCharacters) else { return nil }
+            return UIImage(data: data, scale: 3)?.withRenderingMode(.alwaysTemplate)
+        }
+        drawn = list.map { (off: picture($0["off"]), on: picture($0["on"])) }
     }
 
     func update(show: Bool, theme: String, active: Int, bar barFrame: CGRect, add addFrame: CGRect, tabs: [[String: Any]]) {
@@ -514,7 +526,7 @@ final class GlassNav: NSObject {
                 look.imagePadding = 3
                 look.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0)
                 var title = AttributedString(label)
-                title.font = UIFont.systemFont(ofSize: 11, weight: .medium)
+                title.font = UIFont.systemFont(ofSize: 11, weight: .semibold)
                 look.attributedTitle = title
                 button.configuration = look
                 button.tag = index
@@ -530,6 +542,9 @@ final class GlassNav: NSObject {
             button.frame = place.offsetBy(dx: -barFrame.minX, dy: -barFrame.minY)
             var look = button.configuration
             look?.baseForegroundColor = index == active ? amber : ink.withAlphaComponent(0.82)
+            if index < drawn.count, let own = (index == active ? drawn[index].on : drawn[index].off) ?? drawn[index].off {
+                look?.image = own
+            }
             button.configuration = look
         }
         if active >= 0 && active < buttons.count {
