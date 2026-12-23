@@ -46,9 +46,30 @@ if(typeof openCamera==='function'&&$('cam')){
 // are asked for). A spine taken lying down is stood up by itself. What that screen was for moves into the open book's
 // ⋯ menu: giving the book its name, and turning a spine that came out upside down.
 (()=>{
+// v116: at the very end one light sheet asks what the pictures cannot say: the book's name, who wrote it, and what kind
+// of book it is (its height on the shelf). Its thickness always follows the spine that was photographed.
+const KINDS=[['auto','사진대로',null],['bunko','문고',[105,148]],['comic','만화책',[128,182]],['novel','소설',[128,188]],['book','단행본',[152,225]],['big','큰 책',[188,257]],['mag','잡지',[210,280]]];
+const sizeFor=(kind,aspect)=>{const k=KINDS.find(x=>x[0]===kind);if(!k||!k[2])return {...bookSizeFrom(aspect),mm:null};
+  const [w,h]=k[2],d=Math.max(3,Math.min(90,h/Math.max(1,aspect)));return {height:Math.round(Math.max(120,Math.min(280,h))),width:Math.round(Math.max(5,Math.min(90,d))),mm:[w,h,Math.round(d*10)/10]}};
+function nameSheet(cut){return new Promise(res=>{let box=$('nbSheet');if(!box){box=document.createElement('div');box.id='nbSheet';box.className='nb-wrap';box.hidden=true;document.body.append(box)}
+  let kind='auto';try{kind=localStorage.getItem('rw-kind')||'auto'}catch(e){}if(!KINDS.some(k=>k[0]===kind))kind='auto';
+  const n=books.filter(b=>b.user).length+1;
+  box.innerHTML=`<div class="bc-sheet nb-sheet" role="dialog" aria-label="책 정보"><i class="rw-grab"></i><div class="bc-head"><b>어떤 책인가요?</b><span>안 적어도 돼요. 제목은 책을 열어 나중에 바꿀 수 있어요.</span></div>
+    <input id="nbT" class="bc-in" maxlength="40" placeholder="제목 (비워 두면 '새로 꽂은 책 ${n}')" aria-label="제목" autocomplete="off"><input id="nbA" class="bc-in" maxlength="40" placeholder="지은이" aria-label="지은이" autocomplete="off">
+    <div class="nb-kinds" id="nbKinds" role="radiogroup" aria-label="책 크기">${KINDS.map(([id,name,mm])=>`<button type="button" role="radio" data-k="${id}" aria-checked="${id===kind}"><b>${name}</b><small>${mm?mm[0]+'×'+mm[1]:'비율대로'}</small></button>`).join('')}</div>
+    <p class="bc-tip" id="nbTip"></p><button type="button" class="rw-primary" id="nbGo"><span>책장에 꽂기</span></button></div>`;
+  const tip=()=>{const z=sizeFor(kind,cut.aspect);$('nbTip').textContent=z.mm?`높이 ${z.mm[1]}mm, 두께는 찍은 책등에 맞춰 약 ${Math.round(z.mm[2])}mm`:'찍은 책등의 비율대로 꽂아요'};
+  box.querySelectorAll('#nbKinds button').forEach(b=>b.onclick=()=>{kind=b.dataset.k;box.querySelectorAll('#nbKinds button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));tip()});tip();
+  const on=box.querySelector('[aria-checked=true]');box.hidden=false;document.body.style.overflow='hidden';try{on&&on.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
+  $('nbGo').onclick=()=>{ // the fields are read before the sheet is emptied
+    const t=$('nbT').value,a=$('nbA').value,z=sizeFor(kind,cut.aspect),clean=v=>String(v||'').replace(/\s+/g,' ').trim();try{localStorage.setItem('rw-kind',kind)}catch(e){}
+    box.hidden=true;box.innerHTML='';document.body.style.overflow='';res({title:clean(t).slice(0,40),auth:clean(a).slice(0,40),covers:false,height:z.height,width:z.width,mm:z.mm})}})}
 if(typeof confirmSpine==='function'&&typeof bookSizeFrom==='function'){
   confirmSpine=async function(cut){try{if(cut&&cut.aspect<1&&typeof rotateCut==='function')await rotateCut(cut,90)}catch(e){}
-    const {height,width}=bookSizeFrom(cut.aspect);return {title:'',covers:false,height,width}}}
+    return nameSheet(cut)};
+  if(typeof shelveShot==='function'){const _s=shelveShot;shelveShot=async function(cut,ok){const b=await _s.apply(this,arguments);
+    if(b&&ok&&typeof ok==='object'&&(ok.auth||ok.mm)){if(ok.auth)b.auth=ok.auth;if(ok.mm){b.mm=ok.mm;b.est=1;b.aspect=ok.mm[1]/Math.max(1,ok.mm[2])}try{await store.put(userRecord(b))}catch(e){}}return b}}
+  window.RWKIND={KINDS,sizeFor}}
 const menu=$('rwMoreMenu');if(!menu)return;
 const ico=n=>{try{return typeof pi==='function'?pi(n):''}catch(e){return ''}};
 const mk=(id,icon,label,fn)=>{const b=document.createElement('button');b.type='button';b.id=id;b.innerHTML=`${ico(icon)}<span class="lb">${label}</span>`;b.onclick=e=>{e.stopPropagation();menu.hidden=true;fn()};return b};

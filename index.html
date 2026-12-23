@@ -2086,6 +2086,18 @@ html body #shotOk .so-ocr{display:none!important}
 html body #shotOk .so-title{flex-direction:row!important;align-items:center!important;gap:12px!important;height:60px;margin:12px 0 0!important;padding:0 18px!important;border-radius:22px;background:var(--rw-s1,#131312);border:1px solid var(--rw-sep,rgba(255,255,255,.1));font-size:13px!important;color:var(--rw-t2)!important;white-space:nowrap}
 html body #shotOk .so-title input{flex:1!important;min-width:0;height:auto!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;font-family:var(--rw-serif,'MaruBuri',serif)!important;font-size:17px!important;color:var(--rw-t1)!important;box-shadow:none!important}
 html body #shotOk .so-title input:focus{outline:none}
+
+/* --- v116: the sheet at the end of a photographed book: its name, its writer, its kind --- */
+.nb-wrap{position:fixed;inset:0;z-index:990;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.nb-wrap[hidden]{display:none}
+.nb-wrap .nb-sheet{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:100%;max-height:92vh;overflow:auto;z-index:auto}
+.nb-kinds{display:flex;gap:8px;overflow-x:auto;margin:12px -4px 0;padding:2px 4px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nb-kinds::-webkit-scrollbar{display:none}
+.nb-kinds button{flex:none;min-width:68px;height:56px;padding:0 12px;border-radius:16px;border:1px solid transparent;background:var(--rw-s2);color:var(--rw-t1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit}
+.nb-kinds button b{font-size:15px;font-weight:500;white-space:nowrap}
+.nb-kinds button small{font-size:11px;color:var(--rw-t3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nb-kinds button[aria-checked=true]{border-color:var(--rw-amber);color:var(--rw-amber)}
+.nb-kinds button[aria-checked=true] small{color:var(--rw-amber);opacity:.8}
 </style></head><body><main id="library" class="library"><div class="lib-crown" aria-hidden="true"></div><div id="rows" class="lib-rows" aria-label="나의 책장"></div><div class="lib-plinth" aria-hidden="true"></div></main><section id="notesPanel" class="notes-panel" hidden><h2>내가 남긴 기록</h2><div id="notesList"></div></section><nav class="app-nav" aria-label="앱 메뉴"><button id="navShelf" class="active"><span>▤</span>책장</button><button id="navNotes"><span>▧</span>기록</button><button id="navAdd" class="nav-add" aria-label="책 추가: 책등 사진 찍기 또는 고르기"><span>＋</span>책 추가</button><button id="navStyle" aria-haspopup="dialog"><span>◐</span>꾸미기</button></nav><input type="file" accept="image/*" capture="environment" id="addPhoto" hidden><input type="file" accept=".saibook,.txt,application/json,text/plain" id="importCard" hidden><div class="add-menu" id="addMenu" role="menu" hidden><button id="addShoot" role="menuitem"><b>책등 찍기</b><span>카메라로 바로 찍어요. 사진은 이 앱 안에만 저장돼요.</span></button><button id="addCard" role="menuitem"><b>받은 책 열기</b><span>친구가 에어드롭으로 보낸 책 카드(.saibook)를 꽂아요.</span></button></div><div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askMsg"><div class="ask-card"><p id="askMsg"></p><input id="askInput" type="text" maxlength="40" hidden aria-label="이름"><div class="ask-btns"><button id="askNo">취소</button><button id="askYes">확인</button></div></div></div><div class="sheet" id="styleSheet" role="dialog" aria-label="책장 꾸미기" hidden><div class="sheet-head"><h3>책장 꾸미기</h3><button class="sheet-x" id="styleClose" aria-label="닫기">✕</button></div><div class="case-stage" id="caseStage" aria-label="책장 미리보기, 드래그해서 돌려보기"><div class="case3d" id="case3d"></div><span class="case-hint">드래그해서 돌려보기</span></div><div class="style-groups" id="styleGroups"></div><div class="strip"><button class="strip-arrow prev" id="stripPrev" aria-label="이전 디자인">‹</button><div class="style-list" id="styleList" role="listbox" aria-label="책장 디자인"></div><button class="strip-arrow next" id="stripNext" aria-label="다음 디자인">›</button></div><div class="tint"><div class="tint-top"><div class="seg" id="tintParts"><button data-part="ink">무늬색</button><button data-part="base">바탕색</button><button data-part="back">뒷판</button></div><span class="tint-chip" id="tintChip"></span><span class="tint-hex" id="tintHex"></span><button class="tint-reset" id="tintReset">원래 색</button></div><div class="inks" id="tintInks"></div></div><div class="saved"><div class="saved-head"><h4>내 디자인</h4><span class="saved-count" id="savedCount"></span></div><div class="strip saved-strip"><button class="strip-arrow prev" id="savedPrev" aria-label="이전 내 디자인">‹</button><div class="saved-list" id="savedList" aria-label="내 디자인"></div><button class="strip-arrow next" id="savedNext" aria-label="다음 내 디자인">›</button></div></div></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle"><button class="close" id="close" aria-label="책장으로 돌아가기">×</button><div class="viewer-wrap"><div class="stage" id="stage"><div class="object" id="object"><div class="inside-page" id="insidePage"><div class="page-label">읽고 나서</div><h3 id="pageTitle"></h3><p id="pageText"></p><span class="page-number">1</span></div><div class="face front" id="front"></div><div class="face back" id="back"></div><div class="face left" id="left"></div><div class="face right"></div><div class="face top"></div><div class="face bottom"></div></div><div class="hint">누른 채 움직이면 회전 · 짧게 누르면 펼치기<br>휠로 확대 · 방향키로 회전</div></div><div class="info"><span class="eyebrow" id="ordinal"></span><h2 id="bookTitle"></h2><span class="badge" id="photoBadge"></span><p id="description"></p><div class="controls"><button data-view="front">앞표지</button><button data-view="back">뒷표지</button><button data-view="spine">책등</button><button data-view="top">위쪽</button><button data-view="bottom">아래쪽</button><button data-view="reset">기본 각도</button></div><button class="open-btn" id="openToggle" aria-pressed="false">책 펼치기</button><div class="actions"><button id="auto">자동 회전</button><button id="return">책장에 꽂기</button></div><label class="range">확대<input id="zoom" type="range" min="65" max="135" value="100" aria-label="책 확대 비율"></label><label class="note-label" for="note">펼친 페이지에 내 메모 써보기</label><textarea class="page-note" id="note" placeholder="이 책에서 기억하고 싶은 이야기를 적어보세요."></textarea><label class="upload-label">＋ 이 책 앞표지 찍기<input type="file" accept="image/*" capture="environment" id="upload" hidden></label><p style="font-size:11px">사진이 없는 면은 책등과 같은 색으로 채워요.<br>찍은 사진은 이 앱 안에만 저장되고, 휴대폰 사진 앱에는 저장되지 않아요.</p><p class="gift-note" id="giftNote" hidden></p><div class="actions book-extra"><button id="sendBook">친구에게 보내기</button><button id="deleteBook" class="danger">책 지우기</button></div></div></div></div><div class="toast" id="toast"></div><script>/* planck.js 1.4.3 (MIT License, Copyright (c) Erin Catto, Ali Shakiba) - https://github.com/piqnt/planck.js */
 (function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?factory(exports):typeof define==="function"&&define.amd?define(["exports"],factory):(global=typeof globalThis!=="undefined"?globalThis:global||self,factory(global.planck={}))})(this,function(exports2){"use strict";
 /**
@@ -6451,7 +6463,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v115';
+const SAI_VER='v116';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -6951,7 +6963,7 @@ Object.assign(PH,{"bounding-box":"<svg aria-hidden=\"true\" viewBox=\"0 0 256 25
 (()=>{
 const BC={stream:null,timer:0,busy:false,on:false,zx:null,frames:0,info:null,isbn:''};
 const UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15';
-const Y_KEYS=['isbn','mm','pages','auth','pub','src','goods','drawn','fdrawn','dsig','est','tone'];
+const Y_KEYS=['isbn','mm','pages','auth','pub','src','goods','drawn','fdrawn','dsig','est','tone','dfix'];
 // v94: the store's pictures are no longer used (no permission for them); the reader scans the cover, the spine is drawn
 const STORE_PICS=false;
 
@@ -7009,8 +7021,12 @@ function sizeOf(info){let [w,h,d]=info.mm||[0,0,0];const est=!(info.mm&&h>=90&&h
   if(!(h>=90&&h<=420))h=210;
   const fr0=info.front||(info.lv&&info.lv.front);
   if(!(w>=60&&w<=340))w=fr0?Math.round(h*fr0.naturalWidth/fr0.naturalHeight):Math.round(h*.68);
-  if(!(d>=1.5&&d<=95)){const sp=info.spine||(info.lv&&info.lv.spine);d=sp?h*sp.naturalWidth/sp.naturalHeight:(info.pages?info.pages*.06+2:16)}
+  d=thickOf(h,d,info.spine||(info.lv&&info.lv.spine),info.pages);
   return {w:Math.round(w),h:Math.round(h),d:Math.round(d*10)/10,est}}
+function thickOf(h,d,sp,pages){const ok=v=>v>=1.5&&v<=95;
+  if(sp&&sp.naturalHeight>200){const v=h*sp.naturalWidth/sp.naturalHeight;if(ok(v))return v}
+  if(pages>=16){const v=pages*.053+2;if(ok(v)&&(!ok(d)||Math.abs(d-v)/v>.25))return v}
+  return ok(d)?d:16}
 function avgRGB(im,x0f,x1f){const c=document.createElement('canvas'),W=40,H=60;c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,W,H);
   const d=g.getImageData(0,0,W,H).data;let r=0,gg=0,b=0,n=0;const xa=Math.floor(W*x0f),xb=Math.max(xa+1,Math.ceil(W*x1f));
   for(let y=3;y<H-3;y++)for(let x=xa;x<xb;x++){const o=(y*W+x)*4;r+=d[o];gg+=d[o+1];b+=d[o+2];n++}return [r/n,gg/n,b/n]}
@@ -7242,6 +7258,16 @@ async function liveShelf(b){if(!liveBook(b))return;const p=await livePics(b.good
       if(current===b){object.style.setProperty('--bc',color);object.style.setProperty('--bi',ink)}}catch(e){console.warn('tone',e)}}
   if(p.spine&&el){const sp=el.querySelector('.shelf-spine');if(sp){const img=imageHtml(p.spine.src);img.className='spine-photo';sp.replaceChildren(img)}}}
 async function liveAll(){for(const b of books.filter(liveBook)){try{await liveShelf(b)}catch(e){}}}
+async function fixThick(b){if(!b||!b.user||b.gone||b.dfix||b.src!=='isbn'||!Array.isArray(b.mm)||!(b.mm[1]>0))return false;
+  let p=null;if(b.goods){try{p=await livePics(b.goods)}catch(e){return false}} // offline: tried again at the next start
+  const h=b.mm[1],d=thickOf(h,b.mm[2],p&&p.spine,b.pages),w=Math.round(Math.max(5,Math.min(90,d)));b.dfix=1;
+  if(Math.abs(w-b.width)<2){try{await store.put(userRecord(b))}catch(e){}return false}
+  b.mm=[b.mm[0],h,Math.round(d*10)/10];b.width=w;b.aspect=h/Math.max(1,d);
+  if(b.dsig&&b.spine&&b.spine.length===b.dsig){try{b.spine=(await drawSpine({title:b.title,auth:b.auth,pub:b.pub,mm:b.mm},{w:b.mm[0],h,d},b.color,b.ink)).toDataURL('image/jpeg',.9);b.dsig=b.spine.length}catch(e){console.warn('respine',e)}}
+  try{await store.put(userRecord(b))}catch(e){}return true}
+async function fixThickAll(){let any=false;for(const b of books.slice()){try{if(await fixThick(b))any=true}catch(e){console.warn('thick',e)}}
+  if(any&&!(typeof current!=='undefined'&&current&&$('modal')&&$('modal').classList.contains('open'))){try{render();fitTitles();placeDom();wakePhysics();await liveAll()}catch(e){console.warn('reshelve',e)}}return any}
+setTimeout(()=>fixThickAll().catch(()=>{}),2600);
 setTimeout(liveAll,1800);
 {const _add=addUserBook;addUserBook=function(rec){const b=_add(rec);setTimeout(()=>liveShelf(b).catch(()=>{}),900);return b}}
 // in the open book
@@ -7255,7 +7281,7 @@ setTimeout(liveAll,1800);
     if(p.spine)$('left').replaceChildren(imageHtml(p.spine.src));
     const n=document.querySelector('#modal .rw-fnote');if(n&&p.front)n.textContent='표지는 예스24에서 불러온 사진이에요. 누르면 직접 찍은 사진으로 바꿔요.'}).catch(()=>{});return r}}
 
-window.RWBC={cleanAuth,typeSheet,sheetOf,isbnOK,cleanIsbn,parseSearch,parseProduct,lookup,sizeOf,drawSpine,colours,openScanner,closeScanner,showResult,livePics,liveShelf,found:i=>{BC.on=true;found(i)},BC};
+window.RWBC={thickOf,fixThick,fixThickAll,cleanAuth,typeSheet,sheetOf,isbnOK,cleanIsbn,parseSearch,parseProduct,lookup,sizeOf,drawSpine,colours,openScanner,closeScanner,showResult,livePics,liveShelf,found:i=>{BC.on=true;found(i)},BC};
 })();
 
 // ===== v91 — the book net is our own =====
@@ -8162,9 +8188,30 @@ if(typeof openCamera==='function'&&$('cam')){
 // are asked for). A spine taken lying down is stood up by itself. What that screen was for moves into the open book's
 // ⋯ menu: giving the book its name, and turning a spine that came out upside down.
 (()=>{
+// v116: at the very end one light sheet asks what the pictures cannot say: the book's name, who wrote it, and what kind
+// of book it is (its height on the shelf). Its thickness always follows the spine that was photographed.
+const KINDS=[['auto','사진대로',null],['bunko','문고',[105,148]],['comic','만화책',[128,182]],['novel','소설',[128,188]],['book','단행본',[152,225]],['big','큰 책',[188,257]],['mag','잡지',[210,280]]];
+const sizeFor=(kind,aspect)=>{const k=KINDS.find(x=>x[0]===kind);if(!k||!k[2])return {...bookSizeFrom(aspect),mm:null};
+  const [w,h]=k[2],d=Math.max(3,Math.min(90,h/Math.max(1,aspect)));return {height:Math.round(Math.max(120,Math.min(280,h))),width:Math.round(Math.max(5,Math.min(90,d))),mm:[w,h,Math.round(d*10)/10]}};
+function nameSheet(cut){return new Promise(res=>{let box=$('nbSheet');if(!box){box=document.createElement('div');box.id='nbSheet';box.className='nb-wrap';box.hidden=true;document.body.append(box)}
+  let kind='auto';try{kind=localStorage.getItem('rw-kind')||'auto'}catch(e){}if(!KINDS.some(k=>k[0]===kind))kind='auto';
+  const n=books.filter(b=>b.user).length+1;
+  box.innerHTML=`<div class="bc-sheet nb-sheet" role="dialog" aria-label="책 정보"><i class="rw-grab"></i><div class="bc-head"><b>어떤 책인가요?</b><span>안 적어도 돼요. 제목은 책을 열어 나중에 바꿀 수 있어요.</span></div>
+    <input id="nbT" class="bc-in" maxlength="40" placeholder="제목 (비워 두면 '새로 꽂은 책 ${n}')" aria-label="제목" autocomplete="off"><input id="nbA" class="bc-in" maxlength="40" placeholder="지은이" aria-label="지은이" autocomplete="off">
+    <div class="nb-kinds" id="nbKinds" role="radiogroup" aria-label="책 크기">${KINDS.map(([id,name,mm])=>`<button type="button" role="radio" data-k="${id}" aria-checked="${id===kind}"><b>${name}</b><small>${mm?mm[0]+'×'+mm[1]:'비율대로'}</small></button>`).join('')}</div>
+    <p class="bc-tip" id="nbTip"></p><button type="button" class="rw-primary" id="nbGo"><span>책장에 꽂기</span></button></div>`;
+  const tip=()=>{const z=sizeFor(kind,cut.aspect);$('nbTip').textContent=z.mm?`높이 ${z.mm[1]}mm, 두께는 찍은 책등에 맞춰 약 ${Math.round(z.mm[2])}mm`:'찍은 책등의 비율대로 꽂아요'};
+  box.querySelectorAll('#nbKinds button').forEach(b=>b.onclick=()=>{kind=b.dataset.k;box.querySelectorAll('#nbKinds button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));tip()});tip();
+  const on=box.querySelector('[aria-checked=true]');box.hidden=false;document.body.style.overflow='hidden';try{on&&on.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
+  $('nbGo').onclick=()=>{ // the fields are read before the sheet is emptied
+    const t=$('nbT').value,a=$('nbA').value,z=sizeFor(kind,cut.aspect),clean=v=>String(v||'').replace(/\s+/g,' ').trim();try{localStorage.setItem('rw-kind',kind)}catch(e){}
+    box.hidden=true;box.innerHTML='';document.body.style.overflow='';res({title:clean(t).slice(0,40),auth:clean(a).slice(0,40),covers:false,height:z.height,width:z.width,mm:z.mm})}})}
 if(typeof confirmSpine==='function'&&typeof bookSizeFrom==='function'){
   confirmSpine=async function(cut){try{if(cut&&cut.aspect<1&&typeof rotateCut==='function')await rotateCut(cut,90)}catch(e){}
-    const {height,width}=bookSizeFrom(cut.aspect);return {title:'',covers:false,height,width}}}
+    return nameSheet(cut)};
+  if(typeof shelveShot==='function'){const _s=shelveShot;shelveShot=async function(cut,ok){const b=await _s.apply(this,arguments);
+    if(b&&ok&&typeof ok==='object'&&(ok.auth||ok.mm)){if(ok.auth)b.auth=ok.auth;if(ok.mm){b.mm=ok.mm;b.est=1;b.aspect=ok.mm[1]/Math.max(1,ok.mm[2])}try{await store.put(userRecord(b))}catch(e){}}return b}}
+  window.RWKIND={KINDS,sizeFor}}
 const menu=$('rwMoreMenu');if(!menu)return;
 const ico=n=>{try{return typeof pi==='function'?pi(n):''}catch(e){return ''}};
 const mk=(id,icon,label,fn)=>{const b=document.createElement('button');b.type='button';b.id=id;b.innerHTML=`${ico(icon)}<span class="lb">${label}</span>`;b.onclick=e=>{e.stopPropagation();menu.hidden=true;fn()};return b};

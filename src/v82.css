@@ -80,3 +80,15 @@ html body #shotOk .so-ocr{display:none!important}
 html body #shotOk .so-title{flex-direction:row!important;align-items:center!important;gap:12px!important;height:60px;margin:12px 0 0!important;padding:0 18px!important;border-radius:22px;background:var(--rw-s1,#131312);border:1px solid var(--rw-sep,rgba(255,255,255,.1));font-size:13px!important;color:var(--rw-t2)!important;white-space:nowrap}
 html body #shotOk .so-title input{flex:1!important;min-width:0;height:auto!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;font-family:var(--rw-serif,'MaruBuri',serif)!important;font-size:17px!important;color:var(--rw-t1)!important;box-shadow:none!important}
 html body #shotOk .so-title input:focus{outline:none}
+
+/* --- v116: the sheet at the end of a photographed book: its name, its writer, its kind --- */
+.nb-wrap{position:fixed;inset:0;z-index:990;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.nb-wrap[hidden]{display:none}
+.nb-wrap .nb-sheet{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:100%;max-height:92vh;overflow:auto;z-index:auto}
+.nb-kinds{display:flex;gap:8px;overflow-x:auto;margin:12px -4px 0;padding:2px 4px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nb-kinds::-webkit-scrollbar{display:none}
+.nb-kinds button{flex:none;min-width:68px;height:56px;padding:0 12px;border-radius:16px;border:1px solid transparent;background:var(--rw-s2);color:var(--rw-t1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit}
+.nb-kinds button b{font-size:15px;font-weight:500;white-space:nowrap}
+.nb-kinds button small{font-size:11px;color:var(--rw-t3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nb-kinds button[aria-checked=true]{border-color:var(--rw-amber);color:var(--rw-amber)}
+.nb-kinds button[aria-checked=true] small{color:var(--rw-amber);opacity:.8}

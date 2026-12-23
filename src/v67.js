@@ -11,7 +11,7 @@
 (()=>{
 const BC={stream:null,timer:0,busy:false,on:false,zx:null,frames:0,info:null,isbn:''};
 const UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15';
-const Y_KEYS=['isbn','mm','pages','auth','pub','src','goods','drawn','fdrawn','dsig','est','tone'];
+const Y_KEYS=['isbn','mm','pages','auth','pub','src','goods','drawn','fdrawn','dsig','est','tone','dfix'];
 // v94: the store's pictures are no longer used (no permission for them); the reader scans the cover, the spine is drawn
 const STORE_PICS=false;
 
@@ -69,8 +69,12 @@ function sizeOf(info){let [w,h,d]=info.mm||[0,0,0];const est=!(info.mm&&h>=90&&h
   if(!(h>=90&&h<=420))h=210;
   const fr0=info.front||(info.lv&&info.lv.front);
   if(!(w>=60&&w<=340))w=fr0?Math.round(h*fr0.naturalWidth/fr0.naturalHeight):Math.round(h*.68);
-  if(!(d>=1.5&&d<=95)){const sp=info.spine||(info.lv&&info.lv.spine);d=sp?h*sp.naturalWidth/sp.naturalHeight:(info.pages?info.pages*.06+2:16)}
+  d=thickOf(h,d,info.spine||(info.lv&&info.lv.spine),info.pages);
   return {w:Math.round(w),h:Math.round(h),d:Math.round(d*10)/10,est}}
+function thickOf(h,d,sp,pages){const ok=v=>v>=1.5&&v<=95;
+  if(sp&&sp.naturalHeight>200){const v=h*sp.naturalWidth/sp.naturalHeight;if(ok(v))return v}
+  if(pages>=16){const v=pages*.053+2;if(ok(v)&&(!ok(d)||Math.abs(d-v)/v>.25))return v}
+  return ok(d)?d:16}
 function avgRGB(im,x0f,x1f){const c=document.createElement('canvas'),W=40,H=60;c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,W,H);
   const d=g.getImageData(0,0,W,H).data;let r=0,gg=0,b=0,n=0;const xa=Math.floor(W*x0f),xb=Math.max(xa+1,Math.ceil(W*x1f));
   for(let y=3;y<H-3;y++)for(let x=xa;x<xb;x++){const o=(y*W+x)*4;r+=d[o];gg+=d[o+1];b+=d[o+2];n++}return [r/n,gg/n,b/n]}
@@ -302,6 +306,16 @@ async function liveShelf(b){if(!liveBook(b))return;const p=await livePics(b.good
       if(current===b){object.style.setProperty('--bc',color);object.style.setProperty('--bi',ink)}}catch(e){console.warn('tone',e)}}
   if(p.spine&&el){const sp=el.querySelector('.shelf-spine');if(sp){const img=imageHtml(p.spine.src);img.className='spine-photo';sp.replaceChildren(img)}}}
 async function liveAll(){for(const b of books.filter(liveBook)){try{await liveShelf(b)}catch(e){}}}
+async function fixThick(b){if(!b||!b.user||b.gone||b.dfix||b.src!=='isbn'||!Array.isArray(b.mm)||!(b.mm[1]>0))return false;
+  let p=null;if(b.goods){try{p=await livePics(b.goods)}catch(e){return false}} // offline: tried again at the next start
+  const h=b.mm[1],d=thickOf(h,b.mm[2],p&&p.spine,b.pages),w=Math.round(Math.max(5,Math.min(90,d)));b.dfix=1;
+  if(Math.abs(w-b.width)<2){try{await store.put(userRecord(b))}catch(e){}return false}
+  b.mm=[b.mm[0],h,Math.round(d*10)/10];b.width=w;b.aspect=h/Math.max(1,d);
+  if(b.dsig&&b.spine&&b.spine.length===b.dsig){try{b.spine=(await drawSpine({title:b.title,auth:b.auth,pub:b.pub,mm:b.mm},{w:b.mm[0],h,d},b.color,b.ink)).toDataURL('image/jpeg',.9);b.dsig=b.spine.length}catch(e){console.warn('respine',e)}}
+  try{await store.put(userRecord(b))}catch(e){}return true}
+async function fixThickAll(){let any=false;for(const b of books.slice()){try{if(await fixThick(b))any=true}catch(e){console.warn('thick',e)}}
+  if(any&&!(typeof current!=='undefined'&&current&&$('modal')&&$('modal').classList.contains('open'))){try{render();fitTitles();placeDom();wakePhysics();await liveAll()}catch(e){console.warn('reshelve',e)}}return any}
+setTimeout(()=>fixThickAll().catch(()=>{}),2600);
 setTimeout(liveAll,1800);
 {const _add=addUserBook;addUserBook=function(rec){const b=_add(rec);setTimeout(()=>liveShelf(b).catch(()=>{}),900);return b}}
 // in the open book
@@ -315,5 +329,5 @@ setTimeout(liveAll,1800);
     if(p.spine)$('left').replaceChildren(imageHtml(p.spine.src));
     const n=document.querySelector('#modal .rw-fnote');if(n&&p.front)n.textContent='표지는 예스24에서 불러온 사진이에요. 누르면 직접 찍은 사진으로 바꿔요.'}).catch(()=>{});return r}}
 
-window.RWBC={cleanAuth,typeSheet,sheetOf,isbnOK,cleanIsbn,parseSearch,parseProduct,lookup,sizeOf,drawSpine,colours,openScanner,closeScanner,showResult,livePics,liveShelf,found:i=>{BC.on=true;found(i)},BC};
+window.RWBC={thickOf,fixThick,fixThickAll,cleanAuth,typeSheet,sheetOf,isbnOK,cleanIsbn,parseSearch,parseProduct,lookup,sizeOf,drawSpine,colours,openScanner,closeScanner,showResult,livePics,liveShelf,found:i=>{BC.on=true;found(i)},BC};
 })();
