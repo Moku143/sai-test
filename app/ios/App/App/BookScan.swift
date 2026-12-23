@@ -2,6 +2,7 @@ import UIKit
 import VisionKit
 import Vision
 import AVFoundation
+import WebKit
 import Capacitor
 
 // The cover scanner: Apple's own document camera (VisionKit). It finds the rectangle, straightens it and hands back flat
@@ -16,8 +17,10 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
         CAPPluginMethod(name: "scan", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "bar", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "text", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "live", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "live", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "nav", returnType: CAPPluginReturnPromise)
     ]
+    private var glassNav: AnyObject?
     private var pending: CAPPluginCall?
     private var maxPages = 2
 
@@ -25,6 +28,33 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
         DispatchQueue.main.async {
             call.resolve(["value": VNDocumentCameraViewController.isSupported])
         }
+    }
+
+    // The bottom bar as real glass (iOS 26 and later). The page says where its own bar is, which tab is lit and whether
+    // anything covers it (src/v83.js); the glass is laid over that place and a tap goes back to the page. On an earlier
+    // iOS the answer is native:false and the page keeps drawing its own bar.
+    @objc func nav(_ call: CAPPluginCall) {
+        let show = call.getBool("show") ?? false
+        let theme = call.getString("theme") ?? "dark"
+        let active = call.getInt("active") ?? -1
+        let barFrame = BookScanPlugin.frame(call.getObject("bar"))
+        let addFrame = BookScanPlugin.frame(call.getObject("add"))
+        let tabs: [[String: Any]] = (call.getArray("tabs") ?? []).compactMap { $0 as? [String: Any] }
+        DispatchQueue.main.async {
+            if #available(iOS 26.0, *), let web = self.bridge?.webView {
+                let glass = (self.glassNav as? GlassNav) ?? GlassNav(web: web)
+                self.glassNav = glass
+                glass.update(show: show, theme: theme, active: active, bar: barFrame, add: addFrame, tabs: tabs)
+                call.resolve(["native": true])
+            } else {
+                call.resolve(["native": false])
+            }
+        }
+    }
+
+    static func frame(_ box: [String: Any]?) -> CGRect {
+        func number(_ key: String) -> CGFloat { CGFloat((box?[key] as? NSNumber)?.doubleValue ?? 0) }
+        return CGRect(x: number("x"), y: number("y"), width: number("w"), height: number("h"))
     }
 
     // The clock and battery at the top: dark on a light page, light otherwise (the page decides, src/v74.js).
@@ -410,6 +440,112 @@ final class PageTextController: UIViewController {
                 self.hint.text = "찍지 못했어요. 한 번 더 눌러 주세요"
             }
         }
+    }
+}
+
+// The bottom bar drawn with the system's own glass. It lies over the page's bar, in the same place, and only shows and
+// forwards: which tab is lit and what a tap does stay with the page.
+@available(iOS 26.0, *)
+@MainActor
+final class GlassNav: NSObject {
+    private weak var web: WKWebView?
+    private let bar = UIVisualEffectView(effect: nil)
+    private let add = UIVisualEffectView(effect: nil)
+    private let pill = UIView()
+    private let plus = UIButton(type: .system)
+    private var buttons: [UIButton] = []
+    private var names: [String] = []
+    private var lastTheme = ""
+    private static let symbols = ["books.vertical", "calendar", "note.text", "paintbrush"]
+
+    init(web: WKWebView) {
+        self.web = web
+        super.init()
+        bar.isHidden = true
+        add.isHidden = true
+        bar.cornerConfiguration = .capsule()
+        add.cornerConfiguration = .capsule()
+        web.addSubview(bar)
+        web.addSubview(add)
+        pill.isUserInteractionEnabled = false
+        bar.contentView.addSubview(pill)
+        plus.setImage(UIImage(systemName: "plus", withConfiguration: UIImage.SymbolConfiguration(pointSize: 22, weight: .semibold)), for: .normal)
+        plus.accessibilityLabel = "책 추가"
+        plus.tag = 4
+        plus.addTarget(self, action: #selector(pressed(_:)), for: .touchUpInside)
+        add.contentView.addSubview(plus)
+    }
+
+    func update(show: Bool, theme: String, active: Int, bar barFrame: CGRect, add addFrame: CGRect, tabs: [[String: Any]]) {
+        let light = theme == "light"
+        let ink = light ? UIColor(red: 0.078, green: 0.078, blue: 0.082, alpha: 1) : UIColor(red: 0.949, green: 0.949, blue: 0.953, alpha: 1)
+        let paper = light ? UIColor(red: 0.988, green: 0.988, blue: 0.992, alpha: 1) : UIColor(red: 0.078, green: 0.078, blue: 0.082, alpha: 1)
+        let amber = light ? UIColor(red: 0.549, green: 0.318, blue: 0.094, alpha: 1) : UIColor(red: 0.922, green: 0.733, blue: 0.447, alpha: 1)
+        if theme != lastTheme {
+            lastTheme = theme
+            let look: UIUserInterfaceStyle = light ? .light : .dark
+            bar.overrideUserInterfaceStyle = look
+            add.overrideUserInterfaceStyle = look
+            let glass = UIGlassEffect(style: .regular)
+            glass.isInteractive = true
+            bar.effect = glass
+            let tinted = UIGlassEffect(style: .regular)
+            tinted.isInteractive = true
+            tinted.tintColor = ink
+            add.effect = tinted
+            plus.tintColor = paper
+            pill.backgroundColor = ink.withAlphaComponent(0.1)
+        }
+        bar.frame = barFrame
+        add.frame = addFrame
+        plus.frame = CGRect(origin: .zero, size: addFrame.size)
+
+        let labels = tabs.map { ($0["label"] as? String) ?? "" }
+        if labels != names {
+            names = labels
+            for old in buttons { old.removeFromSuperview() }
+            buttons = []
+            for (index, label) in labels.enumerated() {
+                let button = UIButton(type: .system)
+                var look = UIButton.Configuration.plain()
+                let symbol = index < GlassNav.symbols.count ? GlassNav.symbols[index] : "circle"
+                look.image = UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .medium))
+                look.imagePlacement = .top
+                look.imagePadding = 3
+                look.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0)
+                var title = AttributedString(label)
+                title.font = UIFont.systemFont(ofSize: 11, weight: .medium)
+                look.attributedTitle = title
+                button.configuration = look
+                button.tag = index
+                button.accessibilityLabel = label
+                button.addTarget(self, action: #selector(pressed(_:)), for: .touchUpInside)
+                bar.contentView.addSubview(button)
+                buttons.append(button)
+            }
+        }
+        for (index, tab) in tabs.enumerated() where index < buttons.count {
+            let place = BookScanPlugin.frame(tab)
+            let button = buttons[index]
+            button.frame = place.offsetBy(dx: -barFrame.minX, dy: -barFrame.minY)
+            var look = button.configuration
+            look?.baseForegroundColor = index == active ? amber : ink.withAlphaComponent(0.82)
+            button.configuration = look
+        }
+        if active >= 0 && active < buttons.count {
+            pill.isHidden = false
+            pill.frame = buttons[active].frame
+            pill.layer.cornerRadius = pill.bounds.height / 2
+        } else {
+            pill.isHidden = true
+        }
+        let hidden = !show || barFrame.width < 40 || barFrame.height < 20
+        bar.isHidden = hidden
+        add.isHidden = hidden
+    }
+
+    @objc private func pressed(_ sender: UIButton) {
+        web?.evaluateJavaScript("window.RWNAV&&window.RWNAV.tap(\(sender.tag))", completionHandler: nil)
     }
 }
 

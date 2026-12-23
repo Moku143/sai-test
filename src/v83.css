@@ -1,0 +1,3 @@
+
+/* ===== v121 — when the native glass bar is up, the page's own bar is not drawn (it still holds its place and its state) ===== */
+html.native-nav .app-nav{opacity:0!important}
