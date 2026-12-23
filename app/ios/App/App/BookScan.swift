@@ -19,7 +19,8 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
         CAPPluginMethod(name: "text", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "live", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "nav", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "glass", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "glass", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "subject", returnType: CAPPluginReturnPromise)
     ]
     private var glassNav: AnyObject?
     private var glassBits: AnyObject?
@@ -54,6 +55,81 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
                 call.resolve(["native": false])
             }
         }
+    }
+
+    // The phone's own subject lifting (the one behind "lift subject from background" in Photos), on a still photo.
+    // The page sends the photo and gets back, for each thing the phone sees standing out, a small on/off mask.
+    // With no image it only answers whether this phone can do it (iOS 17 and later).
+    @objc func subject(_ call: CAPPluginCall) {
+        guard #available(iOS 17.0, *) else {
+            call.resolve(["native": false])
+            return
+        }
+        guard let text = call.getString("image") else {
+            call.resolve(["native": true])
+            return
+        }
+        DispatchQueue.global(qos: .userInitiated).async {
+            guard let data = Data(base64Encoded: text.components(separatedBy: ",").last ?? text, options: .ignoreUnknownCharacters),
+                  let image = UIImage(data: data)?.cgImage else {
+                call.resolve(["native": true, "masks": [String](), "w": 0, "h": 0])
+                return
+            }
+            let request = VNGenerateForegroundInstanceMaskRequest()
+            let handler = VNImageRequestHandler(cgImage: image, options: [:])
+            do {
+                try handler.perform([request])
+                guard let seen = request.results?.first else {
+                    call.resolve(["native": true, "masks": [String](), "w": 0, "h": 0])
+                    return
+                }
+                var masks: [String] = []
+                var width = 0
+                var height = 0
+                for index in seen.allInstances.prefix(4) {
+                    let buffer = try seen.generateScaledMaskForImage(forInstances: IndexSet(integer: index), from: handler)
+                    if let packed = BookScanPlugin.pack(buffer) {
+                        masks.append(packed.data)
+                        width = packed.w
+                        height = packed.h
+                    }
+                }
+                call.resolve(["native": true, "masks": masks, "w": width, "h": height])
+            } catch {
+                call.resolve(["native": true, "masks": [String](), "w": 0, "h": 0, "error": error.localizedDescription])
+            }
+        }
+    }
+
+    // A mask as the page wants it: at most 512 on its long side, one byte a pixel (255 on, 0 off), base64.
+    static func pack(_ buffer: CVPixelBuffer) -> (data: String, w: Int, h: Int)? {
+        CVPixelBufferLockBaseAddress(buffer, .readOnly)
+        defer { CVPixelBufferUnlockBaseAddress(buffer, .readOnly) }
+        guard let base = CVPixelBufferGetBaseAddress(buffer) else { return nil }
+        let width = CVPixelBufferGetWidth(buffer)
+        let height = CVPixelBufferGetHeight(buffer)
+        let row = CVPixelBufferGetBytesPerRow(buffer)
+        let format = CVPixelBufferGetPixelFormatType(buffer)
+        let floats = format == kCVPixelFormatType_OneComponent32Float
+        if !floats && format != kCVPixelFormatType_OneComponent8 { return nil }
+        let step = max(1, Int((Double(max(width, height)) / 512).rounded(.up)))
+        let w = width / step
+        let h = height / step
+        if w < 4 || h < 4 { return nil }
+        var out = [UInt8](repeating: 0, count: w * h)
+        for y in 0..<h {
+            let line = base.advanced(by: y * step * row)
+            for x in 0..<w {
+                let on: Bool
+                if floats {
+                    on = line.load(fromByteOffset: x * step * 4, as: Float32.self) > 0.5
+                } else {
+                    on = line.load(fromByteOffset: x * step, as: UInt8.self) > 127
+                }
+                if on { out[y * w + x] = 255 }
+            }
+        }
+        return (Data(out).base64EncodedString(), w, h)
     }
 
     // Round buttons and small pills of the page, drawn as the system's glass. Looks only: a touch goes through to the page.
