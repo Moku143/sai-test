@@ -92,3 +92,8 @@ const show=()=>{const ok=shot(typeof current!=='undefined'?current:null);rename.
 if(typeof openBook==='function'){const _o=openBook;openBook=function(b,btn){const r=_o.apply(this,arguments);try{show()}catch(e){}return r}}
 window.RWBOOKMENU={shot,show};
 })();
+
+// v117: the corner screen says it the way the sketch did
+if(typeof quadFix==='function'){const _f=quadFix;quadFix=function(crop,mode,gf){const p=_f.apply(this,arguments);try{$('qfTitle').textContent='모서리를 끌어 책에 맞춰요'}catch(e){}return p}}
+// the book is marked with a line now, not painted over: the note says so
+{const n=$('qfNote');if(n){const fix=()=>{const t=n.textContent;if(t.includes('칠해진 '))n.textContent=t.replace('칠해진 ','')};new MutationObserver(fix).observe(n,{childList:true,characterData:true,subtree:true});fix()}}

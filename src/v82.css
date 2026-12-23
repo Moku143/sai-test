@@ -92,3 +92,10 @@ html body #shotOk .so-title input:focus{outline:none}
 .nb-kinds button small{font-size:11px;color:var(--rw-t3);font-variant-numeric:tabular-nums;white-space:nowrap}
 .nb-kinds button[aria-checked=true]{border-color:var(--rw-amber);color:var(--rw-amber)}
 .nb-kinds button[aria-checked=true] small{color:var(--rw-amber);opacity:.8}
+/* --- v117: the corner screen drawn as in the sketch: the rest of the photo dimmed, an amber line round the book, cream handles --- */
+html body #quadFix .qf-shade{fill:rgba(0,0,0,.62)!important}
+html body #quadFix .qf-poly{fill:rgba(235,187,114,.06)!important;stroke:#ebbb72!important;stroke-width:1.5!important;stroke-dasharray:none!important}
+html body #quadFix .qf-hit,html body #quadFix .qf-mid-hit{fill:transparent!important;stroke:none!important}
+html body #quadFix .qf-dot{fill:#ebbb72!important;stroke:#f2efe8!important;stroke-width:7!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+html body #quadFix .qf-mid{fill:#f2efe8!important;stroke:rgba(24,24,23,.35)!important;stroke-width:1!important}
+html body #quadFix .qf-other{fill:none!important;stroke:rgba(242,239,232,.45)!important;stroke-width:1!important;stroke-dasharray:4 4!important}
