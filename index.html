@@ -2126,8 +2126,26 @@ html[data-theme=light] body .nb-wrap .nb-sheet,html[data-theme=light] body #bcSh
 html[data-theme=dark] body .nb-wrap .nb-sheet,html[data-theme=dark] body #bcSheet.bc-sheet{background:rgba(30,30,32,.56)!important}
 html body .bc-cam.bc-up.bc-up.bc-up .bc-alt{display:none!important}
 
-/* ===== v121 — when the native glass bar is up, the page's own bar is not drawn (it still holds its place and its state) ===== */
+/* ===== v121 — when the native glass bar is up, the page's own bar is not drawn (it still holds its place, its state and the finger) ===== */
 html.native-nav .app-nav{opacity:0!important}
+/* v123 — the same for a round button or pill the phone is drawing as glass: nothing of it is painted, all of it still works */
+html.native-nav .rw-ng{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  -webkit-text-fill-color:transparent!important;text-shadow:none!important}
+html.native-nav .rw-ng>*,html.native-nav .rw-ng::before,html.native-nav .rw-ng::after{opacity:0!important}
+
+/* ===== v123 — every sheet, card and menu that comes up over a page is glass too (사용자: "아직 전부 유리 옵젝으로 안 변했어 모든 ui가").
+   The page behind shows through, blurred; the fills inside turn translucent with it (the two fill tokens are re-pointed here). ===== */
+html body :is(#addMenu.rw-sheet,.ask-card,#styleSheet,.rw-menu,#dvStyleSheet,#dvMenu,.ss-card,.set-card,.bc-sheet.rw-qsheet){
+  background:rgba(42,28,17,.7)!important;-webkit-backdrop-filter:blur(24px) saturate(1.8)!important;backdrop-filter:blur(24px) saturate(1.8)!important;
+  border:.5px solid var(--rw-glass-edge)!important;--rw-s2:rgba(255,255,255,.08);--rw-s3:rgba(255,255,255,.15)}
+html[data-theme=light] body :is(#addMenu.rw-sheet,.ask-card,#styleSheet,.rw-menu,#dvStyleSheet,#dvMenu,.ss-card,.set-card,.bc-sheet.rw-qsheet){
+  background:rgba(250,250,251,.74)!important;--rw-s2:rgba(118,118,128,.13);--rw-s3:rgba(118,118,128,.24);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.95),0 18px 50px rgba(0,0,0,.22)!important}
+html[data-theme=dark] body :is(#addMenu.rw-sheet,.ask-card,#styleSheet,.rw-menu,#dvStyleSheet,#dvMenu,.ss-card,.set-card,.bc-sheet.rw-qsheet){
+  background:rgba(30,30,32,.68)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.22),0 18px 50px rgba(0,0,0,.5)!important}
+/* the dimming behind a card is lighter, so the glass has something to show */
+html[data-theme=light] body :is(#ask,#sendSheet,#settings){background:rgba(0,0,0,.28)!important}
+html[data-theme=dark] body :is(#ask,#sendSheet,#settings),html[data-theme=brown] body :is(#ask,#sendSheet,#settings){background:rgba(0,0,0,.44)!important}
 </style></head><body><main id="library" class="library"><div class="lib-crown" aria-hidden="true"></div><div id="rows" class="lib-rows" aria-label="나의 책장"></div><div class="lib-plinth" aria-hidden="true"></div></main><section id="notesPanel" class="notes-panel" hidden><h2>내가 남긴 기록</h2><div id="notesList"></div></section><nav class="app-nav" aria-label="앱 메뉴"><button id="navShelf" class="active"><span>▤</span>책장</button><button id="navNotes"><span>▧</span>기록</button><button id="navAdd" class="nav-add" aria-label="책 추가: 책등 사진 찍기 또는 고르기"><span>＋</span>책 추가</button><button id="navStyle" aria-haspopup="dialog"><span>◐</span>꾸미기</button></nav><input type="file" accept="image/*" capture="environment" id="addPhoto" hidden><input type="file" accept=".saibook,.txt,application/json,text/plain" id="importCard" hidden><div class="add-menu" id="addMenu" role="menu" hidden><button id="addShoot" role="menuitem"><b>책등 찍기</b><span>카메라로 바로 찍어요. 사진은 이 앱 안에만 저장돼요.</span></button><button id="addCard" role="menuitem"><b>받은 책 열기</b><span>친구가 에어드롭으로 보낸 책 카드(.saibook)를 꽂아요.</span></button></div><div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askMsg"><div class="ask-card"><p id="askMsg"></p><input id="askInput" type="text" maxlength="40" hidden aria-label="이름"><div class="ask-btns"><button id="askNo">취소</button><button id="askYes">확인</button></div></div></div><div class="sheet" id="styleSheet" role="dialog" aria-label="책장 꾸미기" hidden><div class="sheet-head"><h3>책장 꾸미기</h3><button class="sheet-x" id="styleClose" aria-label="닫기">✕</button></div><div class="case-stage" id="caseStage" aria-label="책장 미리보기, 드래그해서 돌려보기"><div class="case3d" id="case3d"></div><span class="case-hint">드래그해서 돌려보기</span></div><div class="style-groups" id="styleGroups"></div><div class="strip"><button class="strip-arrow prev" id="stripPrev" aria-label="이전 디자인">‹</button><div class="style-list" id="styleList" role="listbox" aria-label="책장 디자인"></div><button class="strip-arrow next" id="stripNext" aria-label="다음 디자인">›</button></div><div class="tint"><div class="tint-top"><div class="seg" id="tintParts"><button data-part="ink">무늬색</button><button data-part="base">바탕색</button><button data-part="back">뒷판</button></div><span class="tint-chip" id="tintChip"></span><span class="tint-hex" id="tintHex"></span><button class="tint-reset" id="tintReset">원래 색</button></div><div class="inks" id="tintInks"></div></div><div class="saved"><div class="saved-head"><h4>내 디자인</h4><span class="saved-count" id="savedCount"></span></div><div class="strip saved-strip"><button class="strip-arrow prev" id="savedPrev" aria-label="이전 내 디자인">‹</button><div class="saved-list" id="savedList" aria-label="내 디자인"></div><button class="strip-arrow next" id="savedNext" aria-label="다음 내 디자인">›</button></div></div></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle"><button class="close" id="close" aria-label="책장으로 돌아가기">×</button><div class="viewer-wrap"><div class="stage" id="stage"><div class="object" id="object"><div class="inside-page" id="insidePage"><div class="page-label">읽고 나서</div><h3 id="pageTitle"></h3><p id="pageText"></p><span class="page-number">1</span></div><div class="face front" id="front"></div><div class="face back" id="back"></div><div class="face left" id="left"></div><div class="face right"></div><div class="face top"></div><div class="face bottom"></div></div><div class="hint">누른 채 움직이면 회전 · 짧게 누르면 펼치기<br>휠로 확대 · 방향키로 회전</div></div><div class="info"><span class="eyebrow" id="ordinal"></span><h2 id="bookTitle"></h2><span class="badge" id="photoBadge"></span><p id="description"></p><div class="controls"><button data-view="front">앞표지</button><button data-view="back">뒷표지</button><button data-view="spine">책등</button><button data-view="top">위쪽</button><button data-view="bottom">아래쪽</button><button data-view="reset">기본 각도</button></div><button class="open-btn" id="openToggle" aria-pressed="false">책 펼치기</button><div class="actions"><button id="auto">자동 회전</button><button id="return">책장에 꽂기</button></div><label class="range">확대<input id="zoom" type="range" min="65" max="135" value="100" aria-label="책 확대 비율"></label><label class="note-label" for="note">펼친 페이지에 내 메모 써보기</label><textarea class="page-note" id="note" placeholder="이 책에서 기억하고 싶은 이야기를 적어보세요."></textarea><label class="upload-label">＋ 이 책 앞표지 찍기<input type="file" accept="image/*" capture="environment" id="upload" hidden></label><p style="font-size:11px">사진이 없는 면은 책등과 같은 색으로 채워요.<br>찍은 사진은 이 앱 안에만 저장되고, 휴대폰 사진 앱에는 저장되지 않아요.</p><p class="gift-note" id="giftNote" hidden></p><div class="actions book-extra"><button id="sendBook">친구에게 보내기</button><button id="deleteBook" class="danger">책 지우기</button></div></div></div></div><div class="toast" id="toast"></div><script>/* planck.js 1.4.3 (MIT License, Copyright (c) Erin Catto, Ali Shakiba) - https://github.com/piqnt/planck.js */
 (function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?factory(exports):typeof define==="function"&&define.amd?define(["exports"],factory):(global=typeof globalThis!=="undefined"?globalThis:global||self,factory(global.planck={}))})(this,function(exports2){"use strict";
 /**
@@ -6493,7 +6511,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v122';
+const SAI_VER='v123';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -8269,40 +8287,86 @@ window.RWBOOKMENU={shot,show};
 if(typeof quadFix==='function'){const _f=quadFix;quadFix=function(crop,mode,gf){const p=_f.apply(this,arguments);try{$('qfTitle').textContent='모서리를 끌어 책에 맞춰요'}catch(e){}return p}}
 // the book is marked with a line now, not painted over: the note says so
 {const n=$('qfNote');if(n){const fix=()=>{const t=n.textContent;if(t.includes('칠해진 '))n.textContent=t.replace('칠해진 ','')};new MutationObserver(fix).observe(n,{childList:true,characterData:true,subtree:true});fix()}}
-// ===== v121 — the bottom bar as the system's own glass (iOS 26) =====
-// The page keeps its bar and everything it does. On an iPhone that can draw real glass, the native side lays a glass
-// bar over the same place (BookScan.swift, GlassNav) and the page's own drawing of it is made invisible. The page tells
-// the native side where the bar is, which tab is lit, which theme is on, and whether anything is lying over the bar
-// (a sheet, a book, the camera) — then the glass is put away so it never sits on top of what should cover it.
+// ===== v121–v123 — what floats, as the system's own glass (iOS 26) =====
+// The page keeps every control and everything it does. On an iPhone that can draw real glass, the native side
+// (BookScan.swift: GlassNav for the bottom bar, GlassBits for round buttons and small pills) lays glass over the same
+// places and the page stops drawing those controls — they stay where they are, invisible, and still take the finger:
+// the glass is looks only, a touch goes through it to the page. So a tap behaves exactly as it always did.
+// The page tells the phone where each thing is, what it carries, and takes it away the moment something covers it.
 (()=>{
 const call=window.Capacitor&&window.Capacitor.nativePromise;const nav=document.querySelector('.app-nav');if(!call||!nav)return;
-const TABS=['navShelf','navCal','navNotes','navStyle'];let native=null,last='',busy=false;
-const box=r=>({x:Math.round(r.left*10)/10,y:Math.round(r.top*10)/10,w:Math.round(r.width*10)/10,h:Math.round(r.height*10)/10});
-function state(){const tabs=TABS.map(id=>document.getElementById(id)).filter(Boolean),add=document.getElementById('navAdd');if(tabs.length<2||!add)return null;
+const root=document.documentElement,TABS=['navShelf','navCal','navNotes','navStyle'];let native=null,lastNav='',lastBits='',busy=false,again=false;
+const r1=v=>Math.round(v*10)/10,box=r=>({x:r1(r.left),y:r1(r.top),w:r1(r.width),h:r1(r.height)});
+const theme=()=>root.dataset.theme||'brown';
+function navState(){const tabs=TABS.map(id=>document.getElementById(id)).filter(Boolean),add=document.getElementById('navAdd');if(tabs.length<2||!add)return null;
   const n=nav.getBoundingClientRect(),a=add.getBoundingClientRect(),bar={left:n.left,top:n.top,width:Math.max(0,a.left-10-n.left),height:n.height};
   const top=document.elementFromPoint(bar.left+bar.width/2,bar.top+bar.height/2);
   const show=!!top&&nav.contains(top)&&n.width>60&&getComputedStyle(nav).display!=='none'&&getComputedStyle(nav).visibility!=='hidden';
-  return {show,theme:document.documentElement.dataset.theme||'brown',active:tabs.findIndex(t=>t.classList.contains('active')),bar:box(bar),add:box(a),
+  // the style sheet lights 꾸미기 as well as the page under it: the page's own tab is the one that counts
+  let active=tabs.findIndex(t=>t.classList.contains('active')&&t.id!=='navStyle');if(active<0)active=tabs.findIndex(t=>t.classList.contains('active'));
+  if(tabs.some(t=>t.id==='navStyle'&&t.classList.contains('active')))active=tabs.findIndex(t=>t.id==='navStyle');
+  return {show,theme:theme(),active,bar:box(bar),add:box(a),
     tabs:tabs.map(t=>({...box(t.getBoundingClientRect()),label:(t.textContent||'').replace(/[^\p{L}\p{N} ]/gu,'').trim().slice(0,8)}))}}
-// the page's own icons go along once, as small black pictures the phone tints (so the glass bar keeps our drawings)
+
+// ---- pictures: the page's own icons go along once each, as black shapes the phone tints ----
+const raster=(svgText,w,h)=>new Promise(res=>{try{const im=new Image();im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);res(cv.toDataURL('image/png'))}catch(e){res('')}};im.onerror=()=>res('');
+    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgText)}catch(e){res('')}});
+const PAINT=['fill','stroke','strokeWidth','strokeLinecap','strokeLinejoin','fillRule'];
+function svgText(svg,w,h){const c=svg.cloneNode(true),a=[svg,...svg.querySelectorAll('*')],b=[c,...c.querySelectorAll('*')];
+  for(let i=0;i<a.length&&i<b.length;i++){const cs=getComputedStyle(a[i]);for(const k of PAINT){let v=cs[k];if(!v)continue;if((k==='fill'||k==='stroke')&&v!=='none')v=/rgba?\([^)]*,\s*0\)$/.test(v)?'none':'#000';b[i].style[k]=v}}
+  c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width',w);c.setAttribute('height',h);c.style.color='#000';c.removeAttribute('class');return new XMLSerializer().serializeToString(c)}
+const draw=svg=>{if(!svg)return Promise.resolve('');try{const c=svg.cloneNode(true);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('fill','#000');c.setAttribute('width','72');c.setAttribute('height','72');return raster(new XMLSerializer().serializeToString(c),72,72)}catch(e){return Promise.resolve('')}};
 let icons=null,sentIcons=false;
-const draw=svg=>new Promise(res=>{if(!svg)return res('');try{const c=svg.cloneNode(true);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('fill','#000');c.setAttribute('width','72');c.setAttribute('height','72');
-    const im=new Image();im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=cv.height=72;cv.getContext('2d').drawImage(im,0,0,72,72);res(cv.toDataURL('image/png'))}catch(e){res('')}};im.onerror=()=>res('');
-    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c))}catch(e){res('')}});
 async function makeIcons(){const out=[];for(const id of TABS){const t=document.getElementById(id);if(!t)return null;out.push({off:await draw(t.querySelector('.pi.off svg')||t.querySelector('svg')),on:await draw(t.querySelector('.pi.on svg')||t.querySelector('svg'))})}return out.every(o=>o.off)?out:null}
-function mark(v){native=v;if(v){document.documentElement.classList.add('native-nav');nav.setAttribute('aria-hidden','true')}}
-let again=false;
-async function sync(){if(native===false)return;if(busy){again=true;return}const st=state();if(!st)return;const key=JSON.stringify(st);if(key===last)return;busy=true;
-  try{if(native&&!sentIcons&&!icons){try{icons=await makeIcons()}catch(e){icons=null}}
-    const msg=(!sentIcons&&icons)?{...st,icons}:st;const r=await call('BookScan','nav',msg);last=key;if(msg.icons)sentIcons=true;if(native===null)mark(!!(r&&r.native))}
+const pics=new Map(),waiting=new Set(),sentPics=new Set();
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'p'+(h>>>0).toString(36)+'_'+s.length};
+function pic(svg,q){const key=hash(svg.outerHTML);if(pics.has(key))return pics.get(key)?key:'';if(!waiting.has(key)){waiting.add(key);const k=72/Math.max(q.width,q.height);
+    let text='';try{text=svgText(svg,Math.round(q.width*k),Math.round(q.height*k))}catch(e){}
+    (text?raster(text,Math.round(q.width*k),Math.round(q.height*k)):Promise.resolve('')).then(u=>{waiting.delete(key);pics.set(key,u&&u.length>200?u:'');soon()})}return null}
+
+// ---- the small things: round buttons and short pills that float over a page ----
+const BITS='.grid-btn,.set-btn,#close,.rw-more,.rw-fav,#dvClose,#dvStyle,#dvMore,#dvPrev,#dvNext,#dvMode,#dmClose,#deCancel,#camX,#camTorch,#bcTorch,.bc-x,.cam-zoom button';
+let seen=new Map(),uid=0;const marked=new Set();
+const textNode=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);for(let n=w.nextNode();n;n=w.nextNode())if(n.nodeValue.trim()&&!n.parentElement.closest('svg'))return n;return null};
+const rgba=c=>{const m=String(c).match(/[\d.]+/g)||[];return m.length>=3?[+m[0],+m[1],+m[2],m.length>3?+m[3]:1]:[128,128,128,1]};
+function bitsState(){const items=[],els=[],now=performance.now(),next=new Map();let wait=false;
+  for(const el of document.querySelectorAll(BITS)){const r=el.getBoundingClientRect();if(r.width<30||r.height<30||r.height>76||r.width>170)continue;
+    const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')continue;const own=parseFloat(cs.opacity);if(!(own>.25))continue;
+    if((parseFloat(cs.borderTopLeftRadius)||0)<Math.min(r.width,r.height)/2-1.5)continue;
+    const top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!top||!el.contains(top))continue;
+    let a=1;for(let p=el.parentElement;p&&p!==document.body&&a>=.98;p=p.parentElement)a*=parseFloat(getComputedStyle(p).opacity);if(a<.98){wait=true;continue}
+    const m=seen.get(el)||{id:'g'+(++uid)},k=[r1(r.left),r1(r.top),r1(r.width),r1(r.height)].join();if(m.k!==k){m.k=k;m.t=now}next.set(el,m);
+    if(now-m.t<50){wait=true;continue}                                  // still moving, or only just there
+    const it={id:m.id,...box(r),alpha:r1(own)};
+    const svg=[...el.querySelectorAll('svg')].find(s=>{const q=s.getBoundingClientRect();return q.width>6&&q.height>6});
+    if(svg){const q=svg.getBoundingClientRect(),key=pic(svg,q);if(key===null){wait=true;continue}if(key){it.icon=key;it.ibox={x:r1(q.left-r.left),y:r1(q.top-r.top),w:r1(q.width),h:r1(q.height)};it.color=rgba(getComputedStyle(svg).color)}}
+    const tn=textNode(el);if(tn){const t=tn.nodeValue.trim();if(t.length<=8){const g=document.createRange();g.selectNodeContents(tn);const q=g.getBoundingClientRect(),ts=getComputedStyle(tn.parentElement),ff=ts.fontFamily.split(',')[0];
+        if(q.width>2){it.text=t;it.tbox={x:r1(q.left-r.left),y:r1(q.top-r.top),w:r1(q.width),h:r1(q.height)};it.size=parseFloat(ts.fontSize)||15;it.weight=+ts.fontWeight||500;it.serif=/serif|myeongjo|batang/i.test(ff)&&!/sans/i.test(ff);if(!it.color)it.color=rgba(ts.color)}}}
+    if(!it.icon&&!it.text)continue;
+    const c=it.color;it.dark=(c[0]*.299+c[1]*.587+c[2]*.114)>140;     // light ink sits on dark glass, dark ink on light glass
+    items.push(it);els.push(el)}
+  seen=next;return {items,els,wait}}
+
+function mark(v){native=v;if(v)root.classList.add('native-nav')}
+async function sync(){if(native===false)return;if(busy){again=true;return}busy=true;
+  try{const st=navState();if(st){const key=JSON.stringify(st);if(key!==lastNav){
+      if(native&&!sentIcons&&!icons){try{icons=await makeIcons()}catch(e){icons=null}}
+      const msg=(!sentIcons&&icons)?{...st,icons}:st;const r=await call('BookScan','nav',msg);lastNav=key;if(msg.icons)sentIcons=true;if(native===null)mark(!!(r&&r.native))}}
+    if(native){const b=bitsState(),key=JSON.stringify(b.items);
+      if(key!==lastBits){const keep=new Set(b.els);for(const el of [...marked])if(!keep.has(el)){el.classList.remove('rw-ng');marked.delete(el)}   // what leaves is drawn by the page again at once
+        const need={};for(const it of b.items)if(it.icon&&!sentPics.has(it.icon))need[it.icon]=pics.get(it.icon);
+        const r=await call('BookScan','glass',{items:b.items,pics:need});lastBits=key;for(const k of Object.keys(need))sentPics.add(k);
+        if(r&&r.native)for(const el of b.els){el.classList.add('rw-ng');marked.add(el)}}
+      if(b.wait)setTimeout(sync,70)}}
   catch(e){if(native===null)native=false}finally{busy=false;if(again){again=false;sync()}}}
 // asked at once, before the bar is laid out: on a phone with real glass the page's own bar is never seen, not even at the start
-(async()=>{try{const r=await call('BookScan','nav',{show:false,theme:document.documentElement.dataset.theme||'brown',active:-1,bar:{x:0,y:0,w:0,h:0},add:{x:0,y:0,w:0,h:0},tabs:[]});if(native===null)mark(!!(r&&r.native))}catch(e){if(native===null)native=false}})();
-window.RWNAV={tap:i=>{const el=i===4?document.getElementById('navAdd'):document.getElementById(TABS[i]);if(el)el.click();setTimeout(sync,0);setTimeout(sync,120)},sync,state};
+(async()=>{try{const r=await call('BookScan','nav',{show:false,theme:theme(),active:-1,bar:{x:0,y:0,w:0,h:0},add:{x:0,y:0,w:0,h:0},tabs:[]});if(native===null)mark(!!(r&&r.native))}catch(e){if(native===null)native=false}})();
+let queued=false;function soon(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;sync()})}
+window.RWNAV={tap:i=>{const el=i===4?document.getElementById('navAdd'):document.getElementById(TABS[i]);if(el){try{el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}catch(e){}el.click()}setTimeout(sync,0);setTimeout(sync,120)},sync,state:navState,bits:bitsState};
 setInterval(sync,220);for(const ev of ['click','pointerup','resize','orientationchange'])addEventListener(ev,()=>{setTimeout(sync,0);setTimeout(sync,90);setTimeout(sync,260)},true);
-// the moment something is put over the bar (a sheet shown, a book opened) the glass goes, without waiting for the next look
-{let queued=false;const soon=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;sync()})};
-  try{new MutationObserver(soon).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class']})}catch(e){}}
+addEventListener('scroll',soon,true);
+// the moment something is put over a control (a sheet shown, a book opened) its glass goes, without waiting for the next look
+try{new MutationObserver(soon).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class']})}catch(e){}
 setTimeout(sync,400);
 })();
 

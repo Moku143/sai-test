@@ -18,9 +18,11 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
         CAPPluginMethod(name: "bar", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "text", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "live", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "nav", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "nav", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "glass", returnType: CAPPluginReturnPromise)
     ]
     private var glassNav: AnyObject?
+    private var glassBits: AnyObject?
     private var pending: CAPPluginCall?
     private var maxPages = 2
 
@@ -47,6 +49,23 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
                 self.glassNav = glass
                 if !icons.isEmpty { glass.setIcons(icons) }
                 glass.update(show: show, theme: theme, active: active, bar: barFrame, add: addFrame, tabs: tabs)
+                call.resolve(["native": true])
+            } else {
+                call.resolve(["native": false])
+            }
+        }
+    }
+
+    // Round buttons and small pills of the page, drawn as the system's glass. Looks only: a touch goes through to the page.
+    @objc func glass(_ call: CAPPluginCall) {
+        let items: [[String: Any]] = (call.getArray("items") ?? []).compactMap { $0 as? [String: Any] }
+        let pics: [String: Any] = call.getObject("pics") ?? [:]
+        DispatchQueue.main.async {
+            if #available(iOS 26.0, *), let web = self.bridge?.webView {
+                let bits = (self.glassBits as? GlassBits) ?? GlassBits(web: web)
+                self.glassBits = bits
+                bits.addPictures(pics)
+                bits.update(items: items)
                 call.resolve(["native": true])
             } else {
                 call.resolve(["native": false])
@@ -466,6 +485,10 @@ final class GlassNav: NSObject {
         super.init()
         bar.isHidden = true
         add.isHidden = true
+        bar.isUserInteractionEnabled = false
+        add.isUserInteractionEnabled = false
+        bar.accessibilityElementsHidden = true
+        add.accessibilityElementsHidden = true
         bar.cornerConfiguration = .capsule()
         add.cornerConfiguration = .capsule()
         web.addSubview(bar)
@@ -499,10 +522,8 @@ final class GlassNav: NSObject {
             bar.overrideUserInterfaceStyle = look
             add.overrideUserInterfaceStyle = look
             let glass = UIGlassEffect(style: .regular)
-            glass.isInteractive = true
             bar.effect = glass
             let tinted = UIGlassEffect(style: .regular)
-            tinted.isInteractive = true
             tinted.tintColor = ink
             add.effect = tinted
             plus.tintColor = paper
@@ -561,6 +582,131 @@ final class GlassNav: NSObject {
 
     @objc private func pressed(_ sender: UIButton) {
         web?.evaluateJavaScript("window.RWNAV&&window.RWNAV.tap(\(sender.tag))", completionHandler: nil)
+    }
+}
+
+// Small floating controls of the page (round buttons, short pills) as real glass. The page says where each one is, what
+// picture or word it carries and in which colour; this only draws. Nothing here takes a touch.
+@available(iOS 26.0, *)
+@MainActor
+final class GlassBits: NSObject {
+    private weak var web: WKWebView?
+    private var views: [String: UIVisualEffectView] = [:]
+    private var images: [String: UIImageView] = [:]
+    private var labels: [String: UILabel] = [:]
+    private var looks: [String: Bool] = [:]
+    private var pictures: [String: UIImage] = [:]
+
+    init(web: WKWebView) {
+        self.web = web
+        super.init()
+    }
+
+    func addPictures(_ list: [String: Any]) {
+        for (key, value) in list {
+            guard let text = value as? String,
+                  let data = Data(base64Encoded: text.components(separatedBy: ",").last ?? text, options: .ignoreUnknownCharacters),
+                  let image = UIImage(data: data, scale: 3) else { continue }
+            pictures[key] = image.withRenderingMode(.alwaysTemplate)
+        }
+    }
+
+    private static func color(_ value: Any?) -> UIColor {
+        let parts = (value as? [Any] ?? []).map { CGFloat(($0 as? NSNumber)?.doubleValue ?? 0) }
+        if parts.count < 3 { return .label }
+        return UIColor(red: parts[0] / 255, green: parts[1] / 255, blue: parts[2] / 255, alpha: parts.count > 3 ? parts[3] : 1)
+    }
+
+    func update(items: [[String: Any]]) {
+        guard let web = web else { return }
+        var alive = Set<String>()
+        for item in items {
+            guard let id = item["id"] as? String else { continue }
+            let place = BookScanPlugin.frame(item)
+            if place.width < 20 || place.height < 20 { continue }
+            alive.insert(id)
+            let dark = (item["dark"] as? Bool) ?? true
+            let view: UIVisualEffectView
+            var fresh = false
+            if let old = views[id] {
+                view = old
+            } else {
+                view = UIVisualEffectView(effect: nil)
+                view.isUserInteractionEnabled = false
+                view.accessibilityElementsHidden = true
+                view.cornerConfiguration = .capsule()
+                web.addSubview(view)
+                views[id] = view
+                fresh = true
+            }
+            view.frame = place
+            if looks[id] != dark {
+                looks[id] = dark
+                view.overrideUserInterfaceStyle = dark ? .dark : .light
+                let effect = UIGlassEffect(style: .regular)
+                if fresh {
+                    UIView.animate(withDuration: 0.18) { view.effect = effect }
+                } else {
+                    view.effect = effect
+                }
+            }
+            let tint = GlassBits.color(item["color"])
+            let alpha = CGFloat((item["alpha"] as? NSNumber)?.doubleValue ?? 1)
+            if let key = item["icon"] as? String, let picture = pictures[key] {
+                let image: UIImageView
+                if let old = images[id] {
+                    image = old
+                } else {
+                    image = UIImageView()
+                    image.contentMode = .scaleAspectFit
+                    view.contentView.addSubview(image)
+                    images[id] = image
+                }
+                image.image = picture
+                image.tintColor = tint
+                image.alpha = alpha
+                image.frame = BookScanPlugin.frame(item["ibox"] as? [String: Any])
+                image.isHidden = false
+            } else {
+                images[id]?.isHidden = true
+            }
+            if let text = item["text"] as? String {
+                let label: UILabel
+                if let old = labels[id] {
+                    label = old
+                } else {
+                    label = UILabel()
+                    label.textAlignment = .center
+                    label.adjustsFontSizeToFitWidth = true
+                    label.minimumScaleFactor = 0.7
+                    view.contentView.addSubview(label)
+                    labels[id] = label
+                }
+                let size = CGFloat((item["size"] as? NSNumber)?.doubleValue ?? 15)
+                let heavy = ((item["weight"] as? NSNumber)?.doubleValue ?? 500) >= 600
+                var font = UIFont.systemFont(ofSize: size, weight: heavy ? .semibold : .medium)
+                if (item["serif"] as? Bool) == true, let design = font.fontDescriptor.withDesign(.serif) {
+                    font = UIFont(descriptor: design, size: size)
+                }
+                label.font = font
+                label.text = text
+                label.textColor = tint
+                label.alpha = alpha
+                let spot = BookScanPlugin.frame(item["tbox"] as? [String: Any])
+                label.frame = spot.width > 1 ? spot.insetBy(dx: -3, dy: -2) : CGRect(origin: .zero, size: place.size).insetBy(dx: 4, dy: 0)
+                label.isHidden = false
+            } else {
+                labels[id]?.isHidden = true
+            }
+        }
+        let gone = views.keys.filter { !alive.contains($0) }
+        for id in gone {
+            views[id]?.removeFromSuperview()
+            views[id] = nil
+            images[id] = nil
+            labels[id] = nil
+            looks[id] = nil
+        }
     }
 }
 
