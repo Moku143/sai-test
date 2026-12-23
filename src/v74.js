@@ -5,7 +5,7 @@ const mq=matchMedia('(prefers-color-scheme: dark)');
 // v107: four choices — 자동 (follows the iPhone), 라이트, 다크, 우드 (the brown the app began with)
 const pref=()=>{try{const p=localStorage.getItem('rw-theme');return ['light','dark','brown'].includes(p)?p:'auto'}catch(e){return 'auto'}};
 const now=()=>pref()==='auto'?(mq.matches?'dark':'light'):pref();
-function apply(){const t=now();document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f4f0e7':t==='dark'?'#000000':'#1b0f07';bar()}
+function apply(){const t=now();document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#ededeb':t==='dark'?'#171717':'#1b0f07';bar()}
 // the clock and battery at the top turn dark when what lies under them is light (native side: BookScan.bar)
 let last=null,tick=0;
 function lum(c){const m=/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/.exec(c);if(!m||(m[4]!==undefined&&+m[4]<.5))return null;return (.299*m[1]+.587*m[2]+.114*m[3])/255}

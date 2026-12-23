@@ -107,6 +107,6 @@ html body :is(.nb-sheet,#bcSheet) :is(.bc-in,.bc-num){background:rgba(127,127,12
 html body :is(.nb-sheet,#bcSheet) :is(.bc-in,.bc-num):focus{border-color:var(--rw-amber)!important}
 html body .nb-kinds button{background:rgba(127,127,127,.16);border:.5px solid var(--rw-glass-edge)}
 html body .nb-kinds button[aria-checked=true]{border:1px solid var(--rw-amber);background:rgba(235,187,114,.14)}
-html[data-theme=light] body .nb-wrap .nb-sheet,html[data-theme=light] body #bcSheet.bc-sheet{background:rgba(250,246,238,.74)!important}
-html[data-theme=dark] body .nb-wrap .nb-sheet,html[data-theme=dark] body #bcSheet.bc-sheet{background:rgba(30,30,29,.64)!important}
+html[data-theme=light] body .nb-wrap .nb-sheet,html[data-theme=light] body #bcSheet.bc-sheet{background:rgba(243,243,241,.76)!important}
+html[data-theme=dark] body .nb-wrap .nb-sheet,html[data-theme=dark] body #bcSheet.bc-sheet{background:rgba(40,40,40,.66)!important}
 html body .bc-cam.bc-up.bc-up.bc-up .bc-alt{display:none!important}
