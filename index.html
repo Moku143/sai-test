@@ -1362,6 +1362,12 @@ button:focus-visible,:focus-visible{outline:2px solid rgba(235,187,114,.7);outli
 #legalBox details{margin-top:6px}#legalBox summary{cursor:pointer;color:var(--rw-amber);font-size:12px}
 #legalBox pre{white-space:pre-wrap;font-size:12px;line-height:1.45;color:var(--rw-t2);margin:6px 0 0;font-family:ui-monospace,Menlo,monospace}
 
+/* v113: several books on one day — the covers lie on one another, each front showing, and "2권" says how many */
+.cal-c .cal-pile{position:absolute;inset:3px;display:block}
+.cal-c .cal-pile .cal-th{inset:auto;left:calc((1 - var(--s))*100%*var(--i)/var(--k));top:calc((1 - var(--s))*100%*var(--i)/var(--k));width:calc(var(--s)*100%);height:calc(var(--s)*100%);box-shadow:0 0 0 1px var(--rw-ground,#000),0 2px 5px rgba(0,0,0,.4)}
+.cal-c .cal-pile .cal-th.drawn b{font-size:8px;-webkit-line-clamp:3}
+.cal-cnt{position:absolute;left:3px;bottom:3px;z-index:2;font-style:normal;font-size:12px;font-weight:600;line-height:16px;padding:0 4px;border-radius:2px;background:rgba(20,12,6,.72);color:#fff;font-variant-numeric:tabular-nums}
+
 /* ===== v93 — the diary lock ===== */
 .ss-lock{margin:0;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:#1b110a;font-size:13px;line-height:1.5;color:#e9dcc4}
 .ss-lock svg{flex:none;width:16px;height:16px;margin-top:2px;color:#e8c27a}
@@ -6362,7 +6368,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v112';
+const SAI_VER='v113';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -7314,7 +7320,12 @@ function renderCal(){const by=calBooks(),y=calMonth.getFullYear(),m=calMonth.get
   const grid=cal.querySelector('.cal-grid'),t=today();
   for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(i>=35&&d.getMonth()!==m)break;const key=ymd(d),bs=by[key]||[];
     const c=document.createElement('button');c.type='button';c.className='cal-c'+(d.getMonth()!==m?' out':'')+(key===t?' today':'')+(key===calSel?' sel':'')+(d.getDay()===0?' sun':'')+(bs.length?' has':'');
-    if(bs.length){c.append(thumb([...bs].reverse().find(b=>b.front)||bs[bs.length-1]));if(bs.length>1){const n=document.createElement('i');n.className='cal-n';n.textContent='×'+bs.length;c.append(n)}if(bs.some(b=>b.status==='done')){const k=document.createElement('i');k.className='cal-ok';k.innerHTML=PH.check;c.append(k)}}
+    if(bs.length){const top=[...bs].reverse().find(b=>b.front)||bs[bs.length-1];
+      // several books on one day lie on one another, fronts showing, the newest on top; a small "2권" says how many
+      if(bs.length>1){const pile=[top,...[...bs].reverse().filter(b=>b!==top)].slice(0,3),st=document.createElement('span');st.className='cal-pile';st.style.setProperty('--k',pile.length-1);st.style.setProperty('--s',pile.length>2?.68:.76);
+        for(let i=pile.length-1;i>=0;i--){const th=thumb(pile[i]);th.style.setProperty('--i',pile.length-1-i);st.append(th)}c.append(st);
+        const n=document.createElement('i');n.className='cal-cnt';n.textContent=bs.length+'권';c.append(n)}
+      else c.append(thumb(top));if(bs.some(b=>b.status==='done')){const k=document.createElement('i');k.className='cal-ok';k.innerHTML=PH.check;c.append(k)}}
     const n=document.createElement('span');n.className='cal-dn';n.textContent=d.getDate();c.append(n);c.setAttribute('aria-label',`${d.getMonth()+1}월 ${d.getDate()}일${bs.length?` · ${bs.length}권`:''}`);
     c.onclick=()=>{calSel=key;if(d.getMonth()!==m){calMonth=new Date(d.getFullYear(),d.getMonth(),1)}renderCal()};grid.append(c)}
   const day=cal.querySelector('.cal-day'),bs=by[calSel]||[],sd=new Date(calSel+'T00:00:00');

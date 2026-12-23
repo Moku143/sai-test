@@ -87,3 +87,9 @@
 .cal-card .chev{color:rgba(246,236,217,.35);width:18px;height:18px}
 #legalBox details{margin-top:6px}#legalBox summary{cursor:pointer;color:var(--rw-amber);font-size:12px}
 #legalBox pre{white-space:pre-wrap;font-size:10.5px;line-height:1.45;color:var(--rw-t2);margin:6px 0 0;font-family:ui-monospace,Menlo,monospace}
+
+/* v113: several books on one day — the covers lie on one another, each front showing, and "2권" says how many */
+.cal-c .cal-pile{position:absolute;inset:3px;display:block}
+.cal-c .cal-pile .cal-th{inset:auto;left:calc((1 - var(--s))*100%*var(--i)/var(--k));top:calc((1 - var(--s))*100%*var(--i)/var(--k));width:calc(var(--s)*100%);height:calc(var(--s)*100%);box-shadow:0 0 0 1px var(--rw-ground,#000),0 2px 5px rgba(0,0,0,.4)}
+.cal-c .cal-pile .cal-th.drawn b{font-size:8px;-webkit-line-clamp:3}
+.cal-cnt{position:absolute;left:3px;bottom:3px;z-index:2;font-style:normal;font-size:11px;font-weight:600;line-height:16px;padding:0 4px;border-radius:2px;background:rgba(20,12,6,.72);color:#fff;font-variant-numeric:tabular-nums}

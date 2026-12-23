@@ -128,7 +128,12 @@ function renderCal(){const by=calBooks(),y=calMonth.getFullYear(),m=calMonth.get
   const grid=cal.querySelector('.cal-grid'),t=today();
   for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(i>=35&&d.getMonth()!==m)break;const key=ymd(d),bs=by[key]||[];
     const c=document.createElement('button');c.type='button';c.className='cal-c'+(d.getMonth()!==m?' out':'')+(key===t?' today':'')+(key===calSel?' sel':'')+(d.getDay()===0?' sun':'')+(bs.length?' has':'');
-    if(bs.length){c.append(thumb([...bs].reverse().find(b=>b.front)||bs[bs.length-1]));if(bs.length>1){const n=document.createElement('i');n.className='cal-n';n.textContent='×'+bs.length;c.append(n)}if(bs.some(b=>b.status==='done')){const k=document.createElement('i');k.className='cal-ok';k.innerHTML=PH.check;c.append(k)}}
+    if(bs.length){const top=[...bs].reverse().find(b=>b.front)||bs[bs.length-1];
+      // several books on one day lie on one another, fronts showing, the newest on top; a small "2권" says how many
+      if(bs.length>1){const pile=[top,...[...bs].reverse().filter(b=>b!==top)].slice(0,3),st=document.createElement('span');st.className='cal-pile';st.style.setProperty('--k',pile.length-1);st.style.setProperty('--s',pile.length>2?.68:.76);
+        for(let i=pile.length-1;i>=0;i--){const th=thumb(pile[i]);th.style.setProperty('--i',pile.length-1-i);st.append(th)}c.append(st);
+        const n=document.createElement('i');n.className='cal-cnt';n.textContent=bs.length+'권';c.append(n)}
+      else c.append(thumb(top));if(bs.some(b=>b.status==='done')){const k=document.createElement('i');k.className='cal-ok';k.innerHTML=PH.check;c.append(k)}}
     const n=document.createElement('span');n.className='cal-dn';n.textContent=d.getDate();c.append(n);c.setAttribute('aria-label',`${d.getMonth()+1}월 ${d.getDate()}일${bs.length?` · ${bs.length}권`:''}`);
     c.onclick=()=>{calSel=key;if(d.getMonth()!==m){calMonth=new Date(d.getFullYear(),d.getMonth(),1)}renderCal()};grid.append(c)}
   const day=cal.querySelector('.cal-day'),bs=by[calSel]||[],sd=new Date(calSel+'T00:00:00');

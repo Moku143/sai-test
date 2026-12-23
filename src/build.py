@@ -12,7 +12,7 @@ def rep(a,b,n=None):
     s=s.replace(a,b)
 i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v112'",1)
+rep("const SAI_VER='v89'","const SAI_VER='v113'",1)
 # v112: photo stickers on a page (src/v81.js) — an entry may be photos alone, and saving keeps where they were put
 rep("if(!text&&!DE.drawing){$('diaryEdit').hidden=true;return}","if(!text&&!DE.drawing&&!(window.RWSTK&&RWSTK.count())){$('diaryEdit').hidden=true;return}",1)
 rep("e.text=text;e.drawing=DE.drawing;","e.text=text;e.drawing=DE.drawing;if(window.RWSTK)RWSTK.keep(e,text);",1)
