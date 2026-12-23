@@ -2161,6 +2161,19 @@ html body #styleSheet .strip.fade-r::before,html body #styleSheet .strip.fade-r:
 html body #styleSheet .strip-arrow{color:var(--rw-t1)!important}
 /* v124 — the last error, small, at the foot of 설정 (so it can be read off a capture) */
 .rw-lasterr{margin-top:6px;font-size:10.5px;line-height:1.4;color:var(--rw-t3);word-break:break-all;user-select:text;-webkit-user-select:text}
+
+/* ===== v125 — cameras: plain words at the top (no box round them); the corner screen while it searches ===== */
+/* the barcode hint was still boxed: an older rule listed it beside #ids inside :is(), which outranks a class rule */
+html body #bcCam #bcHint{padding:0!important;border:0!important;border-radius:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;outline:0!important}
+html body #cam #camTip{position:absolute;z-index:3;left:50%;top:calc(52px + env(safe-area-inset-top));transform:translateX(-50%);margin:0;width:max-content;max-width:calc(100vw - 150px);
+  display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-size:13px;line-height:1.35;color:rgba(242,239,232,.86);text-shadow:0 1px 6px rgba(0,0,0,.85);pointer-events:none;word-break:keep-all}
+html body #cam #camTip span+span{color:rgba(242,239,232,.66);font-size:12px}
+/* searching: no stand-in shape is drawn, a ring turns, and the yes button waits */
+html.qf-finding body #quadFix #qfSvg{visibility:hidden!important}
+html.qf-finding body #quadFix #qfStage::after{content:'';position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:3px solid rgba(243,227,196,.28);border-top-color:#f3e3c4;animation:qfSpin .9s linear infinite;pointer-events:none;z-index:4}
+html body #quadFix #qfOk:disabled{opacity:.38!important;pointer-events:none}
+html body #quadFix #qfWarn{margin:6px auto 0;max-width:330px;text-align:center;font-size:12.5px;line-height:1.4;color:#ffd9a0;text-shadow:0 1px 6px rgba(0,0,0,.8);word-break:keep-all}
+html body #quadFix #qfOk::before{content:'✓';margin-right:7px;font-weight:700}
 </style></head><body><main id="library" class="library"><div class="lib-crown" aria-hidden="true"></div><div id="rows" class="lib-rows" aria-label="나의 책장"></div><div class="lib-plinth" aria-hidden="true"></div></main><section id="notesPanel" class="notes-panel" hidden><h2>내가 남긴 기록</h2><div id="notesList"></div></section><nav class="app-nav" aria-label="앱 메뉴"><button id="navShelf" class="active"><span>▤</span>책장</button><button id="navNotes"><span>▧</span>기록</button><button id="navAdd" class="nav-add" aria-label="책 추가: 책등 사진 찍기 또는 고르기"><span>＋</span>책 추가</button><button id="navStyle" aria-haspopup="dialog"><span>◐</span>꾸미기</button></nav><input type="file" accept="image/*" capture="environment" id="addPhoto" hidden><input type="file" accept=".saibook,.txt,application/json,text/plain" id="importCard" hidden><div class="add-menu" id="addMenu" role="menu" hidden><button id="addShoot" role="menuitem"><b>책등 찍기</b><span>카메라로 바로 찍어요. 사진은 이 앱 안에만 저장돼요.</span></button><button id="addCard" role="menuitem"><b>받은 책 열기</b><span>친구가 에어드롭으로 보낸 책 카드(.saibook)를 꽂아요.</span></button></div><div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askMsg"><div class="ask-card"><p id="askMsg"></p><input id="askInput" type="text" maxlength="40" hidden aria-label="이름"><div class="ask-btns"><button id="askNo">취소</button><button id="askYes">확인</button></div></div></div><div class="sheet" id="styleSheet" role="dialog" aria-label="책장 꾸미기" hidden><div class="sheet-head"><h3>책장 꾸미기</h3><button class="sheet-x" id="styleClose" aria-label="닫기">✕</button></div><div class="case-stage" id="caseStage" aria-label="책장 미리보기, 드래그해서 돌려보기"><div class="case3d" id="case3d"></div><span class="case-hint">드래그해서 돌려보기</span></div><div class="style-groups" id="styleGroups"></div><div class="strip"><button class="strip-arrow prev" id="stripPrev" aria-label="이전 디자인">‹</button><div class="style-list" id="styleList" role="listbox" aria-label="책장 디자인"></div><button class="strip-arrow next" id="stripNext" aria-label="다음 디자인">›</button></div><div class="tint"><div class="tint-top"><div class="seg" id="tintParts"><button data-part="ink">무늬색</button><button data-part="base">바탕색</button><button data-part="back">뒷판</button></div><span class="tint-chip" id="tintChip"></span><span class="tint-hex" id="tintHex"></span><button class="tint-reset" id="tintReset">원래 색</button></div><div class="inks" id="tintInks"></div></div><div class="saved"><div class="saved-head"><h4>내 디자인</h4><span class="saved-count" id="savedCount"></span></div><div class="strip saved-strip"><button class="strip-arrow prev" id="savedPrev" aria-label="이전 내 디자인">‹</button><div class="saved-list" id="savedList" aria-label="내 디자인"></div><button class="strip-arrow next" id="savedNext" aria-label="다음 내 디자인">›</button></div></div></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle"><button class="close" id="close" aria-label="책장으로 돌아가기">×</button><div class="viewer-wrap"><div class="stage" id="stage"><div class="object" id="object"><div class="inside-page" id="insidePage"><div class="page-label">읽고 나서</div><h3 id="pageTitle"></h3><p id="pageText"></p><span class="page-number">1</span></div><div class="face front" id="front"></div><div class="face back" id="back"></div><div class="face left" id="left"></div><div class="face right"></div><div class="face top"></div><div class="face bottom"></div></div><div class="hint">누른 채 움직이면 회전 · 짧게 누르면 펼치기<br>휠로 확대 · 방향키로 회전</div></div><div class="info"><span class="eyebrow" id="ordinal"></span><h2 id="bookTitle"></h2><span class="badge" id="photoBadge"></span><p id="description"></p><div class="controls"><button data-view="front">앞표지</button><button data-view="back">뒷표지</button><button data-view="spine">책등</button><button data-view="top">위쪽</button><button data-view="bottom">아래쪽</button><button data-view="reset">기본 각도</button></div><button class="open-btn" id="openToggle" aria-pressed="false">책 펼치기</button><div class="actions"><button id="auto">자동 회전</button><button id="return">책장에 꽂기</button></div><label class="range">확대<input id="zoom" type="range" min="65" max="135" value="100" aria-label="책 확대 비율"></label><label class="note-label" for="note">펼친 페이지에 내 메모 써보기</label><textarea class="page-note" id="note" placeholder="이 책에서 기억하고 싶은 이야기를 적어보세요."></textarea><label class="upload-label">＋ 이 책 앞표지 찍기<input type="file" accept="image/*" capture="environment" id="upload" hidden></label><p style="font-size:11px">사진이 없는 면은 책등과 같은 색으로 채워요.<br>찍은 사진은 이 앱 안에만 저장되고, 휴대폰 사진 앱에는 저장되지 않아요.</p><p class="gift-note" id="giftNote" hidden></p><div class="actions book-extra"><button id="sendBook">친구에게 보내기</button><button id="deleteBook" class="danger">책 지우기</button></div></div></div></div><div class="toast" id="toast"></div><script>/* planck.js 1.4.3 (MIT License, Copyright (c) Erin Catto, Ali Shakiba) - https://github.com/piqnt/planck.js */
 (function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?factory(exports):typeof define==="function"&&define.amd?define(["exports"],factory):(global=typeof globalThis!=="undefined"?globalThis:global||self,factory(global.planck={}))})(this,function(exports2){"use strict";
 /**
@@ -6526,7 +6539,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v124';
+const SAI_VER='v125';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -8425,6 +8438,68 @@ const warm=async()=>{try{if(!woodGL||typeof savedLooks==='undefined')return;
       await ensurePattern(SHELF_STYLES[k].pat);await caseThumb(look);await wait(260)}}catch(e){}};
 setTimeout(warm,4200);
 window.RWTHUMB={warm,count:()=>Object.keys(store).length};
+})();
+
+// ===== v125 — the cameras say how to take a good picture; the photo is searched after the shutter and shown for a yes =====
+// 사용자(아이폰): "바코드는 위에 비추면 바로 읽어요를 왜 틀에 가둬놨어 틀 빼주고 · 원래 전면이랑 후면표지는 잘 찍고 인식 잘했는데 지금은
+//  이상하네 · 사진을 찍으면 그냥 거기서 인식을 해달라니까 위에 안내만 해줘 (빛이 너무 강하거나, 표지가 카메라 안에 다 들어오도록, 책등이랑 전부)
+//  · 카메라에서 자동으로 인식 시키지 말고 찍으면 그 다음에 확인하고 내가 체크나 버튼 누르면 넘기는걸로".
+// What was wrong: the book is found in the photo in two steps, and the second (the model) takes a second or two — longer
+// on a phone. Until it answered, the corner screen showed a stand-in rectangle and "이대로 쓰기" already worked. While
+// the camera had a frame that rectangle was the frame, so an early tap still gave a fair cover; without the frame it is
+// just a rectangle. Measured on ten drawn scenes the final answer is as good as it was with the frame (covtest.js).
+// Now: nothing can be accepted until the search has finished; then the result is shown, with what to do, and a note
+// when the photo itself is the problem (glare, too dark, the book running off the picture).
+(()=>{
+const root=document.documentElement;
+// ---------- 1. the cameras: a title and how to shoot, as on the barcode screen ----------
+const TIPS={spine:['책등 전체가 화면에 들어오게, 세워서 찍어요','빛이 반사되면 각도를 조금 바꿔요'],
+  front:['앞표지 전체가 화면에 들어오게 찍어요','빛이 반사되면 각도를 조금 바꿔요'],
+  back:['뒤표지 전체가 화면에 들어오게 찍어요','빛이 반사되면 각도를 조금 바꿔요']};
+const cam=document.getElementById('cam');
+if(cam&&typeof openCamera==='function'){const tip=document.createElement('p');tip.id='camTip';tip.setAttribute('aria-live','polite');cam.append(tip);
+  const paint=()=>{try{const m=(typeof CAM!=='undefined'&&CAM.mode)||'front',t=TIPS[m]||TIPS.front;const h=`<span>${t[0]}</span><span>${t[1]}</span>`;if(tip.innerHTML!==h)tip.innerHTML=h}catch(e){}};
+  const _open=openCamera;openCamera=function(mode,o){const p=_open.apply(this,arguments);try{paint();setTimeout(paint,300);setTimeout(paint,1200)}catch(e){}return p};
+  cam.addEventListener('click',()=>setTimeout(paint,60))}   // the front/back switch, if it is shown
+
+// ---------- 2. after the shutter: search first, then show, then wait for the yes ----------
+if(typeof quadFix!=='function'||typeof samRefine!=='function'||typeof stillFindQuad!=='function')return;
+const $$=id=>document.getElementById(id),G={crop:null,mode:'front',timer:0};
+const title=t=>{const e=$$('qfTitle');if(e)e.textContent=t},say=t=>{const e=$$('qfNote');if(e)e.textContent=t};
+let warn=$$('qfWarn');if(!warn){warn=document.createElement('p');warn.id='qfWarn';warn.hidden=true;const n=$$('qfNote');if(n)n.after(warn)}
+function begin(crop,mode){G.crop=crop;G.mode=mode;root.classList.add('qf-finding');const ok=$$('qfOk');if(ok)ok.disabled=true;warn.hidden=true;
+  clearTimeout(G.timer);G.timer=setTimeout(()=>finish(crop),20000);                     // never stuck: after 20 s the hand takes over
+  title(mode==='spine'?'책등을 찾는 중이에요':'표지를 찾는 중이에요');say('사진에서 찾는 중이에요…')}
+// how the photo itself came out, inside the found shape: blown-out light, too dark, or the book leaving the picture
+function quality(crop,q){try{const W=120,H=Math.max(8,Math.round(W*crop.height/crop.width)),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(crop,0,0,W,H);
+    const d=g.getImageData(0,0,W,H).data,P=q.map(p=>[p.x*W,p.y*H]);const inside=(x,y)=>{let s=0;for(let i=0;i<4;i++){const a=P[i],b=P[(i+1)%4],cr=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);if(cr>0)s++;else if(cr<0)s--}return Math.abs(s)===4};
+    let n=0,sum=0,hot=0,rest=0,halo=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!inside(x+.5,y+.5))continue;const o=(y*W+x)*4,l=.299*d[o]+.587*d[o+1]+.114*d[o+2];n++;sum+=l;if(d[o]>252&&d[o+1]>252&&d[o+2]>250)hot++;else{rest+=l;if(l>205)halo++}}
+    c.width=c.height=0;if(n<50)return null;const edge=q.filter(p=>p.x<.02||p.x>.98||p.y<.02||p.y>.98).length;
+    return {mean:sum/n,hot:hot/n,rest:n>hot?rest/(n-hot):255,halo:hot?halo/hot:0,edge,q:q.map(p=>[+p.x.toFixed(3),+p.y.toFixed(3)])}}catch(e){return null}}
+function verdict(crop){let q=null,found=false;try{if(SAMC.crop===crop&&SAMC.q){q=SAMC.q;found=true}else if(PEND.crop===crop&&PEND.q){q=PEND.q;found=true}}catch(e){}
+  const sp=G.mode==='spine',old=($$('qfNote')||{}).textContent||'';
+  if(found){title(sp?'책등을 이렇게 찾았어요':'표지를 이렇게 찾았어요');say(/다른 책/.test(old)?'맞으면 이대로 쓰기. 다른 책이면 그 책을 톡 치세요.':'맞으면 이대로 쓰기를 눌러요. 어긋났으면 점을 끌어 맞춰요.')}
+  else{title('책을 찾지 못했어요');say('점을 끌어 책 모서리에 맞추거나, 다시 찍어 주세요.')}
+  const m=q&&quality(crop,q);let w='';
+  if(m){if(m.edge>=2)w='책이 화면 밖으로 나간 것 같아요. 전체가 들어오게 다시 찍어 보세요.';
+    else if(m.hot>.03&&m.hot<.35&&m.rest<205&&m.halo>.45)w='빛이 반사돼 하얗게 날아간 곳이 있어요. 각도를 바꿔 다시 찍으면 더 깨끗해요.';
+    else if(m.mean<48)w='사진이 어두워요. 밝은 곳에서 다시 찍으면 더 잘 나와요.'}
+  warn.textContent=w;warn.hidden=!w;window.RWSHOT={found,quality:m,warn:w}}
+function finish(crop){if(G.crop!==crop)return;G.crop=null;clearTimeout(G.timer);root.classList.remove('qf-finding');const ok=$$('qfOk');if(ok)ok.disabled=false;
+  if(!$$('quadFix').hidden)verdict(crop)}
+{const _s=stillFindQuad;stillFindQuad=function(crop,mode,guide){let fresh=false;try{fresh=PEND.crop!==crop&&!(SAMC.crop===crop&&SAMC.q)}catch(e){}
+  const r=_s.apply(this,arguments);if(fresh&&G.crop!==crop)begin(crop,mode);return r}}
+// (tried and dropped: cutting the found book out and searching it a second time — on the ten test scenes the corners
+// came out worse, up to 9% off against 1–6%, so the first answer stands)
+{const _r=samRefine;samRefine=async function(crop,mode,guide,q0){try{return await _r.apply(this,arguments)}finally{finish(crop)}}}
+{const _f=quadFix;quadFix=function(crop,mode,gf){let known=false;try{known=SAMC.crop===crop&&!!SAMC.q}catch(e){}
+  if(!known)begin(crop,mode);                                                     // the gate is up before the photo is even on screen
+  const p=_f.apply(this,arguments);
+  try{if(G.crop===crop)title(mode==='spine'?'책등을 찾는 중이에요':'표지를 찾는 중이에요')}catch(e){}
+  const done=()=>{if(G.crop===crop){G.crop=null;clearTimeout(G.timer)}root.classList.remove('qf-finding');const ok=$$('qfOk');if(ok)ok.disabled=false;warn.hidden=true};
+  p.then(done,done);return p}}
+// a corner moved by hand, or another book tapped, is the reader's own answer: the notes stay out of the way
+{const svg=$$('qfSvg');if(svg)svg.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.qf-hit,.qf-mid-hit'))warn.hidden=true},true)}
 })();
 
 async function init(){books[0].spine=PHOTO_DATA.spine;{const cb=books.find(b=>b.title==='여름의 색');if(cb){cb.spine=CUTE_DATA.spine;cb.front=CUTE_DATA.front;cb.back=CUTE_DATA.back}}for(let i=1;i<books.length;i++)if(i%3!==0&&i%4!==0)books[i].front=cover(books[i],i);{let j=1;for(const o of SAMPLE_SPINES){while(j<books.length&&books[j].title==='여름의 색')j++;if(j>=books.length)break;const b=books[j++];b.title=o.title;b.color=o.color;b.ink=o.ink;b.width=o.width;b.height=o.height;b.spine=o.spine;b.front=null}}try{[books[0].front,books[0].back,books[0].spine]=await Promise.all([extract(PHOTO_DATA.front,[[153,453],[1171,439],[1205,1961],[183,1961]],600,900),extract(PHOTO_DATA.back,[[169,284],[1240,272],[1272,1847],[196,1868]],600,900),extract(PHOTO_DATA.spine,[[579,237],[833,256],[763,1951],[516,1956]],180,1000)])}catch(e){console.error(e);books[0].front=PHOTO_DATA.front;books[0].back=PHOTO_DATA.back}await loadWoodTextures();await whenSized();await loadUserBooks();libGeometry();buildTiles();render();initShelf();if(!shelfIntact()){shelveInOrder(books.map(b=>b.id));placeDom();savePlaces()}fitTitles();firstDesign();try{if(!localStorage.getItem('sai-hint-v4')){localStorage.setItem('sai-hint-v4','1');$('toast').textContent='짧게 눌러 꺼내고, 길게 눌러 집어서 옮겨보세요';$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}}catch(e){}};init();
