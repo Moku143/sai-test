@@ -1900,10 +1900,10 @@ body .nt-card .nt-meta{margin:0;min-height:16px;font-size:12px;line-height:16px;
 .pp-ov{position:absolute;inset:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .pp-f{position:absolute;display:block;pointer-events:none}
 /* marked words: a highlighter over the page, no outline; multiply keeps the letters as sharp as they were */
-.pp-h{position:absolute;display:block;border-radius:4px;background:#f1ff2e;mix-blend-mode:multiply;opacity:.8;transform:scale(1.012,1.24);pointer-events:none}   /* 사용자: "너무 쨍하다 약간 투명도 넣어줘 조금만" → 80% */
+.pp-h{position:absolute;display:block;border-radius:4px;background:#f1ff2e;mix-blend-mode:multiply;opacity:.5;transform:scale(1.012,1.24);pointer-events:none}   /* 사용자: "너무 쨍하다 약간 투명도 넣어줘 조금만" → 시안 80/65/50% 중 "연하게"(50%) */
 /* v127 — six inks to pick from; the words just marked, right under the marked lines (no loupe) */
 .pp-inks{display:flex;gap:12px;align-items:center;margin:0 0 10px}
-.pp-ink{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--c) 80%,#efe9dc);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;position:relative}
+.pp-ink{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--c) 50%,#efe9dc);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;position:relative}
 .pp-ink::after{content:"";position:absolute;inset:-7px}
 .pp-ink[aria-checked=true]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 0 2.5px var(--rw-s1),0 0 0 4.5px var(--rw-t1)}
 .pp-say{position:absolute;z-index:3;left:12px;right:12px;margin:0;padding:9px 13px 9px 30px;border-radius:14px;background:rgba(22,22,24,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
@@ -6548,7 +6548,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v127';
+const SAI_VER='v128';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
