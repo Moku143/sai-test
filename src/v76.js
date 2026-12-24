@@ -75,26 +75,46 @@ const icon=n=>{try{return PH[n]||''}catch(e){return ''}};
 // shows the spot. A tap takes one whole sentence; a tap on a coloured stretch rubs it out.
 const el=document.createElement('div');el.id='pagePick';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-label','찍은 페이지에서 문장 고르기');
 el.innerHTML=`<div class="pp-top"><button type="button" class="pp-x" aria-label="닫기">${icon('x')}</button><b>문장 고르기</b><span class="pp-tools"><button type="button" class="pp-clear" aria-label="칠한 것 모두 지우기" disabled>${icon('arrow-counter-clockwise')}</button><button type="button" class="pp-again" aria-label="다시 찍기">${icon('camera')}</button></span></div>
-<div class="pp-view"><div class="pp-stage"><img alt="찍은 페이지"><div class="pp-ov"></div></div><div class="pp-loupe" hidden></div><p class="pp-msg" hidden></p></div>
-<div class="pp-bar"><p class="pp-pre"></p><div class="pp-row"><label class="pp-pg"><input class="pp-p" inputmode="numeric" maxlength="5" aria-label="쪽수"><span>쪽</span></label><small class="pp-n"></small><button type="button" class="pp-go" disabled>문장 담기</button></div></div>`;
+<div class="pp-view"><div class="pp-stage"><img alt="찍은 페이지"><div class="pp-ov"></div></div><p class="pp-say" hidden></p><p class="pp-msg" hidden></p></div>
+<div class="pp-bar"><div class="pp-inks" role="radiogroup" aria-label="형광펜 색"></div><p class="pp-pre"></p><div class="pp-row"><label class="pp-pg"><input class="pp-p" inputmode="numeric" maxlength="5" aria-label="쪽수"><span>쪽</span></label><small class="pp-n"></small><button type="button" class="pp-go" disabled>문장 기록</button></div></div>`;
 document.body.append(el);
-const $=s=>el.querySelector(s),img=$('img'),ov=$('.pp-ov'),stage=$('.pp-stage'),view=$('.pp-view'),loupe=$('.pp-loupe'),msg=$('.pp-msg'),pre=$('.pp-pre'),pg=$('.pp-p'),go=$('.pp-go'),cnt=$('.pp-n'),clear=$('.pp-clear');
+const $=s=>el.querySelector(s),img=$('img'),ov=$('.pp-ov'),stage=$('.pp-stage'),view=$('.pp-view'),say=$('.pp-say'),inks=$('.pp-inks'),msg=$('.pp-msg'),pre=$('.pp-pre'),pg=$('.pp-p'),go=$('.pp-go'),cnt=$('.pp-n'),clear=$('.pp-clear');
 const MAX=400,HINT='형광펜처럼 문장 위를 손가락으로 그어 주세요. 톡 누르면 한 문장이 골라져요.';
+// v127 — 사용자: "형광펜 칠할때 색상 좀 더 잘보이게 처리해주고 확대 시켜주지 말고 줄 그으면 바로 밑에 글씨 나오도록" → 시안 6색 →
+// "레몬에 형광을 좀 넣어줘 · 아니면 색상 여러개 다 추가해줘". Six inks, each stroke keeps the ink it was drawn with; no loupe;
+// the words just marked appear in a strip right under the marked lines.
+const HL=[['형광 레몬','#f1ff2e'],['연두','#a9f53f'],['핑크','#ff94d1'],['귤색','#ffb03d'],['하늘','#82deff'],['연보라','#c9aaff']];
+let ink=0;try{ink=Math.max(0,Math.min(HL.length-1,parseInt(localStorage.getItem('rw-hl'),10)||0))}catch(e){}
+HL.forEach(([n,c],i)=>{const b=document.createElement('button');b.type='button';b.className='pp-ink';b.setAttribute('role','radio');b.setAttribute('aria-label',n);b.style.setProperty('--c',c);
+  b.onclick=()=>{ink=i;try{localStorage.setItem('rw-hl',String(i))}catch(e){}inkPaint()};inks.append(b)});
+function inkPaint(){[...inks.children].forEach((b,i)=>b.setAttribute('aria-checked',String(i===ink)))}inkPaint();
 let P=null,sel=[],typed=false,done=null,token=0;
-const tidyUp=r=>{r=r.filter(x=>x[1]>x[0]).sort((p,q)=>p[0]-q[0]);const o=[];for(const x of r){const l=o[o.length-1];if(l&&x[0]<=l[1])l[1]=Math.max(l[1],x[1]);else o.push([x[0],x[1]])}return o};
+const tidyUp=r=>{let out=[];for(const x of r){if(!(x[1]>x[0]))continue;const c=x[2]|0;let a=x[0],b=x[1];const keep=[];
+    for(const o of out){if(o[1]<a||o[0]>b){keep.push(o);continue}if((o[2]|0)===c){a=Math.min(a,o[0]);b=Math.max(b,o[1]);continue}
+      if(o[0]<a)keep.push([o[0],a,o[2]|0]);if(o[1]>b)keep.push([b,o[1],o[2]|0])}
+    keep.push([a,b,c]);out=keep}
+  return out.filter(x=>x[1]>x[0]).sort((p,q)=>p[0]-q[0])};
 const words=r=>P?r.map(([a,b])=>P.text.slice(a,b).trim()).filter(Boolean).join(' '):'';
 const area=()=>(P&&P.box)||{x:0,y:0,w:1,h:1};
 function layout(){const U=area(),iw=img.naturalWidth||3,ih=img.naturalHeight||4,ar=(U.w*iw)/(U.h*ih),vw=view.clientWidth,vh=view.clientHeight;if(!vw||!vh)return;
   let w=vw,h=w/ar;if(h>vh){h=vh;w=h*ar}stage.style.width=w+'px';stage.style.height=h+'px';img.style.width=(100/U.w)+'%';img.style.left=(-U.x/U.w*100)+'%';img.style.top=(-U.y/U.h*100)+'%'}
 addEventListener('resize',()=>{if(!el.hidden)layout()});
 function paint(r){r=r||sel;const U=area(),t=words(r);for(const h of [...ov.querySelectorAll('.pp-h')])h.remove();
-  if(P)for(const [a,b] of r)for(const f of frags(P,a,b)){const d=document.createElement('i');d.className='pp-h';d.style.cssText=`left:${(f.x-U.x)/U.w*100}%;top:${(f.y-U.y)/U.h*100}%;width:${f.w/U.w*100}%;height:${f.h/U.h*100}%`;ov.prepend(d)}
+  if(P)for(const [a,b,c] of r)for(const f of frags(P,a,b)){const d=document.createElement('i');d.className='pp-h';d.style.cssText=`background:${HL[c|0][1]};left:${(f.x-U.x)/U.w*100}%;top:${(f.y-U.y)/U.h*100}%;width:${f.w/U.w*100}%;height:${f.h/U.h*100}%`;ov.prepend(d)}
   for(const f of ov.querySelectorAll('.pp-f')){const s=P.sentences[+f.dataset.s];f.setAttribute('aria-pressed',String(r.some(x=>x[0]<=s.a&&x[1]>=s.b)))}
   pre.textContent=t||(P&&P.sentences.length?HINT:'');pre.classList.toggle('empty',!t);cnt.textContent=t?`${t.length} / ${MAX}`:'';go.disabled=!t;clear.disabled=!r.length;
   if(!typed&&P){const first=r.length?P.rows.find(m=>m.e>r[0][0]):null;pg.value=first?pageFor(P,first):(pg.dataset.keep||'')}}
 const full=()=>{try{showToast(`한 번에 ${MAX}자까지 담을 수 있어요`,1600)}catch(_){}};
-function toggle(s){const k=sel.findIndex(x=>x[0]<=s.a&&x[1]>=s.b);if(k>=0){const [a,b]=sel[k];sel.splice(k,1);if(a<s.a)sel.push([a,s.a]);if(b>s.b)sel.push([s.b,b]);sel=tidyUp(sel)}
-  else{const next=tidyUp(sel.concat([[s.a,s.b]]));if(words(next).length>MAX){full();return}sel=next}paint()}
+function toggle(s){const k=sel.findIndex(x=>x[0]<=s.a&&x[1]>=s.b);if(k>=0){const [a,b,c]=sel[k];sel.splice(k,1);if(a<s.a)sel.push([a,s.a,c|0]);if(b>s.b)sel.push([s.b,b,c|0]);sel=tidyUp(sel);hush()}
+  else{const next=tidyUp(sel.concat([[s.a,s.b,ink]]));if(words(next).length>MAX){full();return}sel=next;tell(s.a,s.b,true)}paint()}
+// the words just marked, right under the marked lines (over them when there is no room below); gone a moment after the finger lifts
+let sayT=0;function hush(){clearTimeout(sayT);say.hidden=true}
+function tell(a,b,done){if(!P)return;const t=words([[a,b]]),fr=frags(P,a,b);if(!t||!fr.length){hush();return}clearTimeout(sayT);
+  const U=area(),sr=stage.getBoundingClientRect(),vr=view.getBoundingClientRect(),Y=f=>sr.top-vr.top+(f-U.y)/U.h*sr.height;
+  const top=Math.min(...fr.map(f=>Y(f.y))),bot=Math.max(...fr.map(f=>Y(f.y+f.h)));
+  say.textContent=t;say.style.setProperty('--c',HL[ink][1]);say.hidden=false;const h=say.offsetHeight;
+  let y=bot+9;if(y+h>vr.height-6)y=top-h-9;say.style.top=Math.max(6,Math.min(vr.height-h-6,y))+'px';
+  if(done)sayT=setTimeout(()=>{say.hidden=true},2600)}
 function show(lines){P=parse(lines);sel=[];ov.replaceChildren();msg.hidden=true;layout();
   if(!P.sentences.length){msg.textContent='글자를 찾지 못했어요. 밝은 곳에서 글이 또렷하게 보이도록 다시 찍어 주세요.';msg.hidden=false;paint();return}
   // one button per sentence for VoiceOver and keyboards; fingers go to the page itself
@@ -102,21 +122,19 @@ function show(lines){P=parse(lines);sel=[];ov.replaceChildren();msg.hidden=true;
     d.style.cssText=`left:${(f.x-U.x)/U.w*100}%;top:${(f.y-U.y)/U.h*100}%;width:${f.w/U.w*100}%;height:${f.h/U.h*100}%`;d.addEventListener('click',()=>toggle(s));ov.append(d)});paint()}
 // finger on the page
 const at=e=>{const r=stage.getBoundingClientRect(),U=area();return {x:U.x+(e.clientX-r.left)/r.width*U.w,y:U.y+(e.clientY-r.top)/r.height*U.h}};
-function lens(e){const r=stage.getBoundingClientRect(),v=view.getBoundingClientRect(),U=area(),Z=1.7,W=168,H=58,dw=r.width/U.w,dh=r.height/U.h,ix=(e.clientX-r.left)+U.x*dw,iy=(e.clientY-r.top)+U.y*dh;
-  let top=e.clientY-v.top-H-34;if(top<4)top=e.clientY-v.top+44;loupe.style.cssText=`left:${Math.max(4,Math.min(v.width-W-4,e.clientX-v.left-W/2))}px;top:${top}px;width:${W}px;height:${H}px;background-image:url("${img.src}");background-size:${dw*Z}px ${dh*Z}px;background-position:${W/2-ix*Z}px ${H/2-iy*Z}px`;loupe.hidden=false}
 let pen=null;
-ov.addEventListener('pointerdown',e=>{if(!P||!P.rows.length||pen)return;const p=at(e),h=hit(P,p.x,p.y);if(!h)return;pen={id:e.pointerId,x:e.clientX,y:e.clientY,h,drawn:false,base:sel.map(x=>x.slice()),cur:null};try{ov.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ov.addEventListener('pointerdown',e=>{if(!P||!P.rows.length||pen)return;const p=at(e),h=hit(P,p.x,p.y);if(!h)return;pen={id:e.pointerId,x:e.clientX,y:e.clientY,h,drawn:false,base:sel.map(x=>x.slice()),cur:null,ab:null};hush();try{ov.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
 ov.addEventListener('pointermove',e=>{if(!pen||e.pointerId!==pen.id)return;if(!pen.drawn&&Math.hypot(e.clientX-pen.x,e.clientY-pen.y)<8)return;pen.drawn=true;
-  const p=at(e),h=hit(P,p.x,p.y);if(h){const next=tidyUp(pen.base.concat([[Math.min(pen.h.g,h.g),Math.max(pen.h.g,h.g)]]));if(words(next).length<=MAX){pen.cur=next;paint(next)}else if(!pen.over){pen.over=true;full()}}lens(e);e.preventDefault()});
-function lift(e,cancel){if(!pen||e.pointerId!==pen.id)return;const q=pen;pen=null;loupe.hidden=true;try{ov.releasePointerCapture(e.pointerId)}catch(_){}
-  if(cancel){paint();return}
-  if(q.drawn){if(q.cur)sel=q.cur;paint();return}
-  if(!q.h.inside)return;const k=sel.findIndex(x=>x[0]<=q.h.ch&&x[1]>q.h.ch);if(k>=0){sel.splice(k,1);paint();return}   // a tap on a coloured stretch rubs it out
+  const p=at(e),h=hit(P,p.x,p.y);if(h){const a=Math.min(pen.h.g,h.g),b=Math.max(pen.h.g,h.g),next=tidyUp(pen.base.concat([[a,b,ink]]));if(words(next).length<=MAX){pen.cur=next;pen.ab=[a,b];paint(next);tell(a,b,false)}else if(!pen.over){pen.over=true;full()}}e.preventDefault()});
+function lift(e,cancel){if(!pen||e.pointerId!==pen.id)return;const q=pen;pen=null;try{ov.releasePointerCapture(e.pointerId)}catch(_){}
+  if(cancel){hush();paint();return}
+  if(q.drawn){if(q.cur)sel=q.cur;paint();if(q.cur&&q.ab)tell(q.ab[0],q.ab[1],true);else hush();return}
+  if(!q.h.inside)return;const k=sel.findIndex(x=>x[0]<=q.h.ch&&x[1]>q.h.ch);if(k>=0){sel.splice(k,1);hush();paint();return}   // a tap on a coloured stretch rubs it out
   const s=P.sentences.find(x=>x.a<=q.h.ch&&x.b>q.h.ch);if(s)toggle(s)}
 ov.addEventListener('pointerup',e=>lift(e,false));ov.addEventListener('pointercancel',e=>lift(e,true));
-clear.onclick=()=>{sel=[];paint()};
+clear.onclick=()=>{sel=[];hush();paint()};
 pg.addEventListener('input',()=>{typed=true;pg.value=pg.value.replace(/\D/g,'').slice(0,5)});
-function close(){token++;el.hidden=true;img.removeAttribute('src');ov.replaceChildren();loupe.hidden=true;loupe.style.backgroundImage='';P=null;sel=[];pen=null;done=null}
+function close(){token++;el.hidden=true;img.removeAttribute('src');ov.replaceChildren();hush();P=null;sel=[];pen=null;done=null}
 $('.pp-x').onclick=close;
 go.onclick=()=>{const t=words(sel);if(!t||!done)return;const d=done,p=pg.value.replace(/\D/g,'');close();d({t,p})};
 function busy(t){msg.textContent=t;msg.hidden=false}

@@ -17,8 +17,9 @@ const TIPS={spine:['책등 전체가 화면에 들어오게, 세워서 찍어요
   back:['뒤표지 전체가 화면에 들어오게 찍어요','빛이 반사되면 각도를 조금 바꿔요']};
 const cam=document.getElementById('cam');
 if(cam&&typeof openCamera==='function'){const tip=document.createElement('p');tip.id='camTip';tip.setAttribute('aria-live','polite');cam.append(tip);
-  const paint=()=>{try{const m=(typeof CAM!=='undefined'&&CAM.mode)||'front',t=TIPS[m]||TIPS.front;const h=`<span>${t[0]}</span><span>${t[1]}</span>`;if(tip.innerHTML!==h)tip.innerHTML=h}catch(e){}};
-  const _open=openCamera;openCamera=function(mode,o){const p=_open.apply(this,arguments);try{paint();setTimeout(paint,300);setTimeout(paint,1200)}catch(e){}return p};
+  let skip=false;
+  const paint=()=>{try{const m=(typeof CAM!=='undefined'&&CAM.mode)||'front',t=TIPS[m]||TIPS.front;const h=`<span>${t[0]}</span><span>${t[1]}</span>`+(skip?'<span>없으면 X를 눌러 건너뛰어요</span>':'');if(tip.innerHTML!==h)tip.innerHTML=h}catch(e){}};
+  const _open=openCamera;openCamera=function(mode,o){skip=!!(o&&o.skip);const p=_open.apply(this,arguments);try{paint();setTimeout(paint,300);setTimeout(paint,1200)}catch(e){}return p};
   cam.addEventListener('click',()=>setTimeout(paint,60))}   // the front/back switch, if it is shown
 
 // ---------- 2. after the shutter: search first, then show, then wait for the yes ----------

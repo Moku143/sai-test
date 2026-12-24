@@ -5,7 +5,12 @@
 (()=>{
 const native=(m,o={})=>window.__SCAN?window.__SCAN(m,o):window.Capacitor.nativePromise('BookScan',m,o);
 let ok=null;
-const can=()=>ok||(ok=(async()=>{if(!window.__SCAN&&!(SAI_APP&&window.Capacitor?.nativePromise))return false;try{return !!(await native('available')).value}catch(e){console.warn('scanner',e);return false}})());
+// v127 — 사용자(아이폰): "카메라로 찍으면 그 이후에 보정하고 표지 잘린거 책등처럼 그렇게 처리하라니까 지금 앞 뒷 표지 또 그냥 자동으로 인식해서 찍히네".
+// Apple's scanner finds and shoots by itself and hands back its own crop: no hand on the shutter, no look at the result,
+// none of the app's own steps after it (the found shape shown for a yes, the glare lift, the notes about the photo).
+// It is retired: covers go the same way as the spine — the app's camera, one press, found in the photo, shown, accepted.
+// (window.__SCAN_ON brings it back for a test.)
+const can=()=>window.__SCAN_ON?(ok||(ok=(async()=>{if(!window.__SCAN&&!(SAI_APP&&window.Capacitor?.nativePromise))return false;try{return !!(await native('available')).value}catch(e){console.warn('scanner',e);return false}})())):Promise.resolve(false);
 const im=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('picture'));i.src=src});
 // a scan close to the book's known shape is set to exactly that shape
 async function fit(src,mm){const i=await im(src);if(!mm||!(mm[0]>0&&mm[1]>0))return {i,odd:false};const want=mm[0]/mm[1],got=i.naturalWidth/i.naturalHeight,off=Math.abs(Math.log(got/want));
