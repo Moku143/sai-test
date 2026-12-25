@@ -1,40 +1,70 @@
 
-// ===== v129 — an open book colours its own page =====
+// ===== v129–v130 — an open book colours its own page =====
 // 사용자(다른 앱 캡처를 보이며): "이거 아이디어 좋은데? 책 색상 따서 위에 저렇게 색 투명하게 유리처럼 넣는거?"
-// The colour that stands out on the book's cover (or its spine, or its drawn colour) is laid over the top of the page
-// and fades into the theme's ground; the glass buttons up there pick the tint up by themselves. Only the idea is taken:
-// the colour is measured here, from the reader's own picture, and nothing of that app's look is copied.
+// v130 (아이폰에서 본 뒤): "엘리펀트헤드는 왜 색상이 저색상이지 그리고 유리가 이니라 종이질감이야 표지 윗색상 따라가는게
+//   자연스럽나 아니면 지금 너가 만든게 자연스럽나".
+//   - Why that colour: a barcode book shows YES24's cover live, but its stored `front` is a stand-in the app drew in the
+//     average colour of the store's SPINE picture. v129 measured that stand-in, so the page took a colour that is not on
+//     the cover the reader sees. Now the picture on screen is the one measured (RWLIVE.pics for a barcode book).
+//   - Which colour: v129 took the most vivid hue anywhere on the cover, so a few red words could outvote a white cover.
+//     Now three colours are read where they are — what the cover's top, middle and foot are mostly made of. The top of
+//     the page continues the cover's top; the other two only glow softly beside and below the book.
+//   - Only the idea is taken from that app: the colours are measured here, from the reader's own book.
+// Three colours a book are kept (numbers, not a picture), so the page is right the moment the book opens next time.
 (()=>{
 if(typeof openBook!=='function')return;const modal=document.getElementById('modal');if(!modal)return;
-const cache=new Map();
+const KEY='rw-tints1';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+const keep=()=>{try{const ks=Object.keys(saved);if(ks.length>600)for(const k of ks.slice(0,ks.length-500))delete saved[k];localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
 const hsl=(r,g,b)=>{r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360}return [h,s,l]};
 const rgb=(h,s,l)=>{const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;const [r,g,b]=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return [r,g,b].map(v=>Math.round((v+m)*255))};
-// the colour a person would name: the strongest hue by area and vividness; a grey cover stays grey
-function pick(d){const B=24,w=new Float32Array(B),acc=Array.from({length:B},()=>[0,0,0,0]);let n=0,ar=0,ag=0,ab=0,tot=0;
-  for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const r=d[i],g=d[i+1],b=d[i+2],[h,s,l]=hsl(r,g,b);n++;ar+=r;ag+=g;ab+=b;if(l>.94||l<.06)continue;
-    const k=Math.pow(s,1.2)*(1-Math.abs(2*l-1));if(k<.03)continue;const j=Math.min(B-1,(h/360*B)|0);w[j]+=k;tot+=k;const a=acc[j];a[0]+=r*k;a[1]+=g*k;a[2]+=b*k;a[3]+=k}
-  if(!n)return null;if(tot/n<.035)return [ar/n,ag/n,ab/n];                       // hardly any colour at all
-  let best=0;for(let j=1;j<B;j++)if(w[j]+w[(j+1)%B]*.5+w[(j+B-1)%B]*.5>w[best]+w[(best+1)%B]*.5+w[(best+B-1)%B]*.5)best=j;
-  const s=[0,0,0,0];for(const j of [best,(best+1)%B,(best+B-1)%B])for(let q=0;q<4;q++)s[q]+=acc[j][q];return [s[0]/s[3],s[1]/s[3],s[2]/s[3]]}
-const read=src=>new Promise(res=>{if(!src){res(null);return}const im=new Image();if(!/^data:|^blob:/.test(src))im.crossOrigin='anonymous';
-  im.onload=()=>{try{const N=40,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,N,N);const p=pick(g.getImageData(0,0,N,N).data);c.width=c.height=0;res(p)}catch(e){res(null)}};
-  im.onerror=()=>res(null);im.src=src});
 const named=c=>{const m=String(c||'').match(/^#?([0-9a-f]{6})$/i);if(m){const v=parseInt(m[1],16);return [v>>16&255,v>>8&255,v&255]}const q=String(c||'').match(/[\d.]+/g);return q&&q.length>=3?[+q[0],+q[1],+q[2]]:null};
-async function tintOf(b){const key=b.id+':'+String(b.front||'').length+':'+String(b.spine||'').length+':'+(b.color||'');if(cache.has(key))return cache.get(key);
-  let c=await read(b.front);if(!c)c=await read(b.spine);if(!c)c=named(b.color);cache.set(key,c);return c}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+// what a stretch of the picture is mostly made of: the fullest of 4096 colour boxes, pooled with the boxes next to it
+function most(d,W,y0,y1,x0,x1){const bins=new Map();let tot=0;
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const o=(y*W+x)*4;if(d[o+3]<128)continue;const r=d[o],g=d[o+1],b=d[o+2],k=(r>>4)<<8|(g>>4)<<4|(b>>4);let e=bins.get(k);if(!e){e=[0,0,0,0];bins.set(k,e)}e[0]++;e[1]+=r;e[2]+=g;e[3]+=b;tot++}
+  if(!tot)return null;let bk=-1,bn=0;for(const [k,e] of bins)if(e[0]>bn){bn=e[0];bk=k}
+  const R=bk>>8,G=bk>>4&15,B=bk&15,s=[0,0,0,0];for(const [k,e] of bins)if(Math.abs((k>>8)-R)<=1&&Math.abs((k>>4&15)-G)<=1&&Math.abs((k&15)-B)<=1)for(let i=0;i<4;i++)s[i]+=e[i];
+  return [Math.round(s[1]/s[0]),Math.round(s[2]/s[0]),Math.round(s[3]/s[0])]}
+// three colours off a cover (or a spine): its top, its middle, its foot. The outermost edge is left out (a photo's rim).
+function palette(im){try{const W=30,H=42,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,W,H);const d=g.getImageData(0,0,W,H).data;c.width=c.height=0;
+    const x0=2,x1=W-2,a=most(d,W,1,11,x0,x1),m=most(d,W,11,30,x0,x1),f=most(d,W,30,H-1,x0,x1);return a&&m&&f?[a,m,f]:null}catch(e){return null}}
+const load=src=>new Promise(res=>{if(!src){res(null);return}const im=new Image();if(!/^data:|^blob:/.test(src))im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src});
+const live=b=>{try{return !!(window.RWLIVE&&RWLIVE.is(b))}catch(e){return false}};
+const keyOf=b=>live(b)?'y'+b.goods:b.front?b.id+':f'+b.front.length:b.spine?b.id+':s'+b.spine.length:b.id+':c'+(b.color||'');
+const flat=b=>{const c=named(b.color);return c?[c,c,c]:null};
+// the colours of the cover the reader is looking at. A barcode book's cover comes from the store, live: wait for it.
+async function tintOf(b){const k=keyOf(b);if(saved[k])return saved[k];let pal=null;
+  if(live(b)){let p=null;try{p=await Promise.race([RWLIVE.pics(b.goods),wait(4000).then(()=>null)])}catch(e){}const im=p&&(p.front||p.spine);pal=im?palette(im):null;if(!pal)return flat(b)}   // not kept: the picture may come next time
+  else{const im=await load(b.front)||await load(b.spine);pal=im?palette(im):null;if(!pal)pal=flat(b)}
+  if(pal){saved[k]=pal;keep()}return pal}
 // the theme's ground, read once per theme: the foot of the page keeps its darkness (or lightness) and takes the book's hue
-const GROUND={};function ground(th){if(GROUND[th])return GROUND[th];let c=null;try{const v=getComputedStyle(document.documentElement).getPropertyValue('--rw-ground').trim();c=named(v)}catch(e){}
+const GROUND={};function ground(th){if(GROUND[th])return GROUND[th];let c=null;try{c=named(getComputedStyle(document.documentElement).getPropertyValue('--rw-ground').trim())}catch(e){}
   if(!c)c=th==='light'?[245,245,246]:th==='dark'?[13,13,14]:[27,17,10];return GROUND[th]=hsl(c[0],c[1],c[2])}
-function paint(c){if(!c){modal.classList.remove('rw-tint');return}const th=document.documentElement.dataset.theme||'brown',[h,s,l]=hsl(c[0],c[1],c[2]),g=ground(th);let top,mid,bot,glow;
-  // "좀만 더 연하게": the colour is held back a step, and a soft light sits behind the book. One hue from head to foot:
-  // running a blue book's page into a brown ground was two colours meeting, and looked put on.
-  if(th==='light'){const S=Math.min(s,.62);top=rgb(h,S*.85,.84);mid=rgb(h,S*.6,.915);bot=rgb(h,Math.min(S*.5,.3),Math.max(.94,g[2]-.012));glow='rgba(255,255,255,.42)'}
-  else{const S=Math.min(s,.56);top=rgb(h,S*.78,Math.min(.34,Math.max(.24,l*.62)));mid=rgb(h,S*.66,.15);bot=rgb(h,Math.min(S*.6,.38),Math.min(.085,Math.max(.05,g[2])));glow=`rgba(${rgb(h,S*.7,.62)},.2)`}
-  modal.style.setProperty('--bk-top',`rgb(${top})`);modal.style.setProperty('--bk-mid',`rgb(${mid})`);modal.style.setProperty('--bk-bot',`rgb(${bot})`);modal.style.setProperty('--bk-glow',glow);modal.classList.add('rw-tint')}
+const NEUTRAL=[[128,128,128],[128,128,128],[128,128,128]];
+let last=null;
+function paint(pal,now){last=pal;pal=pal||NEUTRAL;const th=document.documentElement.dataset.theme||'brown',g=ground(th),lt=th==='light';
+  // Each colour is brought into the theme's range of lightness (a white cover gives the palest page the theme allows, a
+  // black one the deepest). How much colour: by how far the colour's channels stand apart (a cream has little, a sky a fair amount, a red a lot),
+  // not by HSL's saturation, which calls every pale colour vivid and turned a cream cover's page mustard.
+  // White, black and grey have no hue of their own: the top leans, faintly, on the theme's; the two glows on the top's.
+  const tone=(c,lo,hi,nh,ns)=>{let [h,,l]=hsl(c[0],c[1],c[2]);const ch=(Math.max(c[0],c[1],c[2])-Math.min(c[0],c[1],c[2]))/255;let s;
+    if(ch<.07){h=nh;s=ns}else s=Math.min(.5,ch*1.6)*(lt?1.05:1);return [h,s,lo+(hi-lo)*l]};
+  const gh=g[0],gs=Math.min(g[1],.5)*.45,A=lt?tone(pal[0],.80,.90,gh,gs):tone(pal[0],.23,.36,gh,gs),
+    M=lt?tone(pal[1],.84,.93,A[0],A[1]*.7):tone(pal[1],.20,.42,A[0],A[1]*.7),C=lt?tone(pal[2],.84,.93,A[0],A[1]*.7):tone(pal[2],.18,.40,A[0],A[1]*.7);
+  const m=rgb(M[0],M[1],M[2]),c=rgb(C[0],C[1],C[2]),gl=lt?[255,255,255]:rgb(A[0],A[1]*.9,.62);
+  const v={'--bk-top':`rgb(${rgb(A[0],A[1],A[2])})`,'--bk-mid':`rgb(${rgb(A[0],A[1]*(lt?.7:.85),lt?.92:.15)})`,
+    '--bk-bot':`rgb(${rgb(A[0],Math.min(A[1]*(lt?.5:.75),lt?.3:.38),lt?Math.max(.94,g[2]-.012):Math.min(.085,Math.max(.05,g[2])))})`,
+    '--bk-glow':`rgba(${gl},${lt?.4:.18})`,'--bk-glow0':`rgba(${gl},0)`,
+    '--bk-m':`rgba(${m},${lt?.6:.5})`,'--bk-m0':`rgba(${m},0)`,'--bk-c':`rgba(${c},${lt?.55:.45})`,'--bk-c0':`rgba(${c},0)`};
+  if(now){modal.classList.add('rw-tint-now')}for(const k in v)modal.style.setProperty(k,v[k]);modal.classList.add('rw-tint');
+  if(now)requestAnimationFrame(()=>requestAnimationFrame(()=>modal.classList.remove('rw-tint-now')))}
 let turn=0;
-{const _o=openBook;openBook=function(b,btn){const r=_o.apply(this,arguments);const mine=++turn;modal.classList.remove('rw-tint');
-  try{tintOf(b).then(c=>{if(mine===turn&&modal.classList.contains('open'))paint(c)}).catch(()=>{})}catch(e){}return r}}
+{const _o=openBook;openBook=function(b,btn){const r=_o.apply(this,arguments);const mine=++turn;
+  try{const k=keyOf(b);paint(saved[k]||(live(b)?null:flat(b)),true);                 // at once: the kept colours, or a quiet start
+    if(!saved[k])tintOf(b).then(p=>{if(p&&mine===turn&&modal.classList.contains('open'))paint(p,false)}).catch(()=>{})}catch(e){}return r}}
 // the close button holds the first closeBook, so the page is watched instead: once it is shut, the colour goes with it
 try{new MutationObserver(()=>{if(!modal.classList.contains('open')&&modal.classList.contains('rw-tint')){const t=++turn;setTimeout(()=>{if(t===turn&&!modal.classList.contains('open'))modal.classList.remove('rw-tint')},420)}}).observe(modal,{attributes:true,attributeFilter:['class']})}catch(e){}
-window.RWTINT={of:tintOf,pick};
+// the phone turning light or dark while a book is open: the same colours, brought into the new theme's range
+try{new MutationObserver(()=>{if(modal.classList.contains('open')&&modal.classList.contains('rw-tint'))paint(last,true)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+window.RWTINT={of:tintOf,palette,keyOf,saved:()=>saved};
 })();
