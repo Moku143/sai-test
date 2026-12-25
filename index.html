@@ -2229,6 +2229,30 @@ html body #modal.rw-tint.rw-tint-now,html body #diaryView#diaryView.rw-tint.rw-t
    The source of a store picture, named under the closed book of the reading view. */
 html body #dvStage .dv-y24{position:absolute;left:0;right:0;bottom:8px;margin:0 auto;width:max-content;max-width:90%;padding:4px 10px;text-align:center;font:500 12px/1.3 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:var(--rw-t2,#cdbb9d);text-decoration:none;z-index:3}
 html body #dvStage .dv-y24[hidden]{display:none}
+
+/* ===== v133 — the covers of the reading view turn like a book's (src/v90.js) =====
+   While a cover is turning, the side of the open book it is coming to (or has left) is not there: no board, no page
+   edges, no shadow of a page, no shade. (Before, the whole two-page shadow lay there from the first frame — the reader's
+   "책 잔상".) dy-half-r = only the right half exists; dy-half-l = only the left. The spine itself (shadow, ribbon) stays. */
+.dv-book.dy-half-r::after{left:50%}
+.dv-book.dy-half-l::after{right:50%}
+.dv-back.dy-half-r{clip-path:inset(-90px -90px -90px calc(50% - 8px))}
+.dv-back.dy-half-l{clip-path:inset(-90px calc(50% - 8px) -90px -90px)}
+.dv-book.dy-half-r .dy-shade{clip-path:inset(0 0 0 50%)}
+.dv-book.dy-half-l .dy-shade{clip-path:inset(0 50% 0 0)}
+/* a shut book lying back cover up has its spine on the right */
+.dv-book.dy-shut .dy-slot .dy-closed:not(.dy-frontc){border-radius:7px 3px 3px 7px}
+/* the inside of a cover is a page pasted on a board: the board's rim shows round it, as round the open book */
+.dy-leaf.dy-cv .dy-rim{position:absolute;top:-10px;bottom:-10px;background:var(--board) center/cover no-repeat;border-radius:6px;pointer-events:none}
+.dy-leaf.dy-cv .dy-rim.dy-hl{left:0;right:-10px}
+.dy-leaf.dy-cv .dy-rim.dy-hr{left:-10px;right:0}
+/* No shadow rides on a turning leaf. A shadow on a leaf's face made the page underneath show through a strip of the
+   leaf next to the spine (seen in the reader's capture too, as a dark strip between the spine and the cover). The shadow
+   of the shut book lies under it instead, on the half it is made of, and fades as the book opens (--cvs, set per frame). */
+.dy-leaf .dy-face .dy-closed,.dy-leaf.dy-cover .dy-face.dy-f{box-shadow:inset 0 0 0 1px #0003}
+.dy-slot.dy-cvu{box-shadow:0 14px 34px rgba(0,0,0,var(--cvs,0));border-radius:4px}
+.dv-book::after{transition:left .2s ease,right .2s ease}
+.dv-book.dy-cvn::after{transition:none}
 </style></head><body><main id="library" class="library"><div class="lib-crown" aria-hidden="true"></div><div id="rows" class="lib-rows" aria-label="나의 책장"></div><div class="lib-plinth" aria-hidden="true"></div></main><section id="notesPanel" class="notes-panel" hidden><h2>내가 남긴 기록</h2><div id="notesList"></div></section><nav class="app-nav" aria-label="앱 메뉴"><button id="navShelf" class="active"><span>▤</span>책장</button><button id="navNotes"><span>▧</span>기록</button><button id="navAdd" class="nav-add" aria-label="책 추가: 책등 사진 찍기 또는 고르기"><span>＋</span>책 추가</button><button id="navStyle" aria-haspopup="dialog"><span>◐</span>꾸미기</button></nav><input type="file" accept="image/*" capture="environment" id="addPhoto" hidden><input type="file" accept=".saibook,.txt,application/json,text/plain" id="importCard" hidden><div class="add-menu" id="addMenu" role="menu" hidden><button id="addShoot" role="menuitem"><b>책등 찍기</b><span>카메라로 바로 찍어요. 사진은 이 앱 안에만 저장돼요.</span></button><button id="addCard" role="menuitem"><b>받은 책 열기</b><span>친구가 에어드롭으로 보낸 책 카드(.saibook)를 꽂아요.</span></button></div><div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askMsg"><div class="ask-card"><p id="askMsg"></p><input id="askInput" type="text" maxlength="40" hidden aria-label="이름"><div class="ask-btns"><button id="askNo">취소</button><button id="askYes">확인</button></div></div></div><div class="sheet" id="styleSheet" role="dialog" aria-label="책장 꾸미기" hidden><div class="sheet-head"><h3>책장 꾸미기</h3><button class="sheet-x" id="styleClose" aria-label="닫기">✕</button></div><div class="case-stage" id="caseStage" aria-label="책장 미리보기, 드래그해서 돌려보기"><div class="case3d" id="case3d"></div><span class="case-hint">드래그해서 돌려보기</span></div><div class="style-groups" id="styleGroups"></div><div class="strip"><button class="strip-arrow prev" id="stripPrev" aria-label="이전 디자인">‹</button><div class="style-list" id="styleList" role="listbox" aria-label="책장 디자인"></div><button class="strip-arrow next" id="stripNext" aria-label="다음 디자인">›</button></div><div class="tint"><div class="tint-top"><div class="seg" id="tintParts"><button data-part="ink">무늬색</button><button data-part="base">바탕색</button><button data-part="back">뒷판</button></div><span class="tint-chip" id="tintChip"></span><span class="tint-hex" id="tintHex"></span><button class="tint-reset" id="tintReset">원래 색</button></div><div class="inks" id="tintInks"></div></div><div class="saved"><div class="saved-head"><h4>내 디자인</h4><span class="saved-count" id="savedCount"></span></div><div class="strip saved-strip"><button class="strip-arrow prev" id="savedPrev" aria-label="이전 내 디자인">‹</button><div class="saved-list" id="savedList" aria-label="내 디자인"></div><button class="strip-arrow next" id="savedNext" aria-label="다음 내 디자인">›</button></div></div></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle"><button class="close" id="close" aria-label="책장으로 돌아가기">×</button><div class="viewer-wrap"><div class="stage" id="stage"><div class="object" id="object"><div class="inside-page" id="insidePage"><div class="page-label">읽고 나서</div><h3 id="pageTitle"></h3><p id="pageText"></p><span class="page-number">1</span></div><div class="face front" id="front"></div><div class="face back" id="back"></div><div class="face left" id="left"></div><div class="face right"></div><div class="face top"></div><div class="face bottom"></div></div><div class="hint">누른 채 움직이면 회전 · 짧게 누르면 펼치기<br>휠로 확대 · 방향키로 회전</div></div><div class="info"><span class="eyebrow" id="ordinal"></span><h2 id="bookTitle"></h2><span class="badge" id="photoBadge"></span><p id="description"></p><div class="controls"><button data-view="front">앞표지</button><button data-view="back">뒷표지</button><button data-view="spine">책등</button><button data-view="top">위쪽</button><button data-view="bottom">아래쪽</button><button data-view="reset">기본 각도</button></div><button class="open-btn" id="openToggle" aria-pressed="false">책 펼치기</button><div class="actions"><button id="auto">자동 회전</button><button id="return">책장에 꽂기</button></div><label class="range">확대<input id="zoom" type="range" min="65" max="135" value="100" aria-label="책 확대 비율"></label><label class="note-label" for="note">펼친 페이지에 내 메모 써보기</label><textarea class="page-note" id="note" placeholder="이 책에서 기억하고 싶은 이야기를 적어보세요."></textarea><label class="upload-label">＋ 이 책 앞표지 찍기<input type="file" accept="image/*" capture="environment" id="upload" hidden></label><p style="font-size:11px">사진이 없는 면은 책등과 같은 색으로 채워요.<br>찍은 사진은 이 앱 안에만 저장되고, 휴대폰 사진 앱에는 저장되지 않아요.</p><p class="gift-note" id="giftNote" hidden></p><div class="actions book-extra"><button id="sendBook">친구에게 보내기</button><button id="deleteBook" class="danger">책 지우기</button></div></div></div></div><div class="toast" id="toast"></div><script>/* planck.js 1.4.3 (MIT License, Copyright (c) Erin Catto, Ali Shakiba) - https://github.com/piqnt/planck.js */
 (function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?factory(exports):typeof define==="function"&&define.amd?define(["exports"],factory):(global=typeof globalThis!=="undefined"?globalThis:global||self,factory(global.planck={}))})(this,function(exports2){"use strict";
 /**
@@ -3952,6 +3976,7 @@ async function openDiary(b,btn){
   // closed first: the cover opens like a real diary
   const book=$('dvBook'),g=viewGeom(DV.views[1]);DV.vi=1;dvRender(1);typePages(false);
   if(reducedMotionOK())return;
+  if(window.RWCV&&RWCV.enter(b))return;
   const cover=document.createElement('div');cover.className='dy-leaf dy-cover '+(g.two?'dy-r':'dy-one');
   cover.innerHTML=`<div class="dy-face dy-f" style="background-image:url(${DV.cover||b.front})"></div><div class="dy-face dy-b"><div class="dy-pg dy-endpaper"></div></div>`;
   book.append(cover);DV.turning=true;const left=book.querySelector('.dy-slot.dy-l');if(left)left.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:1150,easing:'ease-out'});
@@ -6594,7 +6619,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v132';
+const SAI_VER='v133';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -7889,11 +7914,23 @@ function apply(){const t=now();document.documentElement.dataset.theme=t;const m=
 let last=null,tick=0;
 function lum(c){const m=/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/.exec(c);if(!m||(m[4]!==undefined&&+m[4]<.5))return null;return (.299*m[1]+.587*m[2]+.114*m[3])/255}
 // v132: a page tinted with a book's colours (src/v87.js) is a gradient, and a gradient used to count as dark — so on a
-// light theme the clock stood white on a pale page. Such a page says what colour its top is (--bk-top).
-function underClock(){let e=document.elementFromPoint(innerWidth/2,3);while(e&&e!==document.documentElement){const c=getComputedStyle(e);
-    if(e.classList.contains('rw-tint')){const l=lum(e.style.getPropertyValue('--bk-top'));if(l!==null)return l>.6}
+// light theme the clock stood white on a pale page. Such a page says how light its top is (data-rw-top; v132 read the
+// colour back from its style instead).
+// v133: on the phone the clock was still white over an open book (0.9.42). Two things could keep the answer from being
+// reached there, and both are closed: (1) anything under the clock that belongs to a tinted page is answered by the
+// page, whatever lies in between; (2) the check waited for 180 ms of quiet, starting over at every change of a class —
+// and with the phone's glass the page changes classes again and again while a book turns in its window, so the check
+// could be put off for as long as the book stayed open. It now runs 180 ms after the FIRST change, and once more after
+// the last.
+function underClock(){let e=document.elementFromPoint(innerWidth/2,3);
+  {const t=e&&e.closest&&e.closest('.rw-tint');if(t){if(t.dataset.rwTop)return t.dataset.rwTop==='1';const l=lum(t.style.getPropertyValue('--bk-top'));if(l!==null)return l>.6}}
+  while(e&&e!==document.documentElement){const c=getComputedStyle(e);
     if(c.backgroundImage&&c.backgroundImage!=='none')return false;const l=lum(c.backgroundColor);if(l!==null)return l>.6;e=e.parentElement}return false}
-function bar(){clearTimeout(tick);tick=setTimeout(()=>{let dark=false;try{dark=underClock()}catch(e){}if(dark===last)return;last=dark;try{window.Capacitor?.nativePromise('BookScan','bar',{dark}).catch(()=>{})}catch(e){}},180)}
+let again=false;
+function check(){tick=0;let dark=false;try{dark=underClock()}catch(e){}
+  if(dark!==last){last=dark;try{window.Capacitor?.nativePromise('BookScan','bar',{dark}).catch(()=>{})}catch(e){}}
+  if(again){again=false;bar()}}
+function bar(){if(tick){again=true;return}tick=setTimeout(check,180)}
 window.RWTHEME={now,pref,apply,bar};
 mq.addEventListener?.('change',apply);apply();
 new MutationObserver(bar).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden','class']});
@@ -8629,7 +8666,7 @@ ynetRefine=async function(crop,mode,guide,q0){
 window.RWSUBJ={can:()=>can,last:()=>S.last,held:()=>!!can&&!allow};
 })();
 
-// ===== v129–v132 — an open book colours its own page =====
+// ===== v129–v133 — an open book colours its own page =====
 // 사용자(다른 앱 캡처를 보이며): "이거 아이디어 좋은데? 책 색상 따서 위에 저렇게 색 투명하게 유리처럼 넣는거?"
 // v130 (아이폰에서 본 뒤): "엘리펀트헤드는 왜 색상이 저색상이지 그리고 유리가 이니라 종이질감이야 표지 윗색상 따라가는게
 //   자연스럽나 아니면 지금 너가 만든게 자연스럽나".
@@ -8640,24 +8677,51 @@ window.RWSUBJ={can:()=>can,last:()=>S.last,held:()=>!!can&&!allow};
 //     Now three colours are read where they are — what the cover's top, middle and foot are mostly made of. The top of
 //     the page continues the cover's top; the other two only glow softly beside and below the book.
 //   - Only the idea is taken from that app: the colours are measured here, from the reader's own book.
+// v133 (아이폰, 분홍이 절반인 만화 표지가 회색 화면에 열린 캡처): "몬쥬 핑크빛이 강한데 표지 윗부분만 보니까 색상이 자연스럽지가 않네 방법좀".
+//   - v130 counted exact colours. On a cover that is half white (margins, letters) and half pink (printed in many shades)
+//     the one flat white beat the many pinks in every stretch — top, middle and foot all came out white.
+//   - Now colours are sorted by kind (a grey, or one of 24 hues), so a pink in many shades is one pink. And the page takes
+//     the cover's top colour only if the top HAS a colour: where the top is white, grey or black, it takes the colour that
+//     covers a good part of the whole cover, if there is one. A cover with hardly any colour still gives a grey page.
 // Three colours a book are kept (numbers, not a picture), so the page is right the moment the book opens next time.
 (()=>{
 if(typeof openBook!=='function')return;const modal=document.getElementById('modal');if(!modal)return;
-const KEY='rw-tints1';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+const KEY='rw-tints2';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+try{localStorage.removeItem('rw-tints1')}catch(e){}        // (colours read the v130 way)
 const keep=()=>{try{const ks=Object.keys(saved);if(ks.length>600)for(const k of ks.slice(0,ks.length-500))delete saved[k];localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
 const hsl=(r,g,b)=>{r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360}return [h,s,l]};
 const rgb=(h,s,l)=>{const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;const [r,g,b]=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return [r,g,b].map(v=>Math.round((v+m)*255))};
 const named=c=>{const m=String(c||'').match(/^#?([0-9a-f]{6})$/i);if(m){const v=parseInt(m[1],16);return [v>>16&255,v>>8&255,v&255]}const q=String(c||'').match(/[\d.]+/g);return q&&q.length>=3?[+q[0],+q[1],+q[2]]:null};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-// what a stretch of the picture is mostly made of: the fullest of 4096 colour boxes, pooled with the boxes next to it
-function most(d,W,y0,y1,x0,x1){const bins=new Map();let tot=0;
-  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const o=(y*W+x)*4;if(d[o+3]<128)continue;const r=d[o],g=d[o+1],b=d[o+2],k=(r>>4)<<8|(g>>4)<<4|(b>>4);let e=bins.get(k);if(!e){e=[0,0,0,0];bins.set(k,e)}e[0]++;e[1]+=r;e[2]+=g;e[3]+=b;tot++}
-  if(!tot)return null;let bk=-1,bn=0;for(const [k,e] of bins)if(e[0]>bn){bn=e[0];bk=k}
-  const R=bk>>8,G=bk>>4&15,B=bk&15,s=[0,0,0,0];for(const [k,e] of bins)if(Math.abs((k>>8)-R)<=1&&Math.abs((k>>4&15)-G)<=1&&Math.abs((k&15)-B)<=1)for(let i=0;i<4;i++)s[i]+=e[i];
-  return [Math.round(s[1]/s[0]),Math.round(s[2]/s[0]),Math.round(s[3]/s[0])]}
-// three colours off a cover (or a spine): its top, its middle, its foot. The outermost edge is left out (a photo's rim).
-function palette(im){try{const W=30,H=42,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,W,H);const d=g.getImageData(0,0,W,H).data;c.width=c.height=0;
-    const x0=2,x1=W-2,a=most(d,W,1,11,x0,x1),m=most(d,W,11,30,x0,x1),f=most(d,W,30,H-1,x0,x1);return a&&m&&f?[a,m,f]:null}catch(e){return null}}
+// What a stretch of a cover is made of. A pixel whose channels hardly differ is a grey (six steps, white … black); any
+// other belongs to one of 24 hues.
+function tally(d,W,y0,y1,x0,x1){const hue=new Float64Array(24*5),neu=new Float64Array(6*4);let tot=0;
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const o=(y*W+x)*4;if(d[o+3]<128)continue;const r=d[o],g=d[o+1],b=d[o+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),dl=mx-mn,ch=dl/255;tot++;
+    if(ch<.16){const i=Math.min(5,((mx+mn)/510*6)|0)*4;neu[i]++;neu[i+1]+=r;neu[i+2]+=g;neu[i+3]+=b}
+    else{let h=mx===r?((g-b)/dl)%6:mx===g?(b-r)/dl+2:(r-g)/dl+4;h=(h*60+360)%360;const i=(((h/15)|0)%24)*5;hue[i]++;hue[i+1]+=r;hue[i+2]+=g;hue[i+3]+=b;hue[i+4]+=ch}}
+  return {hue,neu,tot}}
+// …and what leads there: the strongest colour (a hue pooled with the hue on either side; vividness counts a little), how
+// much of the stretch it covers and how vivid it is; and the fullest grey with its share.
+function lead(t){const {hue,neu,tot}=t;if(!tot)return null;
+  const pool=i=>{const s=[0,0,0,0,0];for(const k of [(i+23)%24,i,(i+1)%24])for(let j=0;j<5;j++)s[j]+=hue[k*5+j];return s};
+  let bi=-1,bs=0;for(let i=0;i<24;i++){const s=pool(i);if(!s[0])continue;const sc=s[0]*(.4+s[4]/s[0]);if(sc>bs){bs=sc;bi=i}}
+  let col=null,share=0,chroma=0;if(bi>=0){const s=pool(bi);col=[s[1]/s[0],s[2]/s[0],s[3]/s[0]].map(Math.round);share=s[0]/tot;chroma=s[4]/s[0]}
+  const gp=i=>{const s=[0,0,0,0];for(const k of [i-1,i,i+1])if(k>=0&&k<6)for(let j=0;j<4;j++)s[j]+=neu[k*4+j];return s};
+  // (the grey itself is the fullest step alone — pooled with its neighbours a white came out dulled by the half-tones
+  //  at the edges of whatever is printed on it; its share does count the steps beside it)
+  let gi=-1,gn=0;for(let i=0;i<6;i++)if(neu[i*4]>gn){gn=neu[i*4];gi=i}
+  let grey=null,gshare=0;if(gi>=0){grey=[neu[gi*4+1]/gn,neu[gi*4+2]/gn,neu[gi*4+3]/gn].map(Math.round);gshare=gp(gi)[0]/tot}
+  return {col,share,chroma,grey,gshare}}
+// a stretch has a colour if the colour covers a third of it, or a sixth while holding its own against the grey
+const coloured=z=>!!z.col&&(z.share>=.30||(z.share>=.16&&z.share>=z.gshare*.6));
+const pickOf=z=>coloured(z)?z.col:(z.grey||z.col);
+// Three colours off a cover (or a spine), read on a 36×50 copy with the outermost rim left out (a photo's edge):
+// the colour the page takes, and what the cover's middle and foot are mostly made of.
+function palette(im){try{const W=36,H=50,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,W,H);const d=g.getImageData(0,0,W,H).data;c.width=c.height=0;
+    const x0=2,x1=W-2,T=lead(tally(d,W,1,13,x0,x1)),M=lead(tally(d,W,13,35,x0,x1)),F=lead(tally(d,W,35,H-1,x0,x1)),ALL=lead(tally(d,W,1,H-1,x0,x1));if(!T||!M||!F||!ALL)return null;
+    // the top's own colour; where the top has none, the colour of the cover as a whole, if a seventh of it or more is one vivid colour
+    const a=coloured(T)?T.col:(ALL.col&&ALL.share>=.14&&ALL.chroma>=.22)?ALL.col:pickOf(T);
+    return [a,pickOf(M),pickOf(F)]}catch(e){return null}}
 const load=src=>new Promise(res=>{if(!src){res(null);return}const im=new Image();if(!/^data:|^blob:/.test(src))im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src});
 const live=b=>{try{return !!(window.RWLIVE&&RWLIVE.is(b))}catch(e){return false}};
 const keyOf=b=>live(b)?'y'+b.goods:b.front?b.id+':f'+b.front.length:b.spine?b.id+':s'+b.spine.length:b.id+':c'+(b.color||'');
@@ -8689,23 +8753,29 @@ function paint(pal,now,el){el=el||modal;LAST.set(el,pal);pal=pal||NEUTRAL;const 
     '--bk-glow':`rgba(${gl},${lt?.4:.18})`,'--bk-glow0':`rgba(${gl},0)`,
     '--bk-m':`rgba(${m},${lt?.6:.5})`,'--bk-m0':`rgba(${m},0)`,'--bk-c':`rgba(${c},${lt?.55:.45})`,'--bk-c0':`rgba(${c},0)`};
   if(now)el.classList.add('rw-tint-now');for(const k in v)el.style.setProperty(k,v[k]);el.classList.add('rw-tint');
+  el.dataset.rwTop=A[2]>.6?'1':'0';          // a pale top or a deep one: the clock and battery go by this (src/v74.js)
+  // The reading view also carries the finished background in its own style. On the phone (0.9.42) it stayed plain though
+  // this function ran for it; whatever kept the stylesheet's rule from it there, its own style is not open to that.
+  if(el!==modal){el.style.setProperty('background',lit(v),'important');el.style.setProperty('--rw-ground',v['--bk-bot'])}
   if(now)requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('rw-tint-now')));bar()}
+const lit=v=>`var(--bk-dz,none) 0 0/32px 32px repeat,radial-gradient(92% 34% at 50% 51%,${v['--bk-glow']} 0%,${v['--bk-glow0']} 74%),radial-gradient(62% 30% at 88% 50%,${v['--bk-m']} 0%,${v['--bk-m0']} 72%),radial-gradient(70% 27% at 14% 69%,${v['--bk-c']} 0%,${v['--bk-c0']} 72%),linear-gradient(180deg,${v['--bk-top']} 0%,${v['--bk-mid']} 46%,${v['--bk-bot']} 100%)`;
 const shown=el=>el===modal?modal.classList.contains('open'):true;   // (the reading view is painted before it is shown)
 // colour a page for a book: at once with the kept colours (or a quiet start), then with the cover's own once they are read
 function show(b,el){el=el||modal;const mine=(TURN.get(el)||0)+1;TURN.set(el,mine);
   try{const k=keyOf(b);paint(saved[k]||(live(b)?null:flat(b)),true,el);
     if(!saved[k])tintOf(b).then(p=>{if(p&&TURN.get(el)===mine&&shown(el))paint(p,false,el)}).catch(()=>{})}catch(e){}}
-function clear(el){el=el||modal;TURN.set(el,(TURN.get(el)||0)+1);if(el.classList.contains('rw-tint')){el.classList.remove('rw-tint');bar()}}
+function clear(el){el=el||modal;TURN.set(el,(TURN.get(el)||0)+1);LAST.delete(el);delete el.dataset.rwTop;if(el!==modal){el.style.removeProperty('background');el.style.removeProperty('--rw-ground')}
+  if(el.classList.contains('rw-tint')){el.classList.remove('rw-tint');bar()}}
 {const _o=openBook;openBook=function(b,btn){const r=_o.apply(this,arguments);show(b,modal);return r}}
 // the close button holds the first closeBook, so the page is watched instead: once it is shut, the colour goes with it
 try{new MutationObserver(()=>{if(!modal.classList.contains('open')&&modal.classList.contains('rw-tint')){const t=(TURN.get(modal)||0)+1;TURN.set(modal,t);
-    setTimeout(()=>{if(TURN.get(modal)===t&&!modal.classList.contains('open')){modal.classList.remove('rw-tint');bar()}},420)}}).observe(modal,{attributes:true,attributeFilter:['class']})}catch(e){}
+    setTimeout(()=>{if(TURN.get(modal)===t&&!modal.classList.contains('open')){modal.classList.remove('rw-tint');delete modal.dataset.rwTop;bar()}},420)}}).observe(modal,{attributes:true,attributeFilter:['class']})}catch(e){}
 // the phone turning light or dark while a book is open: the same colours, brought into the new theme's range
 try{new MutationObserver(()=>{for(const [el,pal] of LAST)if(el.classList.contains('rw-tint')&&shown(el))paint(pal,true,el)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
 window.RWTINT={of:tintOf,palette,keyOf,saved:()=>saved,show,clear};
 })();
 
-// ===== v132 — a book tapped open keeps its look =====
+// ===== v132–v133 — a book tapped open keeps its look =====
 // 사용자(아이폰 0.9.41, 캡처 두 장: 실제 표지가 보이는 책 화면 / 그 책을 눌러 펼친 화면의 민무늬 표지): "책 클릭하면 디자인이 그대로
 //   유지가 안되네 그 부분좀 고쳐줘".
 // Why: a barcode book's real cover is the store's picture, shown live (src/v67.js); what the book keeps as `front` is a
@@ -8727,7 +8797,7 @@ function put(b,p){if(!p||DV.b!==b||!live(b))return null;store={front:!!p.front,b
 // (RWLIVE holds the pictures as readable copies; the closed book asks for them the plain way. `warm` makes sure that plain
 //  copy is in hand before the cover swings open, so the cover is never blank for a moment — it waits 0.4 s at most.)
 const warm=src=>src?new Promise(r=>{const im=new Image();im.onload=im.onerror=()=>r();im.src=src;setTimeout(r,400)}):Promise.resolve();
-async function cover(b){DV.backc=null;store={front:false,back:false,goods:''};credit();if(!live(b))return null;
+async function cover(b){DV.backc=null;store={front:false,back:false,goods:''};credit();room(b);if(!live(b))return null;
   const got=RWLIVE.pics(b.goods).catch(()=>null),p=await Promise.race([got,wait(900).then(()=>undefined)]);
   if(p!==undefined){const src=put(b,p);credit();warm(DV.backc);await warm(src);return DV.b===b?src:null}
   got.then(q=>{const src=put(b,q);if(DV.b!==b)return;
@@ -8739,9 +8809,105 @@ const note=document.createElement('a');note.className='dv-y24';note.target='_bla
 function credit(){try{const t=page?page.textContent:'',on=!!store.goods&&!view.hidden&&((t==='앞표지'&&store.front)||(t==='뒤표지'&&store.back));
     note.hidden=!on;if(on)note.href='https://www.yes24.com/product/goods/'+store.goods}catch(e){note.hidden=true}}
 try{if(page)new MutationObserver(credit).observe(page,{childList:true,characterData:true,subtree:true});new MutationObserver(credit).observe(view,{attributes:true,attributeFilter:['hidden']})}catch(e){}
-// the room keeps its colour: a book's reading view is painted like the open book's page; a diary's is not
-{const _o=openDiary;openDiary=function(b,btn){try{if(window.RWTINT){if(b&&b.diary&&b.diary.journal)RWTINT.show(b,view);else RWTINT.clear(view)}}catch(e){}return _o.apply(this,arguments)}}
+// The room keeps its colour: a book's reading view is painted like the open book's page; a diary's is not.
+// v133: on the phone (0.9.42) the reading view stayed plain, though the same build did colour it on the computer and its
+// cover (asked for from inside openDiary) did work there. So the colour no longer hangs on one call: it is asked for where
+// openDiary is entered, again where the cover is chosen, and again when the view comes into sight; and a moment after
+// that the view is looked at — if it is still not a gradient, that is written down for the foot of 설정.
+const isBook=b=>!!(b&&b.diary&&b.diary.journal);
+function room(b){try{if(!window.RWTINT)return;if(isBook(b)){if(!view.classList.contains('rw-tint')||room.b!==b)RWTINT.show(b,view);room.b=b}else{RWTINT.clear(view);room.b=null}}catch(e){try{window.RWERR&&RWERR('room',e)}catch(x){}}}
+{const _o=openDiary;openDiary=function(b,btn){room.b=null;room(b);return _o.apply(this,arguments)}}
+try{new MutationObserver(()=>{if(view.hidden){room.b=null;return}const b=DV.b;if(!b)return;room(b);
+    setTimeout(()=>{try{if(view.hidden||DV.b!==b||!isBook(b))return;const cs=getComputedStyle(view);
+      if(!/gradient/.test(cs.backgroundImage)&&window.RWERR)RWERR('room',`plain: class=${view.className} bg=${cs.backgroundColor} img=${String(cs.backgroundImage).slice(0,24)} own=${String(view.style.background).slice(0,24)} tint=${!!window.RWTINT}`)}catch(e){}},900)}).observe(view,{attributes:true,attributeFilter:['hidden']})}catch(e){}
 window.RWDV={cover,store:()=>store};
+})();
+
+// ===== v133 — the covers of the reading view turn like a book's =====
+// 사용자(아이폰 0.9.42, 캡처: 뒤표지에서 표지가 왼쪽에서 날아와 덮이는 장면 / 앞표지가 넘어가는 중인데 왼쪽에 빈 책 자리가 깔린 장면):
+//   "뒷표지 넘길때 방향이 자연스럽지가 않고 앞 뒷 표지도 눌렀을때 이게 뒤에 책 잔상이 남아서 이상해 저게 첫페이지인제".
+// What was wrong (base page, dvPrepare / openDiary):
+//   - leaving the back cover used the plain one-page turn, started from −180°: the cover flew in from the left and came
+//     down on the book — backwards;
+//   - leaving the front cover swung the cover over nothing, then the open book popped in;
+//   - on entering, and on every cover turn, the open book's whole two-page shadow (and boards) lay there before the cover
+//     had come down: an empty page-shaped ghost beside the turning cover.
+// How a book does it, and how it is drawn now. A shut book lies in the middle; open, its spine is in the middle. So while
+// a cover turns the book slides half a page, and the side the cover is coming to (or leaving) is simply not there:
+//     front cover → first pages   the cover swings left about the spine, the book slides right; its inside is the left page
+//     first pages → front cover   the left page lifts, swings right and comes down as the cover; the book slides left
+//     last pages → back cover     the right page lifts, swings left and comes down as the back cover; the book slides right
+//     back cover → last pages     the back cover swings RIGHT about the spine, the book slides left
+// Where one page is shown at a time there is no second half to land on: the cover swings off its own side and fades.
+// The same turns run when the book opens on entering (from a shut book in the middle), under a finger, and for diaries.
+// '한 장' (pages slide, no leaves) is left as it was.
+(()=>{
+if(typeof dvPrepare!=='function'||typeof dvRender!=='function'||typeof dvSetP!=='function'||typeof dvBackLayout!=='function'||typeof viewGeom!=='function')return;
+const book=document.getElementById('dvBook'),back=document.getElementById('dvBack');if(!book||!back)return;
+const HALF=['dy-half-l','dy-half-r'];
+// (the page shadow's edge moves smoothly when a half comes or goes in mid-turn, but must not when the layout itself is
+//  swapped — shut book ↔ open pages occupy the same place, and a gliding edge between them drew a ghost for a moment)
+const quiet=()=>{book.classList.add('dy-cvn');requestAnimationFrame(()=>requestAnimationFrame(()=>book.classList.remove('dy-cvn')))};
+const tidy=()=>{quiet();book.classList.remove(...HALF);back.classList.remove(...HALF);book.style.translate='';back.style.translate='';back.style.transition=''};
+const face=(f,html,inside)=>`<div class="dy-face ${f}">${inside?`<i class="dy-rim ${inside}"></i>`:''}${html}<i class="dy-gloss"></i></div>`;
+// (inside: the face is the inside of a cover — a page pasted on a board, whose rim shows round it as it does round the open
+//  book: an element of its own, laid before the page. 'dy-hr' = the spine is at this face's right, 'dy-hl' = at its left.
+//  Without it the rim vanished as the leaf lifted.)
+const slot=(cls,p,blank)=>`<div class="dy-slot ${cls}">${pageHTML(p,blank)}</div>`;
+const END='<div class="dy-pg dy-endpaper"></div>';
+function coverTurn(dir,to){
+  const cur=DV.views[DV.vi],nxt=DV.views[to],opening=isClosedView(cur),sv=opening?nxt:cur,svi=opening?to:DV.vi,cv=opening?cur:nxt;
+  const front=isFrontView(cv),g=viewGeom(sv),P=DV.pages,C=P[cv[0]],h=DY.PW*g.s/2;
+  DV.turning=true;quiet();
+  // the working layout is the open pages'; a shut book is that layout with one half missing, slid to the middle
+  const stay=opening?null:book.querySelector(g.two?(front?'.dy-slot.dy-r':'.dy-slot.dy-l'):'.dy-slot.dy-one');
+  book.style.width=g.w+'px';book.style.height=g.h+'px';book.style.transform=`scale(${g.s})`;book.classList.toggle('dy-two',g.two);book.classList.remove('dy-shut');
+  dvBackLayout(svi,g);back.classList.remove('closed');back.style.opacity='';
+  const leaf=document.createElement('div'),shade=document.createElement('div');shade.className='dy-shade';
+  let start=0,end=0,x0=0,x1=0,half='',fade=null,under='';
+  if(g.two){const L=P[sv[0]],R=P[sv[1]];
+    if(front){half='dy-half-r';
+      if(opening){under=slot('dy-r',R,unwritten(R));leaf.className='dy-leaf dy-r dy-board';leaf.innerHTML=face('dy-f',pageHTML(C))+face('dy-b',pageHTML(L,unwritten(L)),'dy-hr');end=-180;x0=-h}
+      else{leaf.className='dy-leaf dy-l dy-board';leaf.innerHTML=face('dy-f',pageHTML(L),'dy-hr')+face('dy-b',pageHTML(C));end=180;x1=-h}}
+    else{half='dy-half-l';
+      if(opening){under=slot('dy-l',L,unwritten(L));leaf.className='dy-leaf dy-l dy-board';leaf.innerHTML=face('dy-f',pageHTML(C))+face('dy-b',pageHTML(R,unwritten(R)),'dy-hl');end=180;x0=h}
+      else{leaf.className='dy-leaf dy-r dy-board';leaf.innerHTML=face('dy-f',pageHTML(R),'dy-hl')+face('dy-b',pageHTML(C));end=-180;x1=h}}}
+  else{const O=P[sv[0]];leaf.className='dy-leaf '+(front?'dy-one':'dy-l')+' dy-board';leaf.innerHTML=face('dy-f',pageHTML(C))+face('dy-b',END);
+    const out=front?-180:180;                       // off its own side: the front cover to the left, the back cover to the right
+    if(opening){under=slot('dy-one',O,unwritten(O));end=out;fade=p=>p<.5?1:Math.max(0,1-(p-.5)/.42)}
+    else{start=out;fade=p=>p>.5?1:Math.max(0,(p-.08)/.42)}}
+  if(opening)book.innerHTML=under;else{book.innerHTML='';if(stay)book.append(stay)}
+  const base=book.querySelector('.dy-slot');if(base)base.classList.add('dy-cvu');     // the half the shut book is made of: it carries the shut book's shadow
+  // a back cover seen from outside has its spine on the right
+  for(const e of leaf.querySelectorAll('.dy-closed:not(.dy-frontc)'))e.style.borderRadius='7px 3px 3px 7px';
+  for(const e of leaf.querySelectorAll('.dy-closed.dy-frontc'))e.style.borderRadius='3px 7px 7px 3px';
+  leaf.classList.add('dy-cv');leaf.style.setProperty('--board',`url(${DV.board})`);back.style.transition='none';
+  book.append(leaf,shade);
+  const T={dir,to,same:true,cover:true,gn:viewGeom(nxt),gc:g,leaf,shade,start,end,p:0,closing:false,opening:false,
+    glosses:leaf.querySelectorAll('.dy-gloss'),fF:leaf.querySelector('.dy-face.dy-f'),fB:leaf.querySelector('.dy-face.dy-b'),
+    // p = 0…1 through the turn; k = how shut the book is (1 shut, 0 open).
+    // The book slides; its boards and page edges come into sight as a cover lifts off a shut book and go as one comes down;
+    // the far half (board, page shadow, shade) is there only while the cover lies on it — the first or last tenth of the turn.
+    cv(p){const k=opening?1-p:p,x=x0+(x1-x0)*p;book.style.translate=back.style.translate=Math.abs(x)>.05?`${x.toFixed(1)}px 0`:'';
+      back.style.opacity=Math.min(1,(1-k)*3.2).toFixed(3);if(base)base.style.setProperty('--cvs',(k*.67).toFixed(3));
+      if(half){const on=k>.1;book.classList.toggle(half,on);back.classList.toggle(half,on)}
+      if(fade)leaf.style.opacity=fade(p).toFixed(3)}};
+  dvSetP(T,0);return T}
+{const _prep=dvPrepare;dvPrepare=function(dir){
+  if(DV.turning)return null;const to=DV.vi+dir;if(to<0||to>=DV.views.length)return null;
+  const a=isClosedView(DV.views[DV.vi]),b=isClosedView(DV.views[to]);
+  if(DV.mode==='one'||a===b)return _prep.apply(this,arguments);       // pages sliding, or an ordinary page turn
+  try{typeFinish();return coverTurn(dir,to)}catch(e){DV.turning=false;tidy();try{window.RWERR&&RWERR('cover',e)}catch(x){}dvRender(DV.vi);return _prep.apply(this,arguments)}}}
+{const _set=dvSetP;dvSetP=function(T,p){_set.apply(this,arguments);if(T&&T.cv)T.cv(p)}}
+{const _render=dvRender;dvRender=function(vi){tidy();return _render.apply(this,arguments)}}
+// On entering: the shut book, front cover up, in the middle — then its cover opens the same way (asked by openDiary, patched
+// in src/build.py; it answers false to leave the old opening in place, which '한 장' still uses).
+function enter(b){try{if(DV.mode==='one'||DV.views.length<3)return false;typeFinish();DV.vi=0;dvRender(0);DV.turning=true;
+    setTimeout(()=>{if(DV.b!==b||DV.vi!==0){DV.turning=false;return}DV.turning=false;const T=dvPrepare(1);if(!T)return;
+      const t0=performance.now(),dur=940,step=now=>{if(DV.b!==b){DV.turning=false;return}const k=Math.min(1,(now-t0)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;dvSetP(T,e);
+        if(k<1){requestAnimationFrame(step);return}DV.turning=false;back.style.opacity='';dvShow(T.to)};requestAnimationFrame(step)},300);
+    return true}catch(e){DV.turning=false;try{window.RWERR&&RWERR('enter',e)}catch(x){}return false}}
+window.RWCV={enter,tidy};
 })();
 
 async function init(){books[0].spine=PHOTO_DATA.spine;{const cb=books.find(b=>b.title==='여름의 색');if(cb){cb.spine=CUTE_DATA.spine;cb.front=CUTE_DATA.front;cb.back=CUTE_DATA.back}}for(let i=1;i<books.length;i++)if(i%3!==0&&i%4!==0)books[i].front=cover(books[i],i);{let j=1;for(const o of SAMPLE_SPINES){while(j<books.length&&books[j].title==='여름의 색')j++;if(j>=books.length)break;const b=books[j++];b.title=o.title;b.color=o.color;b.ink=o.ink;b.width=o.width;b.height=o.height;b.spine=o.spine;b.front=null}}try{[books[0].front,books[0].back,books[0].spine]=await Promise.all([extract(PHOTO_DATA.front,[[153,453],[1171,439],[1205,1961],[183,1961]],600,900),extract(PHOTO_DATA.back,[[169,284],[1240,272],[1272,1847],[196,1868]],600,900),extract(PHOTO_DATA.spine,[[579,237],[833,256],[763,1951],[516,1956]],180,1000)])}catch(e){console.error(e);books[0].front=PHOTO_DATA.front;books[0].back=PHOTO_DATA.back}await loadWoodTextures();await whenSized();await loadUserBooks();libGeometry();buildTiles();render();initShelf();if(!shelfIntact()){shelveInOrder(books.map(b=>b.id));placeDom();savePlaces()}fitTitles();firstDesign();try{if(!localStorage.getItem('sai-hint-v4')){localStorage.setItem('sai-hint-v4','1');$('toast').textContent='짧게 눌러 꺼내고, 길게 눌러 집어서 옮겨보세요';$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}}catch(e){}};init();

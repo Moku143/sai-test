@@ -1,5 +1,5 @@
 
-// ===== v132 — a book tapped open keeps its look =====
+// ===== v132–v133 — a book tapped open keeps its look =====
 // 사용자(아이폰 0.9.41, 캡처 두 장: 실제 표지가 보이는 책 화면 / 그 책을 눌러 펼친 화면의 민무늬 표지): "책 클릭하면 디자인이 그대로
 //   유지가 안되네 그 부분좀 고쳐줘".
 // Why: a barcode book's real cover is the store's picture, shown live (src/v67.js); what the book keeps as `front` is a
@@ -21,7 +21,7 @@ function put(b,p){if(!p||DV.b!==b||!live(b))return null;store={front:!!p.front,b
 // (RWLIVE holds the pictures as readable copies; the closed book asks for them the plain way. `warm` makes sure that plain
 //  copy is in hand before the cover swings open, so the cover is never blank for a moment — it waits 0.4 s at most.)
 const warm=src=>src?new Promise(r=>{const im=new Image();im.onload=im.onerror=()=>r();im.src=src;setTimeout(r,400)}):Promise.resolve();
-async function cover(b){DV.backc=null;store={front:false,back:false,goods:''};credit();if(!live(b))return null;
+async function cover(b){DV.backc=null;store={front:false,back:false,goods:''};credit();room(b);if(!live(b))return null;
   const got=RWLIVE.pics(b.goods).catch(()=>null),p=await Promise.race([got,wait(900).then(()=>undefined)]);
   if(p!==undefined){const src=put(b,p);credit();warm(DV.backc);await warm(src);return DV.b===b?src:null}
   got.then(q=>{const src=put(b,q);if(DV.b!==b)return;
@@ -33,7 +33,16 @@ const note=document.createElement('a');note.className='dv-y24';note.target='_bla
 function credit(){try{const t=page?page.textContent:'',on=!!store.goods&&!view.hidden&&((t==='앞표지'&&store.front)||(t==='뒤표지'&&store.back));
     note.hidden=!on;if(on)note.href='https://www.yes24.com/product/goods/'+store.goods}catch(e){note.hidden=true}}
 try{if(page)new MutationObserver(credit).observe(page,{childList:true,characterData:true,subtree:true});new MutationObserver(credit).observe(view,{attributes:true,attributeFilter:['hidden']})}catch(e){}
-// the room keeps its colour: a book's reading view is painted like the open book's page; a diary's is not
-{const _o=openDiary;openDiary=function(b,btn){try{if(window.RWTINT){if(b&&b.diary&&b.diary.journal)RWTINT.show(b,view);else RWTINT.clear(view)}}catch(e){}return _o.apply(this,arguments)}}
+// The room keeps its colour: a book's reading view is painted like the open book's page; a diary's is not.
+// v133: on the phone (0.9.42) the reading view stayed plain, though the same build did colour it on the computer and its
+// cover (asked for from inside openDiary) did work there. So the colour no longer hangs on one call: it is asked for where
+// openDiary is entered, again where the cover is chosen, and again when the view comes into sight; and a moment after
+// that the view is looked at — if it is still not a gradient, that is written down for the foot of 설정.
+const isBook=b=>!!(b&&b.diary&&b.diary.journal);
+function room(b){try{if(!window.RWTINT)return;if(isBook(b)){if(!view.classList.contains('rw-tint')||room.b!==b)RWTINT.show(b,view);room.b=b}else{RWTINT.clear(view);room.b=null}}catch(e){try{window.RWERR&&RWERR('room',e)}catch(x){}}}
+{const _o=openDiary;openDiary=function(b,btn){room.b=null;room(b);return _o.apply(this,arguments)}}
+try{new MutationObserver(()=>{if(view.hidden){room.b=null;return}const b=DV.b;if(!b)return;room(b);
+    setTimeout(()=>{try{if(view.hidden||DV.b!==b||!isBook(b))return;const cs=getComputedStyle(view);
+      if(!/gradient/.test(cs.backgroundImage)&&window.RWERR)RWERR('room',`plain: class=${view.className} bg=${cs.backgroundColor} img=${String(cs.backgroundImage).slice(0,24)} own=${String(view.style.background).slice(0,24)} tint=${!!window.RWTINT}`)}catch(e){}},900)}).observe(view,{attributes:true,attributeFilter:['hidden']})}catch(e){}
 window.RWDV={cover,store:()=>store};
 })();

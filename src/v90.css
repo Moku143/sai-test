@@ -1,0 +1,24 @@
+
+/* ===== v133 — the covers of the reading view turn like a book's (src/v90.js) =====
+   While a cover is turning, the side of the open book it is coming to (or has left) is not there: no board, no page
+   edges, no shadow of a page, no shade. (Before, the whole two-page shadow lay there from the first frame — the reader's
+   "책 잔상".) dy-half-r = only the right half exists; dy-half-l = only the left. The spine itself (shadow, ribbon) stays. */
+.dv-book.dy-half-r::after{left:50%}
+.dv-book.dy-half-l::after{right:50%}
+.dv-back.dy-half-r{clip-path:inset(-90px -90px -90px calc(50% - 8px))}
+.dv-back.dy-half-l{clip-path:inset(-90px calc(50% - 8px) -90px -90px)}
+.dv-book.dy-half-r .dy-shade{clip-path:inset(0 0 0 50%)}
+.dv-book.dy-half-l .dy-shade{clip-path:inset(0 50% 0 0)}
+/* a shut book lying back cover up has its spine on the right */
+.dv-book.dy-shut .dy-slot .dy-closed:not(.dy-frontc){border-radius:7px 3px 3px 7px}
+/* the inside of a cover is a page pasted on a board: the board's rim shows round it, as round the open book */
+.dy-leaf.dy-cv .dy-rim{position:absolute;top:-10px;bottom:-10px;background:var(--board) center/cover no-repeat;border-radius:6px;pointer-events:none}
+.dy-leaf.dy-cv .dy-rim.dy-hl{left:0;right:-10px}
+.dy-leaf.dy-cv .dy-rim.dy-hr{left:-10px;right:0}
+/* No shadow rides on a turning leaf. A shadow on a leaf's face made the page underneath show through a strip of the
+   leaf next to the spine (seen in the reader's capture too, as a dark strip between the spine and the cover). The shadow
+   of the shut book lies under it instead, on the half it is made of, and fades as the book opens (--cvs, set per frame). */
+.dy-leaf .dy-face .dy-closed,.dy-leaf.dy-cover .dy-face.dy-f{box-shadow:inset 0 0 0 1px #0003}
+.dy-slot.dy-cvu{box-shadow:0 14px 34px rgba(0,0,0,var(--cvs,0));border-radius:4px}
+.dv-book::after{transition:left .2s ease,right .2s ease}
+.dv-book.dy-cvn::after{transition:none}

@@ -10,11 +10,23 @@ function apply(){const t=now();document.documentElement.dataset.theme=t;const m=
 let last=null,tick=0;
 function lum(c){const m=/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/.exec(c);if(!m||(m[4]!==undefined&&+m[4]<.5))return null;return (.299*m[1]+.587*m[2]+.114*m[3])/255}
 // v132: a page tinted with a book's colours (src/v87.js) is a gradient, and a gradient used to count as dark — so on a
-// light theme the clock stood white on a pale page. Such a page says what colour its top is (--bk-top).
-function underClock(){let e=document.elementFromPoint(innerWidth/2,3);while(e&&e!==document.documentElement){const c=getComputedStyle(e);
-    if(e.classList.contains('rw-tint')){const l=lum(e.style.getPropertyValue('--bk-top'));if(l!==null)return l>.6}
+// light theme the clock stood white on a pale page. Such a page says how light its top is (data-rw-top; v132 read the
+// colour back from its style instead).
+// v133: on the phone the clock was still white over an open book (0.9.42). Two things could keep the answer from being
+// reached there, and both are closed: (1) anything under the clock that belongs to a tinted page is answered by the
+// page, whatever lies in between; (2) the check waited for 180 ms of quiet, starting over at every change of a class —
+// and with the phone's glass the page changes classes again and again while a book turns in its window, so the check
+// could be put off for as long as the book stayed open. It now runs 180 ms after the FIRST change, and once more after
+// the last.
+function underClock(){let e=document.elementFromPoint(innerWidth/2,3);
+  {const t=e&&e.closest&&e.closest('.rw-tint');if(t){if(t.dataset.rwTop)return t.dataset.rwTop==='1';const l=lum(t.style.getPropertyValue('--bk-top'));if(l!==null)return l>.6}}
+  while(e&&e!==document.documentElement){const c=getComputedStyle(e);
     if(c.backgroundImage&&c.backgroundImage!=='none')return false;const l=lum(c.backgroundColor);if(l!==null)return l>.6;e=e.parentElement}return false}
-function bar(){clearTimeout(tick);tick=setTimeout(()=>{let dark=false;try{dark=underClock()}catch(e){}if(dark===last)return;last=dark;try{window.Capacitor?.nativePromise('BookScan','bar',{dark}).catch(()=>{})}catch(e){}},180)}
+let again=false;
+function check(){tick=0;let dark=false;try{dark=underClock()}catch(e){}
+  if(dark!==last){last=dark;try{window.Capacitor?.nativePromise('BookScan','bar',{dark}).catch(()=>{})}catch(e){}}
+  if(again){again=false;bar()}}
+function bar(){if(tick){again=true;return}tick=setTimeout(check,180)}
 window.RWTHEME={now,pref,apply,bar};
 mq.addEventListener?.('change',apply);apply();
 new MutationObserver(bar).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden','class']});
