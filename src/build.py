@@ -12,7 +12,7 @@ def rep(a,b,n=None):
     s=s.replace(a,b)
 i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v130'",1)
+rep("const SAI_VER='v89'","const SAI_VER='v131'",1)
 # v114: the light camera has no frame — the shot is cut to what is on the screen, and the old frame's place is only where the book is looked for first
 rep("    x0=Math.floor(x0);y0=Math.floor(y0);x1=Math.ceil(x1);y1=Math.ceil(y1);\n    const cw=x1-x0,ch=y1-y0,ks=Math.min(1,QCAP/Math.max(cw,ch))","    if(window.RWCAMV){const V=RWCAMV(vw,vh);x0=V.x0;x1=V.x1;y0=V.y0;y1=V.y1}\n    x0=Math.floor(x0);y0=Math.floor(y0);x1=Math.ceil(x1);y1=Math.ceil(y1);\n    const cw=x1-x0,ch=y1-y0,ks=Math.min(1,QCAP/Math.max(cw,ch))",1)
 # v112: photo stickers on a page (src/v81.js) — an entry may be photos alone, and saving keeps where they were put
