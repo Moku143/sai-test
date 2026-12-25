@@ -1,5 +1,5 @@
 
-// ===== v129–v130 — an open book colours its own page =====
+// ===== v129–v132 — an open book colours its own page =====
 // 사용자(다른 앱 캡처를 보이며): "이거 아이디어 좋은데? 책 색상 따서 위에 저렇게 색 투명하게 유리처럼 넣는거?"
 // v130 (아이폰에서 본 뒤): "엘리펀트헤드는 왜 색상이 저색상이지 그리고 유리가 이니라 종이질감이야 표지 윗색상 따라가는게
 //   자연스럽나 아니면 지금 너가 만든게 자연스럽나".
@@ -41,8 +41,10 @@ async function tintOf(b){const k=keyOf(b);if(saved[k])return saved[k];let pal=nu
 const GROUND={};function ground(th){if(GROUND[th])return GROUND[th];let c=null;try{c=named(getComputedStyle(document.documentElement).getPropertyValue('--rw-ground').trim())}catch(e){}
   if(!c)c=th==='light'?[245,245,246]:th==='dark'?[13,13,14]:[27,17,10];return GROUND[th]=hsl(c[0],c[1],c[2])}
 const NEUTRAL=[[128,128,128],[128,128,128],[128,128,128]];
-let last=null;
-function paint(pal,now){last=pal;pal=pal||NEUTRAL;const th=document.documentElement.dataset.theme||'brown',g=ground(th),lt=th==='light';
+// two pages take a book's colours: the open book (#modal) and, since v132, the reading view a tapped book opens into
+const LAST=new Map(),TURN=new Map();      // per page: the colours painted last, and which opening they belong to
+const bar=()=>{try{window.RWTHEME&&RWTHEME.bar()}catch(e){}};   // the clock and battery follow the page's top colour (src/v74.js)
+function paint(pal,now,el){el=el||modal;LAST.set(el,pal);pal=pal||NEUTRAL;const th=document.documentElement.dataset.theme||'brown',g=ground(th),lt=th==='light';
   // Each colour is brought into the theme's range of lightness (a white cover gives the palest page the theme allows, a
   // black one the deepest). How much colour: by how far the colour's channels stand apart (a cream has little, a sky a fair amount, a red a lot),
   // not by HSL's saturation, which calls every pale colour vivid and turned a cream cover's page mustard.
@@ -56,15 +58,19 @@ function paint(pal,now){last=pal;pal=pal||NEUTRAL;const th=document.documentElem
     '--bk-bot':`rgb(${rgb(A[0],Math.min(A[1]*(lt?.5:.75),lt?.3:.38),lt?Math.max(.94,g[2]-.012):Math.min(.085,Math.max(.05,g[2])))})`,
     '--bk-glow':`rgba(${gl},${lt?.4:.18})`,'--bk-glow0':`rgba(${gl},0)`,
     '--bk-m':`rgba(${m},${lt?.6:.5})`,'--bk-m0':`rgba(${m},0)`,'--bk-c':`rgba(${c},${lt?.55:.45})`,'--bk-c0':`rgba(${c},0)`};
-  if(now){modal.classList.add('rw-tint-now')}for(const k in v)modal.style.setProperty(k,v[k]);modal.classList.add('rw-tint');
-  if(now)requestAnimationFrame(()=>requestAnimationFrame(()=>modal.classList.remove('rw-tint-now')))}
-let turn=0;
-{const _o=openBook;openBook=function(b,btn){const r=_o.apply(this,arguments);const mine=++turn;
-  try{const k=keyOf(b);paint(saved[k]||(live(b)?null:flat(b)),true);                 // at once: the kept colours, or a quiet start
-    if(!saved[k])tintOf(b).then(p=>{if(p&&mine===turn&&modal.classList.contains('open'))paint(p,false)}).catch(()=>{})}catch(e){}return r}}
+  if(now)el.classList.add('rw-tint-now');for(const k in v)el.style.setProperty(k,v[k]);el.classList.add('rw-tint');
+  if(now)requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('rw-tint-now')));bar()}
+const shown=el=>el===modal?modal.classList.contains('open'):true;   // (the reading view is painted before it is shown)
+// colour a page for a book: at once with the kept colours (or a quiet start), then with the cover's own once they are read
+function show(b,el){el=el||modal;const mine=(TURN.get(el)||0)+1;TURN.set(el,mine);
+  try{const k=keyOf(b);paint(saved[k]||(live(b)?null:flat(b)),true,el);
+    if(!saved[k])tintOf(b).then(p=>{if(p&&TURN.get(el)===mine&&shown(el))paint(p,false,el)}).catch(()=>{})}catch(e){}}
+function clear(el){el=el||modal;TURN.set(el,(TURN.get(el)||0)+1);if(el.classList.contains('rw-tint')){el.classList.remove('rw-tint');bar()}}
+{const _o=openBook;openBook=function(b,btn){const r=_o.apply(this,arguments);show(b,modal);return r}}
 // the close button holds the first closeBook, so the page is watched instead: once it is shut, the colour goes with it
-try{new MutationObserver(()=>{if(!modal.classList.contains('open')&&modal.classList.contains('rw-tint')){const t=++turn;setTimeout(()=>{if(t===turn&&!modal.classList.contains('open'))modal.classList.remove('rw-tint')},420)}}).observe(modal,{attributes:true,attributeFilter:['class']})}catch(e){}
+try{new MutationObserver(()=>{if(!modal.classList.contains('open')&&modal.classList.contains('rw-tint')){const t=(TURN.get(modal)||0)+1;TURN.set(modal,t);
+    setTimeout(()=>{if(TURN.get(modal)===t&&!modal.classList.contains('open')){modal.classList.remove('rw-tint');bar()}},420)}}).observe(modal,{attributes:true,attributeFilter:['class']})}catch(e){}
 // the phone turning light or dark while a book is open: the same colours, brought into the new theme's range
-try{new MutationObserver(()=>{if(modal.classList.contains('open')&&modal.classList.contains('rw-tint'))paint(last,true)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
-window.RWTINT={of:tintOf,palette,keyOf,saved:()=>saved};
+try{new MutationObserver(()=>{for(const [el,pal] of LAST)if(el.classList.contains('rw-tint')&&shown(el))paint(pal,true,el)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+window.RWTINT={of:tintOf,palette,keyOf,saved:()=>saved,show,clear};
 })();

@@ -2184,7 +2184,7 @@ html body #quadFix #qfOk:disabled{opacity:.38!important;pointer-events:none}
 html body #quadFix #qfWarn{margin:6px auto 0;max-width:330px;text-align:center;font-size:12.5px;line-height:1.4;color:#ffd9a0;text-shadow:0 1px 6px rgba(0,0,0,.8);word-break:keep-all}
 html body #quadFix #qfOk::before{content:'✓';margin-right:7px;font-weight:700}
 
-/* ===== v129–v131 — an open book colours its page with the colours of its own cover, from the very top of the screen =====
+/* ===== v129–v132 — an open book colours its page with the colours of its own cover, from the very top of the screen =====
    사용자: "이거 아이디어 좋은데? 책 색상 따서 위에 저렇게 색 투명하게 유리처럼 넣는거?" → "좀만 더 연하게 유리 질감 챙겨줘" →
    "아니 색상 저렇게 해서 저 그라데이션에 질감" → (아이폰) "유리가 이니라 종이질감이야 표지 윗색상 따라가는게 자연스럽나…" →
    (아이폰) "맨 윗부분이 왜 흰색으로 시작을 하지? 그 부분까지 쭉 채워줘 다이나믹 아일랜드 쓰는폰은 좀 걸리적거릴듯
@@ -2205,8 +2205,8 @@ html body #quadFix #qfOk::before{content:'✓';margin-right:7px;font-weight:700}
 @property --bk-m0{syntax:'<color>';inherits:false;initial-value:rgba(0,0,0,0)}
 @property --bk-c{syntax:'<color>';inherits:false;initial-value:rgba(0,0,0,0)}
 @property --bk-c0{syntax:'<color>';inherits:false;initial-value:rgba(0,0,0,0)}
-html body #modal{--bk-dz:url("data:image/png;base64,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")}
-html[data-theme=light] body #modal{--bk-dz:none}
+html body #modal,html body #diaryView{--bk-dz:url("data:image/png;base64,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")}
+html[data-theme=light] body #modal,html[data-theme=light] body #diaryView{--bk-dz:none}
 html body #modal.rw-tint{background:
   var(--bk-dz) 0 0/32px 32px repeat,
   radial-gradient(92% 34% at 50% 31%,var(--bk-glow) 0%,var(--bk-glow0) 74%),
@@ -2214,7 +2214,21 @@ html body #modal.rw-tint{background:
   radial-gradient(70% 27% at 14% 50%,var(--bk-c) 0%,var(--bk-c0) 72%),
   linear-gradient(180deg,var(--bk-top) 0%,var(--bk-mid) 46%,var(--bk-bot) 100%)!important;--rw-ground:var(--bk-bot);
   transition:--bk-top .55s ease,--bk-mid .55s ease,--bk-bot .55s ease,--bk-glow .55s ease,--bk-glow0 .55s ease,--bk-m .55s ease,--bk-m0 .55s ease,--bk-c .55s ease,--bk-c0 .55s ease}
-html body #modal.rw-tint.rw-tint-now{transition:none}
+/* v132: the reading view a tapped book opens into is the same room — the same gradient, with the soft lights moved down
+   to where its book lies (the middle of the screen). The id is doubled to outrank the themes' own rule for this layer. */
+html body #diaryView#diaryView.rw-tint{background:
+  var(--bk-dz) 0 0/32px 32px repeat,
+  radial-gradient(92% 34% at 50% 51%,var(--bk-glow) 0%,var(--bk-glow0) 74%),
+  radial-gradient(62% 30% at 88% 50%,var(--bk-m) 0%,var(--bk-m0) 72%),
+  radial-gradient(70% 27% at 14% 69%,var(--bk-c) 0%,var(--bk-c0) 72%),
+  linear-gradient(180deg,var(--bk-top) 0%,var(--bk-mid) 46%,var(--bk-bot) 100%)!important;--rw-ground:var(--bk-bot);
+  transition:--bk-top .55s ease,--bk-mid .55s ease,--bk-bot .55s ease,--bk-glow .55s ease,--bk-glow0 .55s ease,--bk-m .55s ease,--bk-m0 .55s ease,--bk-c .55s ease,--bk-c0 .55s ease}
+html body #modal.rw-tint.rw-tint-now,html body #diaryView#diaryView.rw-tint.rw-tint-now{transition:none}
+
+/* ===== v132 — a book tapped open keeps its look (src/v88.js) =====
+   The source of a store picture, named under the closed book of the reading view. */
+html body #dvStage .dv-y24{position:absolute;left:0;right:0;bottom:8px;margin:0 auto;width:max-content;max-width:90%;padding:4px 10px;text-align:center;font:500 12px/1.3 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:var(--rw-t2,#cdbb9d);text-decoration:none;z-index:3}
+html body #dvStage .dv-y24[hidden]{display:none}
 </style></head><body><main id="library" class="library"><div class="lib-crown" aria-hidden="true"></div><div id="rows" class="lib-rows" aria-label="나의 책장"></div><div class="lib-plinth" aria-hidden="true"></div></main><section id="notesPanel" class="notes-panel" hidden><h2>내가 남긴 기록</h2><div id="notesList"></div></section><nav class="app-nav" aria-label="앱 메뉴"><button id="navShelf" class="active"><span>▤</span>책장</button><button id="navNotes"><span>▧</span>기록</button><button id="navAdd" class="nav-add" aria-label="책 추가: 책등 사진 찍기 또는 고르기"><span>＋</span>책 추가</button><button id="navStyle" aria-haspopup="dialog"><span>◐</span>꾸미기</button></nav><input type="file" accept="image/*" capture="environment" id="addPhoto" hidden><input type="file" accept=".saibook,.txt,application/json,text/plain" id="importCard" hidden><div class="add-menu" id="addMenu" role="menu" hidden><button id="addShoot" role="menuitem"><b>책등 찍기</b><span>카메라로 바로 찍어요. 사진은 이 앱 안에만 저장돼요.</span></button><button id="addCard" role="menuitem"><b>받은 책 열기</b><span>친구가 에어드롭으로 보낸 책 카드(.saibook)를 꽂아요.</span></button></div><div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askMsg"><div class="ask-card"><p id="askMsg"></p><input id="askInput" type="text" maxlength="40" hidden aria-label="이름"><div class="ask-btns"><button id="askNo">취소</button><button id="askYes">확인</button></div></div></div><div class="sheet" id="styleSheet" role="dialog" aria-label="책장 꾸미기" hidden><div class="sheet-head"><h3>책장 꾸미기</h3><button class="sheet-x" id="styleClose" aria-label="닫기">✕</button></div><div class="case-stage" id="caseStage" aria-label="책장 미리보기, 드래그해서 돌려보기"><div class="case3d" id="case3d"></div><span class="case-hint">드래그해서 돌려보기</span></div><div class="style-groups" id="styleGroups"></div><div class="strip"><button class="strip-arrow prev" id="stripPrev" aria-label="이전 디자인">‹</button><div class="style-list" id="styleList" role="listbox" aria-label="책장 디자인"></div><button class="strip-arrow next" id="stripNext" aria-label="다음 디자인">›</button></div><div class="tint"><div class="tint-top"><div class="seg" id="tintParts"><button data-part="ink">무늬색</button><button data-part="base">바탕색</button><button data-part="back">뒷판</button></div><span class="tint-chip" id="tintChip"></span><span class="tint-hex" id="tintHex"></span><button class="tint-reset" id="tintReset">원래 색</button></div><div class="inks" id="tintInks"></div></div><div class="saved"><div class="saved-head"><h4>내 디자인</h4><span class="saved-count" id="savedCount"></span></div><div class="strip saved-strip"><button class="strip-arrow prev" id="savedPrev" aria-label="이전 내 디자인">‹</button><div class="saved-list" id="savedList" aria-label="내 디자인"></div><button class="strip-arrow next" id="savedNext" aria-label="다음 내 디자인">›</button></div></div></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle"><button class="close" id="close" aria-label="책장으로 돌아가기">×</button><div class="viewer-wrap"><div class="stage" id="stage"><div class="object" id="object"><div class="inside-page" id="insidePage"><div class="page-label">읽고 나서</div><h3 id="pageTitle"></h3><p id="pageText"></p><span class="page-number">1</span></div><div class="face front" id="front"></div><div class="face back" id="back"></div><div class="face left" id="left"></div><div class="face right"></div><div class="face top"></div><div class="face bottom"></div></div><div class="hint">누른 채 움직이면 회전 · 짧게 누르면 펼치기<br>휠로 확대 · 방향키로 회전</div></div><div class="info"><span class="eyebrow" id="ordinal"></span><h2 id="bookTitle"></h2><span class="badge" id="photoBadge"></span><p id="description"></p><div class="controls"><button data-view="front">앞표지</button><button data-view="back">뒷표지</button><button data-view="spine">책등</button><button data-view="top">위쪽</button><button data-view="bottom">아래쪽</button><button data-view="reset">기본 각도</button></div><button class="open-btn" id="openToggle" aria-pressed="false">책 펼치기</button><div class="actions"><button id="auto">자동 회전</button><button id="return">책장에 꽂기</button></div><label class="range">확대<input id="zoom" type="range" min="65" max="135" value="100" aria-label="책 확대 비율"></label><label class="note-label" for="note">펼친 페이지에 내 메모 써보기</label><textarea class="page-note" id="note" placeholder="이 책에서 기억하고 싶은 이야기를 적어보세요."></textarea><label class="upload-label">＋ 이 책 앞표지 찍기<input type="file" accept="image/*" capture="environment" id="upload" hidden></label><p style="font-size:11px">사진이 없는 면은 책등과 같은 색으로 채워요.<br>찍은 사진은 이 앱 안에만 저장되고, 휴대폰 사진 앱에는 저장되지 않아요.</p><p class="gift-note" id="giftNote" hidden></p><div class="actions book-extra"><button id="sendBook">친구에게 보내기</button><button id="deleteBook" class="danger">책 지우기</button></div></div></div></div><div class="toast" id="toast"></div><script>/* planck.js 1.4.3 (MIT License, Copyright (c) Erin Catto, Ali Shakiba) - https://github.com/piqnt/planck.js */
 (function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?factory(exports):typeof define==="function"&&define.amd?define(["exports"],factory):(global=typeof globalThis!=="undefined"?globalThis:global||self,factory(global.planck={}))})(this,function(exports2){"use strict";
 /**
@@ -3751,7 +3765,7 @@ function pageHTML(p,blank){
   if(p.kind==='title'&&DV.b.diary.journal){const b=DV.b,n=b.diary.entries.length;return `<div class="dy-pg dy-titlepg${dyPgClass()}"><div class="dy-tp"><small>독후감</small><h2>${dyEsc(b.title)}</h2><p class="dy-count">${n?`${n}편, ${usedPages(b)}/${DY.MAXP}쪽`:'위의 쓰기 버튼으로 첫 글을 써 보세요'}</p></div></div>`}
   if(p.kind==='title'){const b=DV.b;return `<div class="dy-pg dy-titlepg${dyPgClass()}"><div class="dy-tp"><small>일기장</small><h2>${dyEsc(b.title)}</h2><p>${b.diary.received?`${dyEsc(b.diary.received.from||'친구')}에게서 받은 일기장`:`${dyDate(new Date(b.added).toISOString())} 시작`}</p><p class="dy-count">${b.diary.entries.length?`일기 ${b.diary.entries.length}편, ${usedPages(b)}/${DY.MAXP}쪽`:`${DY.MAXP}쪽 모두 비어 있어요`}</p></div></div>`}
   if(p.kind==='endpaper')return '<div class="dy-pg dy-endpaper"></div>';
-  if(p.kind==='backcover')return `<div class="dy-closed" style="background-image:url(${DV.b.back})"></div>`;
+  if(p.kind==='backcover')return `<div class="dy-closed" style="background-image:url(${DV.backc||DV.b.back||DV.board})"></div>`;
   if(p.kind==='frontcover')return `<div class="dy-closed dy-frontc" style="background-image:url(${DV.cover||DV.b.front})"></div>`;
   if(p.kind==='blank')return `<div class="dy-pg dy-blank${dyPgClass()}">${p.cta&&!DV.b.diary.received?'<button class="dy-cta" data-act="write">＋ 오늘 일기 쓰기</button>':''}</div>`;
   const e=p.e,lh=p.font*lhOf(LS);
@@ -3881,7 +3895,7 @@ function dvPrepare(dir){
   const frontPi=dir>0?cur[cur.length-1]:cur[0],backPi=same?(dir>0?nxt[0]:nxt[nxt.length-1]):null;
   leaf.innerHTML=`<div class="dy-face dy-f">${pageHTML(DV.pages[frontPi])}<i class="dy-gloss"></i></div><div class="dy-face dy-b">${backPi!=null&&gc.two?pageHTML(DV.pages[backPi],true):'<div class="dy-pg dy-backpg"></div>'}<i class="dy-gloss"></i></div>`;
   const closing=dir>0&&isClosedView(nxt),opening=dir<0&&isFrontView(nxt),fromFront=dir>0&&isFrontView(cur);
-  if(closing){leaf.classList.add('dy-board');leaf.querySelector('.dy-face.dy-b').innerHTML=`<div class="dy-closed" style="background-image:url(${DV.b.back})"></div>`}
+  if(closing){leaf.classList.add('dy-board');leaf.querySelector('.dy-face.dy-b').innerHTML=`<div class="dy-closed" style="background-image:url(${DV.backc||DV.b.back||DV.board})"></div>`}
   // the front cover: closing back onto it, or lifting it off the first page
   if(opening){leaf.classList.add('dy-board');leaf.querySelector('.dy-face.dy-b').innerHTML=`<div class="dy-closed dy-frontc" style="background-image:url(${DV.cover||DV.b.front})"></div>`}
   if(fromFront){leaf.classList.add('dy-board');leaf.querySelector('.dy-face.dy-f').innerHTML=`<div class="dy-closed dy-frontc" style="background-image:url(${DV.cover||DV.b.front})"></div>`;leaf.querySelector('.dy-face.dy-b').innerHTML='<div class="dy-pg dy-endpaper"></div>'}
@@ -3927,7 +3941,7 @@ async function openDiary(b,btn){
   DV.b=b;DV.typed=new Set();DV.mode=localStorage.getItem('sai-diary-mode')||'auto';
   await dyFontsReady(styleOf(b));
   {const J=!!b.diary.journal,f=J?{bg:b.color||'#6d3b2a',mat:'buckram',foil:defFoil(b.color||'#6d3b2a')}:b.diary.faces.front;DV.board=await composeFace('back',{...f,img:null,title:false},'');
-   DV.cover=J&&!b.front?await composeFace('front',{...f,title:true},b.title):b.front;
+   DV.cover=(window.RWDV&&await RWDV.cover(b))||(J&&!b.front?await composeFace('front',{...f,title:true},b.title):b.front);
    // a ribbon in a colour that sits well with the cover: deep red on light or warm covers, gold on dark ones
    DV.ribbon=dyLum(f.bg)<90?'#c9a24d':'#8e2433'}$('dvTitle').textContent=b.title;$('dvMenu').hidden=true;
   {const J=!!b.diary.journal,Rc=!!b.diary.received,X=typeof canExchange==='function'&&canExchange(b);
@@ -6580,7 +6594,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v131';
+const SAI_VER='v132';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -7874,7 +7888,11 @@ function apply(){const t=now();document.documentElement.dataset.theme=t;const m=
 // the clock and battery at the top turn dark when what lies under them is light (native side: BookScan.bar)
 let last=null,tick=0;
 function lum(c){const m=/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/.exec(c);if(!m||(m[4]!==undefined&&+m[4]<.5))return null;return (.299*m[1]+.587*m[2]+.114*m[3])/255}
-function underClock(){let e=document.elementFromPoint(innerWidth/2,3);while(e&&e!==document.documentElement){const c=getComputedStyle(e);if(c.backgroundImage&&c.backgroundImage!=='none')return false;const l=lum(c.backgroundColor);if(l!==null)return l>.6;e=e.parentElement}return false}
+// v132: a page tinted with a book's colours (src/v87.js) is a gradient, and a gradient used to count as dark — so on a
+// light theme the clock stood white on a pale page. Such a page says what colour its top is (--bk-top).
+function underClock(){let e=document.elementFromPoint(innerWidth/2,3);while(e&&e!==document.documentElement){const c=getComputedStyle(e);
+    if(e.classList.contains('rw-tint')){const l=lum(e.style.getPropertyValue('--bk-top'));if(l!==null)return l>.6}
+    if(c.backgroundImage&&c.backgroundImage!=='none')return false;const l=lum(c.backgroundColor);if(l!==null)return l>.6;e=e.parentElement}return false}
 function bar(){clearTimeout(tick);tick=setTimeout(()=>{let dark=false;try{dark=underClock()}catch(e){}if(dark===last)return;last=dark;try{window.Capacitor?.nativePromise('BookScan','bar',{dark}).catch(()=>{})}catch(e){}},180)}
 window.RWTHEME={now,pref,apply,bar};
 mq.addEventListener?.('change',apply);apply();
@@ -8611,7 +8629,7 @@ ynetRefine=async function(crop,mode,guide,q0){
 window.RWSUBJ={can:()=>can,last:()=>S.last,held:()=>!!can&&!allow};
 })();
 
-// ===== v129–v130 — an open book colours its own page =====
+// ===== v129–v132 — an open book colours its own page =====
 // 사용자(다른 앱 캡처를 보이며): "이거 아이디어 좋은데? 책 색상 따서 위에 저렇게 색 투명하게 유리처럼 넣는거?"
 // v130 (아이폰에서 본 뒤): "엘리펀트헤드는 왜 색상이 저색상이지 그리고 유리가 이니라 종이질감이야 표지 윗색상 따라가는게
 //   자연스럽나 아니면 지금 너가 만든게 자연스럽나".
@@ -8653,8 +8671,10 @@ async function tintOf(b){const k=keyOf(b);if(saved[k])return saved[k];let pal=nu
 const GROUND={};function ground(th){if(GROUND[th])return GROUND[th];let c=null;try{c=named(getComputedStyle(document.documentElement).getPropertyValue('--rw-ground').trim())}catch(e){}
   if(!c)c=th==='light'?[245,245,246]:th==='dark'?[13,13,14]:[27,17,10];return GROUND[th]=hsl(c[0],c[1],c[2])}
 const NEUTRAL=[[128,128,128],[128,128,128],[128,128,128]];
-let last=null;
-function paint(pal,now){last=pal;pal=pal||NEUTRAL;const th=document.documentElement.dataset.theme||'brown',g=ground(th),lt=th==='light';
+// two pages take a book's colours: the open book (#modal) and, since v132, the reading view a tapped book opens into
+const LAST=new Map(),TURN=new Map();      // per page: the colours painted last, and which opening they belong to
+const bar=()=>{try{window.RWTHEME&&RWTHEME.bar()}catch(e){}};   // the clock and battery follow the page's top colour (src/v74.js)
+function paint(pal,now,el){el=el||modal;LAST.set(el,pal);pal=pal||NEUTRAL;const th=document.documentElement.dataset.theme||'brown',g=ground(th),lt=th==='light';
   // Each colour is brought into the theme's range of lightness (a white cover gives the palest page the theme allows, a
   // black one the deepest). How much colour: by how far the colour's channels stand apart (a cream has little, a sky a fair amount, a red a lot),
   // not by HSL's saturation, which calls every pale colour vivid and turned a cream cover's page mustard.
@@ -8668,17 +8688,60 @@ function paint(pal,now){last=pal;pal=pal||NEUTRAL;const th=document.documentElem
     '--bk-bot':`rgb(${rgb(A[0],Math.min(A[1]*(lt?.5:.75),lt?.3:.38),lt?Math.max(.94,g[2]-.012):Math.min(.085,Math.max(.05,g[2])))})`,
     '--bk-glow':`rgba(${gl},${lt?.4:.18})`,'--bk-glow0':`rgba(${gl},0)`,
     '--bk-m':`rgba(${m},${lt?.6:.5})`,'--bk-m0':`rgba(${m},0)`,'--bk-c':`rgba(${c},${lt?.55:.45})`,'--bk-c0':`rgba(${c},0)`};
-  if(now){modal.classList.add('rw-tint-now')}for(const k in v)modal.style.setProperty(k,v[k]);modal.classList.add('rw-tint');
-  if(now)requestAnimationFrame(()=>requestAnimationFrame(()=>modal.classList.remove('rw-tint-now')))}
-let turn=0;
-{const _o=openBook;openBook=function(b,btn){const r=_o.apply(this,arguments);const mine=++turn;
-  try{const k=keyOf(b);paint(saved[k]||(live(b)?null:flat(b)),true);                 // at once: the kept colours, or a quiet start
-    if(!saved[k])tintOf(b).then(p=>{if(p&&mine===turn&&modal.classList.contains('open'))paint(p,false)}).catch(()=>{})}catch(e){}return r}}
+  if(now)el.classList.add('rw-tint-now');for(const k in v)el.style.setProperty(k,v[k]);el.classList.add('rw-tint');
+  if(now)requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('rw-tint-now')));bar()}
+const shown=el=>el===modal?modal.classList.contains('open'):true;   // (the reading view is painted before it is shown)
+// colour a page for a book: at once with the kept colours (or a quiet start), then with the cover's own once they are read
+function show(b,el){el=el||modal;const mine=(TURN.get(el)||0)+1;TURN.set(el,mine);
+  try{const k=keyOf(b);paint(saved[k]||(live(b)?null:flat(b)),true,el);
+    if(!saved[k])tintOf(b).then(p=>{if(p&&TURN.get(el)===mine&&shown(el))paint(p,false,el)}).catch(()=>{})}catch(e){}}
+function clear(el){el=el||modal;TURN.set(el,(TURN.get(el)||0)+1);if(el.classList.contains('rw-tint')){el.classList.remove('rw-tint');bar()}}
+{const _o=openBook;openBook=function(b,btn){const r=_o.apply(this,arguments);show(b,modal);return r}}
 // the close button holds the first closeBook, so the page is watched instead: once it is shut, the colour goes with it
-try{new MutationObserver(()=>{if(!modal.classList.contains('open')&&modal.classList.contains('rw-tint')){const t=++turn;setTimeout(()=>{if(t===turn&&!modal.classList.contains('open'))modal.classList.remove('rw-tint')},420)}}).observe(modal,{attributes:true,attributeFilter:['class']})}catch(e){}
+try{new MutationObserver(()=>{if(!modal.classList.contains('open')&&modal.classList.contains('rw-tint')){const t=(TURN.get(modal)||0)+1;TURN.set(modal,t);
+    setTimeout(()=>{if(TURN.get(modal)===t&&!modal.classList.contains('open')){modal.classList.remove('rw-tint');bar()}},420)}}).observe(modal,{attributes:true,attributeFilter:['class']})}catch(e){}
 // the phone turning light or dark while a book is open: the same colours, brought into the new theme's range
-try{new MutationObserver(()=>{if(modal.classList.contains('open')&&modal.classList.contains('rw-tint'))paint(last,true)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
-window.RWTINT={of:tintOf,palette,keyOf,saved:()=>saved};
+try{new MutationObserver(()=>{for(const [el,pal] of LAST)if(el.classList.contains('rw-tint')&&shown(el))paint(pal,true,el)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+window.RWTINT={of:tintOf,palette,keyOf,saved:()=>saved,show,clear};
+})();
+
+// ===== v132 — a book tapped open keeps its look =====
+// 사용자(아이폰 0.9.41, 캡처 두 장: 실제 표지가 보이는 책 화면 / 그 책을 눌러 펼친 화면의 민무늬 표지): "책 클릭하면 디자인이 그대로
+//   유지가 안되네 그 부분좀 고쳐줘".
+// Why: a barcode book's real cover is the store's picture, shown live (src/v67.js); what the book keeps as `front` is a
+//   stand-in the app drew. The reading view (openDiary, in the base page) showed `front` — the stand-in — on a plain page.
+// Now, for a book (not a diary):
+//   - the closed book of the reading view wears the store's front and back, live. Nothing is kept: only the address is
+//     put on screen, as on the open book. A book with no back picture shows its board, not a stray brown.
+//   - the reading view is coloured like the open book's page (src/v87.js), so the tap does not change the room.
+//   - where a store picture is on screen its source is named and linked, as on the open book.
+// A diary is left as it was: its covers are its own design.
+(()=>{
+if(typeof openDiary!=='function')return;const view=document.getElementById('diaryView'),stage=document.getElementById('dvStage'),page=document.getElementById('dvPage');if(!view||!stage)return;
+const live=b=>{try{return !!(window.RWLIVE&&RWLIVE.is(b))}catch(e){return false}};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let store={front:false,back:false,goods:''};     // is a store picture on the closed book this time?
+function put(b,p){if(!p||DV.b!==b||!live(b))return null;store={front:!!p.front,back:!!p.back,goods:String(b.goods)};if(p.back)DV.backc=p.back.src;return p.front?p.front.src:null}
+// Asked by openDiary where it chooses the closed book's cover (patched in src/build.py). A picture that is slow to come
+// does not hold the book shut: it opens with the drawn cover, which changes when the picture is there.
+// (RWLIVE holds the pictures as readable copies; the closed book asks for them the plain way. `warm` makes sure that plain
+//  copy is in hand before the cover swings open, so the cover is never blank for a moment — it waits 0.4 s at most.)
+const warm=src=>src?new Promise(r=>{const im=new Image();im.onload=im.onerror=()=>r();im.src=src;setTimeout(r,400)}):Promise.resolve();
+async function cover(b){DV.backc=null;store={front:false,back:false,goods:''};credit();if(!live(b))return null;
+  const got=RWLIVE.pics(b.goods).catch(()=>null),p=await Promise.race([got,wait(900).then(()=>undefined)]);
+  if(p!==undefined){const src=put(b,p);credit();warm(DV.backc);await warm(src);return DV.b===b?src:null}
+  got.then(q=>{const src=put(b,q);if(DV.b!==b)return;
+    if(src){DV.cover=src;for(const e of view.querySelectorAll('.dy-frontc,.dy-cover>.dy-face.dy-f'))e.style.backgroundImage=`url(${src})`}
+    if(DV.backc)for(const e of view.querySelectorAll('.dy-closed:not(.dy-frontc)'))e.style.backgroundImage=`url(${DV.backc})`;credit()});
+  return null}
+// the source, under the closed book, while a store picture is what is shown
+const note=document.createElement('a');note.className='dv-y24';note.target='_blank';note.rel='noopener';note.textContent='표지 사진: 예스24';note.hidden=true;stage.append(note);
+function credit(){try{const t=page?page.textContent:'',on=!!store.goods&&!view.hidden&&((t==='앞표지'&&store.front)||(t==='뒤표지'&&store.back));
+    note.hidden=!on;if(on)note.href='https://www.yes24.com/product/goods/'+store.goods}catch(e){note.hidden=true}}
+try{if(page)new MutationObserver(credit).observe(page,{childList:true,characterData:true,subtree:true});new MutationObserver(credit).observe(view,{attributes:true,attributeFilter:['hidden']})}catch(e){}
+// the room keeps its colour: a book's reading view is painted like the open book's page; a diary's is not
+{const _o=openDiary;openDiary=function(b,btn){try{if(window.RWTINT){if(b&&b.diary&&b.diary.journal)RWTINT.show(b,view);else RWTINT.clear(view)}}catch(e){}return _o.apply(this,arguments)}}
+window.RWDV={cover,store:()=>store};
 })();
 
 async function init(){books[0].spine=PHOTO_DATA.spine;{const cb=books.find(b=>b.title==='여름의 색');if(cb){cb.spine=CUTE_DATA.spine;cb.front=CUTE_DATA.front;cb.back=CUTE_DATA.back}}for(let i=1;i<books.length;i++)if(i%3!==0&&i%4!==0)books[i].front=cover(books[i],i);{let j=1;for(const o of SAMPLE_SPINES){while(j<books.length&&books[j].title==='여름의 색')j++;if(j>=books.length)break;const b=books[j++];b.title=o.title;b.color=o.color;b.ink=o.ink;b.width=o.width;b.height=o.height;b.spine=o.spine;b.front=null}}try{[books[0].front,books[0].back,books[0].spine]=await Promise.all([extract(PHOTO_DATA.front,[[153,453],[1171,439],[1205,1961],[183,1961]],600,900),extract(PHOTO_DATA.back,[[169,284],[1240,272],[1272,1847],[196,1868]],600,900),extract(PHOTO_DATA.spine,[[579,237],[833,256],[763,1951],[516,1956]],180,1000)])}catch(e){console.error(e);books[0].front=PHOTO_DATA.front;books[0].back=PHOTO_DATA.back}await loadWoodTextures();await whenSized();await loadUserBooks();libGeometry();buildTiles();render();initShelf();if(!shelfIntact()){shelveInOrder(books.map(b=>b.id));placeDom();savePlaces()}fitTitles();firstDesign();try{if(!localStorage.getItem('sai-hint-v4')){localStorage.setItem('sai-hint-v4','1');$('toast').textContent='짧게 눌러 꺼내고, 길게 눌러 집어서 옮겨보세요';$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}}catch(e){}};init();

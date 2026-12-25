@@ -1,0 +1,5 @@
+
+/* ===== v132 — a book tapped open keeps its look (src/v88.js) =====
+   The source of a store picture, named under the closed book of the reading view. */
+html body #dvStage .dv-y24{position:absolute;left:0;right:0;bottom:8px;margin:0 auto;width:max-content;max-width:90%;padding:4px 10px;text-align:center;font:500 12px/1.3 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:var(--rw-t2,#cdbb9d);text-decoration:none;z-index:3}
+html body #dvStage .dv-y24[hidden]{display:none}

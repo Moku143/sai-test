@@ -9,7 +9,11 @@ function apply(){const t=now();document.documentElement.dataset.theme=t;const m=
 // the clock and battery at the top turn dark when what lies under them is light (native side: BookScan.bar)
 let last=null,tick=0;
 function lum(c){const m=/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/.exec(c);if(!m||(m[4]!==undefined&&+m[4]<.5))return null;return (.299*m[1]+.587*m[2]+.114*m[3])/255}
-function underClock(){let e=document.elementFromPoint(innerWidth/2,3);while(e&&e!==document.documentElement){const c=getComputedStyle(e);if(c.backgroundImage&&c.backgroundImage!=='none')return false;const l=lum(c.backgroundColor);if(l!==null)return l>.6;e=e.parentElement}return false}
+// v132: a page tinted with a book's colours (src/v87.js) is a gradient, and a gradient used to count as dark — so on a
+// light theme the clock stood white on a pale page. Such a page says what colour its top is (--bk-top).
+function underClock(){let e=document.elementFromPoint(innerWidth/2,3);while(e&&e!==document.documentElement){const c=getComputedStyle(e);
+    if(e.classList.contains('rw-tint')){const l=lum(e.style.getPropertyValue('--bk-top'));if(l!==null)return l>.6}
+    if(c.backgroundImage&&c.backgroundImage!=='none')return false;const l=lum(c.backgroundColor);if(l!==null)return l>.6;e=e.parentElement}return false}
 function bar(){clearTimeout(tick);tick=setTimeout(()=>{let dark=false;try{dark=underClock()}catch(e){}if(dark===last)return;last=dark;try{window.Capacitor?.nativePromise('BookScan','bar',{dark}).catch(()=>{})}catch(e){}},180)}
 window.RWTHEME={now,pref,apply,bar};
 mq.addEventListener?.('change',apply);apply();
