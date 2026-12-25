@@ -1,5 +1,5 @@
 
-// ===== v129–v133 — an open book colours its own page =====
+// ===== v129–v134 — an open book colours its own page =====
 // 사용자(다른 앱 캡처를 보이며): "이거 아이디어 좋은데? 책 색상 따서 위에 저렇게 색 투명하게 유리처럼 넣는거?"
 // v130 (아이폰에서 본 뒤): "엘리펀트헤드는 왜 색상이 저색상이지 그리고 유리가 이니라 종이질감이야 표지 윗색상 따라가는게
 //   자연스럽나 아니면 지금 너가 만든게 자연스럽나".
@@ -19,8 +19,8 @@
 // Three colours a book are kept (numbers, not a picture), so the page is right the moment the book opens next time.
 (()=>{
 if(typeof openBook!=='function')return;const modal=document.getElementById('modal');if(!modal)return;
-const KEY='rw-tints2';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
-try{localStorage.removeItem('rw-tints1')}catch(e){}        // (colours read the v130 way)
+const KEY='rw-tints3';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+try{localStorage.removeItem('rw-tints1');localStorage.removeItem('rw-tints2')}catch(e){}        // (colours read the v130 and v133 ways)
 const keep=()=>{try{const ks=Object.keys(saved);if(ks.length>600)for(const k of ks.slice(0,ks.length-500))delete saved[k];localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
 const hsl=(r,g,b)=>{r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360}return [h,s,l]};
 const rgb=(h,s,l)=>{const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;const [r,g,b]=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return [r,g,b].map(v=>Math.round((v+m)*255))};
@@ -45,8 +45,10 @@ function lead(t){const {hue,neu,tot}=t;if(!tot)return null;
   let gi=-1,gn=0;for(let i=0;i<6;i++)if(neu[i*4]>gn){gn=neu[i*4];gi=i}
   let grey=null,gshare=0;if(gi>=0){grey=[neu[gi*4+1]/gn,neu[gi*4+2]/gn,neu[gi*4+3]/gn].map(Math.round);gshare=gp(gi)[0]/tot}
   return {col,share,chroma,grey,gshare}}
-// a stretch has a colour if the colour covers a third of it, or a sixth while holding its own against the grey
-const coloured=z=>!!z.col&&(z.share>=.30||(z.share>=.16&&z.share>=z.gshare*.6));
+// A stretch has a colour if the colour covers half of it, or over a fifth while there is no more grey than colour.
+// (v133 said "a third, whatever the grey": a white cover with a large red title then counted as red at the top — 38%
+//  letters on 62% white — and the page went red for a white book. v134.)
+const coloured=z=>!!z.col&&(z.share>=.5||(z.share>=.22&&z.share>=z.gshare));
 const pickOf=z=>coloured(z)?z.col:(z.grey||z.col);
 // Three colours off a cover (or a spine), read on a 36×50 copy with the outermost rim left out (a photo's edge):
 // the colour the page takes, and what the cover's middle and foot are mostly made of.
@@ -76,8 +78,11 @@ function paint(pal,now,el){el=el||modal;LAST.set(el,pal);pal=pal||NEUTRAL;const 
   // black one the deepest). How much colour: by how far the colour's channels stand apart (a cream has little, a sky a fair amount, a red a lot),
   // not by HSL's saturation, which calls every pale colour vivid and turned a cream cover's page mustard.
   // White, black and grey have no hue of their own: the top leans, faintly, on the theme's; the two glows on the top's.
+  // v134: a yellow made dark turns olive — a lemon cover gave an army-green page on the dark themes. There, yellows are
+  // drawn towards amber (38°): fully up to 60°, less and less up to 78°, where the greens begin and are left alone.
+  const warm=h=>lt||h<=38||h>=78?h:h+(38-h)*.65*Math.min(1,(78-h)/18);
   const tone=(c,lo,hi,nh,ns)=>{let [h,,l]=hsl(c[0],c[1],c[2]);const ch=(Math.max(c[0],c[1],c[2])-Math.min(c[0],c[1],c[2]))/255;let s;
-    if(ch<.07){h=nh;s=ns}else s=Math.min(.5,ch*1.6)*(lt?1.05:1);return [h,s,lo+(hi-lo)*l]};
+    if(ch<.07){h=nh;s=ns}else{s=Math.min(.5,ch*1.6)*(lt?1.05:1);h=warm(h)}return [h,s,lo+(hi-lo)*l]};
   const gh=g[0],gs=Math.min(g[1],.5)*.45,A=lt?tone(pal[0],.80,.90,gh,gs):tone(pal[0],.23,.36,gh,gs),
     M=lt?tone(pal[1],.84,.93,A[0],A[1]*.7):tone(pal[1],.20,.42,A[0],A[1]*.7),C=lt?tone(pal[2],.84,.93,A[0],A[1]*.7):tone(pal[2],.18,.40,A[0],A[1]*.7);
   const m=rgb(M[0],M[1],M[2]),c=rgb(C[0],C[1],C[2]),gl=lt?[255,255,255]:rgb(A[0],A[1]*.9,.62);

@@ -12,7 +12,7 @@ def rep(a,b,n=None):
     s=s.replace(a,b)
 i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v133'",1)
+rep("const SAI_VER='v89'","const SAI_VER='v134'",1)
 # v133: on entering, the book opens from a shut book in the middle with the same cover turn as everywhere else (src/v90.js);
 # RWCV.enter answers false where the old opening should stay ('한 장')
 rep("  const cover=document.createElement('div');cover.className='dy-leaf dy-cover '","  if(window.RWCV&&RWCV.enter(b))return;\n  const cover=document.createElement('div');cover.className='dy-leaf dy-cover '",1)
