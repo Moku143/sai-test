@@ -1,0 +1,126 @@
+{
+ "fill-specializations": [
+  {
+   "value": {
+    "linear-gradient": [
+     "srgb:0.97000,0.97000,0.97000,1.00000",
+     "srgb:0.80000,0.80000,0.80000,1.00000"
+    ]
+   }
+  },
+  {
+   "appearance": "dark",
+   "value": {
+    "linear-gradient": [
+     "srgb:0.22000,0.22000,0.22000,1.00000",
+     "srgb:0.06000,0.06000,0.06000,1.00000"
+    ]
+   }
+  }
+ ],
+ "groups": [
+  {
+   "name": "pencil",
+   "layers": [
+    {
+     "name": "lead",
+     "image-name": "lead.svg",
+     "glass": false,
+     "fill-specializations": [
+      {
+       "value": {
+        "solid": "srgb:0.08000,0.08000,0.08000,1.00000"
+       }
+      },
+      {
+       "appearance": "dark",
+       "value": {
+        "solid": "srgb:0.12000,0.12000,0.12000,1.00000"
+       }
+      }
+     ]
+    },
+    {
+     "name": "pencil",
+     "image-name": "pencil.svg",
+     "glass": true,
+     "fill-specializations": [
+      {
+       "value": {
+        "solid": "srgb:1.00000,1.00000,1.00000,0.60000"
+       }
+      },
+      {
+       "appearance": "dark",
+       "value": {
+        "solid": "srgb:1.00000,1.00000,1.00000,0.85000"
+       }
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "kind": "neutral",
+    "opacity": 0.5
+   },
+   "translucency": {
+    "enabled": true,
+    "value": 0.5
+   },
+   "specular": true
+  },
+  {
+   "name": "books",
+   "layers": [
+    {
+     "name": "book-a",
+     "image-name": "book-a.svg",
+     "glass": true,
+     "fill-specializations": [
+      {
+       "value": {
+        "solid": "srgb:0.35000,0.35000,0.35000,0.60000"
+       }
+      },
+      {
+       "appearance": "dark",
+       "value": {
+        "solid": "srgb:0.60000,0.60000,0.60000,0.50000"
+       }
+      }
+     ]
+    },
+    {
+     "name": "book-b",
+     "image-name": "book-b.svg",
+     "glass": true,
+     "fill-specializations": [
+      {
+       "value": {
+        "solid": "srgb:0.05000,0.05000,0.05000,0.85000"
+       }
+      },
+      {
+       "appearance": "dark",
+       "value": {
+        "solid": "srgb:1.00000,1.00000,1.00000,0.35000"
+       }
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "kind": "neutral",
+    "opacity": 0.5
+   },
+   "translucency": {
+    "enabled": true,
+    "value": 0.5
+   },
+   "specular": true
+  }
+ ],
+ "supported-platforms": {
+  "squares": "shared"
+ }
+}
