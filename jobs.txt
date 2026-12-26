@@ -2,10 +2,14 @@ cat Default
 cat Dark
 pal Default
 pal Dark
+umb Default
+umb Dark
 sun Default
 sun Dark
 whale Default
 whale Dark
+boat Default
+boat Dark
 diary Default
 diary Dark
 panes Default
@@ -16,7 +20,5 @@ tongue Default
 tongue Dark
 heart Default
 heart Dark
-door Default
-door Dark
 quote Default
 quote Dark
