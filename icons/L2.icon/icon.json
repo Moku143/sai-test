@@ -23,6 +23,24 @@
    "name": "point",
    "layers": [
     {
+     "name": "core",
+     "image-name": "core.svg",
+     "glass": false,
+     "fill-specializations": [
+      {
+       "value": {
+        "solid": "srgb:0.01961,0.01961,0.01961,1.00000"
+       }
+      },
+      {
+       "appearance": "dark",
+       "value": {
+        "solid": "srgb:0.01961,0.01961,0.01961,1.00000"
+       }
+      }
+     ]
+    },
+    {
      "name": "lead",
      "image-name": "lead.svg",
      "glass": true,
@@ -53,7 +71,7 @@
       {
        "appearance": "dark",
        "value": {
-        "solid": "srgb:0.98431,0.90588,0.77647,0.97000"
+        "solid": "srgb:1.00000,0.93725,0.81569,0.98000"
        }
       }
      ]
@@ -70,29 +88,11 @@
    "specular": true
   },
   {
-   "name": "title",
+   "name": "titles",
    "layers": [
     {
-     "name": "lines",
-     "image-name": "lines.svg",
-     "glass": true,
-     "fill-specializations": [
-      {
-       "value": {
-        "solid": "srgb:0.94902,0.62745,0.11765,0.97000"
-       }
-      },
-      {
-       "appearance": "dark",
-       "value": {
-        "solid": "srgb:1.00000,0.71765,0.26275,0.97000"
-       }
-      }
-     ]
-    },
-    {
-     "name": "name",
-     "image-name": "name.svg",
+     "name": "t1",
+     "image-name": "t1.svg",
      "glass": true,
      "fill-specializations": [
       {
@@ -120,11 +120,29 @@
    "specular": true
   },
   {
-   "name": "book",
+   "name": "books",
    "layers": [
     {
-     "name": "body",
-     "image-name": "body.svg",
+     "name": "b0",
+     "image-name": "b0.svg",
+     "glass": true,
+     "fill-specializations": [
+      {
+       "value": {
+        "solid": "srgb:0.16078,0.16078,0.16078,0.50000"
+       }
+      },
+      {
+       "appearance": "dark",
+       "value": {
+        "solid": "srgb:1.00000,1.00000,1.00000,0.36000"
+       }
+      }
+     ]
+    },
+    {
+     "name": "b1",
+     "image-name": "b1.svg",
      "glass": true,
      "fill-specializations": [
       {
@@ -136,6 +154,24 @@
        "appearance": "dark",
        "value": {
         "solid": "srgb:1.00000,1.00000,1.00000,0.92000"
+       }
+      }
+     ]
+    },
+    {
+     "name": "b2",
+     "image-name": "b2.svg",
+     "glass": true,
+     "fill-specializations": [
+      {
+       "value": {
+        "solid": "srgb:0.94902,0.62745,0.11765,0.95000"
+       }
+      },
+      {
+       "appearance": "dark",
+       "value": {
+        "solid": "srgb:1.00000,0.71765,0.26275,0.95000"
        }
       }
      ]
