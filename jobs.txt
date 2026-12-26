@@ -1,6 +1,7 @@
-AppIcon Default
-AppIcon Dark
-AppIcon TintedLight
+Tint Default
+Tint Dark
+Tint TintedLight
+Tint TintedDark
+Tint ClearLight
+Tint ClearDark
 AppIcon TintedDark
-AppIcon ClearLight
-AppIcon ClearDark
