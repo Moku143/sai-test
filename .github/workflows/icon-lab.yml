@@ -1,4 +1,4 @@
-# Draws the icon drafts with Apple's own Icon Composer renderer. Lives only on this side branch. (develop round)
+# Draws the icon drafts with Apple's own Icon Composer renderer. Lives only on this side branch. (books and pencils round)
 name: icon-lab
 on:
   push:
