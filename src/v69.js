@@ -2,7 +2,7 @@
 // ===== v92 — free, reading status, collected sentences, the calendar =====
 // The reader, showing another reading app: "누르면 여기 우리도 읽는중 뭐 저런거 추가하고 … 무료로 처리해야겠다",
 // "달력도 추가하자", "책 추가한날에 한 번 그리고 그 책을 완독하면 그 날짜로만 옮겨가는걸로".
-// 1. Readwood is free: every bay, design slot and diary is open; the pass and the ad offer are gone.
+// 1. The app is free: every bay, design slot and diary is open; the pass and the ad offer are gone.
 // 2. Under the 3D book: 읽기 전 / 읽는 중 / 완독 with the dates, a heart, 독후감, and 모은 문장 (sentences the reader
 //    keeps, typed or brought in with iOS's own Live Text "텍스트 스캔"; no page photo is kept).
 // 3. On the shelf a book being read carries a ribbon, a finished one a small check.
@@ -11,11 +11,11 @@
 // ---------- 1. free ----------
 try{unlock.pass=true;saveUnlock();if(typeof markLocks==='function')markLocks()}catch(e){}
 // the first-run promise about ads becomes: no ads, nothing to buy
-try{const FREE={ko:['광고도 결제도 없습니다','리드우드는 모두 무료입니다. 광고를 보여 주지 않고, 따로 사야 할 것도 없습니다.'],
-  en:['No ads, nothing to buy','Readwood is free. It shows no ads and has nothing to buy.'],
-  ja:['広告も課金もありません','リードウッドはすべて無料です。広告は表示されず、購入するものもありません。'],
-  zh:['没有广告，也无需付费','Readwood 完全免费，不显示广告，也没有需要购买的内容。'],
-  es:['Sin anuncios ni compras','Readwood es gratis. No muestra anuncios y no hay nada que comprar.']};
+try{const FREE={ko:['광고도 결제도 없습니다','책일기는 모두 무료입니다. 광고를 보여 주지 않고, 따로 사야 할 것도 없습니다.'],
+  en:['No ads, nothing to buy','This app is free. It shows no ads and has nothing to buy.'],
+  ja:['広告も課金もありません','このアプリはすべて無料です。広告は表示されず、購入するものもありません。'],
+  zh:['没有广告，也无需付费','本应用完全免费，不显示广告，也没有需要购买的内容。'],
+  es:['Sin anuncios ni compras','Esta app es gratis. No muestra anuncios y no hay nada que comprar.']};
   const isAd=t=>/광고|\bads?\b|広告|广告|廣告|anuncio|publicidad|Werbung|publicité/i.test(t||'');
   for(const [k,v] of Object.entries(OB_T||{})){const it=v&&v.items;if(!Array.isArray(it))continue;
     it.forEach((x,i)=>{if(Array.isArray(x)&&isAd(x[0])){const t=FREE[k]||FREE.en;it[i]=[t[0],t[1],...x.slice(2)]}})}}catch(e){}

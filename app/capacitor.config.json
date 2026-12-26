@@ -1,10 +1,9 @@
 {
   "appId": "app.readwood.ios",
-  "appName": "Readwood",
+  "appName": "책일기",
   "webDir": "www",
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#1b0f07",
     "scrollEnabled": true
   }
 }

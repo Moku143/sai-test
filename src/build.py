@@ -12,7 +12,7 @@ def rep(a,b,n=None):
     s=s.replace(a,b)
 i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v140'",1)
+rep("const SAI_VER='v89'","const SAI_VER='v141'",1)
 # v139: the shutter asks for a real still (src/v92.js) while the sharpest frame is picked, and cuts the cover from it when it can
 rep("    const full=document.createElement('canvas');full.width=vw;full.height=vh;const fg=full.getContext('2d');let best=-1,kept=0;","    const still=window.RWSTILL&&RWSTILL.begin?RWSTILL.begin(CAM.stream):null;try{$('camTitle').textContent='찍는 중…'}catch(e){}\n    const full=document.createElement('canvas');full.width=vw;full.height=vh;const fg=full.getContext('2d');let best=-1,kept=0;",1)
 # v137: our own model's shape goes through the same side-by-side fitting (src/v91.js) as the phone's
@@ -57,11 +57,11 @@ rep("책 사진, 독후감, 일기는 서버로 전송되지 않습니다. 백�
 rep("<li><b>저장 위치:</b>","<li><b>바코드로 책 찾기:</b> 바코드 번호(ISBN)만 예스24에 보내 제목·지은이·크기를 받아 와요. 받아 온 정보와 찍은 표지는 이 기기에만 저장돼요.</li>\n  <li><b>저장 위치:</b>",1)
 rep("<li>Phosphor Icons — MIT License</li>","<li>Phosphor Icons — MIT License</li><li>zxing-wasm (바코드 읽기) — MIT License</li><li>책 정보 — 예스24</li>",1)
 rep("const YNET={sess:null,load:null,fail:0,ver:'1',","const YNET={sess:null,load:null,fail:0,ver:'2',",1)
-rep("<li>OpenCV — Apache License 2.0</li>",'<li>책 인식 모델 — 리드우드 자체 학습 (바탕 신경망: torchvision MobileNetV3, BSD-3-Clause)</li><li>torchvision (MobileNetV3) — BSD 3-Clause License<details><summary>전문</summary><pre>BSD 3-Clause License\n\nCopyright (c) Soumith Chintala 2016,\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\n* Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n\n* Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n\n* Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre></details></li><li>OpenCV — Apache License 2.0</li>',1)
+rep("<li>OpenCV — Apache License 2.0</li>",'<li>책 인식 모델 — 책일기 자체 학습 (바탕 신경망: torchvision MobileNetV3, BSD-3-Clause)</li><li>torchvision (MobileNetV3) — BSD 3-Clause License<details><summary>전문</summary><pre>BSD 3-Clause License\n\nCopyright (c) Soumith Chintala 2016,\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\n* Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n\n* Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n\n* Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre></details></li><li>OpenCV — Apache License 2.0</li>',1)
 out=sys.argv[1] if len(sys.argv)>1 else '/home/claude/sai-test/index.html'
 # v92: free — no ads, no purchases
 rep("""<li><b>광고:</b> 보상형 광고는 '광고 보기'를 눌렀을 때만 표시돼요. 광고 제공사는 기기 식별자 사용 전에 iOS의 추적 허용 여부를 별도로 물어요. 광고 제공사의 처리방침은 출시 시 링크로 안내해요.</li>
-  <li><b>구매:</b> 이용권 구매와 복원은 App Store 결제로 처리되고, 앱은 결제 정보를 보관하지 않아요.</li>""","<li><b>광고·결제:</b> 리드우드는 광고를 보여 주지 않고 인앱 결제도 없어요. 광고 회사나 결제 회사로 보내는 정보가 없어요.</li>",1)
+  <li><b>구매:</b> 이용권 구매와 복원은 App Store 결제로 처리되고, 앱은 결제 정보를 보관하지 않아요.</li>""","<li><b>광고·결제:</b> 책일기는 광고를 보여 주지 않고 인앱 결제도 없어요. 광고 회사나 결제 회사로 보내는 정보가 없어요.</li>",1)
 rep("앱을 삭제하면 책, 사진, 일기가 함께 삭제되고 광고로 연 칸도 다시 잠깁니다. 이용권은 구매 복원으로 되살릴 수 있습니다.","앱을 삭제하면 책, 사진, 일기가 함께 삭제됩니다. 일기장은 보내기로 따로 보관할 수 있습니다.",1)
 
 # v93: the diary lock
@@ -169,7 +169,7 @@ for a,b in [
  ('찾는 기록이 없습니다','찾는 기록이 없어요'),('아직 기록이 없습니다. 책을 꽂거나 독후감을 쓰면 여기에 모입니다.','아직 기록이 없어요. 책을 꽂거나 독후감을 쓰면 여기에 모여요.'),
  ('언어를 바꿨습니다. 다음 실행부터 적용됩니다','언어를 바꿨어요. 앱을 다시 열면 적용돼요'),
  ('<b>모든 기록은 이 기기에만 저장됩니다</b><span>앱을 삭제하면 책, 사진, 일기가 함께 삭제됩니다. 일기장은 보내기로 따로 보관할 수 있습니다.</span>','<b>모든 기록은 이 기기에만 저장돼요</b><span>앱을 지우면 책, 사진, 일기도 함께 지워져요. 일기장은 보내기로 따로 보관할 수 있어요.</span>'),
- ('Readwood · 시험판 ','Readwood 시험판 '),
+ ('Readwood · 시험판 ','책일기 시험판 '),
   # v124: a saved design's 3D picture that fails no longer leaves a promise nobody holds
   ('.then(u=>{if(u)el.style.backgroundImage=`url("${u}")`})}\nconst isDraft','.then(u=>{if(u)el.style.backgroundImage=`url("${u}")`}).catch(e=>{window.RWERR&&RWERR("thumb2",e)})}\nconst isDraft'),('<h2>이용약관 · 개인정보 처리방침</h2>','<h2>이용약관과 개인정보 처리방침</h2>'),
  # the language list opens on the language in use, not on the phone's
@@ -188,4 +188,17 @@ i=s.index(a)+len(a);j=s.index(')',i);s=s[:i]+base64.b64encode(open(src+'Galmuri1
 rep('바코드로 책을 찾을 때는 바코드 번호만 예스24에 보내 책 정보를 받아 옵니다.','바코드로 책을 찾을 때는 바코드 번호만 예스24에 보내 책 정보를 받아 오고, 그 책의 표지는 볼 때마다 예스24에서 불러옵니다.',1)
 rep('바코드 번호(ISBN)만 예스24에 보내 제목·지은이·크기를 받아 와요. 받아 온 정보와 찍은 표지는 이 기기에만 저장돼요.','바코드 번호(ISBN)만 예스24에 보내 제목·지은이·크기를 받아 와요. 표지는 볼 때마다 예스24에서 불러오고, 받아 온 정보와 직접 찍은 표지만 이 기기에 저장돼요.',1)
 rep('When you scan a barcode, only its number is sent to the YES24 bookstore to look the book up.','When you scan a barcode, only its number is sent to the YES24 bookstore to look the book up; its cover is then loaded from YES24 whenever it is shown.',2)
+# v141: the app is called 책일기 (사용자: "약간 책읽기 느낌으로 책일기는 어때?"). There is no name for the other languages yet, so
+# their sentences say "this app". Left alone on purpose: the word inside the diary lock ('readwood-diary/', v70.js) — diaries
+# already sent to someone would no longer open —, the keys things are saved under, and the app's id (app.readwood.ios).
+rep('<title>Readwood · 리드우드</title>','<title>책일기</title>',1)
+rep('name="apple-mobile-web-app-title" content="리드우드"','name="apple-mobile-web-app-title" content="책일기"',1)
+rep(".cover-lining:after{content:'Readwood';font-size:17px;letter-spacing:4px}",".cover-lining:after{content:'책일기';font-size:19px;letter-spacing:7px;text-indent:7px}",1)
+rep('<li>리드우드(Readwood)는 개인이 소장한','<li>책일기는 개인이 소장한',1)
+rep("title:'Readwood 테스트 기록'","title:'책일기 테스트 기록'",2)
+rep('<small>Readwood</small>','<small>책일기</small>',2)
+rep('>READWOOD COLLECTION<','>SAMPLE COLLECTION<',1)
+rep("const APP_NAME={ko:'리드우드',en:'Readwood'};","const APP_NAME={ko:'책일기',en:'책일기'};",1)
+rep(".replace(/^사이는/,'리드우드는').replace(/^サイは/,'Readwoodは').replace(/^Sai /,'Readwood ')",".replace(/^사이는/,'책일기는').replace(/^サイは/,'これは').replace(/^Sai 只/,'这个应用只').replace(/^Sai guarda /,'Esta app guarda ').replace(/^Sai /,'This app ')",1)
+rep("try{document.title='Readwood'}catch(e){}","try{document.title='책일기'}catch(e){}",1)
 open(out,'w',encoding='utf-8').write(s);print('ok',len(s))

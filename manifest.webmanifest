@@ -1,13 +1,13 @@
 {
-  "name": "Readwood · 내 책을 소장하고 꾸미는 서재",
-  "short_name": "리드우드",
+  "name": "책일기 · 내 책을 소장하고 꾸미는 서재",
+  "short_name": "책일기",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#1b0f07",
-  "theme_color": "#1b0f07",
+  "background_color": "#f5f5f6",
+  "theme_color": "#f5f5f6",
   "icons": [
     {
       "src": "icon-192.png",

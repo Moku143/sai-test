@@ -246,9 +246,9 @@ body{font-family:var(--rw-sans)}
 .obp-terms .ob-link{color:var(--rw-amber)}
 .t3d-chips{gap:20px}
 .t3d-chips span{padding:4px 0;border:0;border-radius:0;background:none;font-weight:400;color:var(--rw-t3)}
-@keyframes t61Chip1{0%,24%,92%,100%{color:#f6ecd9}28%,88%{color:#a8957b}}
-@keyframes t61Chip2{0%,24%,62%,100%{color:#a8957b}28%,58%{color:#f6ecd9}}
-@keyframes t61Chip3{0%,58%,92%,100%{color:#a8957b}62%,88%{color:#f6ecd9}}
+@keyframes t61Chip1{0%,24%,92%,100%{color:var(--rw-t1)}28%,88%{color:var(--rw-t3)}}
+@keyframes t61Chip2{0%,24%,62%,100%{color:var(--rw-t3)}28%,58%{color:var(--rw-t1)}}
+@keyframes t61Chip3{0%,58%,92%,100%{color:var(--rw-t3)}62%,88%{color:var(--rw-t1)}}
 .t3d-page small{letter-spacing:0;font:9px/1 var(--rw-sans)}
 .fw-card small,.ob-step{letter-spacing:0!important}
 

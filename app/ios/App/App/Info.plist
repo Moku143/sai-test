@@ -9,7 +9,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Readwood</string>
+	<string>책일기</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -34,9 +34,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Readwood uses the camera to add the spines and covers of your books to your shelf, and to read a page when you collect a sentence from it. Photos stay on this device.</string>
+	<string>The camera is used to add the spines and covers of your books to your shelf, to read a barcode, and to read a page when you collect a sentence from it. Photos stay on this device.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Readwood opens your photo library when you add a book from a photo you already took. Photos stay on this device.</string>
+	<string>Your photo library is opened when you add a book from a photo you already took. Photos stay on this device.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -65,7 +65,7 @@
 		<string>arm64</string>
 	</array>
 	<key>UIStatusBarStyle</key>
-	<string>UIStatusBarStyleLightContent</string>
+	<string>UIStatusBarStyleDefault</string>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>

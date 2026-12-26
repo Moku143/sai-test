@@ -12,7 +12,7 @@ window.RWERR=(where,e)=>{try{const m=(e&&(e.message||e.name))||String(e);localSt
 addEventListener('unhandledrejection',e=>RWERR('promise',e.reason));
 addEventListener('error',e=>{if(e&&e.message)RWERR('script',{message:e.message+' @'+(e.lineno||0)})});
 function showLast(){try{const box=document.getElementById('settings');if(!box||box.hidden)return;for(const old of [...box.querySelectorAll('.rw-lasterr')])old.remove();
-    const foot=[...box.querySelectorAll('*')].reverse().find(n=>!n.children.length&&/^Readwood/.test((n.textContent||'').trim()));if(!foot)return;
+    const foot=[...box.querySelectorAll('*')].reverse().find(n=>!n.children.length&&/^책일기/.test((n.textContent||'').trim()));if(!foot)return;
     const z=n=>String(n).padStart(2,'0'),line=(key,name,text)=>{let d=null;try{d=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}if(!d||Date.now()-d.t>14*864e5)return;
       const p=document.createElement('div'),t=new Date(d.t);p.className='rw-lasterr';p.textContent=`${name} ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} ${d.v} · ${text(d)}`;foot.after(p)};
     line('rw-lastshot','최근 촬영',d=>d.m);                       // v137: how the last cover or spine was found (src/v86.js)

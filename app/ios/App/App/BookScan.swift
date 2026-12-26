@@ -792,5 +792,14 @@ final class GlassBits: NSObject {
 class MainViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(BookScanPlugin())
+        // Between the launch screen and the first drawing of the page: the same ground as both (Splash in the assets, the
+        // light and the dark page in src/v74.js), following the phone.
+        let ground = UIColor { look in
+            look.userInterfaceStyle == .dark
+                ? UIColor(red: 13 / 255, green: 13 / 255, blue: 14 / 255, alpha: 1)
+                : UIColor(red: 245 / 255, green: 245 / 255, blue: 246 / 255, alpha: 1)
+        }
+        webView?.backgroundColor = ground
+        webView?.scrollView.backgroundColor = ground
     }
 }
