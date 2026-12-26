@@ -47,7 +47,7 @@
    },
    "translucency": {
     "enabled": true,
-    "value": 0.35
+    "value": 0.2
    },
    "specular": true
   },
@@ -79,7 +79,7 @@
    },
    "translucency": {
     "enabled": true,
-    "value": 0.5
+    "value": 0.38
    },
    "specular": true
   }
