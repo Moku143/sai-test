@@ -122,4 +122,16 @@ if(typeof warpOrCrop==='function'){const _w=warpOrCrop;warpOrCrop=function(full,
       // what was kept, added to the line about this shot at the foot of 설정
       const j=JSON.parse(localStorage.getItem('rw-lastshot')||'null');if(j&&Date.now()-j.t<3e5&&!/ · 저장 /.test(j.m)){j.m=(j.m+' · 저장 '+out.width+'×'+out.height+(grow.last?' ('+grow.last+'배로 키움)':'')).slice(0,460);localStorage.setItem('rw-lastshot',JSON.stringify(j))}}}
   catch(e){window.RWERR&&RWERR('tone',e)}return out}}
+
+// ===== v140 — a reflection is no longer painted over =====
+// 사용자(켜고 끈 그림을 보고): "꺼줘".
+// The step that mended a burnt-out patch (deglareCV) took the white of a reflection, with the glow round it, and
+// filled it with the colours beside it. On a real reflection that left a grey patch where the white one was (what was
+// under the light cannot be brought back), and a moon or a lamp printed on a dark cover, with its own glow, was taken
+// for a reflection and smeared the same way — on every retake. So the photograph is kept as it was taken; the corner
+// screen still says when light has burnt a patch out and that another angle gives a cleaner picture. The older
+// soft-knee step (used only when OpenCV is not there) dimmed whites too, and goes with it.
+// (window.RW_DEGLARE=true brings both back.)
+if(typeof deglareCV==='function'){const _cv=deglareCV;deglareCV=function(c){return window.RW_DEGLARE===true?_cv.apply(this,arguments):c}}
+if(typeof deglare==='function'){const _dg=deglare;deglare=function(c){return window.RW_DEGLARE===true?_dg.apply(this,arguments):c}}
 })();

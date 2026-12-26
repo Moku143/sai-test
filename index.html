@@ -6626,7 +6626,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v139';
+const SAI_VER='v140';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -9296,6 +9296,18 @@ if(typeof warpOrCrop==='function'){const _w=warpOrCrop;warpOrCrop=function(full,
       // what was kept, added to the line about this shot at the foot of 설정
       const j=JSON.parse(localStorage.getItem('rw-lastshot')||'null');if(j&&Date.now()-j.t<3e5&&!/ · 저장 /.test(j.m)){j.m=(j.m+' · 저장 '+out.width+'×'+out.height+(grow.last?' ('+grow.last+'배로 키움)':'')).slice(0,460);localStorage.setItem('rw-lastshot',JSON.stringify(j))}}}
   catch(e){window.RWERR&&RWERR('tone',e)}return out}}
+
+// ===== v140 — a reflection is no longer painted over =====
+// 사용자(켜고 끈 그림을 보고): "꺼줘".
+// The step that mended a burnt-out patch (deglareCV) took the white of a reflection, with the glow round it, and
+// filled it with the colours beside it. On a real reflection that left a grey patch where the white one was (what was
+// under the light cannot be brought back), and a moon or a lamp printed on a dark cover, with its own glow, was taken
+// for a reflection and smeared the same way — on every retake. So the photograph is kept as it was taken; the corner
+// screen still says when light has burnt a patch out and that another angle gives a cleaner picture. The older
+// soft-knee step (used only when OpenCV is not there) dimmed whites too, and goes with it.
+// (window.RW_DEGLARE=true brings both back.)
+if(typeof deglareCV==='function'){const _cv=deglareCV;deglareCV=function(c){return window.RW_DEGLARE===true?_cv.apply(this,arguments):c}}
+if(typeof deglare==='function'){const _dg=deglare;deglare=function(c){return window.RW_DEGLARE===true?_dg.apply(this,arguments):c}}
 })();
 
 async function init(){books[0].spine=PHOTO_DATA.spine;{const cb=books.find(b=>b.title==='여름의 색');if(cb){cb.spine=CUTE_DATA.spine;cb.front=CUTE_DATA.front;cb.back=CUTE_DATA.back}}for(let i=1;i<books.length;i++)if(i%3!==0&&i%4!==0)books[i].front=cover(books[i],i);{let j=1;for(const o of SAMPLE_SPINES){while(j<books.length&&books[j].title==='여름의 색')j++;if(j>=books.length)break;const b=books[j++];b.title=o.title;b.color=o.color;b.ink=o.ink;b.width=o.width;b.height=o.height;b.spine=o.spine;b.front=null}}try{[books[0].front,books[0].back,books[0].spine]=await Promise.all([extract(PHOTO_DATA.front,[[153,453],[1171,439],[1205,1961],[183,1961]],600,900),extract(PHOTO_DATA.back,[[169,284],[1240,272],[1272,1847],[196,1868]],600,900),extract(PHOTO_DATA.spine,[[579,237],[833,256],[763,1951],[516,1956]],180,1000)])}catch(e){console.error(e);books[0].front=PHOTO_DATA.front;books[0].back=PHOTO_DATA.back}await loadWoodTextures();await whenSized();await loadUserBooks();libGeometry();buildTiles();render();initShelf();if(!shelfIntact()){shelveInOrder(books.map(b=>b.id));placeDom();savePlaces()}fitTitles();firstDesign();try{if(!localStorage.getItem('sai-hint-v4')){localStorage.setItem('sai-hint-v4','1');$('toast').textContent='짧게 눌러 꺼내고, 길게 눌러 집어서 옮겨보세요';$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}}catch(e){}};init();
