@@ -1,0 +1,21 @@
+# Compiles the chosen icon with actool on every kind of Mac the app is built on, against the clock. Side branch only. (first try)
+name: icon-check
+on:
+  push:
+    branches: [icon-lab]
+    paths: ['.github/workflows/icon-check.yml']
+jobs:
+  check:
+    strategy: { fail-fast: false, matrix: { os: [macos-26, macos-15, macos-15-intel] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: icon-lab, fetch-depth: 1 }
+      - name: actool
+        run: |
+          set +e
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); sudo xcode-select -s "$X"; xcodebuild -version | tr '\n' ' '; echo; sw_vers | tr '\n' ' '; echo
+          mkdir -p out; t0=$(date +%s)
+          perl -e 'alarm 480; exec @ARGV' xcrun actool icons/AppIcon.icon --compile out --platform iphoneos --minimum-deployment-target 15.0 --app-icon AppIcon --output-partial-info-plist partial.plist --target-device iphone --output-format human-readable-text --warnings --errors --notices > log.txt 2>&1; st=$?
+          echo "RESULT ${{ matrix.os }} exit $st after $(( $(date +%s) - t0 )) s: $(ls out | tr '\n' ' ')"; tail -5 log.txt; cat partial.plist 2>/dev/null | tr -d '\n\t'; echo

@@ -1,4 +1,4 @@
-# Draws the icon drafts with Apple's own Icon Composer renderer. Lives only on this side branch. (five signs)
+# Draws the icon drafts with Apple's own Icon Composer renderer. Lives only on this side branch. (the chosen one)
 name: icon-lab
 on:
   push:
