@@ -1,17 +1,11 @@
 A Default
 A Dark
-A ClearLight
-A ClearDark
-G Default
-G Dark
 B Default
 B Dark
 C Default
 C Dark
 D Default
 D Dark
-D ClearLight
-D ClearDark
 E Default
 E Dark
 F Default
