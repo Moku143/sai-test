@@ -1,1 +1,14 @@
-c1 Default
+m1 Default
+m1 Dark
+m2 Default
+m2 Dark
+m3 Default
+m3 Dark
+m4 Default
+m4 Dark
+m5 Default
+m5 Dark
+m6 Default
+m6 Dark
+m7 Default
+m7 Dark
