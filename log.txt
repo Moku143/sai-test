@@ -1,0 +1,15 @@
+The file “Tint.icon” couldn’t be opened because there is no such file.
+FAILED Tint Default
+The file “Tint.icon” couldn’t be opened because there is no such file.
+FAILED Tint Dark
+The file “Tint.icon” couldn’t be opened because there is no such file.
+FAILED Tint TintedLight
+The file “Tint.icon” couldn’t be opened because there is no such file.
+FAILED Tint TintedDark
+The file “Tint.icon” couldn’t be opened because there is no such file.
+FAILED Tint ClearLight
+The file “Tint.icon” couldn’t be opened because there is no such file.
+FAILED Tint ClearDark
+{
+
+}

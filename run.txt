@@ -1,0 +1,48 @@
+The file “Tint.icon” couldn’t be opened because there is no such file.
+/* com.apple.actool.notices */
+/Users/runner/work/sai-test/sai-test/icons/Tint.icon: warning: Icon export exited with status 255, signal 0
+actool exit 0
+total 4288
+drwxr-xr-x  6 runner  wheel      192 Dec 26 20:31 .
+drwxrwxrwt  5 root    wheel      160 Dec 26 20:30 ..
+-rw-r--r--  1 runner  wheel  2160536 Dec 26 20:31 Assets.car
+-rw-r--r--  1 runner  wheel      642 Dec 26 20:31 p.plist
+-rw-r--r--  1 runner  wheel    10691 Dec 26 20:31 Tint60x60@2x.png
+-rw-r--r--  1 runner  wheel    14735 Dec 26 20:31 Tint76x76@2x~ipad.png
+CoreUI: Expecting a kCSIElementSignature but didn't find it: 'Tint_Assets/Gradient-1'
+carutil: couldn't materialize rendition 'Tint_Assets/Gradient-1' skipping
+CoreUI: Expecting a kCSIElementSignature but didn't find it: 'Tint_Assets/Gradient-2'
+carutil: couldn't materialize rendition 'Tint_Assets/Gradient-2' skipping
+CoreUI: Expecting a kCSIElementSignature but didn't find it: 'Tint.iconstack'
+carutil: couldn't materialize rendition 'Tint' skipping
+CoreUI: Expecting a kCSIElementSignature but didn't find it: 'IconGroup'
+carutil: couldn't materialize rendition 'Tint/sign' skipping
+CoreUI: Expecting a kCSIElementSignature but didn't find it: 'Tint.iconstack'
+carutil: couldn't materialize rendition 'Tint' skipping
+CoreUI: Expecting a kCSIElementSignature but didn't find it: 'IconGroup'
+carutil: couldn't materialize rendition 'Tint/sign' skipping
+CoreUI: Expecting a kCSIElementSignature but didn't find it: 'Tint.iconstack'
+carutil: couldn't materialize rendition 'Tint' skipping
+CoreUI: Expecting a kCSIElementSignature but didn't find it: 'IconGroup'
+carutil: couldn't materialize rendition 'Tint/sign' skipping
+   4     "Appearance" : "ISAppearanceTintable",
+   4     "Appearance" : "UIAppearanceDark",
+   2     "Appearance" : "UIAppearanceLight",
+   7     "AssetType" : "Color",
+   6     "AssetType" : "Icon Image",
+   2     "AssetType" : "MultiSized Image",
+   8     "AssetType" : "Unknown",
+   1     "AssetType" : "Vector",
+   1     "Name" : "Tint_Assets\/Color-1",
+   1     "Name" : "Tint_Assets\/Color-2",
+   1     "Name" : "Tint_Assets\/Color-3",
+   1     "Name" : "Tint_Assets\/Color-4",
+   1     "Name" : "Tint_Assets\/Color-5",
+   1     "Name" : "Tint_Assets\/Color-6",
+   1     "Name" : "Tint_Assets\/Color-7",
+   1     "Name" : "Tint_Assets\/Gradient-1",
+   1     "Name" : "Tint_Assets\/Gradient-2",
+   1     "Name" : "Tint_Assets\/sign",
+  11     "Name" : "Tint",
+   3     "Name" : "Tint\/sign",
+done
