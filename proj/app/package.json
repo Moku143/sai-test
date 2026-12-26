@@ -1,0 +1,19 @@
+{
+  "name": "readwood-app",
+  "private": true,
+  "version": "0.9.50",
+  "description": "책일기 — iOS wrapper (Capacitor) for the TestFlight build. Web content is copied from the site at build time.",
+  "scripts": {
+    "www": "node scripts/www.mjs",
+    "sync": "npm run www && npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.5.3",
+    "@capacitor/filesystem": "8.1.4",
+    "@capacitor/ios": "8.5.3",
+    "@capacitor/share": "8.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.5.3"
+  }
+}
