@@ -1,9 +1,9 @@
 A Default
 A Dark
-B Default
-B Dark
 C Default
 C Dark
+B Default
+B Dark
 D Default
 D Dark
 E Default
