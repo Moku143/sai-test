@@ -3,8 +3,8 @@
   {
    "value": {
     "linear-gradient": [
-     "srgb:1.00000,1.00000,1.00000,1.00000",
-     "srgb:0.86000,0.86000,0.86000,1.00000"
+     "srgb:0.78000,0.78000,0.78000,1.00000",
+     "srgb:0.48000,0.48000,0.48000,1.00000"
     ]
    }
   },
@@ -35,7 +35,7 @@
       {
        "appearance": "dark",
        "value": {
-        "solid": "srgb:0.98000,0.98000,0.98000,1.00000"
+        "solid": "srgb:0.97000,0.97000,0.97000,1.00000"
        }
       }
      ]
@@ -65,13 +65,13 @@
      "fill-specializations": [
       {
        "value": {
-        "solid": "srgb:0.00000,0.00000,0.00000,0.18000"
+        "solid": "srgb:0.00000,0.00000,0.00000,0.17000"
        }
       },
       {
        "appearance": "dark",
        "value": {
-        "solid": "srgb:0.00000,0.00000,0.00000,0.18000"
+        "solid": "srgb:0.00000,0.00000,0.00000,0.17000"
        }
       }
      ]
@@ -83,7 +83,7 @@
      "fill-specializations": [
       {
        "value": {
-        "solid": "srgb:1.00000,1.00000,1.00000,0.84000"
+        "solid": "srgb:1.00000,1.00000,1.00000,0.86000"
        }
       },
       {
@@ -101,13 +101,13 @@
      "fill-specializations": [
       {
        "value": {
-        "solid": "srgb:1.00000,1.00000,1.00000,0.56000"
+        "solid": "srgb:1.00000,1.00000,1.00000,0.60000"
        }
       },
       {
        "appearance": "dark",
        "value": {
-        "solid": "srgb:1.00000,1.00000,1.00000,0.58000"
+        "solid": "srgb:1.00000,1.00000,1.00000,0.60000"
        }
       }
      ]
@@ -127,19 +127,55 @@
    "name": "books",
    "layers": [
     {
+     "name": "c",
+     "image-name": "c.svg",
+     "glass": true,
+     "fill-specializations": [
+      {
+       "value": {
+        "solid": "srgb:1.00000,1.00000,1.00000,0.66000"
+       }
+      },
+      {
+       "appearance": "dark",
+       "value": {
+        "solid": "srgb:1.00000,1.00000,1.00000,0.50000"
+       }
+      }
+     ]
+    },
+    {
      "name": "b",
      "image-name": "b.svg",
      "glass": true,
      "fill-specializations": [
       {
        "value": {
-        "solid": "srgb:0.05000,0.05000,0.05000,0.62000"
+        "solid": "srgb:1.00000,1.00000,1.00000,0.95000"
        }
       },
       {
        "appearance": "dark",
        "value": {
-        "solid": "srgb:1.00000,1.00000,1.00000,0.60000"
+        "solid": "srgb:1.00000,1.00000,1.00000,0.88000"
+       }
+      }
+     ]
+    },
+    {
+     "name": "a",
+     "image-name": "a.svg",
+     "glass": true,
+     "fill-specializations": [
+      {
+       "value": {
+        "solid": "srgb:1.00000,1.00000,1.00000,0.46000"
+       }
+      },
+      {
+       "appearance": "dark",
+       "value": {
+        "solid": "srgb:1.00000,1.00000,1.00000,0.30000"
        }
       }
      ]

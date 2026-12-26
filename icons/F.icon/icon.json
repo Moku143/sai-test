@@ -3,8 +3,8 @@
   {
    "value": {
     "linear-gradient": [
-     "srgb:0.72000,0.72000,0.72000,1.00000",
-     "srgb:0.42000,0.42000,0.42000,1.00000"
+     "srgb:0.78000,0.78000,0.78000,1.00000",
+     "srgb:0.48000,0.48000,0.48000,1.00000"
     ]
    }
   },
@@ -35,7 +35,7 @@
       {
        "appearance": "dark",
        "value": {
-        "solid": "srgb:0.97000,0.97000,0.97000,1.00000"
+        "solid": "srgb:0.98000,0.98000,0.98000,1.00000"
        }
       }
      ]
@@ -83,13 +83,13 @@
      "fill-specializations": [
       {
        "value": {
-        "solid": "srgb:1.00000,1.00000,1.00000,0.74000"
+        "solid": "srgb:1.00000,1.00000,1.00000,0.94000"
        }
       },
       {
        "appearance": "dark",
        "value": {
-        "solid": "srgb:1.00000,1.00000,1.00000,0.78000"
+        "solid": "srgb:1.00000,1.00000,1.00000,0.94000"
        }
       }
      ]
@@ -101,13 +101,13 @@
      "fill-specializations": [
       {
        "value": {
-        "solid": "srgb:1.00000,1.00000,1.00000,0.52000"
+        "solid": "srgb:1.00000,1.00000,1.00000,0.80000"
        }
       },
       {
        "appearance": "dark",
        "value": {
-        "solid": "srgb:1.00000,1.00000,1.00000,0.52000"
+        "solid": "srgb:1.00000,1.00000,1.00000,0.78000"
        }
       }
      ]
@@ -127,26 +127,26 @@
    "name": "books",
    "layers": [
     {
-     "name": "b",
-     "image-name": "b.svg",
+     "name": "a",
+     "image-name": "a.svg",
      "glass": true,
      "fill-specializations": [
       {
        "value": {
-        "solid": "srgb:1.00000,1.00000,1.00000,0.95000"
+        "solid": "srgb:1.00000,1.00000,1.00000,0.52000"
        }
       },
       {
        "appearance": "dark",
        "value": {
-        "solid": "srgb:1.00000,1.00000,1.00000,0.88000"
+        "solid": "srgb:1.00000,1.00000,1.00000,0.34000"
        }
       }
      ]
     },
     {
-     "name": "a",
-     "image-name": "a.svg",
+     "name": "c",
+     "image-name": "c.svg",
      "glass": true,
      "fill-specializations": [
       {
