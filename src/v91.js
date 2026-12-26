@@ -29,20 +29,59 @@ function fit(mask,W,H,rgb,q0,opt){opt=opt||{};const big=Math.max(W,H),tol=Math.m
       if(atEdge(last,1.6)){s.frame++;continue}s.pts.push({k,t,p:last})}}
   // The side: the straight line the outline keeps to. Every pair of outline points far enough apart is tried as that
   // line. What counts for a line: the rays whose outline point lies on it, in runs of three or more in a row (the
-  // tips of fingers gripping an edge line up too, but each gives a point or two, not a run); what counts against it:
-  // outline points clearly INSIDE it, between its own runs (the book's own edge has fingers outside it, never the
-  // outline inside it; a line laid across from the book's edge to a palm's edge further out has the rest of the
-  // book's edge inside it. A wrist narrower than the book lies past the book's corner, not between, and does not count).
+  // tips of fingers gripping an edge line up too, but each gives a point or two, not a run). A run of six or more
+  // must itself point the way the line does (within 2.2°) and be one straight stretch, not two side by side. What
+  // counts against a line: outline points clearly INSIDE it, between its own runs.
+  // v138 — and, once the neighbouring sides are known (`ext`: the rays that lie between them, i.e. alongside the book;
+  // `ends`: where the neighbours' straight parts stop on this side — the book's corners when they show), a line is no
+  // side at all if outline points lie inside it alongside the book (everything a hand adds lies OUTSIDE the book), or
+  // if it leaves a neighbour's end outside itself (it cuts into the book). This is what tells the book's edge from a
+  // thumb lying along it (the reader's own photo: the thumb's outer side is straight too, and longer than what shows
+  // of the edge), from a line laid slantwise from the one to the other, and from a line along part of the hand.
   // k0…k1: only rays in this stretch are tried (see below); the runs are then counted over all rays.
-  const fl=new Uint8Array(N);
-  const side=(s,k0,k1)=>{const P=s.pts,Q=P.filter(q=>q.k>=k0&&q.k<=k1),n=Q.length;let best=null;s.sup=0;s.line=null;s.inl=[];s.end=[null,null];s.span=null;
-    const tally=(L,px,py,nx,ny)=>{fl.fill(0);for(const q of L){const d=(q.p[0]-px)*nx+(q.p[1]-py)*ny;if(Math.abs(d)<=tol)fl[q.k]=1;else if(d<-2*tol)fl[q.k]=2}
-      let runs=0,a=-1,b=-1;for(let k=0;k<N;){if(fl[k]!==1){k++;continue}let j=k;while(j+1<N&&fl[j+1]===1)j++;if(j-k>=2){runs+=j-k+1;if(a<0)a=k;b=j}k=j+1}
+  const fl=new Uint8Array(N),eps=Math.max(1.2,tol*.6);
+  // The photo, for telling an edge that is really there. An edge that runs ALONG a line: the colour changes across the
+  // line and hardly along it. (A line that cuts through an edge at a slant, or through the creases of a palm, fails
+  // the second.) Two copies: the photo as it is, looked at one pixel to each side — the far side of a soft shadow does
+  // not pass — and a softened one, two pixels, for a photo a little out of focus.
+  let RAW=null,SOFT=null;const TAU=opt.tau||26,K=48,px=(x,y)=>{const X=Math.round(x),Y=Math.round(y);return X<0||Y<0||X>=W||Y>=H?-1:(Y*W+X)*3};
+  if(rgb){RAW=new Float32Array(W*H*3);SOFT=new Float32Array(W*H*3);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let r=0,g=0,b=0,c=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=W||Y>=H)continue;const k=(Y*W+X)*4;r+=rgb[k];g+=rgb[k+1];b+=rgb[k+2];c++}
+      const z=(y*W+x)*3,k0=(y*W+x)*4;RAW[z]=rgb[k0];RAW[z+1]=rgb[k0+1];RAW[z+2]=rgb[k0+2];SOFT[z]=r/c;SOFT[z+1]=g/c;SOFT[z+2]=b/c}}
+  // the share of the stretch A…B that shows such an edge (out: which way is outward)
+  const cover=(M,dd,A,Bp,out)=>{const e=unit(sub(Bp,A));let n=[-e[1],e[0]];if(dot(n,out)<0)n=mul(n,-1);let c=0;
+    for(let k=0;k<K;k++){const f=.05+.9*k/(K-1),x=A[0]+(Bp[0]-A[0])*f,y=A[1]+(Bp[1]-A[1])*f,i=px(x-n[0]*dd,y-n[1]*dd),o=px(x+n[0]*dd,y+n[1]*dd),g=px(x+e[0]*dd,y+e[1]*dd),h=px(x-e[0]*dd,y-e[1]*dd);
+      if(i<0||o<0||g<0||h<0||!mask[i/3])continue;const dn_=Math.hypot(M[i]-M[o],M[i+1]-M[o+1],M[i+2]-M[o+2]);if(dn_>TAU&&dn_>1.8*Math.hypot(M[g]-M[h],M[g+1]-M[h+1],M[g+2]-M[h+2]))c++}
+    return c/K};
+  const side=(s,k0,k1,ext,ends,cor,opp,seen)=>{const P=s.pts,Q=P.filter(q=>q.k>=k0&&q.k<=k1),n=Q.length;let best=null;s.sup=0;s.line=null;s.inl=[];s.end=[null,null];s.span=null;
+    const byK=new Array(N).fill(null);for(const q of P)byK[q.k]=q;
+    const along=(a,b,nx,ny)=>{let mx=0,my=0;const n=b-a+1;for(let k=a;k<=b;k++){mx+=byK[k].p[0];my+=byK[k].p[1]}mx/=n;my/=n;let sxx=0,sxy=0,syy=0;for(let k=a;k<=b;k++){const dx=byK[k].p[0]-mx,dy=byK[k].p[1]-my;sxx+=dx*dx;sxy+=dx*dy;syy+=dy*dy}
+      const th=.5*Math.atan2(2*sxy,sxx-syy);return Math.abs(Math.cos(th)*nx+Math.sin(th)*ny)<=.0384};       // the run's own direction against the line's normal
+    const pre=[0,1,2,3,4,5].map(()=>new Float64Array(N+1));for(let k=0;k<N;k++){const q=byK[k],x=q?q.p[0]:0,y=q?q.p[1]:0,v=[q?1:0,x,y,x*x,x*y,y*y];for(let z=0;z<6;z++)pre[z][k+1]=pre[z][k]+v[z]}
+    const sse=(a,b)=>{const n=pre[0][b+1]-pre[0][a];if(n<2)return 0;const sx=pre[1][b+1]-pre[1][a],sy=pre[2][b+1]-pre[2][a],cxx=pre[3][b+1]-pre[3][a]-sx*sx/n,cxy=pre[4][b+1]-pre[4][a]-sx*sy/n,cyy=pre[5][b+1]-pre[5][a]-sy*sy/n;
+      return Math.max(0,((cxx+cyy)-Math.sqrt((cxx-cyy)*(cxx-cyy)+4*cxy*cxy))/2)};
+    const bent=(a,b)=>{const n=b-a+1;if(n<8)return false;const e1=sse(a,b);if(e1<=.3*n)return false;let e2=1e18;for(let m=a+3;m<=b-4;m++){const e=sse(a,m)+sse(m+1,b);if(e<e2)e2=e}return e1>2.5*e2+.15*n};
+    let room=0;if(ext)for(const q of P)if(ext[q.k])room++;const allow=Math.max(2,Math.round(room*.05));
+    const tally=(L,px,py,nx,ny,all)=>{fl.fill(0);let bad=0;for(const q of L){const d=(q.p[0]-px)*nx+(q.p[1]-py)*ny;if(Math.abs(d)<=tol)fl[q.k]=1;else if(d<-2*tol)fl[q.k]=2;if(ext&&ext[q.k]&&d<-eps)bad++}
+      if(ext&&!all){for(const q of P){if(q.k>=k0&&q.k<=k1)continue;if(ext[q.k]&&(q.p[0]-px)*nx+(q.p[1]-py)*ny<-eps)bad++}if(bad>allow)return {runs:0,inside:0}
+        for(const e of ends||[])if((e[0]-px)*nx+(e[1]-py)*ny>eps)return {runs:0,inside:0}}          // a neighbour's straight part ends outside this line: the line cuts into the book
+      let runs=0,a=-1,b=-1;for(let k=0;k<N;){if(fl[k]!==1){k++;continue}let j=k;while(j+1<N&&fl[j+1]===1)j++;
+        if(j-k>=2){if(j-k>=5&&(!along(k,j,nx,ny)||bent(k,j))){for(let q=k;q<=j;q++)fl[q]=3}else{runs+=j-k+1;if(a<0)a=k;b=j;for(let q=k;q<=j;q++)fl[q]=4}}k=j+1}
       let inside=0;for(let k=a+1;k<b;k++)if(fl[k]===2)inside++;return {runs,inside}};
     for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){if(Q[j].t-Q[i].t<s.half*.3)continue;const d=unit(sub(Q[j].p,Q[i].p));if(Math.abs(dot(d,s.ax))<.9)continue;   // within 26° of the side's run
-        let nx=-d[1],ny=d[0];if(nx*s.nr[0]+ny*s.nr[1]<0){nx=-nx;ny=-ny}const r=tally(Q,Q[i].p[0],Q[i].p[1],nx,ny),v=r.runs-1.5*r.inside;
+        let nx=-d[1],ny=d[0];if(nx*s.nr[0]+ny*s.nr[1]<0){nx=-nx;ny=-ny}const r=tally(Q,Q[i].p[0],Q[i].p[1],nx,ny);if(!r.runs)continue;let v=r.runs-1.5*r.inside;
+        // with the neighbours known: a side that is straight right up to a corner where a neighbour's line meets it
+        // counts for more (that is what a book's corner looks like), and one that leans away from the opposite side
+        // counts for less (three rays a degree; a photo taken askew makes the two lean a little, a hand's edge more)
+        // (a book's side stops at its corner: a run that goes on past the neighbour's line is a hand's)
+        if(cor)for(const kc of cor){const out=ext[kc+1]?-1:1;let past=0,at=false;for(let z=1;z<=5;z++){const k=kc+out*z;if(k>=0&&k<N&&fl[k]===4)past++}
+          let near=0;for(let z=0;z<=4;z++){const k=kc-out*z;if(k>=0&&k<N&&fl[k]===4)near++}at=near>=3;if(at&&past<3)v+=8}
+        if(opp)v-=3*Math.min(10,Math.asin(Math.min(1,Math.abs(d[0]*opp[1]-d[1]*opp[0])))*57.3);
+        // and what the photo shows along it, from corner to corner: the book's edge is there to be seen for its whole
+        // length, also where a hand lies beside it; a hand's own edge is there for part of it, a line between the two
+        // for none (a third of the rays' worth at most — the outline still counts for more)
+        if(seen)v+=24*seen(Q[i].p,d);
         if(!best||v>best.v)best={v,i,j,nx,ny,runs:r.runs}}
-    if(!best||!best.runs)return;const p0=Q[best.i].p;tally(P,p0[0],p0[1],best.nx,best.ny);
+    if(!best)return;const p0=Q[best.i].p;tally(P,p0[0],p0[1],best.nx,best.ny,true);
     // The line itself: least squares through the points in runs; then once more through those that sit closely on it
     // (where a palm's outline crosses the line just past the book's corner, a point or two would pull it round).
     const runsOf=test=>{const flag=new Array(N).fill(null);for(const q of P)if(test(q))flag[q.k]=q;const inl=[];let lo=null,hi=null;
@@ -50,7 +89,7 @@ function fit(mask,W,H,rgb,q0,opt){opt=opt||{};const big=Math.max(W,H),tol=Math.m
     const ls=inl=>{let mx=0,my=0;for(const q of inl){mx+=q.p[0];my+=q.p[1]}mx/=inl.length;my/=inl.length;let sxx=0,sxy=0,syy=0;for(const q of inl){const dx=q.p[0]-mx,dy=q.p[1]-my;sxx+=dx*dx;sxy+=dx*dy;syy+=dy*dy}
       const th=.5*Math.atan2(2*sxy,sxx-syy);let d=[Math.cos(th),Math.sin(th)];if(dot(d,s.ax)<0)d=mul(d,-1);return {p:[mx,my],d}};
     const off=(L,q)=>Math.abs((q.p[0]-L.p[0])*-L.d[1]+(q.p[1]-L.p[1])*L.d[0]);
-    let R=runsOf(q=>fl[q.k]===1);if(!R.inl.length)return;let L=ls(R.inl);const R2=runsOf(q=>fl[q.k]===1&&off(L,q)<=tol*.6);if(R2.inl.length>=6){R=R2;L=ls(R.inl)}
+    let R=runsOf(q=>fl[q.k]===1||fl[q.k]===4);if(!R.inl.length)return;let L=ls(R.inl);const R2=runsOf(q=>(fl[q.k]===1||fl[q.k]===4)&&off(L,q)<=tol*.6);if(R2.inl.length>=6){R=R2;L=ls(R.inl)}
     s.line=L;s.inl=R.inl;s.sup=R.inl.length/N;s.end=[R.lo,R.hi];s.span=[R.lo.k,R.hi.k]};   // end: where the straight part stops, [towards -ax, towards +ax]
   for(const s of S)side(s,0,N-1);
   // Opposite sides of a book run side by side. If the straight parts found for two opposite sides hardly overlap (one
@@ -58,6 +97,26 @@ function fit(mask,W,H,rgb,q0,opt){opt=opt||{};const big=Math.max(W,H),tol=Math.m
   // among the rays the stronger one covers.
   for(const [a,b] of [[0,2],[1,3]]){const A=S[a],B=S[b];if(!A.span||!B.span)continue;const ov=Math.min(A.span[1],B.span[1])-Math.max(A.span[0],B.span[0]),sm=Math.min(A.span[1]-A.span[0],B.span[1]-B.span[0]);
     if(ov>=sm*.5)continue;const [st,wk]=A.inl.length>=B.inl.length?[A,B]:[B,A];side(wk,Math.max(0,st.span[0]-3),Math.min(N-1,st.span[1]+3));wk.again=true}
+  // Once more, each side now knowing its neighbours: the rays that start between the two neighbouring sides' lines
+  // are alongside the book; there, nothing of the outline may lie inside the side (see above). A side that cannot be
+  // found this way keeps what the first look gave.
+  {const first=S.map(s=>s.line&&s.sup>=.2?s.line:null),first1=S.map(s=>s.end);
+    for(let i=0;i<4;i++){const nb=[(i+3)%4,(i+1)%4].filter(j=>first[j]);if(!nb.length)continue;const ext=new Uint8Array(N);let any=0;
+      for(let k=0;k<N;k++){const t=-S[i].half*.97+2*S[i].half*.97*k/(N-1),a=add(C,mul(S[i].ax,t));let inb=true;
+        for(const j of nb){const L=first[j];let n=[-L.d[1],L.d[0]];if(dot(n,S[j].nr)<0)n=mul(n,-1);if(dot(sub(a,L.p),n)>-tol)inb=false}if(inb){ext[k]=1;any++}}
+      // where each neighbour's straight part stops on this side — taken on along its line to the tip of the shape, a
+      // few pixels at most (a cut-out's corners are rounded; the last ray on the line stops short of the corner)
+      if(any<6)continue;const ends=[];for(const j of nb){const e=first1[j],far=dot(S[j].ax,S[i].nr)>0?e[1]:e[0];if(!far)continue;const L=first[j],dir=dot(L.d,S[i].nr)>0?L.d:mul(L.d,-1);
+        let n=[-L.d[1],L.d[0]];if(dot(n,S[j].nr)<0)n=mul(n,-1);const foot=add(far.p,mul(n,-dot(sub(far.p,L.p),n)-1.2));let tip=foot;   // on the line, a pixel inside it
+        for(let z=.5;z<=Math.max(4,big*.012);z+=.5){const q=add(foot,mul(dir,z));if(!on(q[0],q[1]))break;tip=q}ends.push(tip)}
+      // the ray nearest each neighbour's line: where the corner with that neighbour is
+      const cor=nb.map(j=>{const L=first[j];let n=[-L.d[1],L.d[0]],bk=-1,bd=1e9;for(let k=0;k<N;k++){if(!ext[k])continue;const t=-S[i].half*.97+2*S[i].half*.97*k/(N-1),a=add(C,mul(S[i].ax,t)),dd=Math.abs(dot(sub(a,L.p),n));if(dd<bd){bd=dd;bk=k}}return bk}).filter(k=>k>=0);
+      // the stretch of a candidate that lies alongside the book: between the first and the last such ray
+      let ka=-1,kb=-1;for(let k=0;k<N;k++)if(ext[k]){if(ka<0)ka=k;kb=k}
+      const tk=k=>-S[i].half*.97+2*S[i].half*.97*k/(N-1),ax=S[i].ax,nr=S[i].nr,onLine=(p,d,t)=>{const u=(t-dot(sub(p,C),ax))/dot(d,ax);return [p[0]+d[0]*u,p[1]+d[1]*u]};
+      const seen=RAW?(p,d)=>cover(RAW,1,onLine(p,d,tk(ka)),onLine(p,d,tk(kb)),nr):null;
+      const o=first[(i+2)%4],keep={line:S[i].line,inl:S[i].inl,sup:S[i].sup,end:S[i].end,span:S[i].span};side(S[i],0,N-1,ext,ends,cor,o?o.d:null,seen);
+      if(!S[i].line||S[i].sup<.12)Object.assign(S[i],keep);else if(S[i].line!==keep.line)S[i].second=true}}
   for(const s of S)out.sides.push({sup:+s.sup.toFixed(2),frame:s.frame,none:s.none,again:s.again||undefined});
   const ok=S.map(s=>s.line&&s.sup>=.2)   // a fifth of the rays in straight runs on one line: a hand has no outline that straight
    ,miss=ok.map((o,i)=>o?-1:i).filter(i=>i>=0);
@@ -86,20 +145,9 @@ function fit(mask,W,H,rgb,q0,opt){opt=opt||{};const big=Math.max(W,H),tol=Math.m
   out.hint=[+ah.toFixed(1),+bh.toFixed(1),hint];
   let pick=null;
   if(rgb){
-    // An edge that runs ALONG a candidate line: the colour changes across the line and hardly along it. A line that cuts
-    // through an edge at a slant, or through the creases of a palm, fails the second. Looked for twice: first sharply
-    // (one pixel to each side, the photo as it is — the far side of a soft shadow does not pass), then, if nothing
-    // shows, more loosely (two pixels, softened) for a photo that is a little out of focus.
-    const B=new Float32Array(W*H*3),soft=new Float32Array(W*H*3);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let r=0,g=0,b=0,c=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=W||Y>=H)continue;const k=(Y*W+X)*4;r+=rgb[k];g+=rgb[k+1];b+=rgb[k+2];c++}
-      const z=(y*W+x)*3,k0=(y*W+x)*4;B[z]=rgb[k0];B[z+1]=rgb[k0+1];B[z+2]=rgb[k0+2];soft[z]=r/c;soft[z+1]=g/c;soft[z+2]=b/c}
-    const TAU=opt.tau||26,K=48,px=(x,y)=>{const X=Math.round(x),Y=Math.round(y);return X<0||Y<0||X>=W||Y>=H?-1:(Y*W+X)*3};
     const deg1=Math.tan(Math.PI/180)*w0,z=U*.07;
-    const look=(M,dd)=>{const far=(a,b)=>Math.hypot(M[a]-M[b],M[a+1]-M[b+1],M[a+2]-M[b+2]);
-      const cov=(A,Bp)=>{const e=unit(sub(Bp,A));let n=[-e[1],e[0]];if(dot(n,out_n)<0)n=mul(n,-1);let c=0;
-        for(let k=0;k<K;k++){const f=.05+.9*k/(K-1),x=A[0]+(Bp[0]-A[0])*f,y=A[1]+(Bp[1]-A[1])*f,i=px(x-n[0]*dd,y-n[1]*dd),o=px(x+n[0]*dd,y+n[1]*dd),g=px(x+e[0]*dd,y+e[1]*dd),h=px(x-e[0]*dd,y-e[1]*dd);
-          if(i<0||o<0||g<0||h<0||!mask[i/3])continue;const dn_=far(i,o);if(dn_>TAU&&dn_>1.8*far(g,h))c++}
-        return c/K};
-      const cands=[];for(let a=lo;a<=U;a+=1)for(let b=Math.max(lo,a-D);b<=Math.min(U,a+D);b+=1){const A=add(P0,mul(dp,a)),Bp=add(N0,mul(dn,b));cands.push({a,b,c:cov(A,Bp)})}
+    const look=(M,dd)=>{
+      const cands=[];for(let a=lo;a<=U;a+=1)for(let b=Math.max(lo,a-D);b<=Math.min(U,a+D);b+=1){const A=add(P0,mul(dp,a)),Bp=add(N0,mul(dn,b));cands.push({a,b,c:cover(M,dd,A,Bp,out_n)})}
       // Among the lines that show an edge almost as well as the best one, the outermost — the book's own edge lies outside
       // any band printed on it, and such a band runs parallel to it. But a book casts a shadow on the hand under it, and
       // the far side of that shadow is an edge too: it is not parallel to the book's edge (the shadow is a wedge). So if a
@@ -117,7 +165,7 @@ function fit(mask,W,H,rgb,q0,opt){opt=opt||{};const big=Math.max(W,H),tol=Math.m
       if(!r){const two=ah<=bh?[[ah,'a'],[bh,'b']]:[[bh,'b'],[ah,'a']];for(const [v,key] of two){r=choose(cands.filter(c=>Math.abs(c[key]-v)<=z),.6,.08);if(r){out.how='edge at one end';break}}}
       if(!r){r=choose(cands,.75,.08);if(r)out.how='edge'}
       return r};
-    pick=look(B,1);if(!pick){pick=look(soft,Math.max(2,big*.004));if(pick)out.how+=', soft'}
+    pick=look(RAW,1);if(!pick){pick=look(SOFT,Math.max(2,big*.004));if(pick)out.how+=', soft'}
     if(pick)out.cov=+pick.c.toFixed(2)}
   if(!pick&&hint){pick={a:ah,b:bh};out.how='ends'}
   if(!pick){out.why='hidden side not found';return out}
