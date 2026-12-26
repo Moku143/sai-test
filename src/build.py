@@ -12,7 +12,9 @@ def rep(a,b,n=None):
     s=s.replace(a,b)
 i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v136'",1)
+rep("const SAI_VER='v89'","const SAI_VER='v137'",1)
+# v137: our own model's shape goes through the same side-by-side fitting (src/v91.js) as the phone's
+rep("const mask=ynetMask(r,inst);let q=ynetQuadFromMask(CV.m,mask,W,H,gcx,gcy);","const mask=ynetMask(r,inst);let q=ynetQuadFromMask(CV.m,mask,W,H,gcx,gcy);\n  if(q&&mode!=='spine'&&window.RWQUAD)try{const o=orderQuad(q.map(([x,y])=>({x:x+.5,y:y+.5}))).map(p=>[p.x,p.y]),fx=RWQUAD.fit(mask,W,H,null,o);window.YFIX=fx.why+(fx.how?' ('+fx.how+')':'');if(fx.q)q=fx.q.map(([x,y])=>[x-.5,y-.5])}catch(e){}",1)
 # v133: on entering, the book opens from a shut book in the middle with the same cover turn as everywhere else (src/v90.js);
 # RWCV.enter answers false where the old opening should stay ('한 장')
 rep("  const cover=document.createElement('div');cover.className='dy-leaf dy-cover '","  if(window.RWCV&&RWCV.enter(b))return;\n  const cover=document.createElement('div');cover.className='dy-leaf dy-cover '",1)

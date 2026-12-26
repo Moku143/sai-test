@@ -6296,7 +6296,8 @@ function ynetSelect(r,mode,g,gcx,gcy){const {lb,keep,W,H}=r;
   if(!keep.length){window.YQ={n:0};return null}
   const scored=keep.map(inst=>{const inside=gcx>=inst.x0&&gcx<=inst.x1&&gcy>=inst.y0&&gcy<=inst.y1;const d=Math.hypot((inst.x0+inst.x1)/2-gcx,(inst.y0+inst.y1)/2-gcy);return {inst,inside,d}});
   scored.sort((a,b)=>(b.inside-a.inside)||(a.inside?(b.inst.conf-a.inst.conf):(a.d-b.d)));const {inst,inside}=scored[0];
-  const mask=ynetMask(r,inst);let q=ynetQuadFromMask(CV.m,mask,W,H,gcx,gcy);window.YQ={n:keep.length,conf:+inst.conf.toFixed(2),inside,cls:inst.cls};if(!q)return null;
+  const mask=ynetMask(r,inst);let q=ynetQuadFromMask(CV.m,mask,W,H,gcx,gcy);
+  if(q&&mode!=='spine'&&window.RWQUAD)try{const o=orderQuad(q.map(([x,y])=>({x:x+.5,y:y+.5}))).map(p=>[p.x,p.y]),fx=RWQUAD.fit(mask,W,H,null,o);window.YFIX=fx.why+(fx.how?' ('+fx.how+')':'');if(fx.q)q=fx.q.map(([x,y])=>[x-.5,y-.5])}catch(e){}window.YQ={n:keep.length,conf:+inst.conf.toFixed(2),inside,cls:inst.cls};if(!q)return null;
   // back to the crop: undo the letterbox, normalize
   q=q.map(([x,y])=>({x:Math.max(0,Math.min(1,(x-lb.px)/lb.k/lb.sw)),y:Math.max(0,Math.min(1,(y-lb.py)/lb.k/lb.sh))}));
   q=orderQuad(q);window.YQ.q=q.map(p=>[+p.x.toFixed(3),+p.y.toFixed(3)]);
@@ -6619,7 +6620,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v136';
+const SAI_VER='v137';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -8584,11 +8585,12 @@ const LKEY='rw-lasterr';
 window.RWERR=(where,e)=>{try{const m=(e&&(e.message||e.name))||String(e);localStorage.setItem(LKEY,JSON.stringify({t:Date.now(),w:where,m:String(m).slice(0,160),v:typeof SAI_VER==='string'?SAI_VER:''}))}catch(x){}};
 addEventListener('unhandledrejection',e=>RWERR('promise',e.reason));
 addEventListener('error',e=>{if(e&&e.message)RWERR('script',{message:e.message+' @'+(e.lineno||0)})});
-function showLast(){try{const box=document.getElementById('settings');if(!box||box.hidden)return;const old=box.querySelector('.rw-lasterr');if(old)old.remove();
-    const d=JSON.parse(localStorage.getItem(LKEY)||'null');if(!d||Date.now()-d.t>14*864e5)return;
+function showLast(){try{const box=document.getElementById('settings');if(!box||box.hidden)return;for(const old of [...box.querySelectorAll('.rw-lasterr')])old.remove();
     const foot=[...box.querySelectorAll('*')].reverse().find(n=>!n.children.length&&/^Readwood/.test((n.textContent||'').trim()));if(!foot)return;
-    const p=document.createElement('div'),t=new Date(d.t),z=n=>String(n).padStart(2,'0');p.className='rw-lasterr';
-    p.textContent=`최근 오류 ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} ${d.v} · ${d.w} · ${d.m}`;foot.after(p)}catch(e){}}
+    const z=n=>String(n).padStart(2,'0'),line=(key,name,text)=>{let d=null;try{d=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}if(!d||Date.now()-d.t>14*864e5)return;
+      const p=document.createElement('div'),t=new Date(d.t);p.className='rw-lasterr';p.textContent=`${name} ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} ${d.v} · ${text(d)}`;foot.after(p)};
+    line('rw-lastshot','최근 촬영',d=>d.m);                       // v137: how the last cover or spine was found (src/v86.js)
+    line(LKEY,'최근 오류',d=>d.w+' · '+d.m)}catch(e){}}
 addEventListener('click',()=>setTimeout(showLast,350),true);
 
 if(typeof caseThumb!=='function')return;
@@ -8714,7 +8716,7 @@ async function lift(crop,mode){const alive=()=>PEND.crop===crop&&!$('quadFix').h
   let fx=null;
   if(mode!=='spine'&&window.RWQUAD){try{const o=orderQuad(q.map(([x,y])=>({x:x+.5,y:y+.5}))).map(p=>[p.x,p.y]),c2=document.createElement('canvas');c2.width=W;c2.height=H;
       const g2=c2.getContext('2d',{willReadFrequently:true});g2.drawImage(crop,0,0,W,H);const rgb=g2.getImageData(0,0,W,H).data;c2.width=c2.height=0;
-      fx=RWQUAD.fit(pick.u,W,H,rgb,o);S.last.fix=fx.why+(fx.how?' ('+fx.how+')':'')}catch(e){fx=null;window.RWERR&&RWERR('quad',e)}}
+      fx=RWQUAD.fit(pick.u,W,H,rgb,o);S.last.fix=fx.why+(fx.how?' ('+fx.how+')':'');S.last.sup=fx.sides.map(x=>x.sup).join('/');if(fx.off!==undefined)S.last.off=fx.off}catch(e){fx=null;window.RWERR&&RWERR('quad',e)}}
   if(fx&&fx.q){q=orderQuad(fx.q.map(([x,y])=>({x:Math.max(0,Math.min(1,x/W)),y:Math.max(0,Math.min(1,y/H))})));S.last.fill=fx.fill}       // already checked: nine tenths of it lie on the shape
   else{q=orderQuad(q.map(([x,y])=>({x:Math.max(0,Math.min(1,(x+.5)/W)),y:Math.max(0,Math.min(1,(y+.5)/H))})));   // outline points are pixel centres
     const fill=pick.n/(area4(q)*W*H);S.last.fill=+fill.toFixed(2);if(!(fill>.8&&fill<1.2))return false}                // a stack, a shape that is not four-sided
@@ -8722,11 +8724,19 @@ async function lift(crop,mode){const alive=()=>PEND.crop===crop&&!$('quadFix').h
     S.last.long=+(Math.max(l1,l2)/Math.max(1,Math.min(l1,l2))).toFixed(1);if(S.last.long<2.2)return false}               // a block of books, not one spine
   q=insetQuad(q,INWARD);if(!alive())return false;
   SAMC.crop=crop;SAMC.q=q;const au=$('qfAuto');au&&au.onclick&&au.onclick();S.last.ok=true;return true}
+// v137 — what the last search did, in one line at the foot of 설정 ("최근 촬영 …"). Nothing here can be seen from outside
+// the phone; when an outline comes out wrong this line says which way the answer was reached and what it rested on.
+const jot=(path,crop,mode)=>{try{const L=S.last||{},b=[mode,path];if(L.n!==undefined)b.push('누끼 '+L.n+'개 '+(L.ms||0)+'ms');if(L.err)b.push('err '+String(L.err).slice(0,40));
+    if(L.fill!==undefined)b.push('fill '+L.fill);if(L.fix)b.push(L.fix);if(L.sup)b.push('sup '+L.sup);if(L.off!==undefined)b.push('off '+L.off);if(L.long!==undefined)b.push('long '+L.long);
+    if(path!=='누끼'&&window.YQ)b.push('모델 n'+YQ.n+(YQ.conf!==undefined?' conf '+YQ.conf:'')+(window.YFIX?' '+YFIX:''));
+    b.push('사진 '+crop.width+'×'+crop.height);if(window.RWSTILL&&RWSTILL.note)b.push(RWSTILL.note);
+    localStorage.setItem('rw-lastshot',JSON.stringify({t:Date.now(),v:typeof SAI_VER==='string'?SAI_VER:'',m:b.join(' · ').slice(0,320)}))}catch(e){}};
 const _y=ynetRefine;
 ynetRefine=async function(crop,mode,guide,q0){
   if(can&&!(window.PICK&&PICK.crop===crop)){let ok=false;try{ok=await lift(crop,mode)}catch(e){S.last={err:String(e&&e.message||e)};window.RWERR&&RWERR('subject',e)}
-    if(ok)return true;allow=true}                                       // nothing usable from the phone: only now is our model woken
-  return _y.apply(this,arguments)};
+    if(ok){jot('누끼',crop,mode);return true}allow=true}                // nothing usable from the phone: only now is our model woken
+  try{window.YQ=null;window.YFIX=''}catch(e){}
+  try{return await _y.apply(this,arguments)}finally{jot(can?'누끼 실패→모델':'모델',crop,mode)}};
 window.RWSUBJ={can:()=>can,last:()=>S.last,held:()=>!!can&&!allow};
 })();
 
@@ -9048,8 +9058,11 @@ function fit(mask,W,H,rgb,q0,opt){opt=opt||{};const big=Math.max(W,H),tol=Math.m
     let inq=0,tot=0;for(let i=1;i<20;i++)for(let j=1;j<20;j++){const a=i/20,b=j/20,x=(q[0][0]*(1-a)+q[1][0]*a)*(1-b)+(q[3][0]*(1-a)+q[2][0]*a)*b,y=(q[0][1]*(1-a)+q[1][1]*a)*(1-b)+(q[3][1]*(1-a)+q[2][1]*a)*b;tot++;if(on(x,y))inq++}
     out.fill=+(inq/tot).toFixed(2);return inq/tot>=.9};
   if(!miss.length){const q=quadOf(S.map(s=>s.line));if(!sane(q)){out.why='four sides, odd shape';return out}
+    // v137: always the four lines found here. (v136 kept the first answer unless this one differed by 2.5% of the
+    // diagonal; a hand showing past one side pulls the first answer's corner out by about that much — the 12:01 and
+    // 12:02 captures — and stayed.) `off` is kept as a note of how far the two answers were apart.
     const dg=Math.hypot(wd,hd),off=Math.max(...q.map((p,i)=>len(sub(p,q0[i]))))/dg;out.off=+off.toFixed(3);
-    if(off>.025){out.q=q;out.why='refit'}else out.why='same';return out}
+    out.q=q;out.why=off>.025?'refit':'four sides';return out}
   if(miss.length>1){out.why='sides missing: '+miss.join(',');return out}
   // ---- one side hidden: look for it in the photo ----
   const m=miss[0],o=(m+2)%4,pv=(m+3)%4,nx=(m+1)%4,Lo=S[o].line,Lp=S[pv].line,Ln=S[nx].line,P0=cross(Lo,Lp),N0=cross(Lo,Ln);if(!P0||!N0){out.why='no corners';return out}

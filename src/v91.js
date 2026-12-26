@@ -68,8 +68,11 @@ function fit(mask,W,H,rgb,q0,opt){opt=opt||{};const big=Math.max(W,H),tol=Math.m
     let inq=0,tot=0;for(let i=1;i<20;i++)for(let j=1;j<20;j++){const a=i/20,b=j/20,x=(q[0][0]*(1-a)+q[1][0]*a)*(1-b)+(q[3][0]*(1-a)+q[2][0]*a)*b,y=(q[0][1]*(1-a)+q[1][1]*a)*(1-b)+(q[3][1]*(1-a)+q[2][1]*a)*b;tot++;if(on(x,y))inq++}
     out.fill=+(inq/tot).toFixed(2);return inq/tot>=.9};
   if(!miss.length){const q=quadOf(S.map(s=>s.line));if(!sane(q)){out.why='four sides, odd shape';return out}
+    // v137: always the four lines found here. (v136 kept the first answer unless this one differed by 2.5% of the
+    // diagonal; a hand showing past one side pulls the first answer's corner out by about that much — the 12:01 and
+    // 12:02 captures — and stayed.) `off` is kept as a note of how far the two answers were apart.
     const dg=Math.hypot(wd,hd),off=Math.max(...q.map((p,i)=>len(sub(p,q0[i]))))/dg;out.off=+off.toFixed(3);
-    if(off>.025){out.q=q;out.why='refit'}else out.why='same';return out}
+    out.q=q;out.why=off>.025?'refit':'four sides';return out}
   if(miss.length>1){out.why='sides missing: '+miss.join(',');return out}
   // ---- one side hidden: look for it in the photo ----
   const m=miss[0],o=(m+2)%4,pv=(m+3)%4,nx=(m+1)%4,Lo=S[o].line,Lp=S[pv].line,Ln=S[nx].line,P0=cross(Lo,Lp),N0=cross(Lo,Ln);if(!P0||!N0){out.why='no corners';return out}

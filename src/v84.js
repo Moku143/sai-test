@@ -11,11 +11,12 @@ const LKEY='rw-lasterr';
 window.RWERR=(where,e)=>{try{const m=(e&&(e.message||e.name))||String(e);localStorage.setItem(LKEY,JSON.stringify({t:Date.now(),w:where,m:String(m).slice(0,160),v:typeof SAI_VER==='string'?SAI_VER:''}))}catch(x){}};
 addEventListener('unhandledrejection',e=>RWERR('promise',e.reason));
 addEventListener('error',e=>{if(e&&e.message)RWERR('script',{message:e.message+' @'+(e.lineno||0)})});
-function showLast(){try{const box=document.getElementById('settings');if(!box||box.hidden)return;const old=box.querySelector('.rw-lasterr');if(old)old.remove();
-    const d=JSON.parse(localStorage.getItem(LKEY)||'null');if(!d||Date.now()-d.t>14*864e5)return;
+function showLast(){try{const box=document.getElementById('settings');if(!box||box.hidden)return;for(const old of [...box.querySelectorAll('.rw-lasterr')])old.remove();
     const foot=[...box.querySelectorAll('*')].reverse().find(n=>!n.children.length&&/^Readwood/.test((n.textContent||'').trim()));if(!foot)return;
-    const p=document.createElement('div'),t=new Date(d.t),z=n=>String(n).padStart(2,'0');p.className='rw-lasterr';
-    p.textContent=`최근 오류 ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} ${d.v} · ${d.w} · ${d.m}`;foot.after(p)}catch(e){}}
+    const z=n=>String(n).padStart(2,'0'),line=(key,name,text)=>{let d=null;try{d=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}if(!d||Date.now()-d.t>14*864e5)return;
+      const p=document.createElement('div'),t=new Date(d.t);p.className='rw-lasterr';p.textContent=`${name} ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} ${d.v} · ${text(d)}`;foot.after(p)};
+    line('rw-lastshot','최근 촬영',d=>d.m);                       // v137: how the last cover or spine was found (src/v86.js)
+    line(LKEY,'최근 오류',d=>d.w+' · '+d.m)}catch(e){}}
 addEventListener('click',()=>setTimeout(showLast,350),true);
 
 if(typeof caseThumb!=='function')return;

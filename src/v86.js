@@ -35,7 +35,7 @@ async function lift(crop,mode){const alive=()=>PEND.crop===crop&&!$('quadFix').h
   let fx=null;
   if(mode!=='spine'&&window.RWQUAD){try{const o=orderQuad(q.map(([x,y])=>({x:x+.5,y:y+.5}))).map(p=>[p.x,p.y]),c2=document.createElement('canvas');c2.width=W;c2.height=H;
       const g2=c2.getContext('2d',{willReadFrequently:true});g2.drawImage(crop,0,0,W,H);const rgb=g2.getImageData(0,0,W,H).data;c2.width=c2.height=0;
-      fx=RWQUAD.fit(pick.u,W,H,rgb,o);S.last.fix=fx.why+(fx.how?' ('+fx.how+')':'')}catch(e){fx=null;window.RWERR&&RWERR('quad',e)}}
+      fx=RWQUAD.fit(pick.u,W,H,rgb,o);S.last.fix=fx.why+(fx.how?' ('+fx.how+')':'');S.last.sup=fx.sides.map(x=>x.sup).join('/');if(fx.off!==undefined)S.last.off=fx.off}catch(e){fx=null;window.RWERR&&RWERR('quad',e)}}
   if(fx&&fx.q){q=orderQuad(fx.q.map(([x,y])=>({x:Math.max(0,Math.min(1,x/W)),y:Math.max(0,Math.min(1,y/H))})));S.last.fill=fx.fill}       // already checked: nine tenths of it lie on the shape
   else{q=orderQuad(q.map(([x,y])=>({x:Math.max(0,Math.min(1,(x+.5)/W)),y:Math.max(0,Math.min(1,(y+.5)/H))})));   // outline points are pixel centres
     const fill=pick.n/(area4(q)*W*H);S.last.fill=+fill.toFixed(2);if(!(fill>.8&&fill<1.2))return false}                // a stack, a shape that is not four-sided
@@ -43,10 +43,18 @@ async function lift(crop,mode){const alive=()=>PEND.crop===crop&&!$('quadFix').h
     S.last.long=+(Math.max(l1,l2)/Math.max(1,Math.min(l1,l2))).toFixed(1);if(S.last.long<2.2)return false}               // a block of books, not one spine
   q=insetQuad(q,INWARD);if(!alive())return false;
   SAMC.crop=crop;SAMC.q=q;const au=$('qfAuto');au&&au.onclick&&au.onclick();S.last.ok=true;return true}
+// v137 — what the last search did, in one line at the foot of 설정 ("최근 촬영 …"). Nothing here can be seen from outside
+// the phone; when an outline comes out wrong this line says which way the answer was reached and what it rested on.
+const jot=(path,crop,mode)=>{try{const L=S.last||{},b=[mode,path];if(L.n!==undefined)b.push('누끼 '+L.n+'개 '+(L.ms||0)+'ms');if(L.err)b.push('err '+String(L.err).slice(0,40));
+    if(L.fill!==undefined)b.push('fill '+L.fill);if(L.fix)b.push(L.fix);if(L.sup)b.push('sup '+L.sup);if(L.off!==undefined)b.push('off '+L.off);if(L.long!==undefined)b.push('long '+L.long);
+    if(path!=='누끼'&&window.YQ)b.push('모델 n'+YQ.n+(YQ.conf!==undefined?' conf '+YQ.conf:'')+(window.YFIX?' '+YFIX:''));
+    b.push('사진 '+crop.width+'×'+crop.height);if(window.RWSTILL&&RWSTILL.note)b.push(RWSTILL.note);
+    localStorage.setItem('rw-lastshot',JSON.stringify({t:Date.now(),v:typeof SAI_VER==='string'?SAI_VER:'',m:b.join(' · ').slice(0,320)}))}catch(e){}};
 const _y=ynetRefine;
 ynetRefine=async function(crop,mode,guide,q0){
   if(can&&!(window.PICK&&PICK.crop===crop)){let ok=false;try{ok=await lift(crop,mode)}catch(e){S.last={err:String(e&&e.message||e)};window.RWERR&&RWERR('subject',e)}
-    if(ok)return true;allow=true}                                       // nothing usable from the phone: only now is our model woken
-  return _y.apply(this,arguments)};
+    if(ok){jot('누끼',crop,mode);return true}allow=true}                // nothing usable from the phone: only now is our model woken
+  try{window.YQ=null;window.YFIX=''}catch(e){}
+  try{return await _y.apply(this,arguments)}finally{jot(can?'누끼 실패→모델':'모델',crop,mode)}};
 window.RWSUBJ={can:()=>can,last:()=>S.last,held:()=>!!can&&!allow};
 })();
