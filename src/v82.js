@@ -22,7 +22,9 @@ window.RWCAM={attach,scaleOf,state:v=>S.get(v)};
 if(typeof openCamera==='function'&&$('cam')){
   const top=document.querySelector('#cam .cam-top'),bot=document.querySelector('#cam .cam-bot'),row=document.querySelector('#cam .cam-row')||$('camShot');
   const torch=document.createElement('button');torch.type='button';torch.id='camTorch';torch.className='cam-g';torch.hidden=true;torch.setAttribute('aria-label','플래시');torch.innerHTML=BOLT;top.prepend(torch);
-  const zoom=document.createElement('div');zoom.id='camZoom';zoom.className='cam-zoom';row.before(zoom);
+  // v139: no zoom here any more ("확대도 할 필요 있나"): the cover is cut from a full-size still, so there are pixels to
+  // spare, and enlarging the preview only cut the frame down. (The barcode reader keeps its own.)
+  const zoom=null;
   // the first-time pages explained the frame; there is no frame any more
   try{localStorage.setItem('sai-guide-spine','1');localStorage.setItem('sai-guide-cover','1')}catch(e){}
   const _open=openCamera;

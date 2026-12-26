@@ -49,7 +49,7 @@ const jot=(path,crop,mode)=>{try{const L=S.last||{},b=[mode,path];if(L.n!==undef
     if(L.fill!==undefined)b.push('fill '+L.fill);if(L.fix)b.push(L.fix);if(L.sup)b.push('sup '+L.sup);if(L.off!==undefined)b.push('off '+L.off);if(L.long!==undefined)b.push('long '+L.long);
     if(path!=='누끼'&&window.YQ)b.push('모델 n'+YQ.n+(YQ.conf!==undefined?' conf '+YQ.conf:'')+(window.YFIX?' '+YFIX:''));
     b.push('사진 '+crop.width+'×'+crop.height);if(window.RWSTILL&&RWSTILL.note)b.push(RWSTILL.note);
-    localStorage.setItem('rw-lastshot',JSON.stringify({t:Date.now(),v:typeof SAI_VER==='string'?SAI_VER:'',m:b.join(' · ').slice(0,320)}))}catch(e){}};
+    localStorage.setItem('rw-lastshot',JSON.stringify({t:Date.now(),v:typeof SAI_VER==='string'?SAI_VER:'',m:b.join(' · ').slice(0,400)}))}catch(e){}};
 const _y=ynetRefine;
 ynetRefine=async function(crop,mode,guide,q0){
   if(can&&!(window.PICK&&PICK.crop===crop)){let ok=false;try{ok=await lift(crop,mode)}catch(e){S.last={err:String(e&&e.message||e)};window.RWERR&&RWERR('subject',e)}
