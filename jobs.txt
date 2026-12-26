@@ -18,3 +18,9 @@ p4 Default
 p4 Dark
 p5 Default
 p5 Dark
+c1 Default
+c1 Dark
+c2 Default
+c2 Dark
+c3 Default
+c3 Dark

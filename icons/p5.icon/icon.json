@@ -155,13 +155,13 @@
      "fill-specializations": [
       {
        "value": {
-        "solid": "srgb:0.94902,0.62745,0.11765,0.70000"
+        "solid": "srgb:0.94902,0.62745,0.11765,0.66000"
        }
       },
       {
        "appearance": "dark",
        "value": {
-        "solid": "srgb:1.00000,0.71765,0.26275,0.70000"
+        "solid": "srgb:1.00000,0.71765,0.26275,0.66000"
        }
       }
      ]
@@ -173,13 +173,31 @@
      "fill-specializations": [
       {
        "value": {
-        "solid": "srgb:0.03137,0.03137,0.03137,0.95000"
+        "solid": "srgb:0.01961,0.01961,0.01961,1.00000"
        }
       },
       {
        "appearance": "dark",
        "value": {
-        "solid": "srgb:0.01961,0.01961,0.01961,0.95000"
+        "solid": "srgb:0.01961,0.01961,0.01961,1.00000"
+       }
+      }
+     ]
+    },
+    {
+     "name": "milk",
+     "image-name": "milk.svg",
+     "glass": false,
+     "fill-specializations": [
+      {
+       "value": {
+        "solid": "srgb:1.00000,1.00000,1.00000,0.60000"
+       }
+      },
+      {
+       "appearance": "dark",
+       "value": {
+        "solid": "srgb:1.00000,1.00000,1.00000,0.86000"
        }
       }
      ]
@@ -191,7 +209,7 @@
      "fill-specializations": [
       {
        "value": {
-        "solid": "srgb:0.70196,0.70196,0.70196,0.96000"
+        "solid": "srgb:0.56078,0.56078,0.56078,0.96000"
        }
       },
       {

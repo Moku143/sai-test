@@ -1,0 +1,2 @@
+O=$1; T=$(ls -d /Applications/Xcode_26*.app/Contents/Applications/Icon\ Composer.app/Contents/Executables/ictool 2>/dev/null | sort -V | tail -1); [ -n "$T" ] || T=$(find /Applications -name ictool -type f 2>/dev/null | sort -V | tail -1)
+while read -r name rend extra; do [ -z "$name" ] && continue; "$T" "$PWD/icons/$name.icon" --export-image --output-file "$O/s180_${name}_$rend.png" --platform iOS --rendition "$rend" --width 180 --height 180 --scale 1 >/dev/null 2>&1 || echo "FAILED small $name $rend"; done < jobs.txt; echo done
