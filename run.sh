@@ -1,2 +1,0 @@
-O=$1; for N in A B C D; do W=$(mktemp -d); cp -R "icons/$N.icon" "$W/AppIcon.icon"; mkdir "$W/out"
-xcrun actool "$W/AppIcon.icon" --compile "$W/out" --platform iphoneos --minimum-deployment-target 15.0 --app-icon AppIcon --output-partial-info-plist "$W/partial.plist" --target-device iphone --output-format human-readable-text --warnings --errors > "$W/log" 2>&1; echo "$N exit $? $(ls "$W/out" | tr '\n' ' ')"; grep -i "error\|warning" "$W/log" | head -5; cp "$W/out/AppIcon60x60@2x.png" "$O/flat_$N.png" 2>/dev/null; done; true
