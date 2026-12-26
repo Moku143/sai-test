@@ -8,8 +8,6 @@ b4 Default
 b4 Dark
 b5 Default
 b5 Dark
-p0 Default
-p0 Dark
 p1 Default
 p1 Dark
 p2 Default

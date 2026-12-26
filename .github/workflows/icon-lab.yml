@@ -1,4 +1,4 @@
-# Draws the icon drafts with Apple's own Icon Composer renderer. Lives only on this side branch. (books and pencils round)
+# Draws the icon drafts with Apple's own Icon Composer renderer. Lives only on this side branch. (books and pencils, whichever Mac is free first)
 name: icon-lab
 on:
   push:
@@ -8,7 +8,8 @@ permissions:
   contents: write
 jobs:
   render:
-    runs-on: macos-26
+    strategy: { fail-fast: false, matrix: { os: [macos-26, macos-15, macos-15-intel] } }
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
@@ -21,6 +22,8 @@ jobs:
           T=$(ls -d /Applications/Xcode_26*.app/Contents/Applications/Icon\ Composer.app/Contents/Executables/ictool 2>/dev/null | sort -V | tail -1)
           [ -n "$T" ] || T=$(find /Applications -name ictool -type f 2>/dev/null | sort -V | tail -1)
           echo "ictool: $T"; "$T" --version || true; "$T" --help 2>&1 | head -40 || true
+          me="$GITHUB_RUN_ID ${{ matrix.os }}"
+          if git fetch -q --depth 1 origin icon-lab-out; then own=$(git show FETCH_HEAD:owner.txt 2>/dev/null || true); case "$own" in "$me") ;; "$GITHUB_RUN_ID "*) echo "taken by $own"; exit 0;; esac; fi
           last=""; idle=0
           while [ $idle -lt 110 ]; do
             git fetch -q --depth 1 origin icon-lab || true
@@ -34,6 +37,7 @@ jobs:
               "$T" "$PWD/icons/$name.icon" --export-image --output-file "$O/${name}_$rend.png" --platform iOS --rendition "$rend" --width $S --height $S --scale 1 $extra >> "$O/log.txt" 2>&1 || echo "FAILED $name $rend" >> "$O/log.txt"
             done < jobs.txt
             [ -f run.sh ] && { sudo xcode-select -s "${T%%/Contents/Applications/*}"; bash run.sh "$O" > "$O/run.txt" 2>&1 || true; }
+            echo "$me" > "$O/owner.txt"
             echo "$now" > "$O/of.txt"
             ( cd "$O" && git init -q -b icon-lab-out && git -c user.name=icon-lab -c user.email=icon-lab@users.noreply.github.com add -A && git -c user.name=icon-lab -c user.email=icon-lab@users.noreply.github.com commit -qm "renders of $now" && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" icon-lab-out ) && echo "rendered $now $(ls "$O" | wc -l)"
           done
