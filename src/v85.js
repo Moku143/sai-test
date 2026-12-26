@@ -41,7 +41,8 @@ function verdict(crop){let q=null,found=false;try{if(SAMC.crop===crop&&SAMC.q){q
   if(found){title(sp?'책등을 이렇게 찾았어요':'표지를 이렇게 찾았어요');say(/다른 책/.test(old)?'맞으면 이대로 쓰기. 다른 책이면 그 책을 톡 치세요.':'맞으면 이대로 쓰기를 눌러요. 어긋났으면 점을 끌어 맞춰요.')}
   else{title('책을 찾지 못했어요');say('점을 끌어 책 모서리에 맞추거나, 다시 찍어 주세요.')}
   const m=q&&quality(crop,q);let w='';
-  if(m){if(m.edge>=2)w='책이 화면 밖으로 나간 것 같아요. 전체가 들어오게 다시 찍어 보세요.';
+  if(m){if(m.edge>=2){w='책이 화면 밖으로 나간 것 같아요. 전체가 들어오게 다시 찍어 보세요.';
+      try{window.RWERR&&window.RWSUBJ&&RWERR('shot','edge '+JSON.stringify(RWSUBJ.last()))}catch(e){}}   // v136: what the search said, for the foot of 설정 (to tell a hand from a book that left the picture)
     else if(m.hot>.03&&m.hot<.35&&m.rest<205&&m.halo>.45)w='빛이 반사돼 하얗게 날아간 곳이 있어요. 각도를 바꿔 다시 찍으면 더 깨끗해요.';
     else if(m.mean<48)w='사진이 어두워요. 밝은 곳에서 다시 찍으면 더 잘 나와요.'}
   warn.textContent=w;warn.hidden=!w;window.RWSHOT={found,quality:m,warn:w}}

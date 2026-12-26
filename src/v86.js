@@ -29,8 +29,16 @@ async function lift(crop,mode){const alive=()=>PEND.crop===crop&&!$('quadFix').h
     cand.push({u,n,mid,gx:sx/n,gy:sy/n})}
   if(!cand.length)return false;cand.sort((a,b)=>(b.mid>40)-(a.mid>40)||b.n-a.n);const pick=cand[0];
   let q=null;try{q=ynetQuadFromMask(CV.m,pick.u,W,H,pick.mid>40?cx:pick.gx,pick.mid>40?cy:pick.gy)}catch(e){}if(!q)return false;
-  q=orderQuad(q.map(([x,y])=>({x:Math.max(0,Math.min(1,(x+.5)/W)),y:Math.max(0,Math.min(1,(y+.5)/H))})));   // outline points are pixel centres
-  const fill=pick.n/(area4(q)*W*H);S.last.fill=+fill.toFixed(2);if(!(fill>.8&&fill<1.2))return false;                 // a hand, a stack, a shape that is not four-sided
+  // v136 — "인식 모델도 이상하네": a cover held in a hand came back as one shape, book and hand, and the corners went round
+  // both. Each side is now looked for on its own (src/v91.js): the straight line most of the outline lies on; a side the
+  // hand hides is found in the photo. Covers only: a spine in a hand is another matter and stays as it was.
+  let fx=null;
+  if(mode!=='spine'&&window.RWQUAD){try{const o=orderQuad(q.map(([x,y])=>({x:x+.5,y:y+.5}))).map(p=>[p.x,p.y]),c2=document.createElement('canvas');c2.width=W;c2.height=H;
+      const g2=c2.getContext('2d',{willReadFrequently:true});g2.drawImage(crop,0,0,W,H);const rgb=g2.getImageData(0,0,W,H).data;c2.width=c2.height=0;
+      fx=RWQUAD.fit(pick.u,W,H,rgb,o);S.last.fix=fx.why+(fx.how?' ('+fx.how+')':'')}catch(e){fx=null;window.RWERR&&RWERR('quad',e)}}
+  if(fx&&fx.q){q=orderQuad(fx.q.map(([x,y])=>({x:Math.max(0,Math.min(1,x/W)),y:Math.max(0,Math.min(1,y/H))})));S.last.fill=fx.fill}       // already checked: nine tenths of it lie on the shape
+  else{q=orderQuad(q.map(([x,y])=>({x:Math.max(0,Math.min(1,(x+.5)/W)),y:Math.max(0,Math.min(1,(y+.5)/H))})));   // outline points are pixel centres
+    const fill=pick.n/(area4(q)*W*H);S.last.fill=+fill.toFixed(2);if(!(fill>.8&&fill<1.2))return false}                // a stack, a shape that is not four-sided
   if(mode==='spine'){const d=(a,b)=>Math.hypot((a.x-b.x)*crop.width,(a.y-b.y)*crop.height),l1=(d(q[0],q[1])+d(q[2],q[3]))/2,l2=(d(q[1],q[2])+d(q[3],q[0]))/2;
     S.last.long=+(Math.max(l1,l2)/Math.max(1,Math.min(l1,l2))).toFixed(1);if(S.last.long<2.2)return false}               // a block of books, not one spine
   q=insetQuad(q,INWARD);if(!alive())return false;
