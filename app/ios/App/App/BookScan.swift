@@ -211,7 +211,10 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
                 places.append(Double(part.boundingBox.maxX))
                 at = next
             }
-            lines.append(["t": words, "x": Double(box.minX), "y": Double(1 - box.maxY), "w": Double(box.width), "h": Double(box.height), "c": places])
+            // the line's own four corners (top left, top right, bottom right, bottom left; measured like the box, from
+            // the top left): on a slanting page the box is far taller than the line, and the page needs the line itself
+            let corners: [Double] = [found.topLeft, found.topRight, found.bottomRight, found.bottomLeft].flatMap { [Double($0.x), Double(1 - $0.y)] }
+            lines.append(["t": words, "x": Double(box.minX), "y": Double(1 - box.maxY), "w": Double(box.width), "h": Double(box.height), "c": places, "q": corners])
         }
         return lines
     }

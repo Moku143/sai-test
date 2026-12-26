@@ -6619,7 +6619,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v134';
+const SAI_VER='v135';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -8004,14 +8004,36 @@ function edges(l){const n=l.t.length,c=l.c;let xs=null;
     if(!ok)xs=null}
   if(!xs){xs=new Array(n+1);let tot=0,acc=0;for(let k=0;k<n;k++)tot+=wt(l.t[k]);for(let k=0;k<n;k++){xs[k]=l.x+l.w*acc/tot;acc+=wt(l.t[k])}xs[n]=l.x+l.w}
   return xs}
-// the pieces of the picture that a stretch [a,b) of the text covers, one per line
-function frags(P,a,b){const out=[];for(const m of P.rows){const s=Math.max(a,m.s),e=Math.min(b,m.e);if(e<=s)continue;const x0=m.xs[s-m.s],x1=m.xs[e-m.s];out.push({x:x0,y:m.l.y-m.l.h*.12,w:x1-x0,h:m.l.h*1.24,col:m.col})}return out}
+// v135 — how a line lies on the picture: its middle, its slope (dy/dx, both counted 0…1 of the picture) and its
+// thickness. The phone gives the line's own four corners when it can (q: top left, top right, bottom right, bottom
+// left); a slanting line's box is far taller than the line. They are used only if they agree with the box, so a wrong
+// answer costs nothing. Without them a line is its box. `sure`: long enough for its slope to be trusted.
+function lie(l){const q=l.q,flat={cx:l.x+l.w/2,cy:l.y+l.h/2,k:0,ht:l.h,sure:false};
+  if(!Array.isArray(q)||q.length!==8||!q.every(v=>typeof v==='number'&&isFinite(v)))return flat;
+  const xs=[q[0],q[2],q[4],q[6]],ys=[q[1],q[3],q[5],q[7]],tol=l.h*.35+.004;
+  if(Math.abs(Math.min(...xs)-l.x)>tol||Math.abs(Math.max(...xs)-l.x-l.w)>tol||Math.abs(Math.min(...ys)-l.y)>tol||Math.abs(Math.max(...ys)-l.y-l.h)>tol)return flat;
+  const ax=(q[0]+q[6])/2,ay=(q[1]+q[7])/2,bx=(q[2]+q[4])/2,by=(q[3]+q[5])/2,ht=((q[7]-q[1])+(q[5]-q[3]))/2,k=(by-ay)/(bx-ax);
+  if(!(bx-ax>l.w*.5)||!(ht>l.h*.15)||!(ht<=l.h*1.05)||!(Math.abs(k)<.75))return flat;
+  return {cx:(ax+bx)/2,cy:(ay+by)/2,k,ht,sure:bx-ax>ht*4}}
+const yc=(m,x)=>m.cy+m.k*(x-m.cx);   // the middle of a line's height at x
+// the pieces of the picture that a stretch [a,b) of the text covers, one per line (dy: how far the piece slants over its width)
+function frags(P,a,b){const out=[];for(const m of P.rows){const s=Math.max(a,m.s),e=Math.min(b,m.e);if(e<=s)continue;const x0=m.xs[s-m.s],x1=m.xs[e-m.s];
+    out.push({x:x0,y:yc(m,(x0+x1)/2)-m.ht*.62,w:x1-x0,h:m.ht*1.24,dy:m.k*(x1-x0),col:m.col})}return out}
 // the place in the text nearest a point of the picture: g is the gap between characters, ch the character under the point
-function hit(P,x,y){let m=null,bd=1e9;for(const r of P.rows){const n=r.e-r.s,cy=r.l.y+r.l.h/2,dx=x<r.xs[0]?r.xs[0]-x:x>r.xs[n]?x-r.xs[n]:0,d=Math.abs(y-cy)+dx*.5;if(d<bd){bd=d;m=r}}
+function hit(P,x,y){let m=null,bd=1e9;for(const r of P.rows){const n=r.e-r.s,dx=x<r.xs[0]?r.xs[0]-x:x>r.xs[n]?x-r.xs[n]:0,d=Math.abs(y-yc(r,x))+dx*.5;if(d<bd){bd=d;m=r}}
   if(!m)return null;const n=m.e-m.s;let k=0;for(let i=1;i<=n;i++)if(Math.abs(m.xs[i]-x)<Math.abs(m.xs[k]-x))k=i;let ch=0;while(ch<n-1&&m.xs[ch+1]<=x)ch++;
-  return {g:m.s+k,ch:m.s+ch,col:m.col,inside:Math.abs(y-(m.l.y+m.l.h/2))<=m.l.h*.95&&x>=m.xs[0]-m.l.h&&x<=m.xs[n]+m.l.h}}
+  return {g:m.s+k,ch:m.s+ch,col:m.col,inside:Math.abs(y-yc(m,x))<=m.ht*.95&&x>=m.xs[0]-m.ht&&x<=m.xs[n]+m.ht}}
+// the line under a point of a stroke: the nearest within reach — nine tenths of a line's height from its middle, and
+// little further than that past its ends (a: the picture's height over its width). The line the finger is already on
+// is kept unless another is clearly nearer, so a finger riding between two lines does not flicker between them.
+const REACH=.9;
+function rowAt(P,x,y,keep,a){a=a||4/3;let m=null,bd=1e9;
+  for(const r of P.rows){const n=r.e-r.s,mx=r.ht*a*.8;if(x<r.xs[0]-mx||x>r.xs[n]+mx)continue;
+    const d=Math.abs(y-yc(r,x))/r.ht;if(d>REACH)continue;const v=d-(r===keep?.25:0);if(v<bd){bd=v;m=r}}
+  return m}
+const gap=(m,x)=>{const n=m.e-m.s;let k=0;for(let i=1;i<=n;i++)if(Math.abs(m.xs[i]-x)<Math.abs(m.xs[k]-x))k=i;return k};
 function parse(raw){
-  const L=(raw||[]).map(l=>{const t=String(l.t||'').replace(/\s+/g,' ').trim();return {t,x:+l.x,y:+l.y,w:+l.w,h:+l.h,c:t===String(l.t||'')?l.c:null}}).filter(l=>l.t&&l.w>0&&l.h>0&&isFinite(l.x+l.y));
+  const L=(raw||[]).map(l=>{const t=String(l.t||'').replace(/\s+/g,' ').trim();return {t,x:+l.x,y:+l.y,w:+l.w,h:+l.h,c:t===String(l.t||'')?l.c:null,q:l.q}}).filter(l=>l.t&&l.w>0&&l.h>0&&isFinite(l.x+l.y));for(const l of L)l.g=lie(l);
   let body=L.filter(l=>!NUM.test(l.t));const nums=L.filter(l=>NUM.test(l.t));
   if(!body.length)return {sentences:[],pages:[],split:null,box:null,text:'',rows:[]};
   // two pages side by side: a line down the middle that (almost) no line of text crosses
@@ -8019,12 +8041,24 @@ function parse(raw){
   for(let i=36;i<=64;i++){const s=i/100,cross=body.filter(l=>l.x<s-.012&&l.x+l.w>s+.012).length,a=body.filter(l=>l.x+l.w/2<s).length,b=body.length-a;
     if(a>=3&&b>=3&&cross<=body.length*.05&&(!best||cross<best.c||(cross===best.c&&Math.abs(s-.5)<Math.abs(best.s-.5))))best={s,c:cross}}
   if(best)split=best.s;
+  // v135 — a sliver of the facing page at one side (line ends cut off by the picture's edge, a clear gap from this page):
+  // set apart as its own page, so its words never land between this page's lines ("옆에 글씨까지 인식이 된다")
+  if(split==null&&body.length>=4){const by=body.slice().sort((a,b)=>a.x-b.x);let end=by[0].x+by[0].w;
+    for(let i=1;i<by.length;i++){const g=by[i].x-end;
+      if(g>.04){const left=by.slice(0,i),right=by.slice(i);
+        if((left.length>=3&&Math.max(...right.map(l=>l.x+l.w))>.95)||(right.length>=3&&Math.min(...left.map(l=>l.x))<.05)){split=end+g/2;break}}
+      end=Math.max(end,by[i].x+by[i].w)}}
   const col=l=>split==null?0:(l.x+l.w/2<split?0:1);
   const top=Math.min(...body.map(l=>l.y)),bot=Math.max(...body.map(l=>l.y+l.h));
   const pages=[];for(const l of nums){const cy=l.y+l.h/2;if(cy<top+.015||cy>bot-.015)pages.push({n:String(+NUM.exec(l.t)[1]),cx:l.x+l.w/2,col:col(l)});else body.push(l)}
-  // reading order: left page then right, top to bottom, pieces of one row left to right
-  body.sort((a,b)=>col(a)-col(b)||(a.y+a.h/2)-(b.y+b.h/2));
-  const rows=[];for(let i=0;i<body.length;){let j=i+1;while(j<body.length&&col(body[j])===col(body[i])&&Math.abs((body[j].y+body[j].h/2)-(body[i].y+body[i].h/2))<Math.min(body[j].h,body[i].h)*.5)j++;
+  // reading order: left page then right, top to bottom, pieces of one row left to right. On a slanting page "top to
+  // bottom" is counted along the slant: each line's height is taken where it would cross the middle of its page,
+  // with the page's own slope (the middle one of its long lines); short lines, whose own slope is a guess, take it too.
+  const K=[0,1].map(c=>{const v=body.filter(l=>col(l)===c&&l.g.sure).map(l=>l.g.k).sort((a,b)=>a-b);return v.length?v[v.length>>1]:0});
+  for(const l of body)if(!l.g.sure)l.g.k=K[col(l)];
+  const xr=c=>split==null?.5:(c?(1+split)/2:split/2),key=l=>l.g.cy+K[col(l)]*(xr(col(l))-l.g.cx);
+  body.sort((a,b)=>col(a)-col(b)||key(a)-key(b));
+  const rows=[];for(let i=0;i<body.length;){let j=i+1;while(j<body.length&&col(body[j])===col(body[i])&&Math.abs(key(body[j])-key(body[i]))<Math.min(body[j].g.ht,body[i].g.ht)*.5)j++;
     rows.push(...body.slice(i,j).sort((a,b)=>a.x-b.x));i=j}
   // some books only break a line between words: there most Korean line ends are word endings, and every join gets a space
   let he=0,ht=0;rows.forEach((l,i)=>{if(i&&col(rows[i-1])===col(l)&&HAN.test(rows[i-1].t.slice(-1))&&HAN.test(l.t[0])){ht++;if(EOJ.test(rows[i-1].t))he++}});const wordBreaks=ht>=6&&he/ht>=.5;
@@ -8038,8 +8072,9 @@ function parse(raw){
     map.push({l,s:text.length,e:text.length+l.t.length});text+=l.t});
   const sentences=[],n=text.length;
   const push=(a,b)=>{while(a<b&&text[a]===' ')a++;while(b>a&&text[b-1]===' ')b--;const t=text.slice(a,b);if(b-a<2||!/[0-9A-Za-z\u00c0-\uffff]/.test(t.replace(/[…。？！“”‘’「」『』·—–]/g,'')))return;
-    const first=map.find(m=>m.e>a);if(first)sentences.push({t,a,b,col:first.col})};
-  for(const m of map){m.col=col(m.l);m.xs=edges(m.l)}
+    const first=map.find(m=>m.e>a);let z=t;while(z&&CLOSE.includes(z.slice(-1)))z=z.slice(0,-1);
+    if(first)sentences.push({t,a,b,col:first.col,whole:!!z&&TERM.includes(z.slice(-1))})};   // whole: it ends as a sentence does
+  for(const m of map){m.col=col(m.l);m.xs=edges(m.l);const g=m.l.g;m.cx=g.cx;m.cy=g.cy;m.k=g.k;m.ht=g.ht}
   let a=0;for(let i=0;i<n;i++){if(forced.has(i)&&i>a){push(a,i);a=i}
     const c=text[i];if(!TERM.includes(c))continue;if(c==='.'&&/\d/.test(text[i-1]||'')&&/\d/.test(text[i+1]||''))continue;
     let j=i+1;while(j<n&&TERM.includes(text[j]))j++;while(j<n&&CLOSE.includes(text[j]))j++;
@@ -8053,16 +8088,21 @@ function pageFor(P,s){if(!P.pages.length||!s)return '';const c=s.col,same=P.page
 
 const icon=n=>{try{return PH[n]||''}catch(e){return ''}};
 // ----- v104: "글씨를 약간 형광펜 긋듯이 인식하면 좋겠던데 지금은 무슨 쭈글 쭈글 하다가 말다가" -----
-// The page stands still and the reader marks it like paper: a finger drawn over the words colours them, from where it
-// went down to where it is now, in reading order (so a slanting stroke takes whole lines between). A loupe over the finger
-// shows the spot. A tap takes one whole sentence; a tap on a coloured stretch rubs it out.
+// The page stands still and the reader marks it like paper: a finger drawn over the words colours them. A tap takes one
+// whole sentence; a tap on a coloured stretch rubs it out.
+// ----- v135: "옆에 글씨까지 인식이 된다 문단을 그 줄 처리 하지말고 그으면 그 그은 부분만 글씨를 읽어줘" -----
+// Until now a stroke took everything between where the finger went down and where it was, in reading order: whole
+// lines in between, and with them a line of the facing page that happened to sit at that height. Now ink goes only
+// where the finger goes: on each line it passes over, the letters under its path, and nothing else. The line under
+// the finger follows the finger (pull back and the ink comes off again); a line the finger has left keeps what it got.
+// A tap still takes a sentence, but only one that ends as a sentence does: in verse (no full stops) it takes the line.
 const el=document.createElement('div');el.id='pagePick';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-label','찍은 페이지에서 문장 고르기');
 el.innerHTML=`<div class="pp-top"><button type="button" class="pp-x" aria-label="닫기">${icon('x')}</button><b>문장 고르기</b><span class="pp-tools"><button type="button" class="pp-clear" aria-label="칠한 것 모두 지우기" disabled>${icon('arrow-counter-clockwise')}</button><button type="button" class="pp-again" aria-label="다시 찍기">${icon('camera')}</button></span></div>
 <div class="pp-view"><div class="pp-stage"><img alt="찍은 페이지"><div class="pp-ov"></div></div><p class="pp-say" hidden></p><p class="pp-msg" hidden></p></div>
 <div class="pp-bar"><div class="pp-inks" role="radiogroup" aria-label="형광펜 색"></div><p class="pp-pre"></p><div class="pp-row"><label class="pp-pg"><input class="pp-p" inputmode="numeric" maxlength="5" aria-label="쪽수"><span>쪽</span></label><small class="pp-n"></small><button type="button" class="pp-go" disabled>문장 기록</button></div></div>`;
 document.body.append(el);
 const $=s=>el.querySelector(s),img=$('img'),ov=$('.pp-ov'),stage=$('.pp-stage'),view=$('.pp-view'),say=$('.pp-say'),inks=$('.pp-inks'),msg=$('.pp-msg'),pre=$('.pp-pre'),pg=$('.pp-p'),go=$('.pp-go'),cnt=$('.pp-n'),clear=$('.pp-clear');
-const MAX=400,HINT='형광펜처럼 문장 위를 손가락으로 그어 주세요. 톡 누르면 한 문장이 골라져요.';
+const MAX=400,HINT='형광펜처럼 글자 위를 손가락으로 그어 주세요. 그은 글자만 담겨요. 톡 누르면 한 문장이 골라져요.';
 // v127 — 사용자: "형광펜 칠할때 색상 좀 더 잘보이게 처리해주고 확대 시켜주지 말고 줄 그으면 바로 밑에 글씨 나오도록" → 시안 6색 →
 // "레몬에 형광을 좀 넣어줘 · 아니면 색상 여러개 다 추가해줘". Six inks, each stroke keeps the ink it was drawn with; no loupe;
 // the words just marked appear in a strip right under the marked lines.
@@ -8082,19 +8122,21 @@ const area=()=>(P&&P.box)||{x:0,y:0,w:1,h:1};
 function layout(){const U=area(),iw=img.naturalWidth||3,ih=img.naturalHeight||4,ar=(U.w*iw)/(U.h*ih),vw=view.clientWidth,vh=view.clientHeight;if(!vw||!vh)return;
   let w=vw,h=w/ar;if(h>vh){h=vh;w=h*ar}stage.style.width=w+'px';stage.style.height=h+'px';img.style.width=(100/U.w)+'%';img.style.left=(-U.x/U.w*100)+'%';img.style.top=(-U.y/U.h*100)+'%'}
 addEventListener('resize',()=>{if(!el.hidden)layout()});
-function paint(r){r=r||sel;const U=area(),t=words(r);for(const h of [...ov.querySelectorAll('.pp-h')])h.remove();
-  if(P)for(const [a,b,c] of r)for(const f of frags(P,a,b)){const d=document.createElement('i');d.className='pp-h';d.style.cssText=`background:${HL[c|0][1]};left:${(f.x-U.x)/U.w*100}%;top:${(f.y-U.y)/U.h*100}%;width:${f.w/U.w*100}%;height:${f.h/U.h*100}%`;ov.prepend(d)}
+const asp=()=>(img.naturalHeight||4)/(img.naturalWidth||3);
+function paint(r){r=r||sel;const U=area(),t=words(r),A=asp();for(const h of [...ov.querySelectorAll('.pp-h')])h.remove();
+  if(P)for(const [a,b,c] of r)for(const f of frags(P,a,b)){const d=document.createElement('i');d.className='pp-h';d.style.cssText=`background:${HL[c|0][1]};left:${(f.x-U.x)/U.w*100}%;top:${(f.y-U.y)/U.h*100}%;width:${f.w/U.w*100}%;height:${f.h/U.h*100}%`
+      +(f.w>0&&Math.abs(f.dy)>2e-4?`;transform:skewY(${Math.atan(f.dy/f.w*A).toFixed(4)}rad) scale(1.012,1.24)`:'');ov.prepend(d)}   // a mark slants with its line
   for(const f of ov.querySelectorAll('.pp-f')){const s=P.sentences[+f.dataset.s];f.setAttribute('aria-pressed',String(r.some(x=>x[0]<=s.a&&x[1]>=s.b)))}
   pre.textContent=t||(P&&P.sentences.length?HINT:'');pre.classList.toggle('empty',!t);cnt.textContent=t?`${t.length} / ${MAX}`:'';go.disabled=!t;clear.disabled=!r.length;
   if(!typed&&P){const first=r.length?P.rows.find(m=>m.e>r[0][0]):null;pg.value=first?pageFor(P,first):(pg.dataset.keep||'')}}
 const full=()=>{try{showToast(`한 번에 ${MAX}자까지 담을 수 있어요`,1600)}catch(_){}};
 function toggle(s){const k=sel.findIndex(x=>x[0]<=s.a&&x[1]>=s.b);if(k>=0){const [a,b,c]=sel[k];sel.splice(k,1);if(a<s.a)sel.push([a,s.a,c|0]);if(b>s.b)sel.push([s.b,b,c|0]);sel=tidyUp(sel);hush()}
-  else{const next=tidyUp(sel.concat([[s.a,s.b,ink]]));if(words(next).length>MAX){full();return}sel=next;tell(s.a,s.b,true)}paint()}
+  else{const next=tidyUp(sel.concat([[s.a,s.b,ink]]));if(words(next).length>MAX){full();return}sel=next;tell([[s.a,s.b]],true)}paint()}
 // the words just marked, right under the marked lines (over them when there is no room below); gone a moment after the finger lifts
 let sayT=0;function hush(){clearTimeout(sayT);say.hidden=true}
-function tell(a,b,done){if(!P)return;const t=words([[a,b]]),fr=frags(P,a,b);if(!t||!fr.length){hush();return}clearTimeout(sayT);
+function tell(rs,done){if(!P)return;rs=tidyUp(rs);const t=words(rs),fr=rs.flatMap(([a,b])=>frags(P,a,b));if(!t||!fr.length){hush();return}clearTimeout(sayT);
   const U=area(),sr=stage.getBoundingClientRect(),vr=view.getBoundingClientRect(),Y=f=>sr.top-vr.top+(f-U.y)/U.h*sr.height;
-  const top=Math.min(...fr.map(f=>Y(f.y))),bot=Math.max(...fr.map(f=>Y(f.y+f.h)));
+  const top=Math.min(...fr.map(f=>Y(f.y-Math.abs(f.dy)/2))),bot=Math.max(...fr.map(f=>Y(f.y+f.h+Math.abs(f.dy)/2)));
   say.textContent=t;say.style.setProperty('--c',HL[ink][1]);say.hidden=false;const h=say.offsetHeight;
   let y=bot+9;if(y+h>vr.height-6)y=top-h-9;say.style.top=Math.max(6,Math.min(vr.height-h-6,y))+'px';
   if(done)sayT=setTimeout(()=>{say.hidden=true},2600)}
@@ -8106,14 +8148,27 @@ function show(lines){P=parse(lines);sel=[];ov.replaceChildren();msg.hidden=true;
 // finger on the page
 const at=e=>{const r=stage.getBoundingClientRect(),U=area();return {x:U.x+(e.clientX-r.left)/r.width*U.w,y:U.y+(e.clientY-r.top)/r.height*U.h}};
 let pen=null;
-ov.addEventListener('pointerdown',e=>{if(!P||!P.rows.length||pen)return;const p=at(e),h=hit(P,p.x,p.y);if(!h)return;pen={id:e.pointerId,x:e.clientX,y:e.clientY,h,drawn:false,base:sel.map(x=>x.slice()),cur:null,ab:null};hush();try{ov.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
-ov.addEventListener('pointermove',e=>{if(!pen||e.pointerId!==pen.id)return;if(!pen.drawn&&Math.hypot(e.clientX-pen.x,e.clientY-pen.y)<8)return;pen.drawn=true;
-  const p=at(e),h=hit(P,p.x,p.y);if(h){const a=Math.min(pen.h.g,h.g),b=Math.max(pen.h.g,h.g),next=tidyUp(pen.base.concat([[a,b,ink]]));if(words(next).length<=MAX){pen.cur=next;pen.ab=[a,b];paint(next);tell(a,b,false)}else if(!pen.over){pen.over=true;full()}}e.preventDefault()});
+// A stroke is the finger's path, looked at every few points of the screen. Each stretch of the path that stays on one
+// line is a run: where it went in, how far left and right it has been, where the finger is now. The run under the
+// finger reaches from its far end to the finger; a run the finger has left keeps everything it reached.
+const STEP=3;
+function spot(cx,cy){const r=stage.getBoundingClientRect(),U=area(),x=U.x+(cx-r.left)/r.width*U.w,y=U.y+(cy-r.top)/r.height*U.h,u=pen.run,m=rowAt(P,x,y,u&&u.m,asp());
+  if(!m){if(u){u.live=false;pen.run=null}return}
+  if(u&&u.m===m){u.x=x;if(x<u.lo){u.lo=x;u.end=0}else if(x>u.hi){u.hi=x;u.end=1}return}
+  if(u)u.live=false;pen.run={m,lo:x,hi:x,x,end:1,live:true};pen.runs.push(pen.run)}
+function sweep(cx,cy){const n=Math.max(1,Math.ceil(Math.hypot(cx-pen.lx,cy-pen.ly)/STEP));for(let i=1;i<=n;i++)spot(pen.lx+(cx-pen.lx)*i/n,pen.ly+(cy-pen.ly)*i/n);pen.lx=cx;pen.ly=cy}
+function inked(){const out=[];for(const u of pen.runs){const a=u.live&&!u.end?u.x:u.lo,b=u.live&&u.end?u.x:u.hi,i=gap(u.m,a),j=gap(u.m,b);if(j>i)out.push([u.m.s+i,u.m.s+j,ink])}return out}
+ov.addEventListener('pointerdown',e=>{if(!P||!P.rows.length||pen)return;const p=at(e),h=hit(P,p.x,p.y);if(!h)return;pen={id:e.pointerId,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,h,drawn:false,base:sel.map(x=>x.slice()),cur:null,mine:null,runs:[],run:null};hush();try{ov.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ov.addEventListener('pointermove',e=>{if(!pen||e.pointerId!==pen.id)return;
+  if(!pen.drawn){if(Math.hypot(e.clientX-pen.x,e.clientY-pen.y)<8)return;pen.drawn=true;spot(pen.x,pen.y)}
+  sweep(e.clientX,e.clientY);const mine=inked(),next=tidyUp(pen.base.concat(mine));
+  if(words(next).length<=MAX){pen.cur=next;pen.mine=mine;paint(next);tell(mine,false)}else if(!pen.over){pen.over=true;full()}e.preventDefault()});
 function lift(e,cancel){if(!pen||e.pointerId!==pen.id)return;const q=pen;pen=null;try{ov.releasePointerCapture(e.pointerId)}catch(_){}
   if(cancel){hush();paint();return}
-  if(q.drawn){if(q.cur)sel=q.cur;paint();if(q.cur&&q.ab)tell(q.ab[0],q.ab[1],true);else hush();return}
+  if(q.drawn){if(q.cur)sel=q.cur;paint();if(q.cur&&q.mine&&q.mine.length)tell(q.mine,true);else hush();return}
   if(!q.h.inside)return;const k=sel.findIndex(x=>x[0]<=q.h.ch&&x[1]>q.h.ch);if(k>=0){sel.splice(k,1);hush();paint();return}   // a tap on a coloured stretch rubs it out
-  const s=P.sentences.find(x=>x.a<=q.h.ch&&x.b>q.h.ch);if(s)toggle(s)}
+  const s=P.sentences.find(x=>x.a<=q.h.ch&&x.b>q.h.ch);if(s&&s.whole){toggle(s);return}
+  const m=P.rows.find(r=>r.s<=q.h.ch&&r.e>q.h.ch);if(m)toggle({a:m.s,b:m.e})}   // no sentence to take (verse, a line cut by the page's end): the line
 ov.addEventListener('pointerup',e=>lift(e,false));ov.addEventListener('pointercancel',e=>lift(e,true));
 clear.onclick=()=>{sel=[];hush();paint()};
 pg.addEventListener('input',()=>{typed=true;pg.value=pg.value.replace(/\D/g,'').slice(0,5)});
@@ -8153,7 +8208,7 @@ if(qs){const add=()=>{const t=qs.querySelector('.rw-qt');if(!t||qs.querySelector
     const cam=document.createElement('button');cam.type='button';cam.className='rw-qcam';cam.setAttribute('aria-label','책 페이지 찍어서 문장 가져오기');cam.innerHTML=icon('camera');
     const box=document.createElement('span');box.className='rw-qtools';plus.before(box);box.append(cam,plus);
     cam.onclick=()=>scan('',r=>{plus.click();if(qs.querySelector('.rw-qt')){fill(qs,r);setTimeout(calm,160)}})}}
-window.RWPAGE={parse,pageFor,hit,frags,read,show:(lines,src)=>{el.hidden=false;if(src)img.src=src;show(lines)}};
+window.RWPAGE={parse,pageFor,hit,frags,rowAt,lie,read,show:(lines,src)=>{el.hidden=false;if(src)img.src=src;show(lines)}};
 })();
 
 // ===== v108 — 일기장 만들기: 3D 일기장이 손가락을 바로 따라오게 =====
