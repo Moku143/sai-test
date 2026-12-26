@@ -29,13 +29,13 @@
      "fill-specializations": [
       {
        "value": {
-        "solid": "srgb:1.00000,1.00000,1.00000,0.99000"
+        "solid": "srgb:1.00000,1.00000,1.00000,1.00000"
        }
       },
       {
        "appearance": "dark",
        "value": {
-        "solid": "srgb:1.00000,0.73725,0.25882,0.99000"
+        "solid": "srgb:1.00000,0.73725,0.25882,1.00000"
        }
       }
      ]
@@ -46,8 +46,8 @@
     "opacity": 0.45
    },
    "translucency": {
-    "enabled": true,
-    "value": 0.2
+    "enabled": false,
+    "value": 0.5
    },
    "specular": true
   },
