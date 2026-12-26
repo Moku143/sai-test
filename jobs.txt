@@ -6,6 +6,8 @@ A3 Default
 A3 Dark
 B1 Default
 B1 Dark
+B2 Default
+B2 Dark
 C1 Default
 C1 Dark
 D1 Default
