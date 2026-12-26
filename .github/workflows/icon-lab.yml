@@ -1,4 +1,4 @@
-# Draws the icon drafts with Apple's own Icon Composer renderer. Lives only on this side branch. (colour round)
+# Draws the icon drafts with Apple's own Icon Composer renderer. Lives only on this side branch. (fitting round)
 name: icon-lab
 on:
   push:
@@ -33,6 +33,7 @@ jobs:
             while read -r name rend extra; do [ -z "$name" ] && continue
               "$T" "$PWD/icons/$name.icon" --export-image --output-file "$O/${name}_$rend.png" --platform iOS --rendition "$rend" --width $S --height $S --scale 1 $extra >> "$O/log.txt" 2>&1 || echo "FAILED $name $rend" >> "$O/log.txt"
             done < jobs.txt
+            [ -f run.sh ] && { sudo xcode-select -s "${T%%/Contents/Applications/*}"; bash run.sh "$O" > "$O/run.txt" 2>&1 || true; }
             echo "$now" > "$O/of.txt"
             ( cd "$O" && git init -q -b icon-lab-out && git -c user.name=icon-lab -c user.email=icon-lab@users.noreply.github.com add -A && git -c user.name=icon-lab -c user.email=icon-lab@users.noreply.github.com commit -qm "renders of $now" && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" icon-lab-out ) && echo "rendered $now $(ls "$O" | wc -l)"
           done
