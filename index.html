@@ -2253,6 +2253,37 @@ html body #dvStage .dv-y24[hidden]{display:none}
 .dy-slot.dy-cvu{box-shadow:0 14px 34px rgba(0,0,0,var(--cvs,0));border-radius:4px}
 .dv-book::after{transition:left .2s ease,right .2s ease}
 .dv-book.dy-cvn::after{transition:none}
+
+/* ===== v142 — the whole picture in the camera and after it; the card with the bar (src/v95.js) ===== */
+html body #cam{background:#000}
+html body #cam video{inset:auto;object-fit:contain;transition:none}
+html body #cam .cam-top,html body #cam .cam-bot{background:none!important}
+html body #cam #camTip{max-width:calc(100vw - 128px)}
+/* the photo that was taken stands where the camera's picture stood */
+.qf-photo{position:absolute;pointer-events:none;max-width:none;max-height:none;transform-origin:0 0}
+.qf-photo[hidden]{display:none}
+html body #quadFix #qfImg{opacity:0}
+html body #quadFix .qf-stage{background:#000}
+html body #quadFix{background:#000}
+html body #quadFix .qf-top{background:none!important;padding:calc(14px + env(safe-area-inset-top)) 20px 0!important}
+html body #quadFix .qf-btns{background:none!important;padding-top:12px!important}
+html body #quadFix #qfNote{margin-top:4px}
+html body #quadFix #qfWarn{margin-top:4px;max-width:340px}
+html body #quadFix .qf-shade{fill:rgba(0,0,0,.5)!important}
+html.qf-finding body #quadFix #qfStage::after{display:none!important}
+html.qf-finding body #quadFix .qf-top{visibility:hidden}
+html.qf-finding body #quadFix .qf-btns{opacity:.35;transition:opacity .15s}
+/* the card */
+.rw-wait{position:fixed;inset:0;z-index:990;display:grid;place-items:center;background:rgba(0,0,0,.34);transition:opacity .12s}
+.rw-wait[hidden]{display:none}
+.rw-wait.bye{opacity:0;pointer-events:none}
+.rww-card{box-sizing:border-box;width:min(300px,calc(100vw - 56px));padding:22px 22px 18px;border-radius:24px;display:grid;justify-items:center;gap:6px;text-align:center;color:#f2efe8;background:rgba(30,30,32,.72);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.24),0 18px 50px rgba(0,0,0,.45);word-break:keep-all}
+.rww-card b{font:600 18px/1.35 var(--rw-serif,'MaruBuri'),serif}
+.rww-sub{font-size:13.5px;line-height:1.4;color:rgba(242,239,232,.74)}
+.rww-bar{width:100%;height:12px;margin-top:12px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.rww-bar i{display:block;width:100%;height:100%;border-radius:inherit;transform-origin:0 50%;transform:scaleX(.02);background:linear-gradient(180deg,#f6d08f,#e2a94c)}
+.rww-num{font:600 15px/1.2 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-variant-numeric:tabular-nums;color:#f6d9a6;margin-top:4px}
 </style></head><body><main id="library" class="library"><div class="lib-crown" aria-hidden="true"></div><div id="rows" class="lib-rows" aria-label="나의 책장"></div><div class="lib-plinth" aria-hidden="true"></div></main><section id="notesPanel" class="notes-panel" hidden><h2>내가 남긴 기록</h2><div id="notesList"></div></section><nav class="app-nav" aria-label="앱 메뉴"><button id="navShelf" class="active"><span>▤</span>책장</button><button id="navNotes"><span>▧</span>기록</button><button id="navAdd" class="nav-add" aria-label="책 추가: 책등 사진 찍기 또는 고르기"><span>＋</span>책 추가</button><button id="navStyle" aria-haspopup="dialog"><span>◐</span>꾸미기</button></nav><input type="file" accept="image/*" capture="environment" id="addPhoto" hidden><input type="file" accept=".saibook,.txt,application/json,text/plain" id="importCard" hidden><div class="add-menu" id="addMenu" role="menu" hidden><button id="addShoot" role="menuitem"><b>책등 찍기</b><span>카메라로 바로 찍어요. 사진은 이 앱 안에만 저장돼요.</span></button><button id="addCard" role="menuitem"><b>받은 책 열기</b><span>친구가 에어드롭으로 보낸 책 카드(.saibook)를 꽂아요.</span></button></div><div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askMsg"><div class="ask-card"><p id="askMsg"></p><input id="askInput" type="text" maxlength="40" hidden aria-label="이름"><div class="ask-btns"><button id="askNo">취소</button><button id="askYes">확인</button></div></div></div><div class="sheet" id="styleSheet" role="dialog" aria-label="책장 꾸미기" hidden><div class="sheet-head"><h3>책장 꾸미기</h3><button class="sheet-x" id="styleClose" aria-label="닫기">✕</button></div><div class="case-stage" id="caseStage" aria-label="책장 미리보기, 드래그해서 돌려보기"><div class="case3d" id="case3d"></div><span class="case-hint">드래그해서 돌려보기</span></div><div class="style-groups" id="styleGroups"></div><div class="strip"><button class="strip-arrow prev" id="stripPrev" aria-label="이전 디자인">‹</button><div class="style-list" id="styleList" role="listbox" aria-label="책장 디자인"></div><button class="strip-arrow next" id="stripNext" aria-label="다음 디자인">›</button></div><div class="tint"><div class="tint-top"><div class="seg" id="tintParts"><button data-part="ink">무늬색</button><button data-part="base">바탕색</button><button data-part="back">뒷판</button></div><span class="tint-chip" id="tintChip"></span><span class="tint-hex" id="tintHex"></span><button class="tint-reset" id="tintReset">원래 색</button></div><div class="inks" id="tintInks"></div></div><div class="saved"><div class="saved-head"><h4>내 디자인</h4><span class="saved-count" id="savedCount"></span></div><div class="strip saved-strip"><button class="strip-arrow prev" id="savedPrev" aria-label="이전 내 디자인">‹</button><div class="saved-list" id="savedList" aria-label="내 디자인"></div><button class="strip-arrow next" id="savedNext" aria-label="다음 내 디자인">›</button></div></div></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle"><button class="close" id="close" aria-label="책장으로 돌아가기">×</button><div class="viewer-wrap"><div class="stage" id="stage"><div class="object" id="object"><div class="inside-page" id="insidePage"><div class="page-label">읽고 나서</div><h3 id="pageTitle"></h3><p id="pageText"></p><span class="page-number">1</span></div><div class="face front" id="front"></div><div class="face back" id="back"></div><div class="face left" id="left"></div><div class="face right"></div><div class="face top"></div><div class="face bottom"></div></div><div class="hint">누른 채 움직이면 회전 · 짧게 누르면 펼치기<br>휠로 확대 · 방향키로 회전</div></div><div class="info"><span class="eyebrow" id="ordinal"></span><h2 id="bookTitle"></h2><span class="badge" id="photoBadge"></span><p id="description"></p><div class="controls"><button data-view="front">앞표지</button><button data-view="back">뒷표지</button><button data-view="spine">책등</button><button data-view="top">위쪽</button><button data-view="bottom">아래쪽</button><button data-view="reset">기본 각도</button></div><button class="open-btn" id="openToggle" aria-pressed="false">책 펼치기</button><div class="actions"><button id="auto">자동 회전</button><button id="return">책장에 꽂기</button></div><label class="range">확대<input id="zoom" type="range" min="65" max="135" value="100" aria-label="책 확대 비율"></label><label class="note-label" for="note">펼친 페이지에 내 메모 써보기</label><textarea class="page-note" id="note" placeholder="이 책에서 기억하고 싶은 이야기를 적어보세요."></textarea><label class="upload-label">＋ 이 책 앞표지 찍기<input type="file" accept="image/*" capture="environment" id="upload" hidden></label><p style="font-size:11px">사진이 없는 면은 책등과 같은 색으로 채워요.<br>찍은 사진은 이 앱 안에만 저장되고, 휴대폰 사진 앱에는 저장되지 않아요.</p><p class="gift-note" id="giftNote" hidden></p><div class="actions book-extra"><button id="sendBook">친구에게 보내기</button><button id="deleteBook" class="danger">책 지우기</button></div></div></div></div><div class="toast" id="toast"></div><script>/* planck.js 1.4.3 (MIT License, Copyright (c) Erin Catto, Ali Shakiba) - https://github.com/piqnt/planck.js */
 (function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?factory(exports):typeof define==="function"&&define.amd?define(["exports"],factory):(global=typeof globalThis!=="undefined"?globalThis:global||self,factory(global.planck={}))})(this,function(exports2){"use strict";
 /**
@@ -4296,12 +4327,12 @@ function camModes(modes){$('camModes').innerHTML=modes.map(m=>`<button data-m="$
   $('camModes').querySelectorAll('button').forEach(b=>b.onclick=()=>{CAM.mode=b.dataset.m;CAM.target=null;CAM.rect=null;CAM.lock=0;camModes(modes)})}
 async function openCamera(mode,{modes=[mode],title=''}={}){
   if(!navigator.mediaDevices?.getUserMedia)return 'fallback';
-  try{CAM.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:4032},height:{ideal:3024}},audio:false})}catch(e){console.warn('camera',e);return 'fallback'}
+  try{CAM.stream=(window.RWPARK&&RWPARK.take())||await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:4032},height:{ideal:3024}},audio:false})}catch(e){console.warn('camera',e);return 'fallback'}
   CAM.mode=mode;CAM.rect=null;CAM.target=null;CAM.lock=0;const v=$('camV');v.srcObject=CAM.stream;try{await v.play()}catch(e){}
   $('camTitle').textContent=title||CAM_NAME[mode]+' 찍기';camModes(modes);$('cam').hidden=false;document.body.style.overflow='hidden';
   cancelAnimationFrame(CAM.raf);CAM.raf=requestAnimationFrame(camDraw);
   return new Promise(res=>{CAM.resolve=res})}
-function camClose(val){cancelAnimationFrame(CAM.raf);CAM.stream?.getTracks().forEach(t=>t.stop());CAM.stream=null;$('cam').hidden=true;document.body.style.overflow='';const r=CAM.resolve;CAM.resolve=null;r?.(val)}
+function camClose(val){cancelAnimationFrame(CAM.raf);if(!(window.RWPARK&&RWPARK.keep(CAM.stream)))CAM.stream?.getTracks().forEach(t=>t.stop());CAM.stream=null;$('cam').hidden=true;document.body.style.overflow='';const r=CAM.resolve;CAM.resolve=null;r?.(val)}
 $('camX').onclick=()=>camClose(null);
 $('camShot').onclick=async()=>{
   const v=$('camV');if(!v.videoWidth)return;const r=CAM.rect||CAM_DEF[CAM.mode],vw=v.videoWidth,vh=v.videoHeight,mode=CAM.mode;
@@ -4873,7 +4904,7 @@ function cvFindQuad(cv,srcEl){
    if(CV.quad){const xs=CV.quad.map(p=>p.x),ys=CV.quad.map(p=>p.y);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
      CAM.target={x:x0,y:y0,w:x1-x0,h:y1-y0};CAM.lock=Math.min(6,CAM.lock+2)}
    else{CAM.target=null;CAM.lock=0}}}
-{const _open=openCamera;openCamera=function(mode,o){CV.quad=null;CV.hist=[];CV.miss=0;loadCV();return _open(mode,o)}}
+{const _open=openCamera;openCamera=function(mode,o){CV.quad=null;CV.hist=[];CV.miss=0;return _open(mode,o)}}
 // drawing: the quad's own outline on top of the usual frame, and a note while the engine loads
 {const _draw=camDraw;
  camDraw=function(){_draw();if(!$('cam')||$('cam').hidden)return;const c=$('camO'),g=c.getContext('2d'),f=camFit();
@@ -4884,7 +4915,7 @@ function cvFindQuad(cv,srcEl){
    if(!CV.m&&!CV.failed&&CV.loading)$('camHint').textContent='인식 엔진을 준비하는 중… (처음 한 번만)';
    else if(CV.m&&CAM.mode==='spine'&&CAM.lock<=2)$('camHint').textContent='찍을 책등을 가운데 + 표시에 맞춰 주세요';}}
 // the shot: straightened to the quad when there is one
-function warpQuad(cv,full,q,maxSide){
+function warpQuad(cv,full,q,maxSide){if(window.RWFIND){const z=RWFIND.flat(full,q,maxSide);if(z)return z}
   const W=full.width,H=full.height,P=q.map(p=>({x:p.x*W,y:p.y*H}));
   const tw=Math.round((Math.hypot(P[1].x-P[0].x,P[1].y-P[0].y)+Math.hypot(P[2].x-P[3].x,P[2].y-P[3].y))/2),th=Math.round((Math.hypot(P[3].x-P[0].x,P[3].y-P[0].y)+Math.hypot(P[2].x-P[1].x,P[2].y-P[1].y))/2);
   const k=Math.min(1,maxSide/Math.max(tw,th)),ow=Math.max(8,Math.round(tw*k)),oh=Math.max(8,Math.round(th*k));
@@ -4952,7 +4983,7 @@ function stillFindQuad(canvas,mode){
   return q}
 let camDetectLines=null;
 function warpOrCrop(full,q,maxSide){
-  if(CV.m){try{return warpQuad(CV.m,full,q,maxSide)}catch(e){console.warn('warp',e)}}
+  if(CV.m||window.RWFIND){try{return warpQuad(CV.m,full,q,maxSide)}catch(e){console.warn('warp',e)}}
   const xs=q.map(p=>p.x*full.width),ys=q.map(p=>p.y*full.height),x0=Math.max(0,Math.min(...xs)),x1=Math.min(full.width,Math.max(...xs)),y0=Math.max(0,Math.min(...ys)),y1=Math.min(full.height,Math.max(...ys));
   const k=Math.min(1,maxSide/Math.max(x1-x0,y1-y0)),c=document.createElement('canvas');c.width=Math.max(8,Math.round((x1-x0)*k));c.height=Math.max(8,Math.round((y1-y0)*k));
   c.getContext('2d').drawImage(full,x0,y0,x1-x0,y1-y0,0,0,c.width,c.height);return c}
@@ -5009,7 +5040,7 @@ $('camShot').onclick=async()=>{
     if(mode==='spine')resolve({mode,cut:cutFromCanvas(out)});else{CV.lastTight=true;resolve({mode,img:out.toDataURL('image/jpeg',.9)})}return}};
 // the system-camera route (no live camera): the chosen photo goes through the same corner screen
 {const viaFile=async(file,mode)=>{const src=await readFile(file);const im=await loadImageEl(src);if(!im)return null;const c=document.createElement('canvas');const k=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-   camDetectLines=camDetectV44;await loadCV();const q=await quadFix(c,mode);if(q==='retake')return null;return warpOrCrop(c,q,mode==='spine'?1400:1200)};
+   camDetectLines=camDetectV44;const q=await quadFix(c,mode);if(q==='retake')return null;return warpOrCrop(c,q,mode==='spine'?1400:1200)};
  $('addPhoto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!f.type.startsWith('image/'))return;
    const out=await viaFile(f,'spine');if(!out)return;const cut=cutFromCanvas(out);const ok=await confirmSpine(cut);if(ok==='retake'){$('addPhoto').click();return}
    const b=await shelveShot(cut,ok);if(b){showToast('책을 꽂았어요',1600);if(ok.covers)await shootCovers(b)}};
@@ -6229,7 +6260,7 @@ function insetQuad(q,f=.012){if(!q||q.length!==4)return q;const cx=q.reduce((s,p
 // plus composites and synthetic scenes). It returns every book face it sees as a mask; the face under the guide's
 // centre is the one being photographed. From that mask the four corners come by one deterministic fit (minAreaRect,
 // then each side as a robust line through the contour points nearest it) — the same code the evaluation runs. =====
-const YNET={sess:null,load:null,fail:0,ver:'2',size:{spine:[640,320],front:[512,384],back:[512,384]},nc:2,conf:.1,iou:.5};
+const YNET={sess:null,load:null,fail:0,ver:'3',size:{spine:[640,320],front:[512,384],back:[512,384]},nc:2,conf:.1,iou:.5};
 // model bytes come through the Cache API when it exists (GitHub Pages serves a short max-age; a 10 MB model must not be re-fetched every visit)
 async function fetchModelBytes(url,ver){const key=url+(url.includes('?')?'&':'?')+'v='+ver;
   try{if(window.caches){const c=await caches.open('sai-models');let r=await c.match(key);if(!r){const f=await fetch(url,{cache:'no-store'});if(!f.ok)throw new Error('http '+f.status);await c.put(key,f.clone());r=f}return new Uint8Array(await r.arrayBuffer())}}catch(e){console.warn('model cache',e)}
@@ -6626,7 +6657,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v141';
+const SAI_VER='v142';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -8647,105 +8678,7 @@ if(cam&&typeof openCamera==='function'){const tip=document.createElement('p');ti
   const _open=openCamera;openCamera=function(mode,o){skip=!!(o&&o.skip);const p=_open.apply(this,arguments);try{paint();setTimeout(paint,300);setTimeout(paint,1200)}catch(e){}return p};
   cam.addEventListener('click',()=>setTimeout(paint,60))}   // the front/back switch, if it is shown
 
-// ---------- 2. after the shutter: search first, then show, then wait for the yes ----------
-if(typeof quadFix!=='function'||typeof samRefine!=='function'||typeof stillFindQuad!=='function')return;
-const $$=id=>document.getElementById(id),G={crop:null,mode:'front',timer:0};
-const title=t=>{const e=$$('qfTitle');if(e)e.textContent=t},say=t=>{const e=$$('qfNote');if(e)e.textContent=t};
-let warn=$$('qfWarn');if(!warn){warn=document.createElement('p');warn.id='qfWarn';warn.hidden=true;const n=$$('qfNote');if(n)n.after(warn)}
-function begin(crop,mode){G.crop=crop;G.mode=mode;root.classList.add('qf-finding');const ok=$$('qfOk');if(ok)ok.disabled=true;warn.hidden=true;
-  clearTimeout(G.timer);G.timer=setTimeout(()=>finish(crop),20000);                     // never stuck: after 20 s the hand takes over
-  title(mode==='spine'?'책등을 찾는 중이에요':'표지를 찾는 중이에요');say('사진에서 찾는 중이에요…')}
-// how the photo itself came out, inside the found shape: blown-out light, too dark, or the book leaving the picture
-function quality(crop,q){try{const W=120,H=Math.max(8,Math.round(W*crop.height/crop.width)),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(crop,0,0,W,H);
-    const d=g.getImageData(0,0,W,H).data,P=q.map(p=>[p.x*W,p.y*H]);const inside=(x,y)=>{let s=0;for(let i=0;i<4;i++){const a=P[i],b=P[(i+1)%4],cr=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);if(cr>0)s++;else if(cr<0)s--}return Math.abs(s)===4};
-    let n=0,sum=0,hot=0,rest=0,halo=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!inside(x+.5,y+.5))continue;const o=(y*W+x)*4,l=.299*d[o]+.587*d[o+1]+.114*d[o+2];n++;sum+=l;if(d[o]>252&&d[o+1]>252&&d[o+2]>250)hot++;else{rest+=l;if(l>205)halo++}}
-    c.width=c.height=0;if(n<50)return null;const edge=q.filter(p=>p.x<.02||p.x>.98||p.y<.02||p.y>.98).length;
-    return {mean:sum/n,hot:hot/n,rest:n>hot?rest/(n-hot):255,halo:hot?halo/hot:0,edge,q:q.map(p=>[+p.x.toFixed(3),+p.y.toFixed(3)])}}catch(e){return null}}
-function verdict(crop){let q=null,found=false;try{if(SAMC.crop===crop&&SAMC.q){q=SAMC.q;found=true}else if(PEND.crop===crop&&PEND.q){q=PEND.q;found=true}}catch(e){}
-  const sp=G.mode==='spine',old=($$('qfNote')||{}).textContent||'';
-  if(found){title(sp?'책등을 이렇게 찾았어요':'표지를 이렇게 찾았어요');say(/다른 책/.test(old)?'맞으면 이대로 쓰기. 다른 책이면 그 책을 톡 치세요.':'맞으면 이대로 쓰기를 눌러요. 어긋났으면 점을 끌어 맞춰요.')}
-  else{title('책을 찾지 못했어요');say('점을 끌어 책 모서리에 맞추거나, 다시 찍어 주세요.')}
-  const m=q&&quality(crop,q);let w='';
-  if(m){if(m.edge>=2){w='책이 화면 밖으로 나간 것 같아요. 전체가 들어오게 다시 찍어 보세요.';
-      try{window.RWERR&&window.RWSUBJ&&RWERR('shot','edge '+JSON.stringify(RWSUBJ.last()))}catch(e){}}   // v136: what the search said, for the foot of 설정 (to tell a hand from a book that left the picture)
-    else if(m.hot>.03&&m.hot<.35&&m.rest<205&&m.halo>.45)w='빛이 반사돼 하얗게 날아간 곳이 있어요. 각도를 바꿔 다시 찍으면 더 깨끗해요.';
-    else if(m.mean<48)w='사진이 어두워요. 밝은 곳에서 다시 찍으면 더 잘 나와요.'}
-  warn.textContent=w;warn.hidden=!w;window.RWSHOT={found,quality:m,warn:w}}
-function finish(crop){if(G.crop!==crop)return;G.crop=null;clearTimeout(G.timer);root.classList.remove('qf-finding');const ok=$$('qfOk');if(ok)ok.disabled=false;
-  if(!$$('quadFix').hidden)verdict(crop)}
-{const _s=stillFindQuad;stillFindQuad=function(crop,mode,guide){let fresh=false;try{fresh=PEND.crop!==crop&&!(SAMC.crop===crop&&SAMC.q)}catch(e){}
-  const r=_s.apply(this,arguments);if(fresh&&G.crop!==crop)begin(crop,mode);return r}}
-// (tried and dropped: cutting the found book out and searching it a second time — on the ten test scenes the corners
-// came out worse, up to 9% off against 1–6%, so the first answer stands)
-{const _r=samRefine;samRefine=async function(crop,mode,guide,q0){try{return await _r.apply(this,arguments)}finally{finish(crop)}}}
-{const _f=quadFix;quadFix=function(crop,mode,gf){let known=false;try{known=SAMC.crop===crop&&!!SAMC.q}catch(e){}
-  if(!known)begin(crop,mode);                                                     // the gate is up before the photo is even on screen
-  const p=_f.apply(this,arguments);
-  try{if(G.crop===crop)title(mode==='spine'?'책등을 찾는 중이에요':'표지를 찾는 중이에요')}catch(e){}
-  const done=()=>{if(G.crop===crop){G.crop=null;clearTimeout(G.timer)}root.classList.remove('qf-finding');const ok=$$('qfOk');if(ok)ok.disabled=false;warn.hidden=true};
-  p.then(done,done);return p}}
-// a corner moved by hand, or another book tapped, is the reader's own answer: the notes stay out of the way
-{const svg=$$('qfSvg');if(svg)svg.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.qf-hit,.qf-mid-hit'))warn.hidden=true},true)}
-})();
-
-// ===== v126 — the book is found in the photo by the phone's own subject lifting; the model stays asleep =====
-// 사용자: "아니 카메라 켜면 인식모델 지우라 그랬잖아 촬영을 하면 그 이미지에서 이제 인식을해서 틀을 잡으라니까
-//          아이폰 누끼따는 그걸로 이해했지? 거기서 조금만 더 안쪽으로 픽셀 잡아서".
-// On iOS 17+ the still photo goes to the phone (BookScan.subject → Vision's foreground-instance mask, the thing behind
-// "lift subject" in Photos). The mask of the thing in the middle becomes four corners (the fitting already used for
-// the model's masks), pulled a little inward so no edge of desk or neighbour comes along. Our own model is then not
-// loaded when a camera opens, nor after the shutter. It is woken only when the phone sees nothing usable (a spine among
-// other spines is one shape to it), and on phones that cannot lift subjects (iOS 15/16) everything is as before.
-(()=>{
-const call=window.Capacitor&&window.Capacitor.nativePromise;if(!call||typeof ynetRefine!=='function'||typeof ynetLoad!=='function'||typeof ynetQuadFromMask!=='function')return;
-let can=null,allow=false;const S={last:null};
-call('BookScan','subject',{}).then(r=>{can=!!(r&&r.native)},()=>{can=false});
-{const _load=ynetLoad;ynetLoad=function(){if(can&&!allow)return Promise.reject(new Error('model held: the phone lifts subjects'));return _load.apply(this,arguments)}}
-// the corner fitting needs OpenCV; fetch it while the reader is still aiming
-if(typeof openCamera==='function'){const _open=openCamera;openCamera=function(){try{if(can&&typeof loadCV==='function')loadCV()}catch(e){}return _open.apply(this,arguments)}}
-const b64=s=>{const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u};
-const area4=q=>Math.abs(q.reduce((s,p,i)=>{const n=q[(i+1)%4];return s+p.x*n.y-n.x*p.y},0))/2;
-const INWARD=.01;   // on top of this the straightened cut takes its usual 1.2%
-async function lift(crop,mode){const alive=()=>PEND.crop===crop&&!$('quadFix').hidden&&!SAMC.touched;
-  const k=Math.min(1,1280/Math.max(crop.width,crop.height)),c=document.createElement('canvas');c.width=Math.max(8,Math.round(crop.width*k));c.height=Math.max(8,Math.round(crop.height*k));
-  c.getContext('2d').drawImage(crop,0,0,c.width,c.height);const url=c.toDataURL('image/jpeg',.86);c.width=c.height=0;
-  const t0=performance.now(),r=await call('BookScan','subject',{image:url});S.last={ms:Math.round(performance.now()-t0),n:r&&r.masks?r.masks.length:0,err:r&&r.error||''};
-  if(!alive()||!r||!r.masks||!r.masks.length||!(r.w>8)||!(r.h>8))return false;
-  if(!CV.m){try{await loadCV()}catch(e){}}if(!CV.m||!alive())return false;
-  const W=r.w,H=r.h,cx=W/2,cy=H/2,cand=[];
-  for(const m of r.masks){let u;try{u=b64(m)}catch(e){continue}if(u.length!==W*H)continue;let n=0,sx=0,sy=0;for(let i=0;i<u.length;i++)if(u[i]){n++;sx+=i%W;sy+=(i/W)|0}
-    if(n<W*H*.015)continue;let mid=0;for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++)if(u[((cy+y*3)|0)*W+((cx+x*3)|0)])mid++;
-    cand.push({u,n,mid,gx:sx/n,gy:sy/n})}
-  if(!cand.length)return false;cand.sort((a,b)=>(b.mid>40)-(a.mid>40)||b.n-a.n);const pick=cand[0];
-  let q=null;try{q=ynetQuadFromMask(CV.m,pick.u,W,H,pick.mid>40?cx:pick.gx,pick.mid>40?cy:pick.gy)}catch(e){}if(!q)return false;
-  // v136 — "인식 모델도 이상하네": a cover held in a hand came back as one shape, book and hand, and the corners went round
-  // both. Each side is now looked for on its own (src/v91.js): the straight line most of the outline lies on; a side the
-  // hand hides is found in the photo. Covers only: a spine in a hand is another matter and stays as it was.
-  let fx=null;
-  if(mode!=='spine'&&window.RWQUAD){try{const o=orderQuad(q.map(([x,y])=>({x:x+.5,y:y+.5}))).map(p=>[p.x,p.y]),c2=document.createElement('canvas');c2.width=W;c2.height=H;
-      const g2=c2.getContext('2d',{willReadFrequently:true});g2.drawImage(crop,0,0,W,H);const rgb=g2.getImageData(0,0,W,H).data;c2.width=c2.height=0;
-      fx=RWQUAD.fit(pick.u,W,H,rgb,o);S.last.fix=fx.why+(fx.how?' ('+fx.how+')':'');S.last.sup=fx.sides.map(x=>x.sup).join('/');if(fx.off!==undefined)S.last.off=fx.off}catch(e){fx=null;window.RWERR&&RWERR('quad',e)}}
-  if(fx&&fx.q){q=orderQuad(fx.q.map(([x,y])=>({x:Math.max(0,Math.min(1,x/W)),y:Math.max(0,Math.min(1,y/H))})));S.last.fill=fx.fill}       // already checked: nine tenths of it lie on the shape
-  else{q=orderQuad(q.map(([x,y])=>({x:Math.max(0,Math.min(1,(x+.5)/W)),y:Math.max(0,Math.min(1,(y+.5)/H))})));   // outline points are pixel centres
-    const fill=pick.n/(area4(q)*W*H);S.last.fill=+fill.toFixed(2);if(!(fill>.8&&fill<1.2))return false}                // a stack, a shape that is not four-sided
-  if(mode==='spine'){const d=(a,b)=>Math.hypot((a.x-b.x)*crop.width,(a.y-b.y)*crop.height),l1=(d(q[0],q[1])+d(q[2],q[3]))/2,l2=(d(q[1],q[2])+d(q[3],q[0]))/2;
-    S.last.long=+(Math.max(l1,l2)/Math.max(1,Math.min(l1,l2))).toFixed(1);if(S.last.long<2.2)return false}               // a block of books, not one spine
-  q=insetQuad(q,INWARD);if(!alive())return false;
-  SAMC.crop=crop;SAMC.q=q;const au=$('qfAuto');au&&au.onclick&&au.onclick();S.last.ok=true;return true}
-// v137 — what the last search did, in one line at the foot of 설정 ("최근 촬영 …"). Nothing here can be seen from outside
-// the phone; when an outline comes out wrong this line says which way the answer was reached and what it rested on.
-const jot=(path,crop,mode)=>{try{const L=S.last||{},b=[mode,path];if(L.n!==undefined)b.push('누끼 '+L.n+'개 '+(L.ms||0)+'ms');if(L.err)b.push('err '+String(L.err).slice(0,40));
-    if(L.fill!==undefined)b.push('fill '+L.fill);if(L.fix)b.push(L.fix);if(L.sup)b.push('sup '+L.sup);if(L.off!==undefined)b.push('off '+L.off);if(L.long!==undefined)b.push('long '+L.long);
-    if(path!=='누끼'&&window.YQ)b.push('모델 n'+YQ.n+(YQ.conf!==undefined?' conf '+YQ.conf:'')+(window.YFIX?' '+YFIX:''));
-    b.push('사진 '+crop.width+'×'+crop.height);if(window.RWSTILL&&RWSTILL.note)b.push(RWSTILL.note);
-    localStorage.setItem('rw-lastshot',JSON.stringify({t:Date.now(),v:typeof SAI_VER==='string'?SAI_VER:'',m:b.join(' · ').slice(0,400)}))}catch(e){}};
-const _y=ynetRefine;
-ynetRefine=async function(crop,mode,guide,q0){
-  if(can&&!(window.PICK&&PICK.crop===crop)){let ok=false;try{ok=await lift(crop,mode)}catch(e){S.last={err:String(e&&e.message||e)};window.RWERR&&RWERR('subject',e)}
-    if(ok){jot('누끼',crop,mode);return true}allow=true}                // nothing usable from the phone: only now is our model woken
-  try{window.YQ=null;window.YFIX=''}catch(e){}
-  try{return await _y.apply(this,arguments)}finally{jot(can?'누끼 실패→모델':'모델',crop,mode)}};
-window.RWSUBJ={can:()=>can,last:()=>S.last,held:()=>!!can&&!allow};
+// (2. after the shutter — searching, showing, waiting for the yes: rewritten for v142 in src/v95.js)
 })();
 
 // ===== v129–v134 — an open book colours its own page =====
@@ -9197,24 +9130,23 @@ const offNow=()=>{try{const j=JSON.parse(localStorage.getItem(OFF)||'null');retu
 const mark=ok=>{try{if(ok){localStorage.removeItem(OFF);return}const j=JSON.parse(localStorage.getItem(OFF)||'null')||{n:0,t:0};localStorage.setItem(OFF,JSON.stringify({n:(Date.now()-j.t<WEEK?j.n:0)+1,t:Date.now()}))}catch(e){}};
 
 // The still is asked for as soon as the shutter is pressed (begin), while the sharpest frame is still being picked.
-// Three and a half seconds at most for the camera, five in all with the reading of the photograph; after that the
-// frame is what there is.
-// while the still is awaited the shutter is dimmed (it cannot be pressed twice); it comes back by itself
-const dim=on=>{try{const b=document.getElementById('camShot');if(b)b.style.opacity=on?'.45':''}catch(e){}};
+// Six seconds at most for the camera, nine in all with the reading of the photograph; after that the frame is what there is.
 function begin(stream){const t0=performance.now();if(S.job){const old=S.job;S.job=null;old.then(r=>{if(r&&r.free&&!r.used)r.free()})}   // a still nobody came for is let go
-  if(offNow())return Promise.resolve({err:'쉼'});dim(true);setTimeout(()=>dim(false),4200);return S.job=(async()=>{
+  if(offNow())return Promise.resolve({err:'쉼'});if(S.busy)return Promise.resolve({err:'겹침'});S.busy=true;       // (v142: shot again at once while the last photograph is still being taken: that one goes without)
+  return S.job=(async()=>{
     const track=stream&&stream.getVideoTracks&&stream.getVideoTracks()[0];if(!track||typeof ImageCapture!=='function')return {err:'없음'};
     const ic=new ImageCapture(track);let opt=null;
     try{const pc=await limit(ic.getPhotoCapabilities(),800),w=pc&&pc.imageWidth&&pc.imageWidth.max,h=pc&&pc.imageHeight&&pc.imageHeight.max;
       if(w>0&&h>0){const k=Math.min(1,4032/Math.max(w,h));opt={imageWidth:Math.round(w*k),imageHeight:Math.round(h*k)}}
       if(pc&&pc.fillLightMode&&pc.fillLightMode.includes&&pc.fillLightMode.includes('off')){opt=opt||{};opt.fillLightMode='off'}}catch(e){}     // no flash of its own: the torch button is the light
-    const left=()=>Math.max(300,3500-(performance.now()-t0));let blob=null;
+    const left=()=>Math.max(300,6000-(performance.now()-t0));      // (nobody waits for it any more since v142: it comes in behind)
+    let blob=null;
     try{blob=await limit(opt?ic.takePhoto(opt):ic.takePhoto(),left())}catch(e){if(!opt||/시간 초과/.test(String(e&&e.message)))throw e;blob=await limit(ic.takePhoto(),left())}   // a size the camera will not give: once more without one
     if(!blob||!blob.size)throw new Error('빈 사진');
     const url=URL.createObjectURL(blob),img=new Image(),free=()=>{try{URL.revokeObjectURL(url)}catch(e){}try{img.removeAttribute('src')}catch(e){}};
-    try{img.decoding='async';img.src=url;await limit(img.decode?img.decode():new Promise((r,j)=>{img.onload=r;img.onerror=j}),Math.max(600,5000-(performance.now()-t0)))}catch(e){free();throw e}
+    try{img.decoding='async';img.src=url;await limit(img.decode?img.decode():new Promise((r,j)=>{img.onload=r;img.onerror=j}),Math.max(600,9000-(performance.now()-t0)))}catch(e){free();throw e}
     if(!(img.naturalWidth>0&&img.naturalHeight>0)||img.naturalWidth*img.naturalHeight>25e6){free();throw new Error('크기 '+img.naturalWidth+'×'+img.naturalHeight)}
-    return {img,free,ms:performance.now()-t0}})().catch(e=>({err:String(e&&e.message||e).slice(0,40)}))}
+    return {img,free,ms:performance.now()-t0}})().catch(e=>({err:String(e&&e.message||e).slice(0,40)})).then(r=>{S.busy=false;return r})}
 
 // --- how the frame lies in the still: both are made small and laid over each other ---
 const halve=(src,w,h,long)=>{let c=src,cw=w,ch=h;while(Math.max(cw,ch)>long*2){const n=document.createElement('canvas');n.width=Math.max(1,cw>>1);n.height=Math.max(1,ch>>1);
@@ -9240,9 +9172,9 @@ const lay=(A,B,vw,vh,pw,ph)=>{const same=Math.abs(pw/ph-vw/vh)<=.02*(vw/vh),cand
 // finish waits for the still and says which part of it to take. full: the frame that was kept; x0…y1: the part of it
 // that is on the screen. Answers {draw(g,w,h): paints that part into a canvas, w,h: its size in the still,
 // f: the same part in the frame (or null: the whole still is taken), done, fail(e): it could not be drawn after all}.
-async function finish(job,full,x0,y0,x1,y1){try{return await fit(job,full,x0,y0,x1,y1)}finally{dim(false)}}
+async function finish(job,full,x0,y0,x1,y1){return fit(job,full,x0,y0,x1,y1)}
 async function fit(job,full,x0,y0,x1,y1){const vw=full.width,vh=full.height;S.note='영상 '+vw+'×'+vh;S.fit=null;let r=null;try{r=job?await job:null}catch(e){r={err:String(e&&e.message||e).slice(0,40)}}
-  if(!r||r.err){const e=r?r.err:'?';S.note+=' · 원본사진 '+(e==='없음'?'없음':e==='쉼'?'쉼(앞서 두 번 못 씀)':'실패('+e+')');if(e!=='없음'&&e!=='쉼')mark(false);return null}
+  if(!r||r.err){const e=r?r.err:'?';S.note+=' · 원본사진 '+(e==='없음'?'없음':e==='쉼'?'쉼(앞서 두 번 못 씀)':e==='겹침'?'없음(앞 사진을 아직 찍는 중)':'실패('+e+')');if(e!=='없음'&&e!=='쉼'&&e!=='겹침')mark(false);return null}
   r.used=true;const iw=r.img.naturalWidth,ih=r.img.naturalHeight,what=' · 원본사진 '+iw+'×'+ih+' '+(r.ms/1000).toFixed(1)+'초',no=why=>{S.note+=what+' ('+why+')';r.free();mark(false);return null};
   if(!(iw*ih>=vw*vh*.9))return no('영상보다 작아 안 씀');      // the same size is still worth it: a photograph is cleaner than a frame of the preview
   // Which way up the still is: as the frame, unless laying them over each other says plainly that it is turned
@@ -9288,7 +9220,7 @@ function grow(c,want){try{const long=Math.max(c.width,c.height);if(long>=want||l
     const w=o.width,h=o.height,id=g.getImageData(0,0,w,h),d=id.data,s=new Uint8ClampedArray(d),W4=w*4,amt=.35+.25*(k-1);
     for(let y=1;y<h-1;y++){let p=y*W4+4;for(let x=1;x<w-1;x++,p+=4)for(let ch=0;ch<3;ch++){const i=p+ch,bl=(s[i-W4-4]+2*s[i-W4]+s[i-W4+4]+2*s[i-4]+4*s[i]+2*s[i+4]+s[i+W4-4]+2*s[i+W4]+s[i+W4+4])*.0625;d[i]=s[i]+amt*(s[i]-bl)}}
     g.putImageData(id,0,0);grow.last=+k.toFixed(2);c.width=c.height=0;return o}catch(e){return c}}
-window.RWSTILL={begin,finish,tone,grow,get note(){return S.note},get fit(){return S.fit}};
+window.RWSTILL={begin,finish,tone,grow,get grown(){return grow.last||0},get note(){return S.note},get fit(){return S.fit}};
 
 // every straightened face goes through it last: after the corners, the glare and the light
 if(typeof warpOrCrop==='function'){const _w=warpOrCrop;warpOrCrop=function(full,q,maxSide){let out=_w.apply(this,arguments);
@@ -9308,6 +9240,416 @@ if(typeof warpOrCrop==='function'){const _w=warpOrCrop;warpOrCrop=function(full,
 // (window.RW_DEGLARE=true brings both back.)
 if(typeof deglareCV==='function'){const _cv=deglareCV;deglareCV=function(c){return window.RW_DEGLARE===true?_cv.apply(this,arguments):c}}
 if(typeof deglare==='function'){const _dg=deglare;deglare=function(c){return window.RW_DEGLARE===true?_dg.apply(this,arguments):c}}
+})();
+// ===== v142 — the four edges are read off the photo itself =====
+// 사용자(책등·표지 사진 8장을 보내며): "인식 모델이 너무 구린데 사진 보내줄게 맞춰봐 한 번".
+// Whoever proposes the book's place (our net, the phone's cut-out), its corners are a few percent off. Here each of the four
+// sides is looked for in the photo near the proposed one, and the four are chosen TOGETHER:
+//  · along a side the colour changes across the line for (nearly) its whole length. A paperback's cover bends and a lens
+//    bows, so the line may bow a little too;
+//  · a side ends where its neighbours cross it: just inside the corner the edge is there, just outside it is not. This is
+//    what tells the book's own edge from a line printed parallel to it (the neighbours run on past a printed line) and from
+//    a shadow or a table edge outside it (the neighbours stop short of that).
+// Pure arithmetic on the pixels; nothing is loaded for it.
+(()=>{
+const G=typeof window!=='undefined'?window:globalThis;
+const cross=(a,b)=>{const den=a.dx*b.dy-a.dy*b.dx;if(Math.abs(den)<1e-9)return null;const t=((b.x-a.x)*b.dy-(b.y-a.y)*b.dx)/den;return [a.x+a.dx*t,a.y+a.dy*t]};
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const SOFT=1.7;
+const NEAR=[];for(const da of [-1,0,1])for(const db of [-1,0,1])for(const dc of [-1,0,1])if(da||db||dc)NEAR.push([da,db,dc]);
+// px: RGBA bytes, W×H; q0: [[x,y]×4] top-left, top-right, bottom-right, bottom-left. opt.reach: how much further than usual a
+// side may move; opt.ends: the same for the two short ends of a spine only; opt.edges: which sides may stand on the photo's own
+// edge (a book that runs off it), if not all
+function snap(px,W,H,q0,opt){opt=opt||{};
+  const w=(dist(q0[0],q0[1])+dist(q0[3],q0[2]))/2,h=(dist(q0[0],q0[3])+dist(q0[1],q0[2]))/2,out={q:null,why:''};if(!(w>6&&h>6)){out.why='small';return out}
+  const thin=Math.min(w,h)/Math.max(w,h)<.3,tall=h>=w,big=Math.max(W,H),far=thin&&opt.ends||1;
+  const C=[(q0[0][0]+q0[1][0]+q0[2][0]+q0[3][0])/4,(q0[0][1]+q0[1][1]+q0[2][1]+q0[3][1])/4];
+  const S=[];
+  for(let i=0;i<4;i++){                                             // 0 top, 1 right, 2 bottom, 3 left; each runs clockwise
+    const A=q0[i],B=q0[(i+1)%4],L=dist(A,B);if(L<4){out.why='small';return out}const ux=(B[0]-A[0])/L,uy=(B[1]-A[1])/L;let nx=uy,ny=-ux;if((A[0]+B[0])/2*nx+(A[1]+B[1])/2*ny<C[0]*nx+C[1]*ny){nx=-nx;ny=-ny}   // outward
+    const lengthwise=(i%2===1)===tall,across=i%2?w:h,along=i%2?h:w,reach=(opt.reach||1)*(lengthwise?1:far),share=thin?(lengthwise?.42:.045):.065,R=Math.round(Math.max(6,Math.min(big*.05*reach,share*across*reach))),ext=Math.max(10,along*(thin?(lengthwise?.07+.05*(far-1):.5):.11));
+    const m=Math.round(Math.max(40,Math.min(220,L*.5))),K=Math.round(m*(L+2*ext)/L),st=(L+2*ext)/K,O=2*R+1,P=6,bw=O+2*P,band=new Float32Array(K*bw*3);                  // colours in a strip round the side
+    for(let k=0;k<K;k++){const t=-ext+(k+.5)*st,bx=A[0]+ux*t,by=A[1]+uy*t;for(let o=0;o<bw;o++){const d=o-P-R,x=bx+nx*d,y=by+ny*d,X=Math.floor(x),Y=Math.floor(y),z=(k*bw+o)*3;if(X<0||Y<0||X>=W-1||Y>=H-1){band[z]=-1;continue}
+        const fx=x-X,fy=y-Y,p=(Y*W+X)*4,q=p+W*4,a=(1-fx)*(1-fy),b=fx*(1-fy),c=(1-fx)*fy,e=fx*fy;band[z]=px[p]*a+px[p+4]*b+px[q]*c+px[q+4]*e;band[z+1]=px[p+1]*a+px[p+5]*b+px[q+1]*c+px[q+5]*e;band[z+2]=px[p+2]*a+px[p+6]*b+px[q+2]*c+px[q+6]*e}}
+    // the book runs off the photo here: the photo's own edge is this side; there is nothing to read along it, for or against
+    {const m=big*.012,e=A[0]<m&&B[0]<m?[1,0,0]:A[0]>W-m&&B[0]>W-m?[1,0,W-1]:A[1]<m&&B[1]<m?[0,1,0]:A[1]>H-m&&B[1]>H-m?[0,1,H-1]:null;
+      if(e&&(!opt.edges||opt.edges[i])){const dx=e[0]?0:Math.sign(ux)||1,dy=e[0]?Math.sign(uy)||1:0,on=p=>e[0]?{x:e[2],y:p[1],dx,dy}:{x:p[0],y:e[2],dx,dy},st=on(A),en=on(B),pre=new Float32Array(K+1);for(let k=0;k<K;k++)pre[k+1]=pre[k]+.6;
+        S.push({A,ux,uy,nx,ny,L,ext,st,K,O,R,edge:true,cand:[{a:R,b:R,c:0,s:.6,st,en,pre,off:0,sh:null,ch:{a0:[st.x,st.y],b:[en.x,en.y]}}]});S[S.length-1].st=(L+2*ext)/K;continue}}
+    // how much the colour changes across, at every place of the strip (two pixels a side, one apart), less what changes along
+    const D=new Float32Array(K*O),V=[];
+    for(let k=0;k<K;k++)for(let o=0;o<O;o++){const z=(k*bw+o+P)*3;if(band[z-6]<0||band[z+6]<0||band[z]<0){D[k*O+o]=-1;continue}let s=0,f=0,al=0;const lk=k>0&&k<K-1&&band[z-bw*3]>=0&&band[z+bw*3]>=0;
+        for(let ch=0;ch<3;ch++){const e=band[z+3+ch]-band[z-3+ch],d=(e+band[z+6+ch]-band[z-6+ch])/2;s+=d*d;f+=e*e;if(lk){const g=band[z-bw*3+ch]-band[z+bw*3+ch];al+=g*g}}
+        const v=Math.max(0,Math.sqrt(s)*.6+Math.sqrt(f)*.4-.35*Math.sqrt(al));D[k*O+o]=v;if((k+o)%3===0)V.push(v)}
+    if(V.length<20){out.why='off the photo';return out}
+    V.sort((a,b)=>a-b);const med=V[V.length>>1],lo=Math.max(5,med*1.7),hi=Math.max(lo+12,Math.min(60,V[(V.length*.97)|0]*.7));
+    const E=new Float32Array(K*O),M=new Float32Array(K*O);for(let j=0;j<K*O;j++)E[j]=D[j]<0?0:Math.max(0,Math.min(1,(D[j]-lo)/(hi-lo)));
+    for(let k=0;k<K;k++)for(let o=0;o<O;o++){const j=k*O+o;let e=E[j];if(o>0&&E[j-1]*.9>e)e=E[j-1]*.9;if(o<O-1&&E[j+1]*.9>e)e=E[j+1]*.9;M[j]=e}               // a pixel either way is as good
+    // every line across the strip: its place at the one end, at the other, and how far it bows between
+    const k0=Math.round((ext+L*.03)/st),k1=Math.round((ext+L*.97)/st),kn=k1-k0+1,mx=Math.max(4,Math.min(R,along*(thin&&!lengthwise?.09:.03))),bowMax=thin&&!lengthwise?0:Math.min(R*.8,L*.02),bowStep=Math.max(1.5,bowMax/4),bows=[0];for(let b=bowStep;b<=bowMax+.01;b+=bowStep)bows.push(b,-b);
+    const jump=Math.max(1,Math.round(kn/90)),n=Math.ceil(kn/jump),T=new Float32Array(n),U=new Float32Array(n),KK=new Int32Array(n);for(let z=0;z<n;z++){const k=Math.min(k1,k0+z*jump);KK[z]=k*O;T[z]=(k-k0)/(k1-k0);U[z]=4*T[z]*(1-T[z])}
+    const sum=(a,b,c)=>{let s=0;const g=b-a;for(let z=0;z<n;z++){const o=(a+g*T[z]+c*U[z]+.5)|0;if(o>=0&&o<O)s+=M[KK[z]+o]}return s/n},cand=[],step=O>130?3:O>60?2:1;
+    for(let a=0;a<O;a+=step)for(let b=Math.max(0,Math.ceil(a-2*mx));b<=Math.min(O-1,a+2*mx);b+=step)for(const c of bows){const s=sum(a,b,c)-.012*Math.abs(c)/bowStep;if(s>.14)cand.push({a,b,c,s})}
+    // the best of each place: lines that run close together count as one, so that a strong line printed nearby does not fill the list
+    cand.sort((p,q)=>q.s-p.s);const keep=[],near=Math.max(3,R*.06);
+    for(const c of cand){if(keep.length>=8)break;if(keep.length&&c.s<keep[0].s*.3)break;const m=c.a+c.b+1.33*c.c;if(keep.some(k=>Math.abs(k.a+k.b+1.33*k.c-m)<=2*near&&Math.abs((k.b-k.a)-(c.b-c.a))<=4*near))continue;keep.push(c)}
+    if(!keep.length){out.why='no edge '+i;return out}
+    for(const c of keep)for(let it=0;it<6;it++){let g=null;for(const [da,db,dc] of NEAR){const a=c.a+da,b=c.b+db,cc=c.c+dc;if(a<0||b<0||a>O-1||b>O-1||Math.abs(cc)>bowMax+.6||(dc&&!bowMax))continue;const v=sum(a,b,cc)-.012*Math.abs(cc)/bowStep;if(v>c.s+1e-4&&(!g||v>g.s))g={a,b,c:cc,s:v}}if(!g)break;Object.assign(c,g)}
+    const at=(t,o)=>[A[0]+ux*t+nx*(o-R),A[1]+uy*t+ny*(o-R)];
+    for(const c of keep){                                            // the line in the photo (its two ends' own directions), and the edge seen along it, run on past both ends
+      const t0=-ext+(k0+.5)*st,t1=-ext+(k1+.5)*st,l=t1-t0,s0=(c.b-c.a+4*c.c)/l,s1=(c.b-c.a-4*c.c)/l,dir=s=>{const x=ux+nx*s,y=uy+ny*s,m=Math.hypot(x,y);return [x/m,y/m]};let p=at(t0,c.a),d=dir(s0);c.st={x:p[0],y:p[1],dx:d[0],dy:d[1]};p=at(t1,c.b);d=dir(s1);c.en={x:p[0],y:p[1],dx:d[0],dy:d[1]};
+      c.pre=new Float32Array(K+1);for(let k=0;k<K;k++){const t=(k-k0)/(k1-k0),o=t<0?c.a+s0*l*t:t>1?c.b+s1*l*(t-1):c.a+(c.b-c.a)*t+4*c.c*t*(1-t),oi=Math.round(o);c.pre[k+1]=c.pre[k]+(oi>=0&&oi<O?M[k*O+oi]:0)}
+      c.off=(Math.abs(c.a-R)+Math.abs(c.b-R))/2/R;
+      // how sharp it is: the change over two pixels as a share of the change over ten. A thing's own edge is sharp, the rim of a shadow is not
+      let g1=0,g5=0;for(let z=0;z<n;z++){const o=(c.a+(c.b-c.a)*T[z]+c.c*U[z]+.5)|0;if(o<0||o>=O||M[KK[z]+o]<.3)continue;const i=(KK[z]/O*bw+o+P)*3;if(band[i-15]<0||band[i+15]<0)continue;let a=0,b=0,m=0;for(let ch=0;ch<3;ch++){b+=(band[i+15+ch]-band[i-15+ch])**2}for(let d=-1;d<=1;d++){let e=0;for(let ch=0;ch<3;ch++)e+=(band[i+3*d+3+ch]-band[i+3*d-3+ch])**2;if(e>m)m=e}a=Math.sqrt(m);b=Math.sqrt(b);g1+=a;g5+=Math.max(a,b)}
+      c.sh=g5>0?g1/g5:1}
+    S.push({A,ux,uy,nx,ny,L,ext,st,K,O,R,D,E,k0,k1,cand:keep})}
+  if(opt.dbg)out.dbg=S.map(s=>({R:s.R,cand:s.cand}));
+  const at=(s,p)=>((p[0]-s.A[0])*s.ux+(p[1]-s.A[1])*s.uy+s.ext)/s.st;      // where a point lies along a side, in steps of its strip
+  const mean=(c,a,b)=>{const N=c.pre.length-1;a=Math.max(0,Math.min(N,a));b=Math.max(0,Math.min(N,b));if(b-a<.5)return 0;const f=v=>{const i=v|0;return c.pre[i]+(i<N?(c.pre[i+1]-c.pre[i])*(v-i):0)};return (f(b)-f(a))/(b-a)};
+  let best=null;const w4=[0,1,2,3].map(i=>thin?((i%2===1)===tall?.34:.16):.25),pull=opt.pull===undefined?.12:opt.pull;
+  const lean=(u,v)=>Math.abs(Math.atan2((u.b[0]-u.a0[0])*(v.a0[1]-v.b[1])-(u.b[1]-u.a0[1])*(v.a0[0]-v.b[0]),(u.b[0]-u.a0[0])*(v.a0[0]-v.b[0])+(u.b[1]-u.a0[1])*(v.a0[1]-v.b[1])))*57.3;
+  const ang=(u,v)=>{const ax=u.b[0]-u.a0[0],ay=u.b[1]-u.a0[1],bx=v.b[0]-v.a0[0],by=v.b[1]-v.a0[1];return Math.atan2(ax*by-ay*bx,ax*bx+ay*by)*57.3};
+  const chord=(c)=>({a0:[c.st.x,c.st.y],b:[c.en.x,c.en.y]});for(const s of S)for(const c of s.cand)c.ch=chord(c);
+  const judge=(t,r,b,l,TR,BR,tb)=>{const BL=cross(b.en,l.st),TL=cross(l.en,t.st);if(!BL||!TL)return null;
+          const Q=[TL,TR,BR,BL],c4=[t,r,b,l];let sc=0,low=1;const cov=[];
+          for(let i=0;i<4;i++){const s=S[i],c=c4[i],a=at(s,Q[i]),z=at(s,Q[(i+1)%4]);if(z-a<4)return null;const d=Math.max(2.5,(z-a)*(thin?((i%2===1)===tall?.02:.22):.045)),cv=mean(c,a+.6,z-.6),ia=mean(c,a+.6,a+.6+d),iz=mean(c,z-.6-d,z-.6),oa=mean(c,a-1.2-d,a-1.2),oz=mean(c,z+1.2,z+1.2+d);
+            cov.push(cv);if(cv<low)low=cv;sc+=w4[i]*(cv+.3*(Math.min(ia,cv+.2)-oa)+.3*(Math.min(iz,cv+.2)-oz)-pull*c.off*c.off)}
+          sc+=.25*low;
+          // opposite sides of a book lean alike; the ends of a spine stand across it
+          if(thin){const U=tall?[t.ch,b.ch]:[l.ch,r.ch],V=tall?r.ch:t.ch;for(const u of U)sc-=.008*Math.max(0,Math.abs(90-Math.abs(ang(u,V)))-4)}
+          // one side much softer than the others: the rim of a shadow
+          {const m=[t.sh,r.sh,b.sh,l.sh].filter(v=>v!==null).sort((x,y)=>x-y),mid=m.length===4?(m[1]+m[2])/2:m[m.length>>1];for(let i=0;i<4;i++)if(c4[i].sh!==null)sc-=SOFT*w4[i]*Math.max(0,mid-c4[i].sh-.3)}
+          sc-=.006*Math.max(0,tb-(thin&&tall?6:3))+.012*Math.max(0,lean(r.ch,l.ch)-(thin?1.2:3));return {sc,Q,c4,cov,low}};
+  for(const t of S[0].cand)for(const r of S[1].cand){const TR=cross(t.en,r.st);if(!TR)continue;for(const b of S[2].cand){const BR=cross(r.en,b.st);if(!BR)continue;const tb=lean(t.ch,b.ch);for(const l of S[3].cand){const g=judge(t,r,b,l,TR,BR,tb);if(g&&(!best||g.sc>best.sc))best=g}}}
+  if(!best){out.why='no four';return out}
+  // one side much softer than the rest, so perhaps the rim of a shadow: the next best with that side on quite another line, for whoever asks to look again from there
+  const softest=(()=>{const v=best.c4.map(c=>c.sh).filter(v=>v!==null).sort((a,b)=>a-b);return v.length>2&&v[v.length>>1]-v[0]>.3?best.c4.findIndex(c=>c.sh===v[0]):-1})();
+  if(softest>=0){let alt=null;for(const i of [softest])for(const c of S[i].cand){if(Math.abs((c.a+c.b)-(best.c4[i].a+best.c4[i].b))/2<Math.max(5,(i%2?w:h)*.013))continue;const k=best.c4.slice();k[i]=c;const TR=cross(k[0].en,k[1].st),BR=cross(k[1].en,k[2].st);if(!TR||!BR)continue;const g=judge(k[0],k[1],k[2],k[3],TR,BR,lean(k[0].ch,k[2].ch));if(g&&(!alt||g.sc>alt.sc))alt=g}if(alt)out.alt={q:alt.Q,sc:+alt.sc.toFixed(3)}}
+  // the last pixel: along each chosen line, where the colour turns fastest within three pixels of it; a line, bowed if need be, through those places
+  const L2=best.c4.map((c,i)=>{const s=S[i];if(s.edge)return c;const a=Math.max(0,Math.ceil(at(s,best.Q[i])+1)),z=Math.min(s.K-1,Math.floor(at(s,best.Q[(i+1)%4])-1)),pts=[],l=s.k1-s.k0;
+    for(let k=a;k<=z;k++){const t=(k-s.k0)/l,o=c.a+(c.b-c.a)*t+4*c.c*t*(1-t);let bo=-1,bv=0;for(let d=-3;d<=3;d++){const j=Math.round(o)+d;if(j<1||j>=s.O-1)continue;const v=s.D[k*s.O+j]*(1-.07*Math.abs(d));if(v>bv){bv=v;bo=j}}if(bo<0||s.E[k*s.O+bo]<.25)continue;
+      const p=s.D[k*s.O+bo-1],q=s.D[k*s.O+bo+1],m=s.D[k*s.O+bo],den=p-2*m+q,f=p>=0&&q>=0&&den<-1e-6?Math.max(-.5,Math.min(.5,.5*(p-q)/den)):0;pts.push([(k-a)/(z-a||1)*2-1,bo+f])}
+    const N=pts.length;if(N<8)return c;const quad=c.c!==0||(N>24&&!(thin&&(i%2===1)!==tall));let X=[0,0,0],ws=pts.map(()=>1);
+    for(let it=0;it<5;it++){const m=[[0,0,0,0],[0,0,0,0],[0,0,0,0]];pts.forEach(([x,y],j)=>{const v=[1,x,quad?x*x:0],w=ws[j];for(let r=0;r<3;r++){for(let q=0;q<3;q++)m[r][q]+=w*v[r]*v[q];m[r][3]+=w*v[r]*y}});if(!quad)m[2][2]=1;else m[2][2]+=N*.004;       // a bow has to be earned
+      for(let r=0;r<3;r++){const p=m[r][r];if(Math.abs(p)<1e-9)return c;for(let q=r;q<4;q++)m[r][q]/=p;for(let u=0;u<3;u++)if(u!==r){const f=m[u][r];for(let q=r;q<4;q++)m[u][q]-=f*m[r][q]}}
+      X=[m[0][3],m[1][3],m[2][3]];ws=pts.map(([x,y])=>{const e=Math.abs(y-X[0]-X[1]*x-X[2]*x*x);return e<.8?1:.8/e})}
+    const half=(z-a)*s.st/2,mid=-s.ext+((a+z)/2+.5)*s.st,mk=x=>{const o=X[0]+X[1]*x+X[2]*x*x,g=(X[1]+2*X[2]*x)/half,t=mid+x*half,dx=s.ux+s.nx*g,dy=s.uy+s.ny*g,q=Math.hypot(dx,dy);return {x:s.A[0]+s.ux*t+s.nx*(o-s.R),y:s.A[1]+s.uy*t+s.ny*(o-s.R),dx:dx/q,dy:dy/q}};return {st:mk(-1),en:mk(1)}});
+  const Q=[cross(L2[3].en,L2[0].st),cross(L2[0].en,L2[1].st),cross(L2[1].en,L2[2].st),cross(L2[2].en,L2[3].st)],fine=Q.every((p,i)=>p&&dist(p,best.Q[i])<Math.max(8,big*.006));
+  out.q=fine?Q:best.Q;out.sc=+best.sc.toFixed(3);out.low=+best.low.toFixed(2);out.cov=best.cov.map(v=>+v.toFixed(2));if(opt.dbg)out.sh=best.c4.map(c=>c.sh===null?null:+c.sh.toFixed(2));out.move=+(Math.max(...out.q.map((p,i)=>dist(p,q0[i])))/Math.hypot(w,h)).toFixed(3);out.why='ok';return out}
+G.RWSNAP={snap};
+})();
+// ===== v142 — finding the book on the photo that was just taken, and laying it flat =====
+// What was wrong (the reader's eight photos, run through 0.9.51 as they are):
+//  · a spine in a hand: the phone's cut-out gives the hand, the sleeve and the book as ONE shape; the outline went round all of it;
+//  · a cover: our own net took the panel printed on the cover for the book (four out of four);
+//  · both looked only at the middle strip of the photo that a tall screen shows.
+// Now the whole photo is looked at. Our net (taught again on drawn scenes of books held in hands, with panels printed on their
+// covers) says roughly where the book is; the four edges are then read off the photo itself (src/v93.js). For a cover the
+// phone's cut-out is asked at the same time, as a second opinion: it settles whether something bigger lies round the shape
+// that was found. OpenCV is no longer needed on this way (it took a second to start, in the middle of aiming).
+(()=>{
+const G=typeof window!=='undefined'?window:globalThis;
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const area=q=>Math.abs(q.reduce((s,p,i)=>{const n=q[(i+1)%4];return s+p[0]*n[1]-n[0]*p[1]},0))/2;
+// ---------- a mask to four corners ----------
+// the piece of the mask under a point; if none is there, the fair-sized piece nearest to it
+function piece(mask,W,H,cx,cy){const N=W*H,lab=new Int32Array(N),st=new Int32Array(N);let n=0;const info=[null];
+  for(let i=0;i<N;i++){if(!mask[i]||lab[i])continue;n++;let sp=0,c=0,sx=0,sy=0;st[sp++]=i;lab[i]=n;while(sp){const j=st[--sp],x=j%W,y=(j/W)|0;c++;sx+=x;sy+=y;if(x>0&&mask[j-1]&&!lab[j-1]){lab[j-1]=n;st[sp++]=j-1}if(x<W-1&&mask[j+1]&&!lab[j+1]){lab[j+1]=n;st[sp++]=j+1}if(y>0&&mask[j-W]&&!lab[j-W]){lab[j-W]=n;st[sp++]=j-W}if(y<H-1&&mask[j+W]&&!lab[j+W]){lab[j+W]=n;st[sp++]=j+W}}info.push({c,x:sx/c,y:sy/c})}
+  if(!n)return null;let k=lab[Math.min(H-1,Math.max(0,cy|0))*W+Math.min(W-1,Math.max(0,cx|0))],big=0;for(let i=1;i<=n;i++)if(info[i].c>big)big=info[i].c;
+  if(!k||info[k].c<big*.2){let bd=1e18;k=0;for(let i=1;i<=n;i++){if(info[i].c<big*.2)continue;const d=(info[i].x-cx)**2+(info[i].y-cy)**2;if(d<bd){bd=d;k=i}}}
+  const out=new Uint8Array(N);for(let i=0;i<N;i++)if(lab[i]===k)out[i]=1;return {m:out,n:info[k].c}}
+// its outline → the smallest box round it → each side moved onto the straight line most of the outline there lies on
+function quadOf(m,W,H){const P=[];for(let y=0;y<H;y++){let a=-1,b=-1;for(let x=0,o=y*W;x<W;x++)if(m[o+x]){if(a<0)a=x;b=x}if(a>=0)P.push([a,y+.5],[b+1,y+.5])}
+  for(let x=0;x<W;x++){let a=-1,b=-1;for(let y=0;y<H;y++)if(m[y*W+x]){if(a<0)a=y;b=y}if(a>=0)P.push([x+.5,a],[x+.5,b+1])}if(P.length<16)return null;
+  const S=P.slice().sort((p,q)=>p[0]-q[0]||p[1]-q[1]),cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];for(const p of S){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(let i=S.length-1;i>=0;i--){const p=S[i];while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
+  const hull=lo.slice(0,-1).concat(up.slice(0,-1));if(hull.length<3)return null;let best=null;
+  for(let i=0;i<hull.length;i++){const a=hull[i],b=hull[(i+1)%hull.length],l=dist(a,b);if(l<1e-6)continue;const ux=(b[0]-a[0])/l,uy=(b[1]-a[1])/l;let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;for(const p of hull){const u=p[0]*ux+p[1]*uy,v=-p[0]*uy+p[1]*ux;if(u<u0)u0=u;if(u>u1)u1=u;if(v<v0)v0=v;if(v>v1)v1=v}const A=(u1-u0)*(v1-v0);if(!best||A<best.A)best={A,ux,uy,u0,u1,v0,v1}}
+  const {ux,uy,u0,u1,v0,v1}=best,pt=(u,v)=>[u*ux-v*uy,u*uy+v*ux];let box=[pt(u0,v0),pt(u1,v0),pt(u1,v1),pt(u0,v1)];
+  const L=box.map((a,i)=>{const b=box[(i+1)%4],l=dist(a,b)||1;return {a,x:(b[0]-a[0])/l,y:(b[1]-a[1])/l,l}}),mine=[[],[],[],[]];
+  for(const p of P){let bi=0,bd=1e18;for(let i=0;i<4;i++){const s=L[i],t=Math.max(0,Math.min(s.l,(p[0]-s.a[0])*s.x+(p[1]-s.a[1])*s.y)),d=(p[0]-s.a[0]-s.x*t)**2+(p[1]-s.a[1]-s.y*t)**2;if(d<bd){bd=d;bi=i}}mine[bi].push(p)}
+  const F=L.map((s,i)=>{const across=L[(i+1)%4].l,band=Math.max(2,Math.min(.1*across+1,.12*s.l+1));let q=mine[i].filter(p=>{const t=((p[0]-s.a[0])*s.x+(p[1]-s.a[1])*s.y)/s.l;return t>.04&&t<.96&&Math.abs(-(p[0]-s.a[0])*s.y+(p[1]-s.a[1])*s.x)<=band});if(q.length<6)return {p:s.a,d:[s.x,s.y]};
+    let w=q.map(()=>1),r=null;for(let it=0;it<8;it++){let sw=0,mx=0,my=0;q.forEach((p,j)=>{sw+=w[j];mx+=w[j]*p[0];my+=w[j]*p[1]});mx/=sw;my/=sw;let xx=0,xy=0,yy=0;q.forEach((p,j)=>{const a=p[0]-mx,b=p[1]-my;xx+=w[j]*a*a;xy+=w[j]*a*b;yy+=w[j]*b*b});const th=.5*Math.atan2(2*xy,xx-yy);let dx=Math.cos(th),dy=Math.sin(th);if(dx*s.x+dy*s.y<0){dx=-dx;dy=-dy}if(Math.abs(dx*s.x+dy*s.y)<.9)return {p:s.a,d:[s.x,s.y]};r={p:[mx,my],d:[dx,dy]};w=q.map(p=>{const e=Math.abs(-(p[0]-mx)*dy+(p[1]-my)*dx);return e<.7?1:.7/e})}return r});
+  const X=(a,b)=>{const den=a.d[0]*b.d[1]-a.d[1]*b.d[0];if(Math.abs(den)<1e-6)return null;const t=((b.p[0]-a.p[0])*b.d[1]-(b.p[1]-a.p[1])*b.d[0])/den;return [a.p[0]+a.d[0]*t,a.p[1]+a.d[1]*t]};
+  const q=[0,1,2,3].map(i=>X(F[(i+3)%4],F[i]));if(q.some(p=>!p)||area(q)<area(box)*.6||area(q)>area(box)*1.15)return order(box);return order(q)}
+const order=q=>{const cx=(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,cy=(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4,s=q.slice().sort((a,b)=>Math.atan2(a[1]-cy,a[0]-cx)-Math.atan2(b[1]-cy,b[0]-cx));let k=0;for(let i=1;i<4;i++)if(s[i][0]+s[i][1]<s[k][0]+s[k][1])k=i;return s.slice(k).concat(s.slice(0,k))};
+// ---------- the picture's pixels, once, at the size the edges are read at ----------
+function pixels(c,long){const k=Math.min(1,long/Math.max(c.width,c.height)),W=Math.max(8,Math.round(c.width*k)),H=Math.max(8,Math.round(c.height*k)),s=document.createElement('canvas');s.width=W;s.height=H;const g=s.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(c,0,0,W,H);const d=g.getImageData(0,0,W,H).data;s.width=s.height=0;return {d,W,H}}
+// the edges read from a first guess (normalized corners); a second look when the first moved a good way
+function settle(P,q,reach,ends,edges){const A=q.map(p=>[p.x*P.W,p.y*P.H]);let r=G.RWSNAP.snap(P.d,P.W,P.H,A,{reach:reach||1,ends:ends||1,edges});if(!r.q)return null;
+  if(r.alt&&!(r.sc>1.5&&r.low>.8)&&r.alt.sc>r.sc-.2){const z=G.RWSNAP.snap(P.d,P.W,P.H,r.alt.q,{reach:.7,edges});if(z.q&&z.sc>r.sc+.03)r=Object.assign(z,{move:Math.max(z.move,...z.q.map((p,i)=>dist(p,A[i])/(P.W+P.H)))})}       // (a line reads differently when the look is centred on it)
+  if(r.move>.03){const z=G.RWSNAP.snap(P.d,P.W,P.H,r.q,{reach:.8,edges});if(z.q&&z.sc>=r.sc-.03)r=z}
+  return {q:r.q.map(p=>({x:p[0]/P.W,y:p[1]/P.H})),sc:r.sc,low:r.low,cov:r.cov,move:r.move}}
+// How much a shape can be trusted, by its edges alone: 0 … about 2
+const worthOf=z=>z?z.sc+.35*z.low:0;
+// The first guess can stop at a line printed across the book, or run on past its foot — further than the edge reader looks.
+// So unless the first reading is plainly good, it is read again with a longer reach on a small copy of the photo (a few
+// hundredths of a second each time): a spine's ends far in and out along it, then with either side moved to the next edge; a
+// cover from a little outside, and with each side out. The four edges that go together best win; a shape far from the first
+// guess has to be better by more. The winner is read once more at full size.
+const mix=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
+// which sides of a shape stand on the photo's own edge
+const onEdge=q=>[0,1,2,3].map(i=>{const a=q[i],b=q[(i+1)%4];return [p=>p.x<.016,p=>p.x>.984,p=>p.y<.012,p=>p.y>.988].some(f=>f(a)&&f(b))});
+function around(src,P,q,first,mode){const S=pixels(src,820),w=(len2(q[0],q[1],S)+len2(q[3],q[2],S))/2,h=(len2(q[0],q[3],S)+len2(q[1],q[2],S))/2,thin=Math.min(w,h)/Math.max(w,h)<.3,tall=h>=w;
+  // e: how far each side goes out (+) or in (−), as a share of the book's size that way: top, right, bottom, left
+  const moved=e=>{const l=[mix(q[0],q[1],-e[3]),mix(q[0],q[1],1+e[1]),mix(q[3],q[2],1+e[1]),mix(q[3],q[2],-e[3])];return [mix(l[0],l[3],-e[0]),mix(l[1],l[2],-e[0]),mix(l[1],l[2],1+e[2]),mix(l[0],l[3],1+e[2])]};
+  const base=settle(S,q),got=[],seen=[];const put=(z,own)=>{if(!z||z.low<.2||z.q.some(p=>p.x<-.02||p.x>1.02||p.y<-.02||p.y>1.02)||seen.some(s=>s.every((p,i)=>len2(p,z.q[i],S)<5)))return;seen.push(z.q);const far=own?0:Math.max(...z.q.map((p,i)=>len2(p,q[i],S)))/Math.max(w,h);got.push({z,far,v:worthOf(z)-.22*far})};put(base,true);
+  const off=onEdge(q);           // (a side moved out to the photo's edge is no side)
+  const go=(e,r,ends)=>put(settle(S,moved(e),r,ends,off)),side=(a,b)=>tall?[0,a,0,b]:[a,0,b,0];
+  if(thin){go([0,0,0,0],1,3);go([0,0,0,0],1,7);for(const s of [.45,-.3]){go(side(s,0),1,4);go(side(0,s),1,4)}}
+  else{go([0,0,0,0],2.2);go([.1,.1,.1,.1],1.8);for(const t of [[.17,0,0,0],[0,.17,0,0],[0,0,.17,0],[0,0,0,.17]])go(t,1)}
+  if(!got.length)return first;got.sort((a,b)=>b.v-a.v);let out=first,v=worthOf(first);
+  for(const g of got.slice(0,2)){if(g.v<v-.05||(first&&first.q.every((p,i)=>len2(p,g.z.q[i],S)<4)))continue;const z=settle(P,g.z.q,.7,1,off);if(z&&worthOf(z)-.22*g.far>v+.05){out=z;v=worthOf(z)-.22*g.far}}return out}
+const len2=(a,b,S)=>Math.hypot((a.x-b.x)*S.W,(a.y-b.y)*S.H);
+const good=z=>z&&z.sc>=1.5&&z.low>=.8;
+// ---------- our net ----------
+const r32=v=>Math.max(32,Math.round(v/32)*32);
+function sizeFor(mode,w,h){const long=mode==='spine'?640:512,k=long/Math.max(w,h),a=Math.max(Math.round(long*.5),w*k),b=Math.max(Math.round(long*.5),h*k);return [r32(b),r32(a)]}
+// every book the net sees, the likeliest to be meant first (it is aimed at: near the middle, or where the reader tapped)
+function ranked(r,mode,at){const {lb,keep}=r,p=at||{x:.5,y:.5};return keep.map(inst=>{const x0=(inst.x0-lb.px)/lb.k/lb.sw,x1=(inst.x1-lb.px)/lb.k/lb.sw,y0=(inst.y0-lb.py)/lb.k/lb.sh,y1=(inst.y1-lb.py)/lb.k/lb.sh,inside=p.x>=x0-.015&&p.x<=x1+.015&&p.y>=y0-.01&&p.y<=y1+.01,dx=Math.max(x0-p.x,0,p.x-x1),dy=Math.max(y0-p.y,0,p.y-y1),d=Math.hypot(dx,dy)+.25*Math.hypot((x0+x1)/2-p.x,(y0+y1)/2-p.y),big=mode==='spine'?Math.max(y1-y0,x1-x0):Math.sqrt(Math.max(0,(x1-x0)*(y1-y0)));
+    return {inst,x0,y0,x1,y1,inside,s:inst.conf*(inside?at?4:1.25:1)*Math.exp(-((d/.3)**2))*Math.min(1,.3+big)}}).sort((a,b)=>b.s-a.s)}
+function shape(r,c,all){const {lb,W,H}=r,m=ynetMask(r,c.inst);let u=c;                       // pieces of one book (a spine cut in two by its band) are joined
+  for(const o of all){if(o===c||o.inst.conf<.25)continue;const ov=Math.min(o.x1,u.x1)-Math.max(o.x0,u.x0),a=Math.min(o.x1-o.x0,u.x1-u.x0),b=Math.max(o.x1-o.x0,u.x1-u.x0),gap=Math.max(o.y0,u.y0)-Math.min(o.y1,u.y1),n={x0:Math.min(u.x0,o.x0),y0:Math.min(u.y0,o.y0),x1:Math.max(u.x1,o.x1),y1:Math.max(u.y1,o.y1)};
+    if(!(ov>.7*a&&b<1.6*a&&gap<.04&&gap>-.1))continue;if(r.mode!=='spine'&&(n.y1-n.y0)*lb.sh/Math.max(1,(n.x1-n.x0)*lb.sw)>1.75)continue;const z=ynetMask(r,o.inst);for(let i=0;i<z.length;i++)if(z[i])m[i]=255;u=n}
+  const pc=piece(m,W,H,lb.px+(c.x0+c.x1)/2*lb.nw,lb.py+(c.y0+c.y1)/2*lb.nh);if(!pc||pc.n<30)return null;const q=quadOf(pc.m,W,H);if(!q)return null;
+  return q.map(([x,y])=>({x:(x-lb.px)/lb.k/lb.sw,y:(y-lb.py)/lb.k/lb.sh}))}
+const box=(q)=>{const x=q.map(p=>p.x),y=q.map(p=>p.y);return {w:Math.max(...x)-Math.min(...x),h:Math.max(...y)-Math.min(...y)}};
+const clip=q=>q.map(p=>({x:Math.max(0,Math.min(1,p.x)),y:Math.max(0,Math.min(1,p.y))}));
+// how much of a narrow band just outside a shape belongs to what the phone cut out: next to all of it means the shape
+// is something printed on the thing that was cut out, not the thing itself
+function ringed(M,q){const cx=q.reduce((s,p)=>s+p.x,0)/4,cy=q.reduce((s,p)=>s+p.y,0)/4,side=[];for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4];let on=0,n=0;for(let t=.08;t<=.92;t+=.04){const x=a.x+(b.x-a.x)*t,y=a.y+(b.y-a.y)*t,k=1.045;const X=((cx+(x-cx)*k)*M.w)|0,Y=((cy+(y-cy)*k)*M.h)|0;n++;if(X>=0&&Y>=0&&X<M.w&&Y<M.h&&M.m[Y*M.w+X])on++}side.push(on/n)}return side}
+// how well a shape's four sides run along the edge of the cut-out: at each place the thing just inside, nothing just outside
+// (a hand or an arm goes past a side in places; a panel printed on a cover has the cover going on past ALL of a side)
+function along(M,q){const cx=q.reduce((s,p)=>s+p.x,0)/4,cy=q.reduce((s,p)=>s+p.y,0)/4,on=(x,y)=>{const X=(x*M.w)|0,Y=(y*M.h)|0;return X>=0&&Y>=0&&X<M.w&&Y<M.h&&M.m[Y*M.w+X]?1:0};let sum=0,low=1;for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4];let g=0,n=0;for(let t=.06;t<=.94;t+=.04){const x=a.x+(b.x-a.x)*t,y=a.y+(b.y-a.y)*t;n++;if(on(cx+(x-cx)*.96,cy+(y-cy)*.96)&&!on(cx+(x-cx)*1.045,cy+(y-cy)*1.045))g++}g/=n;sum+=g;if(g<low)low=g}
+  // the corners: a side runs along the cut-out's edge right up to its end and not past it. Past it: the end is a line printed
+  // across the cover; not up to it: the end lies beyond the book, on the hand
+  let c=0,m=0;for(let i=0;i<4;i++)for(const [e,b,s] of [[q[(i+1)%4],q[i],q[(i+3)%4]],[q[i],q[(i+1)%4],q[(i+2)%4]]]){const dx=e.x-b.x,dy=e.y-b.y,wx=(s.x-b.x)*.04,wy=(s.y-b.y)*.04,run=(t0,t1)=>{let g=0,n=0;for(let t=t0;t<=t1+1e-6;t+=.01){const x=b.x+dx*t,y=b.y+dy*t;if(x<.01||x>.99||y<.01||y>.99)continue;n++;if(on(x+wx,y+wy)&&!on(x-wx,y-wy))g++}return n?g/n:-1},a=run(1.025,1.085),z=run(.925,.975);if(z<0)continue;m++;c+=z-(a<0?0:a)}
+  return {all:sum/4,low,ends:m?c/m:0}}
+// the sides past which the cut-out goes on, moved out to where it ends
+function grown(M,q){const asp=M.w/M.h,P=q.map(p=>[p.x*asp,p.y]),cx=P.reduce((s,p)=>s+p[0],0)/4,cy=P.reduce((s,p)=>s+p[1],0)/4,on=(x,y)=>{const X=(x/asp*M.w)|0,Y=(y*M.h)|0;return X>=0&&Y>=0&&X<M.w&&Y<M.h&&M.m[Y*M.w+X]?1:0};
+  const S=[0,1,2,3].map(i=>{const a=P[i],b=P[(i+1)%4],l=dist(a,b)||1,dx=(b[0]-a[0])/l,dy=(b[1]-a[1])/l;let nx=dy,ny=-dx;if((cx-a[0])*nx+(cy-a[1])*ny>0){nx=-nx;ny=-ny}return {a,l,dx,dy,nx,ny,d:0}});const share=(s,d)=>{let g=0,n=0;for(let t=.06;t<=.94;t+=.04){n++;g+=on(s.a[0]+s.dx*s.l*t+s.nx*d,s.a[1]+s.dy*s.l*t+s.ny*d)}return g/n};
+  let moved=0;for(const s of S){if(share(s,.012)<.8)continue;let d=.012;while(d<.6&&share(s,d)>=.62)d+=.004;s.d=d-.002;moved++}if(!moved)return null;
+  const X=(a,b)=>{const den=a.dx*b.dy-a.dy*b.dx;if(Math.abs(den)<1e-6)return null;const ax=a.a[0]+a.nx*a.d,ay=a.a[1]+a.ny*a.d,bx=b.a[0]+b.nx*b.d,by=b.a[1]+b.ny*b.d,t=((bx-ax)*b.dy-(by-ay)*b.dx)/den;return {x:(ax+a.dx*t)/asp,y:ay+a.dy*t}},z=[0,1,2,3].map(i=>X(S[(i+3)%4],S[i]));return z.every(Boolean)?z:null}
+// ---------- the phone's cut-out ----------
+const call=G.Capacitor&&G.Capacitor.nativePromise;let can=call?null:false;if(call)call('BookScan','subject',{}).then(r=>{can=!!(r&&r.native)},()=>{can=false});
+const b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+async function subject(view){if(!can)return null;const t0=performance.now(),k=Math.min(1,1024/Math.max(view.width,view.height)),c=document.createElement('canvas');c.width=Math.max(8,Math.round(view.width*k));c.height=Math.max(8,Math.round(view.height*k));c.getContext('2d').drawImage(view,0,0,c.width,c.height);const url=c.toDataURL('image/jpeg',.85);c.width=c.height=0;
+  const r=await call('BookScan','subject',{image:url}),o={ms:Math.round(performance.now()-t0),n:r&&r.masks?r.masks.length:0,err:r&&r.error||'',m:null};if(!r||!r.masks||!r.masks.length||!(r.w>8&&r.h>8))return o;const W=r.w,H=r.h,cand=[];
+  for(const b of r.masks){let u;try{u=b64(b)}catch(e){continue}if(u.length!==W*H)continue;let n=0,mid=0;for(let i=0;i<u.length;i++)if(u[i])n++;if(n<W*H*.015)continue;for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++)if(u[((H/2+y*3)|0)*W+((W/2+x*3)|0)])mid++;cand.push({u,n,mid})}
+  if(!cand.length)return o;cand.sort((a,b)=>(b.mid>40)-(a.mid>40)||b.n-a.n);o.m=cand[0].u;o.w=W;o.h=H;o.share=cand[0].n/(W*H);return o}
+// a cover from the cut-out: the four straight sides of it, a hand left out (src/v91.js)
+function fromSubject(o,P){if(!o||!o.m||!G.RWQUAD)return null;const W=o.w,H=o.h,pc=piece(o.m,W,H,W/2,H/2);if(!pc)return null;const q0=quadOf(pc.m,W,H);if(!q0)return null;let f=null;
+  try{const rgb=new Uint8ClampedArray(W*H*4),kx=P.W/W,ky=P.H/H;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(Math.min(P.H-1,((y+.5)*ky)|0)*P.W+Math.min(P.W-1,((x+.5)*kx)|0))*4,j=(y*W+x)*4;rgb[j]=P.d[i];rgb[j+1]=P.d[i+1];rgb[j+2]=P.d[i+2];rgb[j+3]=255}f=G.RWQUAD.fit(pc.m,W,H,rgb,q0)}catch(e){G.RWERR&&RWERR('quad',e)}
+  o.fix=f?f.why+(f.how?' ('+f.how+')':''):'';const q=f&&f.q?f.q:q0,fill=pc.n/Math.max(1,area(q0));if(!(f&&f.q)&&!(fill>.8&&fill<1.2))return null;return order(q).map(p=>({x:p[0]/W,y:p[1]/H}))}
+// a hair inside the edges that were read ("거기서 조금만 더 안쪽으로 픽셀 잡아서"): no rim of table, hand or neighbour comes along.
+// Six thousandths of the face, never less than a pixel and a half of a photo 2016 long
+function inward(q,w,h){const k=Math.max(w,h)/2016,P=q.map(p=>[p.x*w,p.y*h]),W=(dist(P[0],P[1])+dist(P[3],P[2]))/2,H=(dist(P[0],P[3])+dist(P[1],P[2]))/2,cx=(P[0][0]+P[1][0]+P[2][0]+P[3][0])/4,cy=(P[0][1]+P[1][1]+P[2][1]+P[3][1])/4;
+  const L=[0,1,2,3].map(i=>{const a=P[i],b=P[(i+1)%4],l=dist(a,b)||1,dx=(b[0]-a[0])/l,dy=(b[1]-a[1])/l;let nx=-dy,ny=dx;if((cx-a[0])*nx+(cy-a[1])*ny<0){nx=-nx;ny=-ny}const d=Math.min((i%2?W:H)*.12,Math.max(1.5*k,Math.min(8*k,(i%2?W:H)*.006)));return [a[0]+nx*d,a[1]+ny*d,dx,dy]});
+  const X=(a,b)=>{const den=a[2]*b[3]-a[3]*b[2];if(Math.abs(den)<1e-9)return null;const t=((b[0]-a[0])*b[3]-(b[1]-a[1])*b[2])/den;return {x:(a[0]+a[2]*t)/w,y:(a[1]+a[3]*t)/h}},z=[0,1,2,3].map(i=>X(L[(i+3)%4],L[i]));return z.every(p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y))?z:q}
+const limit=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+// ---------- the search ----------
+// view: the photo on a canvas; o.full: the same photo with more pixels, if there is one; o.at: a place the reader tapped.
+// → {q (normalized corners, or null), others (outlines of other books seen), how, …}
+async function find(view,mode,o){o=o||{};const t0=performance.now(),spine=mode==='spine',L={mode,w:view.width,h:view.height},T=[];const lap=k=>T.push(k+' '+Math.round(performance.now()-t0));
+  const src=o.full&&Math.max(o.full.width,o.full.height)>Math.max(view.width,view.height)?o.full:view,P=pixels(src,2016);lap('px');
+  const sub=!spine&&can?subject(view).catch(e=>({err:String(e&&e.message||e).slice(0,60),n:0})):null;                                         // works away on its own while our net runs
+  let net=null,r=null,others=[];
+  try{if(!(typeof ynetOK==='function')||ynetOK()){if(!YNET.sess)await ynetLoad();lap('load');YNET.size[mode]=sizeFor(mode,view.width,view.height);r=await ynetRun(view,mode);r.mode=mode;lap('net');const R=ranked(r,mode,o.at);L.n=R.length;
+      for(const c of R.slice(0,2)){if(net&&c.s<net.s*.55)break;const q=shape(r,c,R);if(!q)continue;const b=box(q);if(spine?(Math.max(b.w,b.h)<.16):(b.w<.12||b.h<.12))continue;let z=settle(P,q);if(!good(z)&&!sub){z=around(src,P,q,z,mode);lap('round')}const got={q0:q,q:z&&z.low>.22?z.q:clip(q),z,conf:c.inst.conf,s:c.s,c,how:z&&z.low>.22?'모델+변':'모델'};if(!net||(got.z&&net.z&&got.z.sc>net.z.sc+.35&&c.inside>=net.c.inside))net=got}
+      others=R.filter(c=>(!net||c!==net.c)&&c.inst.conf>.45).slice(0,5).map(c=>({x0:c.x0,y0:c.y0,x1:c.x1,y1:c.y1,c}));lap('edges')}}
+  catch(e){L.neterr=String(e&&e.message||e).slice(0,60);G.RWERR&&RWERR('net',e)}
+  const sure=net&&net.conf>=.5&&net.z&&net.z.low>=.5;let pick=net,s=null;
+  // the cut-out is only a second opinion: every shape in question is measured against the photo's edges AND against it.
+  // Asked when a whole side of what our net found has the thing going on past it, or when our net was not sure
+  if(sub){s=await limit(sub,sure?900:3500);lap('cut');if(s){L.sub={ms:s.ms,n:s.n,err:s.err,share:s.share&&+s.share.toFixed(2)};if(s.m){const ring=net?ringed(s,net.q):null,open=ring?ring.filter(v=>v>.8).length:4;if(ring)L.ring=ring.map(v=>+v.toFixed(2)).join('/');
+      const ne=net?onEdge(net.q0):null,worth=c=>{const m=along(s,c.q);c.m=m;return (ne?-.35*onEdge(c.q).filter((v,i)=>v&&!ne[i]).length:0)+(c.z?c.z.sc+.35*c.z.low:.2)+1.5*m.all+.5*m.low+m.ends},C=[];if(net)C.push(net);
+      if(!sure||open){const add=(q,how,reach,edges)=>{if(!q)return;const z=settle(P,clip(q),reach,1,edges),ok=z&&z.low>.22;C.push({q:ok?z.q:clip(q),z:ok?z:null,how:ok?how+'+변':how})},own=fromSubject(s,P);add(own,'누끼');add(own,'누끼 가까이',.3);if(net&&open)add(grown(s,net.q),'넓힘',1.4,ne)}
+      let bw=-1;for(const c of C){const w=worth(c);c.w=w;if(w>bw+(c===net?0:.02)){bw=w;pick=c}}L.sub.fix=s.fix;L.pick=C.map(c=>c.how+' '+c.w.toFixed(2)+(find.dbg?' ['+[c.z&&c.z.sc,c.z&&c.z.low,c.m.all,c.m.low,c.m.ends].map(v=>v===null||v===undefined?'-':(+v).toFixed(2)).join(' ')+']':'')).join(', ')}}}
+  // (with the cut-out to go by, the wider look round is only taken when that has not settled it)
+  if(sub&&net&&pick===net&&!good(net.z)&&!(s&&s.m)){const z=around(src,P,net.q0,net.z,mode);lap('round');if(z&&z!==net.z){net.q=z.q;net.z=z;net.how='모델+변'}}
+  let q=pick&&pick.q;if(q){q=clip(q);const b=box(q);if(b.w<.01||b.h<.01)q=null;if(pick===net&&!net.z&&net.conf<.35){q=null;L.weak=1}}       // (a faint guess with no edges to back it: better to say that nothing was found)
+  L.how=pick?pick.how:'없음';if(net)L.conf=+net.conf.toFixed(2);if(pick&&pick.z){L.sc=pick.z.sc;L.low=pick.z.low;L.move=pick.z.move}L.ms=Math.round(performance.now()-t0);L.T=T.join(', ');find.last=L;
+  return {q,others,how:L.how,conf:net?net.conf:0,L,run:r}}
+// another book of the same photo, tapped: its corners without running the net again
+function other(run,view,full,mode,at){if(!run)return null;const R=ranked(run,mode,at);if(!R.length)return null;const c=R[0];if(!c.inside)return null;const q=shape(run,c,R);if(!q)return null;const P=pixels(full||view,2016),z=settle(P,q);return z&&z.low>.22?clip(z.q):clip(q)}
+// ---------- laying the face flat ----------
+// The part of the picture the four corners hold, brought to about the size wanted by the browser's own (area-true) scaling,
+// then every pixel of the flat face looked up in it.
+function flat(full,q,maxSide){const W=full.width,H=full.height,P=q.map(p=>[p.x*W,p.y*H]),tw=(dist(P[0],P[1])+dist(P[3],P[2]))/2,th=(dist(P[0],P[3])+dist(P[1],P[2]))/2,k=Math.min(1,maxSide/Math.max(tw,th)),ow=Math.max(8,Math.round(tw*k)),oh=Math.max(8,Math.round(th*k));
+  const x0=Math.max(0,Math.floor(Math.min(...P.map(p=>p[0])))-2),y0=Math.max(0,Math.floor(Math.min(...P.map(p=>p[1])))-2),x1=Math.min(W,Math.ceil(Math.max(...P.map(p=>p[0])))+2),y1=Math.min(H,Math.ceil(Math.max(...P.map(p=>p[1])))+2),ks=Math.min(1,k*1.35),sw=Math.max(2,Math.round((x1-x0)*ks)),sh=Math.max(2,Math.round((y1-y0)*ks));
+  const c=document.createElement('canvas');c.width=sw;c.height=sh;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(full,x0,y0,x1-x0,y1-y0,0,0,sw,sh);const S=g.getImageData(0,0,sw,sh).data;c.width=c.height=0;
+  const fx=sw/(x1-x0),fy=sh/(y1-y0),Q=P.map(p=>[(p[0]-x0)*fx,(p[1]-y0)*fy]),h=homography([[0,0],[ow,0],[ow,oh],[0,oh]],Q);if(!h)return null;
+  const out=document.createElement('canvas');out.width=ow;out.height=oh;const og=out.getContext('2d',{willReadFrequently:true}),im=og.createImageData(ow,oh),D=im.data,mx=sw-1.001,my=sh-1.001;let o=0;
+  for(let y=0;y<oh;y++){const Y=y+.5;let a=h[0]*.5+h[1]*Y+h[2],b=h[3]*.5+h[4]*Y+h[5],w=h[6]*.5+h[7]*Y+1;for(let x=0;x<ow;x++,o+=4,a+=h[0],b+=h[3],w+=h[6]){let u=a/w-.5,v=b/w-.5;u=u<0?0:u>mx?mx:u;v=v<0?0:v>my?my:v;const X=u|0,Z=v|0,p=u-X,q=v-Z,i=(Z*sw+X)*4,j=i+sw*4,A=(1-p)*(1-q),B=p*(1-q),C=(1-p)*q,E=p*q;D[o]=S[i]*A+S[i+4]*B+S[j]*C+S[j+4]*E+.5;D[o+1]=S[i+1]*A+S[i+5]*B+S[j+1]*C+S[j+5]*E+.5;D[o+2]=S[i+2]*A+S[i+6]*B+S[j+2]*C+S[j+6]*E+.5;D[o+3]=255}}
+  og.putImageData(im,0,0);return out}
+// the eight numbers that carry four points onto four others
+function homography(a,b){const M=[];for(let i=0;i<4;i++){const [x,y]=a[i],[u,v]=b[i];M.push([x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v])}
+  for(let r=0;r<8;r++){let p=r;for(let i=r+1;i<8;i++)if(Math.abs(M[i][r])>Math.abs(M[p][r]))p=i;if(Math.abs(M[p][r])<1e-12)return null;[M[r],M[p]]=[M[p],M[r]];const d=M[r][r];for(let c=r;c<9;c++)M[r][c]/=d;for(let i=0;i<8;i++)if(i!==r){const f=M[i][r];if(f)for(let c=r;c<9;c++)M[i][c]-=f*M[r][c]}}return M.map(r=>r[8])}
+const carry=(h,p)=>{const w=h[6]*p.x+h[7]*p.y+1;return {x:(h[0]*p.x+h[1]*p.y+h[2])/w,y:(h[3]*p.x+h[4]*p.y+h[5])/w}};
+G.RWFIND={around,find,other,settle,inward,pixels,flat,homography,carry,quadOf,piece,ranked,shape,can:()=>can,warm:()=>{try{if((typeof ynetOK!=='function'||ynetOK())&&!YNET.sess)return ynetLoad().catch(()=>{})}catch(e){}return Promise.resolve()}};
+})();
+// ===== v142 — the shot: the photo stands still at once, whole; a bar fills while the book is looked for =====
+// 사용자: "사진 찍으면 너무 로딩이 오래걸려 로딩 걸릴거면 잠시만 기다려주새요 하면서 뭐 차는 그런 안내창도 떠야할듯 게임 다운로드 처럼
+//  앞 뒷표지도 이상하고 찍으면 내가 그 사진 그대로 보여주라고 했잖아 확대하지말고".
+//  · The camera shows the WHOLE picture it takes (it used to fill a tall screen and hide more than a third of the picture at
+//    the sides), and after the shutter the very same picture stays where it was: nothing is enlarged or cut off.
+//  · Nothing is waited for before looking: the picture on the screen is searched at once. The phone's own large photograph
+//    comes in behind (it takes a second or more); its four edges are read when it is there, and the face is cut from it.
+//  · While there is something to wait for, a card says so with a bar that fills and a number — at the pace the last times took.
+//  · "다시 찍기" goes straight back to the camera, which is still running; so do the next faces of the same book.
+(()=>{
+const root=document.documentElement,$$=id=>document.getElementById(id);
+if(typeof openCamera!=='function'||typeof quadFix!=='function'||!$$('camShot')||!$$('quadFix')||!window.RWFIND)return;
+const now=()=>performance.now(),mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+// after the browser has had a chance to show what was just changed
+const shown=()=>new Promise(r=>{let d=false;const go=()=>{if(!d){d=true;r()}};requestAnimationFrame(()=>setTimeout(go,0));setTimeout(go,120)});
+const drop=c=>{try{if(c)c.width=c.height=0}catch(e){}};
+
+// ---------- 1. one place for the picture: the same for the camera and for the photo after it ----------
+let ins=null;const insets=()=>{const k=innerWidth+'x'+innerHeight;if(ins&&ins.k===k)return ins;const d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';document.body.append(d);const c=getComputedStyle(d);ins={k,t:parseFloat(c.paddingTop)||0,b:parseFloat(c.paddingBottom)||0};d.remove();return ins};
+// as large as fits without losing anything; between the words and the buttons when there is room for all three
+function place(w,h){const W=innerWidth,H=innerHeight,i=insets(),s=Math.min(W/w,H/h),pw=w*s,ph=h*s,head=i.t+104,foot=i.b+112,free=H-head-foot,top=ph<=free?head+(free-ph)*.45:Math.max(0,Math.min(H-ph,head-(ph-free)*.55));return {s,left:(W-pw)/2,top,w:pw,h:ph}}
+const cam=$$('cam'),vid=$$('camV');
+const layCam=()=>{if(!vid.videoWidth)return;const p=place(vid.videoWidth,vid.videoHeight);Object.assign(vid.style,{left:p.left+'px',top:p.top+'px',right:'auto',bottom:'auto',width:p.w+'px',height:p.h+'px'})};
+for(const e of ['loadedmetadata','resize','playing'])vid.addEventListener(e,layCam);
+camFit=function(){const vw=vid.videoWidth||1,vh=vid.videoHeight||1,p=place(vw,vh);return {s:p.s,ox:p.left,oy:p.top,vw,vh}};
+window.RWCAMV=(vw,vh)=>({x0:0,x1:vw,y0:0,y1:vh});
+let QP=null;                                                              // the photo on the corner screen: its shape
+const photo=mk(1,1);photo.id='qfPhoto';photo.className='qf-photo';photo.hidden=true;
+qfLayout=function(){const img=$$('qfImg');if(!QP||!img)return;const p=place(QP.cw,QP.ch);Object.assign(img.style,{position:'absolute',left:p.left+'px',top:p.top+'px',width:p.w+'px',height:p.h+'px',maxWidth:'none',maxHeight:'none'});follow()};
+const follow=()=>{const s=$$('qfImg').style;for(const k of ['left','top','width','height','transform','transformOrigin'])if(photo.style[k]!==s[k])photo.style[k]=s[k]};      // (the pinch moves the image element; the photo itself goes with it)
+{const st=$$('qfStage'),im=$$('qfImg');if(st&&im){im.after(photo);new MutationObserver(follow).observe(im,{attributes:true,attributeFilter:['style']})}}
+window.addEventListener('resize',()=>{ins=null;layCam();if(QP)qfLayout()});
+
+// ---------- 2. the card with the bar ----------
+const WAIT=(()=>{const KEY='rw-wait',FIRST={find:1400,cut:1100};let avg={};try{avg=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+  let box=null,bar,num,sub,an=null,creep=null,raf=0,t0=0,kind='',on=false;
+  const make=()=>{box=document.createElement('div');box.id='rwWait';box.className='rw-wait';box.hidden=true;box.setAttribute('role','status');box.setAttribute('aria-live','polite');
+    box.innerHTML='<div class="rww-card"><b>잠시만 기다려 주세요</b><span class="rww-sub"></span><div class="rww-bar"><i></i></div><em class="rww-num">0%</em></div>';document.body.append(box);bar=box.querySelector('i');num=box.querySelector('em');sub=box.querySelector('.rww-sub')};
+  const part=()=>{try{const c=creep&&creep.effect.getComputedTiming(),a=an&&an.effect.getComputedTiming();if(c&&c.progress!=null&&c.localTime>=(c.delay||0)&&c.progress>0)return .9+.085*c.progress;if(a&&a.progress!=null)return .02+.88*a.progress}catch(e){}return .02};
+  const tick=()=>{if(!on)return;num.textContent=Math.round(part()*100)+'%';raf=requestAnimationFrame(tick)};
+  const clear=()=>{cancelAnimationFrame(raf);for(const a of [an,creep])try{a&&a.cancel()}catch(e){}an=creep=null};
+  // the bar runs by itself (it goes on moving while the search keeps the page busy); past the usual time it creeps on
+  const show=(k,text)=>{if(!box)make();clear();kind=k;t0=now();on=true;sub.textContent=text;num.textContent='2%';box.hidden=false;box.classList.remove('bye');const T=Math.max(450,Math.min(9000,(avg[k]||FIRST[k]||1200)*1.12));
+    try{an=bar.animate([{transform:'scaleX(.02)'},{transform:'scaleX(.9)'}],{duration:T,easing:'cubic-bezier(.3,.5,.5,1)',fill:'forwards'});creep=bar.animate([{transform:'scaleX(.9)'},{transform:'scaleX(.985)'}],{duration:T*4+3000,delay:T,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'})}catch(e){bar.style.transform='scaleX(.6)'}
+    raf=requestAnimationFrame(tick)};
+  const say=t=>{if(on&&sub.textContent!==t)sub.textContent=t};
+  // full, a moment to see it full, away
+  const done=async ok=>{if(!on)return;const ms=now()-t0,p=part();on=false;if(ok!==false&&ms>60&&ms<15000){avg[kind]=Math.round(avg[kind]?avg[kind]*.55+ms*.45:ms);try{localStorage.setItem(KEY,JSON.stringify(avg))}catch(e){}}
+    clear();num.textContent='100%';try{const z=bar.animate([{transform:`scaleX(${p})`},{transform:'scaleX(1)'}],{duration:130,easing:'ease-out',fill:'forwards'});await Promise.race([z.finished,new Promise(r=>setTimeout(r,220))]);}catch(e){}
+    box.classList.add('bye');setTimeout(()=>{if(!on){box.hidden=true;clear()}},130)};
+  const hide=()=>{on=false;clear();if(box)box.hidden=true};
+  return {show,say,done,hide,get on(){return on},get avg(){return avg}}})();
+window.RWWAIT=WAIT;
+
+// ---------- 3. after the shutter: looked for, shown, and nothing accepted before that ----------
+const SHOT=new WeakMap();                                                 // what is known of a photo on the corner screen
+const G={crop:null,mode:'front'};
+const title=t=>{const e=$$('qfTitle');if(e)e.textContent=t},say=t=>{const e=$$('qfNote');if(e)e.textContent=t};
+let warn=$$('qfWarn');if(!warn){warn=document.createElement('p');warn.id='qfWarn';warn.hidden=true;const n=$$('qfNote');if(n)n.after(warn)}
+// how the photo itself came out, inside the found shape: blown-out light, too dark, or the book leaving the picture
+function quality(crop,q,auto){try{const W=120,H=Math.max(8,Math.round(W*crop.height/crop.width)),c=mk(W,H),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(crop,0,0,W,H);
+    const d=g.getImageData(0,0,W,H).data,P=q.map(p=>[p.x*W,p.y*H]);const inside=(x,y)=>{let s=0;for(let i=0;i<4;i++){const a=P[i],b=P[(i+1)%4],cr=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);if(cr>0)s++;else if(cr<0)s--}return Math.abs(s)===4};
+    let n=0,sum=0,hot=0,rest=0,halo=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!inside(x+.5,y+.5))continue;const o=(y*W+x)*4,l=.299*d[o]+.587*d[o+1]+.114*d[o+2];n++;sum+=l;if(d[o]>252&&d[o+1]>252&&d[o+2]>250)hot++;else{rest+=l;if(l>205)halo++}}
+    drop(c);if(n<24)return null;const e=auto||q,edge=Math.max(...[p=>p.x<.012,p=>p.x>.988,p=>p.y<.009,p=>p.y>.991].map(f=>e.filter(f).length));      // (a whole side on the photo's own edge)
+    return {mean:sum/n,hot:hot/n,rest:n>hot?rest/(n-hot):255,halo:hot?halo/hot:0,edge,q:q.map(p=>[+p.x.toFixed(3),+p.y.toFixed(3)])}}catch(e){return null}}
+function verdict(crop,mode,many){const q=SAMC.crop===crop?SAMC.q:null,sp=mode==='spine';
+  if(q){title(sp?'책등을 이렇게 찾았어요':'표지를 이렇게 찾았어요');say(many?'맞으면 이대로 쓰기. 다른 책이면 그 책을 톡 치세요.':'맞으면 이대로 쓰기를 눌러요. 어긋났으면 점을 끌어 맞춰요.')}
+  else{title('책을 찾지 못했어요');say('점을 끌어 책 모서리에 맞추거나, 다시 찍어 주세요.')}
+  const m=q&&quality(crop,q,(SHOT.get(crop)||{}).auto);let w='';
+  if(m){if(m.edge>=2)w='책이 화면 밖으로 나간 것 같아요. 전체가 들어오게 다시 찍어 보세요.';
+    else if(m.hot>.03&&m.hot<.35&&m.rest<205&&m.halo>.45)w='빛이 반사돼 하얗게 날아간 곳이 있어요. 각도를 바꿔 다시 찍으면 더 깨끗해요.';
+    else if(m.mean<48)w='사진이 어두워요. 밝은 곳에서 다시 찍으면 더 잘 나와요.'}
+  warn.textContent=w;warn.hidden=!w;window.RWSHOT={found:!!q,quality:m,warn:w}}
+const gate=on=>{root.classList.toggle('qf-finding',on);const ok=$$('qfOk');if(ok)ok.disabled=on};
+function begin(crop,mode){G.crop=crop;G.mode=mode;gate(true);warn.hidden=true;title(mode==='spine'?'책등을 찾는 중이에요':'표지를 찾는 중이에요');say('찍은 사진에서 찾고 있어요');WAIT.show('find',mode==='spine'?'사진에서 책등을 찾고 있어요':'사진에서 표지를 찾고 있어요')}
+// one line at the foot of 설정 on how the last one went ("최근 촬영 …"): nothing else about it can be seen from outside the phone
+function jot(crop){try{const S=SHOT.get(crop)||{},L=S.L||{},b=[({spine:'책등',front:'앞표지',back:'뒤표지'})[S.mode]||S.mode||'',L.how||'없음'];if(L.conf!==undefined)b.push('conf '+L.conf);if(L.sc!==undefined)b.push('변 '+L.sc+'/'+L.low);if(L.move!==undefined)b.push('옮김 '+L.move);if(L.n!==undefined)b.push('본 책 '+L.n);
+    if(L.sub)b.push('누끼 '+L.sub.n+'개 '+L.sub.ms+'ms'+(L.ring?' 둘레 '+L.ring:'')+(L.sub.fix?' '+L.sub.fix:'')+(L.sub.err?' err '+L.sub.err:''));if(L.neterr)b.push('모델 '+L.neterr);b.push('찾기 '+(L.ms/1000||0).toFixed(1)+'초 ('+(L.T||'')+')');
+    b.push('사진 '+crop.width+'×'+crop.height);if(S.note)b.push(S.note);if(S.used)b.push(S.used);if(S.cut)b.push('다듬기 '+(S.cut/1000).toFixed(1)+'초');if(S.kept)b.push('저장 '+S.kept);
+    localStorage.setItem('rw-lastshot',JSON.stringify({t:Date.now(),v:typeof SAI_VER==='string'?SAI_VER:'',m:b.filter(Boolean).join(' · ').slice(0,520)}))}catch(e){}}
+function shots(crop){let s=SHOT.get(crop);if(!s){s={};SHOT.set(crop,s)}return s}
+async function run(crop,mode){const S=shots(crop);try{await search(crop,mode,S)}finally{S.tell&&S.tell()}}
+async function search(crop,mode,S){S.mode=mode;let r=null;
+  try{await shown();r=await RWFIND.find(crop,mode,{full:S.full||null,at:window.PICK&&PICK.crop===crop?PICK:null});S.L=r.L;S.run=r.run}catch(e){window.RWERR&&RWERR('find',e)}
+  if(PEND.crop!==crop)return;const inn=q=>RWFIND.inward(q,crop.width,crop.height);PEND.q=r&&r.q?inn(r.q):null;if(r&&r.q&&!SAMC.touched){SAMC.crop=crop;SAMC.q=PEND.q;S.auto=r.q}
+  const q=r&&r.q,xs=q&&q.map(p=>p.x),ys=q&&q.map(p=>p.y),many=q&&r.others.length?r.others.map(o=>({x0:o.x0,y0:o.y0,x1:o.x1,y1:o.y1,conf:.9})):[];
+  YNET.sel=many.length?{crop,all:[{x0:Math.min(...xs),y0:Math.min(...ys),x1:Math.max(...xs),y1:Math.max(...ys),conf:1}].concat(many)}:null;
+  if(!$$('quadFix').hidden&&$$('qfAuto').onclick)$$('qfAuto').onclick();
+  await WAIT.done();if(G.crop!==crop)return;G.crop=null;gate(false);if(!$$('quadFix').hidden)verdict(crop,mode,many.length>0);jot(crop)}
+stillFindQuad=function(crop,mode){if(SAMC.crop===crop&&SAMC.q)return SAMC.q;const wait=[{x:.2,y:.15},{x:.8,y:.15},{x:.8,y:.85},{x:.2,y:.85}];if(PEND.crop===crop)return PEND.q===undefined?wait:PEND.q;
+  PEND.crop=crop;PEND.mode=mode;PEND.guide=null;PEND.q=undefined;SAMC.touched=false;SAMC.q=null;SAMC.crop=null;run(crop,mode);return wait};
+samRefine=async function(){};                                              // the older searches are not asked any more
+{const _f=quadFix;quadFix=function(crop,mode,gf){begin(crop,mode);QP={cw:crop.width,ch:crop.height};window.QF_FRAME=null;
+    // the photo itself is put on the screen as it is (no JPEG made of it and read back); the image element only keeps its place
+    const c=photo;c.width=crop.width;c.height=crop.height;c.getContext('2d').drawImage(crop,0,0);c.hidden=false;if(!crop.toDataURL.rw){const f=()=>'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';f.rw=1;crop.toDataURL=f}
+    const p=_f.apply(this,arguments);qfLayout();begin(crop,mode);
+    const end=()=>{delete crop.toDataURL;QP=null;c.hidden=true;c.width=c.height=1;if(G.crop===crop)G.crop=null;gate(false);WAIT.hide();warn.hidden=true};p.then(end,end);return p}}
+// another book of the photo, tapped: its corners come from what our net already said
+ynetRepick=async function(at){const crop=PEND.crop,mode=PEND.mode||'spine',S=crop&&SHOT.get(crop);if(!S||!S.run||$$('quadFix').hidden)return false;let q=null;try{q=RWFIND.other(S.run,crop,S.full,mode,at)}catch(e){window.RWERR&&RWERR('other',e)}if(!q)return false;
+  SAMC.crop=crop;SAMC.q=RWFIND.inward(q,crop.width,crop.height);SAMC.touched=false;S.auto=q;S.hiAuto=null;S.again&&S.again();$$('qfAuto').onclick&&$$('qfAuto').onclick();warn.hidden=true;say(mode==='spine'?'그 책등으로 바꿨어요. 맞으면 이대로 쓰기.':'그 표지로 바꿨어요. 맞으면 이대로 쓰기.');return true};
+// a box drawn on the photo: looked for again inside it
+redetectIn=async function(r){const crop=PEND.crop,mode=PEND.mode||'spine',S=crop&&shots(crop);if(!crop||$$('quadFix').hidden)return;const mx=r.w*.12,my=r.h*.06,X0=Math.max(0,r.x-mx),Y0=Math.max(0,r.y-my),X1=Math.min(1,r.x+r.w+mx),Y1=Math.min(1,r.y+r.h+my);
+  gate(true);WAIT.show('find','네모 안에서 다시 찾고 있어요');await shown();let q=null;try{const cut=c=>{const s=mk((X1-X0)*c.width,(Y1-Y0)*c.height);s.getContext('2d').drawImage(c,X0*c.width,Y0*c.height,(X1-X0)*c.width,(Y1-Y0)*c.height,0,0,s.width,s.height);return s},a=cut(crop),b=S.full?cut(S.full):null,f=await RWFIND.find(a,mode,{full:b});drop(a);drop(b);q=f.q&&f.q.map(p=>({x:X0+p.x*(X1-X0),y:Y0+p.y*(Y1-Y0)}))}catch(e){window.RWERR&&RWERR('box',e)}
+  await WAIT.done();if(PEND.crop!==crop||$$('quadFix').hidden)return;gate(false);if(q){SAMC.crop=crop;SAMC.q=RWFIND.inward(q,crop.width,crop.height);SAMC.touched=false;S.auto=q;S.hiAuto=null;S.again&&S.again();$$('qfAuto').onclick&&$$('qfAuto').onclick()}warn.hidden=true;
+  say(q?'네모 안에서 다시 찾았어요. 맞으면 이대로 쓰기.':'네모 안에서 찾지 못했어요. 점을 끌어 맞춰 주세요.')};
+{const svg=$$('qfSvg');if(svg)svg.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.qf-hit,.qf-mid-hit'))warn.hidden=true},true)}
+
+// ---------- 4. the camera's own large photograph, behind ----------
+// It is taken a moment after the picture on the screen, so the book lies a little differently in it: its four edges are
+// read afresh there, from where they were found on the screen. What the reader moved by hand is carried over with them.
+const len=(a,b,w,h)=>Math.hypot((a.x-b.x)*w,(a.y-b.y)*h);
+// how much of one shape lies in another, roughly (on a grid)
+function share(a,b){const inn=(q,x,y)=>{let s=0;for(let i=0;i<4;i++){const p=q[i],n=q[(i+1)%4];s+=(n.x-p.x)*(y-p.y)-(n.y-p.y)*(x-p.x)>0?1:-1}return Math.abs(s)===4};let n=0,k=0;for(let i=1;i<24;i++)for(let j=1;j<24;j++){const u=i/24,v=j/24,x=(a[0].x*(1-u)+a[1].x*u)*(1-v)+(a[3].x*(1-u)+a[2].x*u)*v,y=(a[0].y*(1-u)+a[1].y*u)*(1-v)+(a[3].y*(1-u)+a[2].y*u)*v;n++;if(inn(b,x,y))k++}return k/n}
+function alikeQ(a,wa,ha,b,wb,hb){const s=q=>[0,1,2,3].map(i=>[q[i],q[(i+1)%4]]),A=s(a).map(([p,q])=>len(p,q,wa,ha)),B=s(b).map(([p,q])=>len(p,q,wb,hb)),k=(B[0]+B[1]+B[2]+B[3])/(A[0]+A[1]+A[2]+A[3]);const long=Math.max(...A);return A.every((v,i)=>Math.abs(B[i]/k-v)<long*.035)}
+async function match(S){const crop=S.crop,c=S.hi;if(!c||!S.auto)return null;const f=S.hiPart||[0,0,1,1],q0=S.auto.map(p=>({x:(p.x-f[0])/(f[2]-f[0]),y:(p.y-f[1])/(f[3]-f[1])}));const P=S.hiPx||(S.hiPx=RWFIND.pixels(c,2016));
+  for(const reach of [1,2]){const z=RWFIND.settle(P,q0,reach);if(z&&z.low>.3&&z.sc>.6*((S.L&&S.L.sc)||1)&&alikeQ(S.auto,crop.width,crop.height,z.q,c.width,c.height))return z.q;await shown()}
+  try{const r=await RWFIND.find(c,S.mode,{at:{x:q0.reduce((s,p)=>s+p.x,0)/4,y:q0.reduce((s,p)=>s+p.y,0)/4}});if(r.q&&alikeQ(S.auto,crop.width,crop.height,r.q,c.width,c.height))return r.q}catch(e){}return null}
+
+// ---------- 5. the shutter ----------
+$$('camShot').onclick=async()=>{const v=vid;if(!v.videoWidth||!CAM.stream||CAM.shooting)return;CAM.shooting=true;const mode=CAM.mode,vw=v.videoWidth,vh=v.videoHeight,resolve=CAM.resolve;
+  cam.classList.add('flash');setTimeout(()=>cam.classList.remove('flash'),160);const old=$$('camTitle').textContent;let S=null;
+  try{
+    const still=window.RWSTILL&&RWSTILL.begin?RWSTILL.begin(CAM.stream):null;
+    // the sharpest of three pictures in a row
+    const full=mk(vw,vh),fg=full.getContext('2d');let best=-1;for(let i=0;i<3;i++){if(i)await v78NextFrame(v);if(!CAM.stream||v.videoWidth!==vw)break;const s=v78Sharp(v,{x:.2,y:.15,w:.6,h:.7});if(s>best){best=s;fg.drawImage(v,0,0,vw,vh)}}
+    if(!CAM.stream){drop(full);return}
+    const k=Math.min(1,1600/Math.max(vw,vh)),crop=mk(vw*k,vh*k),cg=crop.getContext('2d',{willReadFrequently:true});cg.imageSmoothingEnabled=true;cg.imageSmoothingQuality='high';cg.drawImage(full,0,0,crop.width,crop.height);
+    S=shots(crop);S.crop=crop;S.mode=mode;S.full=full;S.note='영상 '+vw+'×'+vh;const found=new Promise(r=>S.tell=r);
+    // the large photograph, when it comes: kept, and its edges read once the book has been found on the screen
+    const large=(async()=>{let H=null;try{H=still?await RWSTILL.finish(still,full,0,0,vw,vh):null}catch(e){}S.note=window.RWSTILL&&RWSTILL.note||S.note;if(!H)return null;if(S.over){H.done();return null}
+      try{const q=Math.min(1,4032/Math.max(H.w,H.h)),c=mk(H.w*q,H.h*q),g=c.getContext('2d');H.draw(g,c.width,c.height);if(!g.getImageData(c.width>>1,c.height>>1,1,1).data[3])throw new Error('빈 그림');H.done();if(S.over){drop(c);return null}S.hi=c;if(H.f)S.hiPart=[H.f[0]/vw,H.f[1]/vh,H.f[2]/vw,H.f[3]/vh]}catch(e){H.fail(e);S.note=RWSTILL.note;return null}
+      await found;if(S.over)return null;await shown();S.hiAuto=await match(S);return S.hiAuto})();
+    S.again=()=>{S.hiWork=match(S).then(q=>{S.hiAuto=q;return q})};S.hiWork=large;
+    try{v.pause()}catch(e){}
+    const q=await quadFix(crop,mode,null);
+    if(q==='retake'){S.over=true;release(S);document.body.style.overflow='hidden';$$('camTitle').textContent=old;CAM.shooting=false;try{await v.play()}catch(e){}
+      if(!CAM.stream||!CAM.stream.getTracks().some(t=>t.readyState==='live')){CAM.resolve=null;const o=QF.opts||{};camClose(null);resolve&&resolve(await openCamera(mode,o))}return}
+    // the yes: the face is cut from the large photograph when its edges are known, else from the picture on the screen
+    WAIT.show('cut',mode==='spine'?'책등을 반듯하게 다듬고 있어요':'표지를 반듯하게 다듬고 있어요');gate(true);$$('quadFix').hidden=false;photo.width=crop.width;photo.height=crop.height;photo.getContext('2d').drawImage(crop,0,0);photo.hidden=false;const t0=now();await shown();
+    if(!S.hiAuto&&S.hiWork)await Promise.race([S.hiWork,new Promise(r=>setTimeout(r,1800))]);
+    // corners put by hand round something else than what was found (or nothing was found): the large photograph is read afresh
+    // from them, if there are edges where they were put; else the picture on the screen is what is cut
+    if(S.hi&&SAMC.touched&&!(S.auto&&S.hiAuto&&share(q,S.auto)>.5)){const z=RWFIND.settle(RWFIND.pixels(crop,1600),q,.5);S.hiAuto=null;if(z&&z.low>.5&&q.every((c,i)=>len(c,z.q[i],crop.width,crop.height)<Math.max(crop.width,crop.height)*.012)){S.auto=z.q;S.hiAuto=await match(S)}}
+    let from=full,use=q;if(S.hi&&S.hiAuto&&S.auto){const h=RWFIND.homography(S.auto.map(p=>[p.x,p.y]),S.hiAuto.map(p=>[p.x,p.y]));if(h){const z=q.map(p=>RWFIND.carry(h,p));if(z.every(p=>p.x>-.03&&p.x<1.03&&p.y>-.03&&p.y<1.03)){from=S.hi;use=z;S.used='원본으로 자름'}}}
+    if(!S.used)S.used=S.hi?'원본의 변을 못 맞춰 영상으로 자름':'영상으로 자름';
+    PEND.mode=mode;const out=warpOrCrop(from,use,mode==='spine'?1400:1200);await shown();
+    let res;if(mode==='spine')res={mode,cut:cutFromCanvas(out)};else{CV.lastTight=true;res={mode,img:out.toDataURL('image/jpeg',.92)}}
+    S.cut=now()-t0;S.kept=out.width+'×'+out.height+(RWSTILL.grown?' ('+RWSTILL.grown+'배로 키움)':'');S.over=true;jot(crop);release(S);
+    await WAIT.done();gate(false);$$('quadFix').hidden=true;photo.hidden=true;photo.width=photo.height=1;document.body.style.overflow='';
+    CAM.resolve=null;CAM.shooting=false;PARK.next=true;camClose(null);resolve&&resolve(res)}
+  catch(e){console.error('shot',e);window.RWERR&&RWERR('shot',e);WAIT.hide();gate(false);$$('quadFix').hidden=true;photo.hidden=true;if(S)release(S);try{v.play()}catch(x){}showToast('사진을 다듬지 못했어요. 다시 찍어 주세요',2200)}
+  finally{CAM.shooting=false}};
+function release(S){drop(S.full);drop(S.hi);S.full=S.hi=null;S.hiPx=null;S.run=null}
+
+// ---------- 6. the camera stays on between the faces of one book ----------
+// Opening it takes the phone about a second each time. After a face is taken it is held for a moment; the next face, if it
+// comes, goes on with it, otherwise it is switched off. (See build.py: openCamera asks here first, camClose hands over here.)
+const PARK=window.RWPARK={next:false,stream:null,timer:0,keep(s){const n=this.next;this.next=false;if(!n||!s||!s.getTracks().some(t=>t.readyState==='live'))return false;this.stop();this.stream=s;this.timer=setTimeout(()=>this.stop(),1500);return true},
+  take(){clearTimeout(this.timer);const s=this.stream;this.stream=null;return s&&s.getTracks().some(t=>t.readyState==='live')?s:null},stop(){clearTimeout(this.timer);if(this.stream){this.stream.getTracks().forEach(t=>t.stop());this.stream=null}}};
+// what the search needs is fetched while the reader is still aiming; nothing is looked for until the shutter
+{const _o=openCamera,NAME={spine:'책등',front:'앞표지',back:'뒤표지'};openCamera=function(mode){try{setTimeout(()=>RWFIND.warm(),250)}catch(e){}const p=_o.apply(this,arguments);
+  if(NAME[mode])try{$$('camTitle').textContent=NAME[mode]}catch(e){}return p}}
+window.RWSHOTS={of:c=>SHOT.get(c),place,quality,match};
 })();
 
 async function init(){books[0].spine=PHOTO_DATA.spine;{const cb=books.find(b=>b.title==='여름의 색');if(cb){cb.spine=CUTE_DATA.spine;cb.front=CUTE_DATA.front;cb.back=CUTE_DATA.back}}for(let i=1;i<books.length;i++)if(i%3!==0&&i%4!==0)books[i].front=cover(books[i],i);{let j=1;for(const o of SAMPLE_SPINES){while(j<books.length&&books[j].title==='여름의 색')j++;if(j>=books.length)break;const b=books[j++];b.title=o.title;b.color=o.color;b.ink=o.ink;b.width=o.width;b.height=o.height;b.spine=o.spine;b.front=null}}try{[books[0].front,books[0].back,books[0].spine]=await Promise.all([extract(PHOTO_DATA.front,[[153,453],[1171,439],[1205,1961],[183,1961]],600,900),extract(PHOTO_DATA.back,[[169,284],[1240,272],[1272,1847],[196,1868]],600,900),extract(PHOTO_DATA.spine,[[579,237],[833,256],[763,1951],[516,1956]],180,1000)])}catch(e){console.error(e);books[0].front=PHOTO_DATA.front;books[0].back=PHOTO_DATA.back}await loadWoodTextures();await whenSized();await loadUserBooks();libGeometry();buildTiles();render();initShelf();if(!shelfIntact()){shelveInOrder(books.map(b=>b.id));placeDom();savePlaces()}fitTitles();firstDesign();try{if(!localStorage.getItem('sai-hint-v4')){localStorage.setItem('sai-hint-v4','1');$('toast').textContent='짧게 눌러 꺼내고, 길게 눌러 집어서 옮겨보세요';$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}}catch(e){}};init();
