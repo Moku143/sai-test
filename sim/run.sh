@@ -10,7 +10,7 @@ step gapfn "(()=>{let l=performance.now(),m=0;const L=[];setInterval(()=>{const 
 for ap in 1 0; do
  step "ap$ap" "RWAP.set(!!$ap);RWAP.on" 1; step "sc$ap" "bookButtons[BK.id].scrollIntoView({block:'center'});1//$ap" .8
  xcrun simctl io $U recordVideo --codec h264 --force $OUT/v_$ap.mp4 >/dev/null 2>&1 & VP=$!; sleep 1.5
- step "op$ap" "openBook(BK,bookButtons[BK.id]);__gap()//$ap" 2.2; step "x0$ap" "\$('close').click();__gap()//$ap" 1.6; step "op2$ap" "openBook(BK,bookButtons[BK.id]);__gap()//$ap" 1.6
+ step "op$ap" "openBook(BK,bookButtons[BK.id]);__gap()//$ap" 2.2; step "mk$ap" "JSON.stringify(window.__marks||[])//$ap" .8; step "x0$ap" "\$('close').click();__gap()//$ap" 1.6; step "op2$ap" "openBook(BK,bookButtons[BK.id]);__gap()//$ap" 1.6
  step "rd$ap" "openDiary(BK);__gap()//$ap" 3.2
  step "sw$ap" "(async()=>{const r=\$('dvBook').getBoundingClientRect(),R=r.left+r.width*.88,L=r.left+r.width*.12,Y=r.top+r.height*.6,o=[];o.push(await __finger(R,Y,L,Y,1100));await __nap(900);for(let i=0;i<3;i++){o.push(await __finger(R,Y,R-130,Y,110));await __nap(110)}await __nap(900);o.push(DV.vi);o.push('gap '+__gap());return o})()//$ap" 6
  shot s_${ap}_read; step "cl$ap" "closeDiary();__gap()//$ap" .8; shot s_${ap}_book; step "x$ap" "\$('close').click();__gap()//$ap" 1.6

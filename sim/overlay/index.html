@@ -10107,15 +10107,16 @@ const flyVeil=q=>({opacity:Math.max(0,1-Math.max(0,q)*1.7).toFixed(3)});
 function endFly(f,home){if(F!==f)return;F=null;f.go&&f.go.stop();f.mo&&f.mo.disconnect();f.el.remove();f.veil&&f.veil.remove();modal.classList.remove('ap-fly');f.btn.classList.remove('ap-out');
   if(home){tick('shelf');try{bookSfx('drop')}catch(e){}}else{object.style.opacity=1;object.style.transition='none';rx=f.rx;ry=f.ry;transform()}}
 const goal=f=>{f.dx=f.home.x-f.cx-f.ox;f.dy=f.home.y-f.cy-f.oy};
-function makeFly(b,btn,at0){const S=$i('stage').getBoundingClientRect(),el=document.createElement('div');el.className='ap-flight';el.setAttribute('aria-hidden','true');const cs=getComputedStyle($i('stage'));
+const __m=n=>{(window.__marks=window.__marks||[]).push([n,Math.round(performance.now())])};
+function makeFly(b,btn,at0){__m('make');const S=$i('stage').getBoundingClientRect(),el=document.createElement('div');el.className='ap-flight';el.setAttribute('aria-hidden','true');const cs=getComputedStyle($i('stage'));
   Object.assign(el.style,{left:S.left+'px',top:S.top+'px',width:S.width+'px',height:S.height+'px',perspective:cs.perspective});
-  const obj=object.cloneNode(true);
+  __m('stage rect+style');const obj=object.cloneNode(true);__m('clone');
   // the pictures already drawn go on the journey; their copies, which have yet to be decoded, wait on the stage
   {const a=[...object.querySelectorAll('img')],c=[...obj.querySelectorAll('img')];a.forEach((im,i)=>{const t=c[i];if(!t)return;const m=document.createComment('');im.replaceWith(m);t.replaceWith(im);m.replaceWith(t)})}
-  obj.classList.remove('opened');obj.style.opacity=1;obj.style.transition='none';obj.style.visibility='visible';el.append(obj);document.body.append(el);
+  obj.classList.remove('opened');obj.style.opacity=1;obj.style.transition='none';obj.style.visibility='visible';el.append(obj);document.body.append(el);__m('swap+append');
   const f={b,btn,el,obj,rx,ry,zoom,ry1:90+360*Math.round((ry-90)/360),dx:0,dy:0,k:1,home:homeOf(btn)};
   // where the spine is drawn when it faces us, so that it lands on the book's own place at its own size
-  obj.style.transform='rotateX(0deg) rotateY(90deg)';const sp=obj.querySelector('.left')||obj.querySelector('#left'),r=sp?sp.getBoundingClientRect():S;f.k=f.home.h/(r.height||S.height*.7);
+  obj.style.transform='rotateX(0deg) rotateY(90deg)';const sp=obj.querySelector('.left')||obj.querySelector('#left'),r=sp?sp.getBoundingClientRect():S;__m('spine rect');f.k=f.home.h/(r.height||S.height*.7);
   f.cx=S.left+S.width/2;f.cy=S.top+S.height/2;f.ox=(r.left+r.width/2-f.cx)*f.k;f.oy=(r.top+r.height/2-f.cy)*f.k;goal(f);f.sp=new Spring(at0,{r:.46});Object.assign(el.style,flyEl(f)(at0));Object.assign(obj.style,flyObj(f)(at0));
   // a cover whose tone is matched to its spine a moment after the book opens changes on the way as well, not on landing
   f.mo=new MutationObserver(()=>{if(current!==b)return;for(const id of ['front','back','left']){const a=$i(id),c=obj.querySelector('#'+id),x=a&&a.querySelectorAll('img'),y=c&&c.querySelectorAll('img');if(!x||!y)continue;if(x.length!==y.length)c.innerHTML=a.innerHTML;else x.forEach((im,i)=>{if(y[i].src!==im.src)y[i].src=im.src})}});f.mo.observe(object,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});return f}
@@ -10131,9 +10132,9 @@ addEventListener('scroll',()=>{const f=F;if(!f||f.to!==1||!f.go)return;f.home=ho
   catch(e){console.warn('home',e);if(F)endFly(F,true);if(current)c0()}};
  closeBook=home;for(const i of ['close','return'])if($i(i))$i(i).onclick=home;
  const o0=openBook;openBook=function(b,btn){if(!A.on||calm())return o0.apply(this,arguments);A.halt3();btn=btn||bookButtons[b.id];const f0=F&&F.b===b?F:null;if(F&&!f0)endFly(F,true);
-  const r=o0.apply(this,arguments);try{for(const x of document.querySelectorAll('.flying'))x.remove();modal.scrollTop=0;rx=-12;ry=-28;zoom=1;let f=f0;
+  __m('open');const r=o0.apply(this,arguments);__m('base open done');try{for(const x of document.querySelectorAll('.flying'))x.remove();modal.scrollTop=0;rx=-12;ry=-28;zoom=1;let f=f0;
     if(f){f.veil&&f.veil.remove();f.veil=null}else{f=makeFly(b,btn,1);F=f}
-    modal.classList.add('ap-fly');btn.classList.add('ap-out');aimFly(f,0,{r:.6,z:1})}catch(e){console.warn('out',e);if(F)endFly(F,false)}return r}}
+    modal.classList.add('ap-fly');btn.classList.add('ap-out');aimFly(f,0,{r:.6,z:1});__m('aimed');requestAnimationFrame(()=>{__m('frame 1');requestAnimationFrame(()=>{__m('frame 2');requestAnimationFrame(()=>__m('frame 3'))})})}catch(e){console.warn('out',e);if(F)endFly(F,false)}return r}}
 
 // ================= sheets =================
 // A sheet rises from below and goes back below. It can be taken anywhere it does not itself scroll (or once it is at its
