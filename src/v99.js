@@ -20,7 +20,7 @@ if(RWLANG!=='ko')speak(RWLANG);samples(RWLANG);
   return l}}
 
 // the few notes already written in the sample books: in the reader's language, as long as nobody changed them
-function samples(lang){try{const S=/*SAMPLES*/[],c=lang==='ko'?0:lang==='ja'?2:1;for(const b of books){if(b.user||!b.diary||!b.diary.entries)continue;let n=0;for(const e of b.diary.entries){const r=S.find(r=>r.includes(e.text));if(r&&r[c]!==e.text){e.text=r[c];n++}}if(n)saveBook(b)}}catch(e){console.warn('samples',e)}}
+function samples(lang){try{const S=/*SAMPLES*/[],c=lang==='ko'?0:lang==='ja'?2:1;for(const b of books){if(b.user||b.gone||!b.diary||!b.diary.entries)continue;let n=0;for(const e of b.diary.entries){const r=S.find(r=>r.includes(e.text));if(r&&r[c]!==e.text){e.text=r[c];n++}}if(n)saveBook(b)}}catch(e){console.warn('samples',e)}}
 
 function speak(lang){
 const W=/*WORDS*/[],col=lang==='ja'?2:1,H=/[가-힣]/,JA=col===2;

@@ -845,3 +845,13 @@ K 블랙‖K black‖K ブラック
 그 표지로 바꿨어요. 점을 끌어 다듬거나 두 손가락으로 확대해 확인하세요.‖Changed to that cover. Drag the points, or look closer with two fingers.‖その表紙に変えました。点を動かすか、二本の指で拡大して確認してください。
 {}를 찾았어요. 찍어 주세요‖Found it. Take the photo‖見つかりました。撮ってください
 {}을 찾았어요. 찍어 주세요‖Found it. Take the photo‖見つかりました。撮ってください
+# ---- 빈 책장 (v149)
+칸 추가‖Add a row‖段を追加
+맨 아래 단 빼기‖Remove the bottom row‖いちばん下の段を外す
+한 단 더 놓기, {n}칸‖Add one more row of {1} bays‖段を追加、{1}マス
+첫 책을‖Put your‖最初の本を
+꽂아 보세요‖first book here‖入れましょう
+첫 책 꽂기‖Add your first book‖最初の本を入れる
+책장이 꽉 차서 한 단 늘렸어요‖The shelf was full, so a row was added‖本棚がいっぱいなので1段増やしました
+최근 오류 {*}‖Last error {1}‖最近のエラー {1}
+최근 촬영 {*}‖Last photo {1}‖最近の撮影 {1}

@@ -1,0 +1,31 @@
+/* ===== v149 — a small, empty bookcase to begin with (src/v101.js) ===== */
+/* the wall behind and under the case. The foot (plinth, wall, buttons) is opaque and slides over a row that comes or goes; its shadow is the
+   same wall once more below it, for as far as it is up */
+main.library,.shelf-foot{background:var(--sh-wall)}.shelf-foot{position:relative}/* (a layer of its own from the first frame, also when it stands still and only the rows move: on the iPhone simulator they passed in front of it) */
+.shelf-foot.sliding{z-index:2;transform:translateZ(0);will-change:transform;box-shadow:0 280px 0 0 var(--sh-wall)}
+html{--sh-wall:#1b0f07}html[data-theme=light]{--sh-wall:#f4f4f6}html[data-theme=dark]{--sh-wall:#131315}
+.lib-plinth{position:relative;z-index:1;height:46px!important;box-shadow:inset 0 9px 10px -4px #000a,0 14px 26px -6px rgba(0,0,0,.42),0 3px 5px rgba(0,0,0,.3)}
+.lib-rows{z-index:1}
+.shelf-end{position:relative;display:flex;align-items:stretch;gap:10px;padding:26px 16px calc(120px + env(safe-area-inset-bottom))}
+.shelf-end button{border:0;display:flex;align-items:center;justify-content:center;gap:8px;height:64px;border-radius:20px;font:600 16px/1 var(--rw-sans);letter-spacing:-.01em;color:var(--sh-ink);background:var(--sh-tile);-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .18s cubic-bezier(.2,.8,.2,1),background .18s}
+.shelf-end button[hidden]{display:none}
+.shelf-end button:active{scale:.965}
+.shelf-more{flex:1}.shelf-less{width:64px;flex:none}
+html{--sh-ink:#f0dfc0;--sh-tile:rgba(255,236,206,.1)}html[data-theme=light]{--sh-ink:#1c1c1e;--sh-tile:rgba(118,118,128,.14)}html[data-theme=dark]{--sh-ink:#f2f2f4;--sh-tile:rgba(118,118,128,.26)}
+.clean .shelf-end{opacity:0;pointer-events:none;transition:opacity .25s}
+.first-book{position:absolute;z-index:4;left:7%;right:4%;bottom:0;height:100%;display:flex;align-items:flex-end;gap:10px;padding:0;border:0;background:none;color:rgba(255,241,214,.86);font:600 15px/1.4 var(--rw-sans);text-align:left;letter-spacing:-.01em}
+.first-book i{flex:none;width:calc(40px*var(--shelf-scale,.6)*1.05);height:78%;border:1.5px dashed rgba(255,236,200,.62);border-bottom-style:solid;border-radius:3px 3px 1px 1px;background:rgba(255,236,200,.07);animation:firstBook 2.6s ease-in-out infinite}
+.first-book span{align-self:center;padding-bottom:4%;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+@keyframes firstBook{50%{background:rgba(255,236,200,.18)}}
+[data-grid="3"] .first-book{font-size:12.5px;gap:7px}[data-grid="4"] .first-book{font-size:10.5px;gap:5px}
+@media (prefers-reduced-motion:reduce){.first-book i{animation:none}}
+.case3d .cf.frame{background-image:linear-gradient(var(--sh),var(--sh)),var(--frame,none),linear-gradient(var(--frame-c,#9a6436),var(--frame-c,#9a6436))}
+.case3d .cf.back{background-image:linear-gradient(var(--sh),var(--sh)),var(--back,none),linear-gradient(var(--back-c,#2f1c10),var(--back-c,#2f1c10))}
+/* a short message stands clear of the bar (its lower edge lay behind the bar by 4 points, which shows on the light wall) */
+html body .toast{bottom:calc(90px + env(safe-area-inset-bottom))!important}
+/* 꾸미기 lies over the wall now, not over a shelf that goes on for ever: in the light look its rows of tabs were white on white, and which one
+   was chosen could not be seen */
+html[data-theme=light] body #styleSheet.sheet{--rw-s2:rgba(118,118,128,.17);--rw-s3:#fff}
+html[data-theme=light] body #styleSheet :is(.style-groups,.seg):not(.ap-slide)>button.on{box-shadow:0 1px 5px rgba(0,0,0,.16),0 0 0 .5px rgba(0,0,0,.04)!important}
+html[data-theme=light] body #styleSheet .ap-slide>button{transition:none!important}
+html[data-theme=light] body #styleSheet .saved-card.empty{border-color:rgba(60,60,67,.32)}
