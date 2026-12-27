@@ -22,8 +22,7 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
         CAPPluginMethod(name: "glass", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "subject", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "mail", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "tap", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "lab", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "tap", returnType: CAPPluginReturnPromise)
     ]
     private var glassNav: AnyObject?
     private var glassBits: AnyObject?
@@ -47,20 +46,6 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
             tick.impactOccurred(intensity: kind == "sheet" ? 0.5 : 0.75)
             tick.prepare()
             call.resolve()
-        }
-    }
-
-    @objc func lab(_ call: CAPPluginCall) {
-        let mode = call.getInt("mode") ?? 0
-        DispatchQueue.main.async {
-            if #available(iOS 26.0, *) {
-                GlassLab.mode = mode
-                let nav = self.glassNav as? GlassNav
-                nav?.redo?()
-                let bits = self.glassBits as? GlassBits
-                bits?.redo?()
-                call.resolve(["mode": mode, "nav": nav?.seen() ?? "", "bits": bits?.seen() ?? ""])
-            } else { call.resolve() }
         }
     }
 
@@ -585,32 +570,29 @@ final class PageTextController: UIViewController {
     }
 }
 
+// Glass takes the side of what lies behind it: over an empty bay of the shelf it turns dark even while the page is light, and
+// black words on it were lost (seen on iOS 26.5). A colour that has been through here is the page's own while the glass agrees
+// with the page, and its counterpart as soon as the glass has changed sides.
 @available(iOS 26.0, *)
-@MainActor
-enum GlassLab {
-    static var mode = 0
-    static func ink(_ base: UIColor) -> UIColor {
-        if mode == 0 || mode > 2 { return base }
-        return UIColor { t in
-            var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
-            base.getRed(&r, green: &g, blue: &b, alpha: &a)
-            let lum = 0.2126 * r + 0.7152 * g + 0.0722 * b, grey = max(r, g, b) - min(r, g, b) < 0.06
-            if t.userInterfaceStyle == .dark {
-                if grey { return lum < 0.5 ? UIColor(white: 0.95, alpha: a) : base }
-                return lum < 0.45 ? UIColor(red: 0.922, green: 0.733, blue: 0.447, alpha: a) : base
-            }
-            if grey { return lum > 0.5 ? UIColor(white: 0.08, alpha: a) : base }
-            return lum > 0.45 ? UIColor(red: 0.549, green: 0.318, blue: 0.094, alpha: a) : base
+enum GlassInk {
+    static func follow(_ base: UIColor) -> UIColor {
+        var red: CGFloat = 0
+        var green: CGFloat = 0
+        var blue: CGFloat = 0
+        var alpha: CGFloat = 0
+        guard base.getRed(&red, green: &green, blue: &blue, alpha: &alpha) else { return base }
+        let light = 0.2126 * red + 0.7152 * green + 0.0722 * blue
+        let grey = max(red, green, blue) - min(red, green, blue) < 0.06
+        let rosy = red > green * 2.2
+        let onDark = grey ? UIColor(white: 0.95, alpha: alpha)
+            : rosy ? UIColor(red: 1, green: 0.54, blue: 0.46, alpha: alpha) : UIColor(red: 0.922, green: 0.733, blue: 0.447, alpha: alpha)
+        let onLight = grey ? UIColor(white: 0.08, alpha: alpha)
+            : rosy ? UIColor(red: 0.7, green: 0.25, blue: 0.18, alpha: alpha) : UIColor(red: 0.549, green: 0.318, blue: 0.094, alpha: alpha)
+        return UIColor { look in
+            if look.userInterfaceStyle == .dark { return light < 0.45 ? onDark : base }
+            return light > 0.55 ? onLight : base
         }
     }
-    static func glass(light: Bool) -> UIGlassEffect {
-        let effect = UIGlassEffect(style: .regular)
-        let paper = light ? UIColor(white: 0.985, alpha: 1) : UIColor(white: 0.08, alpha: 1)
-        if mode == 3 { effect.tintColor = paper.withAlphaComponent(0.35) }
-        if mode == 4 { effect.tintColor = paper.withAlphaComponent(0.6) }
-        return effect
-    }
-    static func look(_ light: Bool) -> UIUserInterfaceStyle { mode == 1 ? .unspecified : (light ? .light : .dark) }
 }
 
 // The bottom bar drawn with the system's own glass. It lies over the page's bar, in the same place, and only shows and
@@ -626,8 +608,6 @@ final class GlassNav: NSObject {
     private var buttons: [UIButton] = []
     private var names: [String] = []
     private var lastTheme = ""
-    var redo: (() -> Void)?
-    func seen() -> String { "bar \(bar.traitCollection.userInterfaceStyle.rawValue) content \(bar.contentView.traitCollection.userInterfaceStyle.rawValue) button \(buttons.first?.traitCollection.userInterfaceStyle.rawValue ?? -1)" }
     private var drawn: [(off: UIImage?, on: UIImage?)] = []
     private static let symbols = ["books.vertical", "calendar", "note.text", "paintbrush"]
 
@@ -663,7 +643,6 @@ final class GlassNav: NSObject {
     }
 
     func update(show: Bool, theme: String, active: Int, bar barFrame: CGRect, add addFrame: CGRect, tabs: [[String: Any]]) {
-        redo = { [weak self] in self?.lastTheme = ""; self?.update(show: show, theme: theme, active: active, bar: barFrame, add: addFrame, tabs: tabs) }
         let light = theme == "light"
         let ink = light ? UIColor(red: 0.078, green: 0.078, blue: 0.082, alpha: 1) : UIColor(red: 0.949, green: 0.949, blue: 0.953, alpha: 1)
         let paper = light ? UIColor(red: 0.988, green: 0.988, blue: 0.992, alpha: 1) : UIColor(red: 0.078, green: 0.078, blue: 0.082, alpha: 1)
@@ -671,15 +650,15 @@ final class GlassNav: NSObject {
         if theme != lastTheme {
             lastTheme = theme
             let look: UIUserInterfaceStyle = light ? .light : .dark
-            bar.overrideUserInterfaceStyle = GlassLab.look(light)
+            bar.overrideUserInterfaceStyle = look
             add.overrideUserInterfaceStyle = look
-            let glass = GlassLab.glass(light: light)
+            let glass = UIGlassEffect(style: .regular)
             bar.effect = glass
             let tinted = UIGlassEffect(style: .regular)
             tinted.tintColor = ink
             add.effect = tinted
             plus.tintColor = paper
-            pill.backgroundColor = GlassLab.ink(ink.withAlphaComponent(0.1))
+            pill.backgroundColor = GlassInk.follow(ink.withAlphaComponent(0.1))
         }
         bar.frame = barFrame
         add.frame = addFrame
@@ -714,7 +693,7 @@ final class GlassNav: NSObject {
             let button = buttons[index]
             button.frame = place.offsetBy(dx: -barFrame.minX, dy: -barFrame.minY)
             var look = button.configuration
-            look?.baseForegroundColor = GlassLab.ink(index == active ? amber : ink.withAlphaComponent(0.82))
+            look?.baseForegroundColor = GlassInk.follow(index == active ? amber : ink.withAlphaComponent(0.82))
             if index < drawn.count, let own = (index == active ? drawn[index].on : drawn[index].off) ?? drawn[index].off {
                 look?.image = own
             }
@@ -748,8 +727,6 @@ final class GlassBits: NSObject {
     private var labels: [String: UILabel] = [:]
     private var looks: [String: Bool] = [:]
     private var pictures: [String: UIImage] = [:]
-    var redo: (() -> Void)?
-    func seen() -> String { views.keys.sorted().map { "\($0):\(views[$0]!.contentView.traitCollection.userInterfaceStyle.rawValue)" }.joined(separator: " ") }
 
     init(web: WKWebView) {
         self.web = web
@@ -773,7 +750,6 @@ final class GlassBits: NSObject {
 
     func update(items: [[String: Any]]) {
         guard let web = web else { return }
-        redo = { [weak self] in self?.looks = [:]; self?.update(items: items) }
         var alive = Set<String>()
         for item in items {
             guard let id = item["id"] as? String else { continue }
@@ -797,15 +773,15 @@ final class GlassBits: NSObject {
             view.frame = place
             if looks[id] != dark {
                 looks[id] = dark
-                view.overrideUserInterfaceStyle = GlassLab.look(!dark)
-                let effect = GlassLab.glass(light: !dark)
+                view.overrideUserInterfaceStyle = dark ? .dark : .light
+                let effect = UIGlassEffect(style: .regular)
                 if fresh {
                     UIView.animate(withDuration: 0.18) { view.effect = effect }
                 } else {
                     view.effect = effect
                 }
             }
-            let tint = GlassLab.ink(GlassBits.color(item["color"]))
+            let tint = GlassInk.follow(GlassBits.color(item["color"]))
             let alpha = CGFloat((item["alpha"] as? NSNumber)?.doubleValue ?? 1)
             if let key = item["icon"] as? String, let picture = pictures[key] {
                 let image: UIImageView
