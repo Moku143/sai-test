@@ -4,7 +4,7 @@ import os
 src=os.path.dirname(os.path.abspath(__file__))+'/'
 s=open(src+'../v89.html',encoding='utf-8').read()
 css=open(src+'v67.css',encoding='utf-8').read()+open(src+'v69.css',encoding='utf-8').read()+open(src+'v70.css',encoding='utf-8').read()+open(src+'v71.css',encoding='utf-8').read()+'\n/*v72*/\n'+open(src+'v72.css',encoding='utf-8').read()+open(src+'v73.css',encoding='utf-8').read()+open(src+'v74.css',encoding='utf-8').read()+open(src+'v75.css',encoding='utf-8').read()+open(src+'v76.css',encoding='utf-8').read()+open(src+'v77.css',encoding='utf-8').read()+open(src+'v80.css',encoding='utf-8').read()+open(src+'v81.css',encoding='utf-8').read()+open(src+'v82.css',encoding='utf-8').read()+open(src+'v83.css',encoding='utf-8').read()+open(src+'v85.css',encoding='utf-8').read()+open(src+'v87.css',encoding='utf-8').read()+open(src+'v88.css',encoding='utf-8').read()+open(src+'v90.css',encoding='utf-8').read()+open(src+'v93.css',encoding='utf-8').read()
-js=open(src+'v67_ph.js',encoding='utf-8').read()+open(src+'v67.js',encoding='utf-8').read()+open(src+'v68.js',encoding='utf-8').read()+open(src+'v69_ph.js',encoding='utf-8').read()+open(src+'v69.js',encoding='utf-8').read()+open(src+'v70_rwc.js',encoding='utf-8').read()+open(src+'v70_ph.js',encoding='utf-8').read()+open(src+'v70.js',encoding='utf-8').read()+open(src+'v71.js',encoding='utf-8').read()+open(src+'v72.js',encoding='utf-8').read()+open(src+'v74.js',encoding='utf-8').read()+open(src+'v75.js',encoding='utf-8').read()+open(src+'v76.js',encoding='utf-8').read()+open(src+'v78.js',encoding='utf-8').read()+open(src+'v79.js',encoding='utf-8').read()+open(src+'v80.js',encoding='utf-8').read()+open(src+'v81.js',encoding='utf-8').read()+open(src+'v82.js',encoding='utf-8').read()+open(src+'v83.js',encoding='utf-8').read()+open(src+'v84.js',encoding='utf-8').read()+open(src+'v85.js',encoding='utf-8').read()+open(src+'v87.js',encoding='utf-8').read()+open(src+'v88.js',encoding='utf-8').read()+open(src+'v90.js',encoding='utf-8').read()+open(src+'v91.js',encoding='utf-8').read()+open(src+'v92.js',encoding='utf-8').read()+open(src+'v93.js',encoding='utf-8').read()+open(src+'v94.js',encoding='utf-8').read()+open(src+'v95.js',encoding='utf-8').read()+open(src+'v96.js',encoding='utf-8').read()
+js=open(src+'v67_ph.js',encoding='utf-8').read()+open(src+'v67.js',encoding='utf-8').read()+open(src+'v68.js',encoding='utf-8').read()+open(src+'v69_ph.js',encoding='utf-8').read()+open(src+'v69.js',encoding='utf-8').read()+open(src+'v70_rwc.js',encoding='utf-8').read()+open(src+'v70_ph.js',encoding='utf-8').read()+open(src+'v70.js',encoding='utf-8').read()+open(src+'v71.js',encoding='utf-8').read()+open(src+'v72.js',encoding='utf-8').read()+open(src+'v74.js',encoding='utf-8').read()+open(src+'v75.js',encoding='utf-8').read()+open(src+'v76.js',encoding='utf-8').read()+open(src+'v78.js',encoding='utf-8').read()+open(src+'v79.js',encoding='utf-8').read()+open(src+'v80.js',encoding='utf-8').read()+open(src+'v81.js',encoding='utf-8').read()+open(src+'v82.js',encoding='utf-8').read()+open(src+'v83.js',encoding='utf-8').read()+open(src+'v84.js',encoding='utf-8').read()+open(src+'v85.js',encoding='utf-8').read()+open(src+'v87.js',encoding='utf-8').read()+open(src+'v88.js',encoding='utf-8').read()+open(src+'v90.js',encoding='utf-8').read()+open(src+'v91.js',encoding='utf-8').read()+open(src+'v92.js',encoding='utf-8').read()+open(src+'v93.js',encoding='utf-8').read()+open(src+'v94.js',encoding='utf-8').read()+open(src+'v95.js',encoding='utf-8').read()+open(src+'v96.js',encoding='utf-8').read()+open(src+'v97.js',encoding='utf-8').read()
 def rep(a,b,n=None):
     global s
     c=s.count(a)
@@ -12,7 +12,7 @@ def rep(a,b,n=None):
     s=s.replace(a,b)
 i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v145'",1)
+rep("const SAI_VER='v89'","const SAI_VER='v146'",1)
 # v145: a turning leaf rose along its own face, so near upright it stood 8 pt off the spine and past upright its near edge went under the page.
 # It rises straight up from the book now, and a cover, which is hinged on the spine, does not rise at all (src/v90.js)
 rep("T.leaf.style.transform=`rotateY(${a.toFixed(2)}deg) translateZ(${(lift*16).toFixed(1)}px)`;","T.leaf.style.transform=`translateZ(${(1.5+(T.cover?0:lift*9)).toFixed(1)}px) rotateY(${a.toFixed(2)}deg)`;",1)
@@ -191,6 +191,11 @@ i=s.index(a)+len(a);j=s.index(')',i);s=s[:i]+base64.b64encode(open(src+'Galmuri1
 rep('바코드로 책을 찾을 때는 바코드 번호만 예스24에 보내 책 정보를 받아 옵니다.','바코드로 책을 찾을 때는 바코드 번호만 예스24에 보내 책 정보를 받아 오고, 그 책의 표지는 볼 때마다 예스24에서 불러옵니다.',1)
 rep('바코드 번호(ISBN)만 예스24에 보내 제목·지은이·크기를 받아 와요. 받아 온 정보와 찍은 표지는 이 기기에만 저장돼요.','바코드 번호(ISBN)만 예스24에 보내 제목·지은이·크기를 받아 와요. 표지는 볼 때마다 예스24에서 불러오고, 받아 온 정보와 직접 찍은 표지만 이 기기에 저장돼요.',1)
 rep('When you scan a barcode, only its number is sent to the YES24 bookstore to look the book up.','When you scan a barcode, only its number is sent to the YES24 bookstore to look the book up; its cover is then loaded from YES24 whenever it is shown.',2)
+# v146: books from abroad are looked up at openBD (Japan) and Open Library (elsewhere); the privacy words say where a barcode number goes
+rep('바코드로 책을 찾을 때는 바코드 번호만 예스24에 보내 책 정보를 받아 오고, 그 책의 표지는 볼 때마다 예스24에서 불러옵니다.','바코드로 책을 찾을 때는 바코드 번호만 책 정보를 주는 곳(예스24, 일본 책은 openBD, 그 밖의 해외 책은 Open Library)에 보내 책 정보를 받아 오고, 그 책의 표지는 볼 때마다 그곳에서 불러옵니다.',1)
+rep('바코드 번호(ISBN)만 예스24에 보내 제목·지은이·크기를 받아 와요. 표지는 볼 때마다 예스24에서 불러오고,','바코드 번호(ISBN)만 예스24에 보내 제목·지은이·크기를 받아 와요. 일본 책은 openBD, 그 밖의 해외 책은 Open Library에도 물어봐요. 표지는 볼 때마다 그곳에서 불러오고,',1)
+rep('When you scan a barcode, only its number is sent to the YES24 bookstore to look the book up; its cover is then loaded from YES24 whenever it is shown.','When you scan a barcode, only its number is sent out to look the book up: to the YES24 bookstore for Korean books, to openBD for Japanese ones and to Open Library for the rest. The cover is then loaded from there whenever it is shown.',2)
+rep('<li>책 정보 — 예스24</li>','<li>책 정보 — 예스24, openBD, Open Library</li>',1)
 # v141: the app is called 책일기 (사용자: "약간 책읽기 느낌으로 책일기는 어때?"). There is no name for the other languages yet, so
 # their sentences say "this app". Left alone on purpose: the word inside the diary lock ('readwood-diary/', v70.js) — diaries
 # already sent to someone would no longer open —, the keys things are saved under, and the app's id (app.readwood.ios).
@@ -212,4 +217,6 @@ rep("CV.quad=null;CV.hist=[];CV.miss=0;loadCV();return _open(mode,o)","CV.quad=n
 rep("camDetectLines=camDetectV44;await loadCV();const q=await quadFix(c,mode)","camDetectLines=camDetectV44;const q=await quadFix(c,mode)",1)
 rep("  if(CV.m){try{return warpQuad(CV.m,full,q,maxSide)}catch(e){console.warn('warp',e)}}","  if(CV.m||window.RWFIND){try{return warpQuad(CV.m,full,q,maxSide)}catch(e){console.warn('warp',e)}}",1)
 rep("function warpQuad(cv,full,q,maxSide){\n","function warpQuad(cv,full,q,maxSide){if(window.RWFIND){const z=RWFIND.flat(full,q,maxSide);if(z)return z}\n",1)
+# v146: the page says when the shelf stands, so that a diary that opened the app (src/v97.js) lands on it
+rep("placeDom();savePlaces()}fitTitles();firstDesign();","placeDom();savePlaces()}fitTitles();window.RWREADY=true;firstDesign();",1)
 open(out,'w',encoding='utf-8').write(s);print('ok',len(s))

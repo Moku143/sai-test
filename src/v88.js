@@ -31,7 +31,7 @@ async function cover(b){DV.backc=null;store={front:false,back:false,goods:''};cr
 // the source, under the closed book, while a store picture is what is shown
 const note=document.createElement('a');note.className='dv-y24';note.target='_blank';note.rel='noopener';note.textContent='표지 사진: 예스24';note.hidden=true;stage.append(note);
 function credit(){try{const t=page?page.textContent:'',on=!!store.goods&&!view.hidden&&((t==='앞표지'&&store.front)||(t==='뒤표지'&&store.back));
-    note.hidden=!on;if(on)note.href='https://www.yes24.com/product/goods/'+store.goods}catch(e){note.hidden=true}}
+    note.hidden=!on;if(on&&DV.b){note.href=RWLIVE.link(DV.b);note.textContent='표지 사진: '+RWLIVE.name(store.goods)}}catch(e){note.hidden=true}}
 try{if(page)new MutationObserver(credit).observe(page,{childList:true,characterData:true,subtree:true});new MutationObserver(credit).observe(view,{attributes:true,attributeFilter:['hidden']})}catch(e){}
 // The room keeps its colour: a book's reading view is painted like the open book's page; a diary's is not.
 // v133: on the phone (0.9.42) the reading view stayed plain, though the same build did colour it on the computer and its

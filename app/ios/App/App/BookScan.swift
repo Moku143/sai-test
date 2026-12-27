@@ -20,7 +20,8 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
         CAPPluginMethod(name: "live", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "nav", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "glass", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "subject", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "subject", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "mail", returnType: CAPPluginReturnPromise)
     ]
     private var glassNav: AnyObject?
     private var glassBits: AnyObject?
@@ -31,6 +32,17 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
         DispatchQueue.main.async {
             call.resolve(["value": VNDocumentCameraViewController.isSupported])
         }
+    }
+
+    // Diaries sent to this phone that are waiting for their place on the shelf (DiaryMail, SceneDelegate.swift). With
+    // `done` the page names one it has taken.
+    @objc func mail(_ call: CAPPluginCall) {
+        if let id = call.getString("done") {
+            DiaryMail.done(id)
+            call.resolve()
+            return
+        }
+        call.resolve(["files": DiaryMail.waiting()])
     }
 
     // The bottom bar as real glass (iOS 26 and later). The page says where its own bar is, which tab is lit and whether
