@@ -609,6 +609,9 @@ final class GlassNav: NSObject {
     private var names: [String] = []
     private var lastTheme = ""
     private var drawn: [(off: UIImage?, on: UIImage?)] = []
+    private var clear = UIGlassEffect(style: .regular)
+    private var filled = UIGlassEffect(style: .regular)
+    private var shown = false
     private static let symbols = ["books.vertical", "calendar", "note.text", "paintbrush"]
 
     init(web: WKWebView) {
@@ -652,11 +655,13 @@ final class GlassNav: NSObject {
             let look: UIUserInterfaceStyle = light ? .light : .dark
             bar.overrideUserInterfaceStyle = look
             add.overrideUserInterfaceStyle = look
-            let glass = UIGlassEffect(style: .regular)
-            bar.effect = glass
-            let tinted = UIGlassEffect(style: .regular)
-            tinted.tintColor = ink
-            add.effect = tinted
+            clear = UIGlassEffect(style: .regular)
+            filled = UIGlassEffect(style: .regular)
+            filled.tintColor = ink
+            if shown {
+                bar.effect = clear
+                add.effect = filled
+            }
             plus.tintColor = paper
             pill.backgroundColor = GlassInk.follow(ink.withAlphaComponent(0.1))
         }
@@ -700,15 +705,53 @@ final class GlassNav: NSObject {
             button.configuration = look
         }
         if active >= 0 && active < buttons.count {
+            let place = buttons[active].frame
+            pill.layer.cornerRadius = place.height / 2
+            if pill.isHidden || !shown {
+                pill.frame = place
+            } else if pill.frame != place {
+                // the mark slides to the tab that was chosen
+                UIView.animate(springDuration: 0.36, bounce: 0) { self.pill.frame = place }
+            }
             pill.isHidden = false
-            pill.frame = buttons[active].frame
-            pill.layer.cornerRadius = pill.bounds.height / 2
         } else {
             pill.isHidden = true
         }
-        let hidden = !show || barFrame.width < 40 || barFrame.height < 20
-        bar.isHidden = hidden
-        add.isHidden = hidden
+        appear(show && barFrame.width >= 40 && barFrame.height >= 20)
+    }
+
+    // Glass forms and dissolves; it does not switch on and off.
+    private func appear(_ show: Bool) {
+        guard show != shown else { return }
+        shown = show
+        if show {
+            if bar.isHidden {
+                bar.effect = nil
+                add.effect = nil
+                bar.contentView.alpha = 0
+                add.contentView.alpha = 0
+                bar.isHidden = false
+                add.isHidden = false
+            }
+            UIView.animate(withDuration: 0.24, delay: 0, options: [.beginFromCurrentState, .curveEaseOut]) {
+                self.bar.effect = self.clear
+                self.add.effect = self.filled
+                self.bar.contentView.alpha = 1
+                self.add.contentView.alpha = 1
+            }
+        } else {
+            UIView.animate(withDuration: 0.13, delay: 0, options: [.beginFromCurrentState, .curveEaseIn], animations: {
+                self.bar.effect = nil
+                self.add.effect = nil
+                self.bar.contentView.alpha = 0
+                self.add.contentView.alpha = 0
+            }, completion: { _ in
+                if !self.shown {
+                    self.bar.isHidden = true
+                    self.add.isHidden = true
+                }
+            })
+        }
     }
 
     @objc private func pressed(_ sender: UIButton) {

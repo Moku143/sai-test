@@ -2332,7 +2332,7 @@ html body .rww-card .rww-t{margin:0;font-weight:600}
 .rww-bar{grid-column:1/-1;height:10px;margin:14px 0 6px;border-radius:999px;background:var(--rw-s3);overflow:hidden}
 .rww-bar i{display:block;width:100%;height:100%;border-radius:inherit;transform-origin:0 50%;transform:scaleX(.02);background:var(--rw-on,#ebbb72)}
 
-/* ===== v147 — 시험: apple-design 스킬 (html.ap 일 때만; 설정 → 움직임) ===== */
+/* ===== v147 — 애플식 글자·유리·누름 (src/v98.js) ===== */
 /* letters: the phone's own face, tighter as they grow and a little wider when small; weight makes the order, not size alone */
 html.ap{--rw-serif:-apple-system,'SF Pro Display','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR',sans-serif}
 html.ap body :is(#bookTitle,.cal-head h2,.nt-head h2){font-family:var(--rw-serif)!important;font-size:30px!important;font-weight:700!important;line-height:1.16!important;letter-spacing:-.024em!important}
@@ -2371,7 +2371,7 @@ html.ap body :is(#settings,.send-sheet){animation:none!important;background:none
 html.ap body :is(#settings,.send-sheet)::before{content:'';position:absolute;inset:0;background:#000;opacity:calc(.36*var(--ap-dim,1))}html.ap body :is(.set-card,.ss-card){position:relative}
 html.ap body :is(.ap-ghost,.ap-veil,.ap-flight){pointer-events:none!important}html.ap body :is(.ap-ghost,.ap-ghost *){animation:none!important;transition:none!important}
 .ap-flight{position:fixed;z-index:19;display:flex;align-items:center;justify-content:center;pointer-events:none;will-change:transform}
-.ap-flight .object{will-change:transform;transform-style:preserve-3d}
+.ap-flight .object{will-change:transform;transform-style:preserve-3d}.ap-flight.ap-lay{z-index:905}
 html.ap body .ap-veil{animation:none!important;overflow:hidden!important}
 html.ap .modal.ap-fly .object{visibility:hidden!important}html.ap .modal.ap-fly .stage::after{opacity:.4}
 html.ap .flying{display:none!important}html.ap .book-slot.ap-out{opacity:0!important}
@@ -2385,8 +2385,18 @@ html.ap #dvStage{touch-action:none}
 /* larger letters asked of the phone: the words of the app grow; what is printed on a book does not */
 html.ap :is(.dy-measure,.dv-book,.dy-pg,.book-slot,.object,.ap-flight,.nt-cover,.cal-th,.dm-box,#dmBox,.case3d,.pp-view,.first-wood){-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html.ap body .tint-top{flex-wrap:wrap;row-gap:6px}html.ap body .tint-top *{white-space:nowrap}
-/* the switch */
-.ap-tag{font-size:12px;font-weight:600;color:var(--rw-t3);margin-left:6px}
+/* a question: short, in the middle, its answers side by side and as wide as each other */
+html.ap body .ask{background:rgba(0,0,0,.3)!important;animation:none!important}
+html.ap body .ask-card{width:min(306px,calc(100vw - 72px))!important;border-radius:34px!important;padding:24px 14px 14px!important;text-align:center;animation:none!important}
+html.ap body .ask-card p{margin:0 8px 18px!important;font-size:17px!important;font-weight:600;line-height:1.36!important;letter-spacing:-.012em;text-wrap:balance;word-break:keep-all}
+html.ap body .ask-card input{text-align:center;border-radius:22px!important;height:46px}
+html.ap body .ask-btns{justify-content:stretch!important;gap:8px}
+html.ap body .ask-btns button{flex:1 1 0;min-width:0;height:48px;min-height:48px;border-radius:24px!important;padding:0 10px!important;font-size:17px!important;letter-spacing:-.008em}
+html.ap body #dvStyle{font-family:var(--rw-serif)!important;letter-spacing:-.02em}
+html.ap body .dy-top #dvTitle{letter-spacing:-.012em}
+/* the sliding mark lies under the words of the row */
+html.ap .ap-thumb{position:absolute;pointer-events:none;z-index:0;will-change:transform}
+html.ap .ap-slide>button{position:relative;z-index:1}html.ap .ap-slide>button.on{background:none!important;box-shadow:none!important}
 </style></head><body><main id="library" class="library"><div class="lib-crown" aria-hidden="true"></div><div id="rows" class="lib-rows" aria-label="나의 책장"></div><div class="lib-plinth" aria-hidden="true"></div></main><section id="notesPanel" class="notes-panel" hidden><h2>내가 남긴 기록</h2><div id="notesList"></div></section><nav class="app-nav" aria-label="앱 메뉴"><button id="navShelf" class="active"><span>▤</span>책장</button><button id="navNotes"><span>▧</span>기록</button><button id="navAdd" class="nav-add" aria-label="책 추가: 책등 사진 찍기 또는 고르기"><span>＋</span>책 추가</button><button id="navStyle" aria-haspopup="dialog"><span>◐</span>꾸미기</button></nav><input type="file" accept="image/*" capture="environment" id="addPhoto" hidden><input type="file" accept=".saibook,.txt,application/json,text/plain" id="importCard" hidden><div class="add-menu" id="addMenu" role="menu" hidden><button id="addShoot" role="menuitem"><b>책등 찍기</b><span>카메라로 바로 찍어요. 사진은 이 앱 안에만 저장돼요.</span></button><button id="addCard" role="menuitem"><b>받은 책 열기</b><span>친구가 에어드롭으로 보낸 책 카드(.saibook)를 꽂아요.</span></button></div><div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askMsg"><div class="ask-card"><p id="askMsg"></p><input id="askInput" type="text" maxlength="40" hidden aria-label="이름"><div class="ask-btns"><button id="askNo">취소</button><button id="askYes">확인</button></div></div></div><div class="sheet" id="styleSheet" role="dialog" aria-label="책장 꾸미기" hidden><div class="sheet-head"><h3>책장 꾸미기</h3><button class="sheet-x" id="styleClose" aria-label="닫기">✕</button></div><div class="case-stage" id="caseStage" aria-label="책장 미리보기, 드래그해서 돌려보기"><div class="case3d" id="case3d"></div><span class="case-hint">드래그해서 돌려보기</span></div><div class="style-groups" id="styleGroups"></div><div class="strip"><button class="strip-arrow prev" id="stripPrev" aria-label="이전 디자인">‹</button><div class="style-list" id="styleList" role="listbox" aria-label="책장 디자인"></div><button class="strip-arrow next" id="stripNext" aria-label="다음 디자인">›</button></div><div class="tint"><div class="tint-top"><div class="seg" id="tintParts"><button data-part="ink">무늬색</button><button data-part="base">바탕색</button><button data-part="back">뒷판</button></div><span class="tint-chip" id="tintChip"></span><span class="tint-hex" id="tintHex"></span><button class="tint-reset" id="tintReset">원래 색</button></div><div class="inks" id="tintInks"></div></div><div class="saved"><div class="saved-head"><h4>내 디자인</h4><span class="saved-count" id="savedCount"></span></div><div class="strip saved-strip"><button class="strip-arrow prev" id="savedPrev" aria-label="이전 내 디자인">‹</button><div class="saved-list" id="savedList" aria-label="내 디자인"></div><button class="strip-arrow next" id="savedNext" aria-label="다음 내 디자인">›</button></div></div></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle"><button class="close" id="close" aria-label="책장으로 돌아가기">×</button><div class="viewer-wrap"><div class="stage" id="stage"><div class="object" id="object"><div class="inside-page" id="insidePage"><div class="page-label">읽고 나서</div><h3 id="pageTitle"></h3><p id="pageText"></p><span class="page-number">1</span></div><div class="face front" id="front"></div><div class="face back" id="back"></div><div class="face left" id="left"></div><div class="face right"></div><div class="face top"></div><div class="face bottom"></div></div><div class="hint">누른 채 움직이면 회전 · 짧게 누르면 펼치기<br>휠로 확대 · 방향키로 회전</div></div><div class="info"><span class="eyebrow" id="ordinal"></span><h2 id="bookTitle"></h2><span class="badge" id="photoBadge"></span><p id="description"></p><div class="controls"><button data-view="front">앞표지</button><button data-view="back">뒷표지</button><button data-view="spine">책등</button><button data-view="top">위쪽</button><button data-view="bottom">아래쪽</button><button data-view="reset">기본 각도</button></div><button class="open-btn" id="openToggle" aria-pressed="false">책 펼치기</button><div class="actions"><button id="auto">자동 회전</button><button id="return">책장에 꽂기</button></div><label class="range">확대<input id="zoom" type="range" min="65" max="135" value="100" aria-label="책 확대 비율"></label><label class="note-label" for="note">펼친 페이지에 내 메모 써보기</label><textarea class="page-note" id="note" placeholder="이 책에서 기억하고 싶은 이야기를 적어보세요."></textarea><label class="upload-label">＋ 이 책 앞표지 찍기<input type="file" accept="image/*" capture="environment" id="upload" hidden></label><p style="font-size:11px">사진이 없는 면은 책등과 같은 색으로 채워요.<br>찍은 사진은 이 앱 안에만 저장되고, 휴대폰 사진 앱에는 저장되지 않아요.</p><p class="gift-note" id="giftNote" hidden></p><div class="actions book-extra"><button id="sendBook">친구에게 보내기</button><button id="deleteBook" class="danger">책 지우기</button></div></div></div></div><div class="toast" id="toast"></div><script>/* planck.js 1.4.3 (MIT License, Copyright (c) Erin Catto, Ali Shakiba) - https://github.com/piqnt/planck.js */
 (function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?factory(exports):typeof define==="function"&&define.amd?define(["exports"],factory):(global=typeof globalThis!=="undefined"?globalThis:global||self,factory(global.planck={}))})(this,function(exports2){"use strict";
 /**
@@ -8144,8 +8154,7 @@ new MutationObserver(bar).observe(document.body,{subtree:true,attributes:true,at
     for(const b of d.querySelectorAll('button'))b.onclick=()=>{pick(b.dataset.v);paint()};paint();return d};
   const theme=seg('setTheme','화면 색',[['auto','자동'],['light','라이트'],['dark','다크'],['brown','우드']],pref,v=>{try{v==='auto'?localStorage.removeItem('rw-theme'):localStorage.setItem('rw-theme',v)}catch(e){}apply()});
   const grid=seg('setGrid','한 단에 놓는 칸',[['2','2칸'],['3','3칸'],['4','4칸']],()=>{try{return SAI_GRID}catch(e){return 4}},v=>{try{setGrid(+v)}catch(e){}});
-  const feel=seg('setFeel','움직임과 글자 (시험)',[['now','지금'],['apple','애플']],()=>window.RWAP&&RWAP.on?'apple':'now',v=>{if(window.RWAP)RWAP.set(v==='apple')});
-  lang.after(theme,grid,feel);
+  lang.after(theme,grid);
   // gone: the test tools, and the experimental 45MB outline model (the phone's own scanner finds the edges now)
   card.querySelector('#setTest')?.closest('.set-group')?.remove();card.querySelector('#setSam')?.closest('.set-row')?.remove()}).observe(st,{childList:true,subtree:true})}
 try{localStorage.removeItem('sai-sam')}catch(e){}
@@ -9964,23 +9973,22 @@ window.RWMAIL=async function(){let r=null;try{r=await ask({})}catch(e){return}  
 window.RWMAIL();
 })();
 
-// ===== v147 — 시험: apple-design 스킬을 입힌 움직임 =====
-// 사용자: "오픈 소스에 apple-design이라는 스킬 있다던데 한 번 적용해봐 해보고 비교해보자 어떻게 다른지". The skill (Emil Kowalski, MIT)
-// puts Apple's talks into rules: answer on the press, follow the finger exactly, let every movement be caught and turned
-// round, go on at the finger's own speed, aim at where a flick would come to rest, resist softly at the ends, leave the way
-// you came. What the app did against those rules, as measured before this was written:
+// ===== v147 — 애플식 움직임과 글자 =====
+// 사용자: "오픈 소스에 apple-design이라는 스킬 있다던데 한 번 적용해봐 해보고 비교해보자 어떻게 다른지", then, having seen both side by side:
+// "애플이 좋네 애플로 맞춰줘". The skill (Emil Kowalski, MIT) puts Apple's talks into rules: answer on the press, follow the finger
+// exactly, let every movement be caught and turned round, go on at the finger's own speed, aim at where a flick would come to
+// rest, resist softly at the ends, leave the way you came. What the app did against those rules, as measured before:
 //   - a turning page took no touch until it had landed, and its end was decided by "more than 45 %" and run on a clock;
 //   - pulling past the first or the last page did nothing;
 //   - a sheet could not be pulled down, and vanished instead of leaving;
 //   - a closed book was simply gone; it came from its place on the shelf and did not go back there;
 //   - the 3D book stopped dead when it was let go.
-// Everything here works only while <html> has the class "ap" (설정 → 움직임), so that the two can be compared on the phone.
+// Someone who has asked the phone for less motion gets none of the movement (calm()); then the old code below still runs.
 (()=>{
-const root=document.documentElement,$i=i=>document.getElementById(i),KEY='rw-feel';
+const root=document.documentElement,$i=i=>document.getElementById(i);root.classList.add('ap');try{localStorage.removeItem('rw-feel')}catch(e){}
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const now=()=>performance.now();
-const A=window.RWAP={get on(){return root.classList.contains('ap')},set(v){root.classList.toggle('ap',!!v);try{v?localStorage.setItem(KEY,'apple'):localStorage.removeItem(KEY)}catch(e){}for(const f of A.watch)f(!!v)},watch:[]};
-try{if(localStorage.getItem(KEY)==='apple')root.classList.add('ap')}catch(e){}
+const A=window.RWAP={get on(){return root.classList.contains('ap')}};
 
 // ---------- a spring, as Apple describes one: damping ratio and response in seconds ----------
 // Its place and speed are known at every moment, so it can be caught, aimed elsewhere, or start at a finger's speed.
@@ -10043,14 +10051,24 @@ function give(){const b=B;if(!b)return;B=null;const s=new Spring(b.x,{z:Math.abs
 let idle=null;
 A.turn=dir=>{if(T)land(sp?sp.to===1:T.p>.5);const t=take(dir);if(t)settle(1,0,{r:.62});else if(!H){B={x:0,v:-dir*420};give()}};
 {const _t=dvTurn;dvTurn=function(dir){if(!A.on||calm())return _t.apply(this,arguments);A.turn(dir)};$i('dvPrev').onclick=()=>dvTurn(-1);$i('dvNext').onclick=()=>dvTurn(1)}
+// From the hand onto the table: the 3D book lays itself flat where the closed book is going to lie, and opens there.
+let LAY=null;function lay(b,open){try{
+  if(!modal.classList.contains('open')||current!==b||document.querySelector('.ap-flight'))return false;const S=$i('stage').getBoundingClientRect(),to=(book.querySelector('.dy-closed')||book).getBoundingClientRect();if(!to.height||S.bottom<60||S.top>innerHeight-60)return false;
+  const el=document.createElement('div');el.className='ap-flight ap-lay';el.setAttribute('aria-hidden','true');Object.assign(el.style,{left:S.left+'px',top:S.top+'px',width:S.width+'px',height:S.height+'px',perspective:getComputedStyle($i('stage')).perspective});
+  const obj=object.cloneNode(true);{const a=[...object.querySelectorAll('img')],c=[...obj.querySelectorAll('img')];a.forEach((im,i)=>{const t=c[i];if(!t)return;const m=document.createComment('');im.replaceWith(m);t.replaceWith(im);m.replaceWith(t)})}
+  obj.classList.remove('opened');Object.assign(obj.style,{opacity:1,transition:'none',visibility:'visible',transform:'rotateX(0deg) rotateY(0deg)'});el.append(obj);document.body.append(el);
+  const f=obj.querySelector('#front'),r=f.getBoundingClientRect(),k=to.height/(r.height||1),w=to.width/(r.width||1),cx=S.left+S.width/2,cy=S.top+S.height/2,dx=to.left+to.width/2-cx-(r.left+r.width/2-cx)*w,dy=to.top+to.height/2-cy-(r.top+r.height/2-cy)*k,x0=rx,y0=ry,z0=zoom,y1=360*Math.round(ry/360);
+  const A1=q=>({transform:`translate(${(dx*q).toFixed(1)}px,${(dy*q).toFixed(1)}px) scale(${(1+(w-1)*q).toFixed(4)},${(1+(k-1)*q).toFixed(4)})`}),A2=q=>({transform:`rotateX(${(x0*(1-q)).toFixed(2)}deg) rotateY(${(y0+(y1-y0)*q).toFixed(2)}deg) scale(${(z0+(1-z0)*q).toFixed(4)})`});
+  Object.assign(el.style,A1(0));Object.assign(obj.style,A2(0));st.style.opacity='0';modal.classList.add('ap-fly');const s=new Spring(0,{r:.46});s.aim(1,0);const me=LAY={end(go2){if(LAY!==me)return;LAY=null;run1.stop();st.style.opacity='';modal.classList.remove('ap-fly');if(!go2){el.remove();return}el.style.transition='opacity .12s linear';el.style.opacity='0';setTimeout(()=>el.remove(),130);open()}};
+  const run1=play(s,[[el,A1],[obj,A2],[st,q=>({opacity:Math.max(0,Math.min(1,(q-.7)/.3)).toFixed(3)})]],()=>me.end(true),.006);return true}catch(e){console.warn('lay',e);document.querySelector('.ap-lay')?.remove();st.style.opacity='';modal.classList.remove('ap-fly');LAY=null;return false}}
 // entering: the cover opens by the same spring, and can be caught while it does
 if(window.RWCV){const e0=RWCV.enter;RWCV.enter=function(b){if(!A.on)return e0.apply(this,arguments);try{RWCV.dress(b)}catch(e){}
-  if(DV.mode==='one'||DV.views.length<3)return false;typeFinish();T=null;DV.vi=0;dvRender(0);setTimeout(()=>{if(DV.b!==b||DV.vi!==0||T||H)return;if(take(1))settle(1,0,{r:.95})},140);return true}}
-{const c0=closeDiary;closeDiary=function(){go&&go.stop();go=sp=T=H=null;if(A.on){shift(0);DV.turning=false}return c0.apply(this,arguments)}}
+  if(DV.mode==='one'||DV.views.length<3)return false;typeFinish();T=null;DV.vi=0;dvRender(0);const open=()=>{if(DV.b!==b||DV.vi!==0||T||H)return;if(take(1))settle(1,0,{r:.95})};if(!lay(b,open))setTimeout(open,140);return true}}
+{const c0=closeDiary;closeDiary=function(){LAY&&LAY.end(false);go&&go.stop();go=sp=T=H=null;if(A.on){shift(0);DV.turning=false}return c0.apply(this,arguments)}}
 $i('dvClose').onclick=()=>closeDiary();
 
 const free=e=>!A.on||calm()||H||(e.button||0)>0;
-st.addEventListener('pointerdown',e=>{if(free(e))return;const t=now();H={id:e.pointerId,x:e.clientX,y:e.clientY,t,tr:new Trail(),tgt:e.target};H.tr.add(e.clientX,e.clientY,t);
+st.addEventListener('pointerdown',e=>{if(free(e))return;if(LAY)LAY.end(true);const t=now();H={id:e.pointerId,x:e.clientX,y:e.clientY,t,tr:new Trail(),tgt:e.target};H.tr.add(e.clientX,e.clientY,t);
   if(idle){idle.stop();idle=null;const m=/^(-?[\d.]+)px/.exec(book.style.translate||'');if(!T&&m)B={x:+m[1],from:+m[1]}}
   if(T&&go){const c=go.stop();go=null;H.was=sp.to;H.caught=true;H.pc=T.p}});
 function hold(e){                                       // the leaf from now on follows the finger, without a jump
@@ -10101,22 +10119,24 @@ A.page={get T(){return T},get sp(){return sp},get H(){return H},solve,at,land};
 // shelf and 0 in the hand, on a spring: closing a book that is still on its way out turns it round where it is.
 let F=null;const homeOf=btn=>{const r=btn.getBoundingClientRect(),m=getComputedStyle(btn).transform.match(/matrix\(([^)]+)\)/),v=m?m[1].split(',').map(Number):[1,0];
   return {x:r.left+r.width/2,y:r.top+r.height/2,a:Math.atan2(v[1],v[0]),h:btn.offsetHeight||r.height,w:btn.offsetWidth||r.width}};
+// while the finger is still on a book its pictures are made ready, so that it does not set out with a blank cover
+const warm=new Map();document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.book-slot');if(!t)return;const b=books.find(b=>bookButtons[b.id]===t);if(!b||warm.has(b))return;
+  warm.set(b,[b.front,b.spine].filter(s=>typeof s==='string'&&/^data:image/.test(s)).map(s=>{const im=new Image();im.src=s;im.decode&&im.decode().catch(()=>{});return im}));if(warm.size>4)warm.delete(warm.keys().next().value)},true);
 const flyEl=f=>q=>{const k=Math.max(-.06,Math.min(1.06,q));return {transform:`translate(${(f.dx*k).toFixed(1)}px,${(f.dy*k).toFixed(1)}px) scale(${(1+(f.k-1)*k).toFixed(4)}) rotate(${(f.home.a*Math.max(0,Math.min(1,k))).toFixed(4)}rad)`}};
 const flyObj=f=>q=>{const k=Math.max(-.06,Math.min(1.06,q));return {transform:`rotateX(${(f.rx*(1-k)).toFixed(2)}deg) rotateY(${(f.ry+(f.ry1-f.ry)*k).toFixed(2)}deg) scale(${(f.zoom+(1-f.zoom)*k).toFixed(4)})`}};
 const flyVeil=q=>({opacity:Math.max(0,1-Math.max(0,q)*1.7).toFixed(3)});
 function endFly(f,home){if(F!==f)return;F=null;f.go&&f.go.stop();f.mo&&f.mo.disconnect();f.el.remove();f.veil&&f.veil.remove();modal.classList.remove('ap-fly');f.btn.classList.remove('ap-out');
   if(home){tick('shelf');try{bookSfx('drop')}catch(e){}}else{object.style.opacity=1;object.style.transition='none';rx=f.rx;ry=f.ry;transform()}}
 const goal=f=>{f.dx=f.home.x-f.cx-f.ox;f.dy=f.home.y-f.cy-f.oy};
-const __m=n=>{(window.__marks=window.__marks||[]).push([n,Math.round(performance.now())])};
-function makeFly(b,btn,at0){__m('make');const S=$i('stage').getBoundingClientRect(),el=document.createElement('div');el.className='ap-flight';el.setAttribute('aria-hidden','true');const cs=getComputedStyle($i('stage'));
+function makeFly(b,btn,at0){const S=$i('stage').getBoundingClientRect(),el=document.createElement('div');el.className='ap-flight';el.setAttribute('aria-hidden','true');const cs=getComputedStyle($i('stage'));
   Object.assign(el.style,{left:S.left+'px',top:S.top+'px',width:S.width+'px',height:S.height+'px',perspective:cs.perspective});
-  __m('stage rect+style');const obj=object.cloneNode(true);__m('clone');
+  const obj=object.cloneNode(true);
   // the pictures already drawn go on the journey; their copies, which have yet to be decoded, wait on the stage
   {const a=[...object.querySelectorAll('img')],c=[...obj.querySelectorAll('img')];a.forEach((im,i)=>{const t=c[i];if(!t)return;const m=document.createComment('');im.replaceWith(m);t.replaceWith(im);m.replaceWith(t)})}
-  obj.classList.remove('opened');obj.style.opacity=1;obj.style.transition='none';obj.style.visibility='visible';el.append(obj);document.body.append(el);__m('swap+append');
+  obj.classList.remove('opened');obj.style.opacity=1;obj.style.transition='none';obj.style.visibility='visible';el.append(obj);document.body.append(el);
   const f={b,btn,el,obj,rx,ry,zoom,ry1:90+360*Math.round((ry-90)/360),dx:0,dy:0,k:1,home:homeOf(btn)};
   // where the spine is drawn when it faces us, so that it lands on the book's own place at its own size
-  obj.style.transform='rotateX(0deg) rotateY(90deg)';const sp=obj.querySelector('.left')||obj.querySelector('#left'),r=sp?sp.getBoundingClientRect():S;__m('spine rect');f.k=f.home.h/(r.height||S.height*.7);
+  obj.style.transform='rotateX(0deg) rotateY(90deg)';const sp=obj.querySelector('.left')||obj.querySelector('#left'),r=sp?sp.getBoundingClientRect():S;f.k=f.home.h/(r.height||S.height*.7);
   f.cx=S.left+S.width/2;f.cy=S.top+S.height/2;f.ox=(r.left+r.width/2-f.cx)*f.k;f.oy=(r.top+r.height/2-f.cy)*f.k;goal(f);f.sp=new Spring(at0,{r:.46});Object.assign(el.style,flyEl(f)(at0));Object.assign(obj.style,flyObj(f)(at0));
   // a cover whose tone is matched to its spine a moment after the book opens changes on the way as well, not on landing
   f.mo=new MutationObserver(()=>{if(current!==b)return;for(const id of ['front','back','left']){const a=$i(id),c=obj.querySelector('#'+id),x=a&&a.querySelectorAll('img'),y=c&&c.querySelectorAll('img');if(!x||!y)continue;if(x.length!==y.length)c.innerHTML=a.innerHTML;else x.forEach((im,i)=>{if(y[i].src!==im.src)y[i].src=im.src})}});f.mo.observe(object,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});return f}
@@ -10132,9 +10152,9 @@ addEventListener('scroll',()=>{const f=F;if(!f||f.to!==1||!f.go)return;f.home=ho
   catch(e){console.warn('home',e);if(F)endFly(F,true);if(current)c0()}};
  closeBook=home;for(const i of ['close','return'])if($i(i))$i(i).onclick=home;
  const o0=openBook;openBook=function(b,btn){if(!A.on||calm())return o0.apply(this,arguments);A.halt3();btn=btn||bookButtons[b.id];const f0=F&&F.b===b?F:null;if(F&&!f0)endFly(F,true);
-  __m('open');const r=o0.apply(this,arguments);__m('base open done');try{for(const x of document.querySelectorAll('.flying'))x.remove();modal.scrollTop=0;rx=-12;ry=-28;zoom=1;let f=f0;
+  const r=o0.apply(this,arguments);try{for(const x of document.querySelectorAll('.flying'))x.remove();modal.scrollTop=0;rx=-12;ry=-28;zoom=1;let f=f0;
     if(f){f.veil&&f.veil.remove();f.veil=null}else{f=makeFly(b,btn,1);F=f}
-    modal.classList.add('ap-fly');btn.classList.add('ap-out');aimFly(f,0,{r:.6,z:1});__m('aimed');requestAnimationFrame(()=>{__m('frame 1');requestAnimationFrame(()=>{__m('frame 2');requestAnimationFrame(()=>__m('frame 3'))})})}catch(e){console.warn('out',e);if(F)endFly(F,false)}return r}}
+    modal.classList.add('ap-fly');btn.classList.add('ap-out');aimFly(f,0,{r:.6,z:1})}catch(e){console.warn('out',e);if(F)endFly(F,false)}return r}}
 
 // ================= sheets =================
 // A sheet rises from below and goes back below. It can be taken anywhere it does not itself scroll (or once it is at its
@@ -10180,18 +10200,41 @@ function drop(e,cancel){if(!D||e.pointerId!==D.id)return;const d=D;D=null;const 
   else slide(s,0,v,{r:.3,z:.8})}
 addEventListener('pointerup',e=>drop(e,false),true);addEventListener('pointercancel',e=>drop(e,true),true);
 
+// ================= whole pages and questions =================
+// Writing, drawing, making a diary, choosing words on a page: they come up from a little below and go back down.
+const copyInk=(a,b)=>{const x=a.querySelectorAll('canvas'),y=b.querySelectorAll('canvas');for(let i=0;i<x.length&&i<y.length&&i<6;i++)try{if(x[i].width&&x[i].height)y[i].getContext('2d').drawImage(x[i],0,0)}catch(e){}const t=a.querySelectorAll('textarea,input'),u=b.querySelectorAll('textarea,input');t.forEach((o,i)=>{if(u[i]&&o.type!=='file')try{u[i].value=o.value}catch(e){}})};
+const rise=k=>({opacity:Math.max(0,Math.min(1,k)).toFixed(3),translate:`0px ${((1-k)*52).toFixed(1)}px`}),pop=k=>({opacity:Math.max(0,Math.min(1,k*1.4)).toFixed(3),scale:(.9+.1*k).toFixed(4)});
+const tidyUp=e=>{e.style.opacity=e.style.translate=e.style.scale=''};
+function comes(e,look,inner){if(!e)return;let was=vis(e),go=null,g=null;const at=n=>inner?n.querySelector(inner):n;
+  new MutationObserver(()=>{const is=vis(e);if(is===was)return;was=is;if(!A.on||calm())return;go&&go.stop();g&&g.remove();g=null;
+    if(is){const c=at(e),s=new Spring(0,{r:.34});s.aim(1,0);go=play(s,[[c,look]],()=>tidyUp(c),.004)}
+    else{const c=at(e);if(c)tidyUp(c);g=e.cloneNode(true);copyInk(e,g);g.hidden=false;g.classList.add('ap-ghost');e.after(g);const me=g,s=new Spring(1,{r:.24});s.aim(0,0);go=play(s,inner?[[at(g),look],[g,k=>({opacity:Math.max(0,Math.min(1,k)).toFixed(3)})]]:[[g,look]],()=>{me.remove();if(g===me)g=null},.02)}}).observe(e,{attributes:true,attributeFilter:['hidden']})}
+for(const i of ['diaryEdit','drawPad','diaryMaker','pagePick'])comes($i(i),rise);
+comes($i('diaryView'),k=>({opacity:Math.max(0,Math.min(1,k)).toFixed(3)}));
+comes($i('ask'),pop,'.ask-card');
+
+// ================= choices side by side =================
+// The mark under the chosen one slides to the next instead of jumping.
+const ROW='.set-seg,.nt-chips,#styleGroups,#tintParts,#dmFaces,#dmMat';
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button'),box=b&&b.closest(ROW);if(!box||!A.on||calm())return;const old=box.querySelector('button.on');if(!old||old===b)return;
+  const R=box.getBoundingClientRect(),a=old.getBoundingClientRect(),cs=getComputedStyle(old),look={background:cs.background,borderRadius:cs.borderRadius,boxShadow:cs.boxShadow};if(!a.width||cs.backgroundColor==='rgba(0, 0, 0, 0)'&&cs.backgroundImage==='none')return;
+  queueMicrotask(()=>requestAnimationFrame(()=>{const n=box.isConnected&&box.querySelector('button.on');if(!n||n===old)return;const z=n.getBoundingClientRect(),r0=box.getBoundingClientRect(),t=document.createElement('i');t.className='ap-thumb';t.setAttribute('aria-hidden','true');
+    Object.assign(t.style,look,{left:(z.left-r0.left-box.clientLeft+box.scrollLeft)+'px',top:(z.top-r0.top-box.clientTop+box.scrollTop)+'px',width:z.width+'px',height:z.height+'px'});if(getComputedStyle(box).position==='static')box.style.position='relative';
+    box.querySelectorAll('.ap-thumb').forEach(x=>x.remove());box.append(t);box.classList.add('ap-slide');const dx=a.left-z.left-(R.left-r0.left),k=a.width/z.width,s=new Spring(0,{r:.32});s.aim(1,0);
+    play(s,[[t,q=>({transform:`translateX(${(dx*(1-q)+(a.width-z.width)/2*(1-q)).toFixed(1)}px) scaleX(${(k+(1-k)*q).toFixed(4)})`})]],()=>{t.remove();if(!box.querySelector('.ap-thumb'))box.classList.remove('ap-slide')},.004)}))},true);
+
 // ================= menus =================
 // A menu grows out of the button that called it, and goes back into it.
-const POP=[[()=>$i('gridPop'),()=>$i('gridBtn')],[()=>document.querySelector('.rw-menu'),()=>document.querySelector('.rw-more')],[()=>$i('dvMenu'),()=>$i('dvMore')]];
-for(const [el,by] of POP){const e=el();if(!e)continue;let was=vis(e),g=null,go=null;const origin=()=>{const b=by(),r=e.getBoundingClientRect(),q=b&&b.getBoundingClientRect();return q&&q.width?`${q.left+q.width/2-r.left}px ${q.top+q.height/2-r.top}px`:'50% 0'};
+const POP=[[()=>$i('gridPop'),()=>$i('gridBtn')],[()=>document.querySelector('.rw-menu'),()=>document.querySelector('.rw-more')],[()=>$i('dvMenu'),()=>$i('dvMore')],[()=>$i('dvStyleSheet'),()=>$i('dvStyle')]];
+for(const [el,by] of POP){const e=el();if(!e)continue;let was=vis(e),g=null,go=null,shape='';const origin=()=>{const b=by(),r=e.getBoundingClientRect(),q=b&&b.getBoundingClientRect();return q&&q.width?`${q.left+q.width/2-r.left}px ${q.top+q.height/2-r.top}px`:'50% 0'};
   const grow=k=>({scale:(.32+.68*k).toFixed(4),opacity:Math.min(1,Math.max(0,k*1.5)).toFixed(3),filter:`blur(${(Math.max(0,1-k)*7).toFixed(1)}px)`}),clear=n=>{n.style.scale=n.style.opacity=n.style.filter=''};
   new MutationObserver(()=>{const is=vis(e);if(is===was)return;was=is;if(!A.on||calm())return;go&&go.stop();
-    if(is){if(g){g.remove();g=null}e.style.transformOrigin=origin();const s=new Spring(0,{r:.32});s.aim(1,0);go=play(s,[[e,grow]],()=>clear(e),.006)}
-    else{clear(e);g=e.cloneNode(true);g.hidden=false;g.classList.add('ap-ghost');g.style.display='flex';e.after(g);const me=g,s=new Spring(1,{r:.24});s.aim(0,0);go=play(s,[[g,grow]],()=>me.remove(),.02)}}).observe(e,{attributes:true,attributeFilter:['hidden']})}
+    if(is){if(g){g.remove();g=null}shape=getComputedStyle(e).display;e.style.transformOrigin=origin();const s=new Spring(0,{r:.32});s.aim(1,0);go=play(s,[[e,grow]],()=>clear(e),.006)}
+    else{clear(e);g=e.cloneNode(true);g.hidden=false;g.classList.add('ap-ghost');g.style.display=shape||'';e.after(g);const me=g,s=new Spring(1,{r:.24});s.aim(0,0);go=play(s,[[g,grow]],()=>me.remove(),.02)}}).observe(e,{attributes:true,attributeFilter:['hidden']})}
 
 // ================= the reader's own settings of the phone =================
 // text size (설정 → 디스플레이 및 밝기 → 텍스트 크기): 17 is the phone's middle; pages of a book are laid out by us and stay
-{const probe=document.createElement('span');probe.style.cssText='font:-apple-system-body;position:absolute;visibility:hidden';probe.textContent='가';const fit=()=>{if(!A.on){root.style.webkitTextSizeAdjust='';return}document.body.append(probe);const s=parseFloat(getComputedStyle(probe).fontSize)||17;probe.remove();const k=/iPhone|iPad/.test(navigator.userAgent)?Math.max(.9,Math.min(1.2,s/17)):1;root.style.webkitTextSizeAdjust=Math.round(k*100)+'%'};fit();A.watch.push(fit);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fit()});A.fit=fit}
+{const probe=document.createElement('span');probe.style.cssText='font:-apple-system-body;position:absolute;visibility:hidden';probe.textContent='가';const fit=()=>{if(!A.on){root.style.webkitTextSizeAdjust='';return}document.body.append(probe);const s=parseFloat(getComputedStyle(probe).fontSize)||17;probe.remove();const k=/iPhone|iPad/.test(navigator.userAgent)?Math.max(.9,Math.min(1.2,s/17)):1;root.style.webkitTextSizeAdjust=Math.round(k*100)+'%'};fit();document.addEventListener('visibilitychange',()=>{if(!document.hidden)fit()});A.fit=fit}
 // 달력 and 기록 fade out under the clock (told by a class: a rule that looks into the whole page is dear in WebKit)
 {const N=$i('notesPanel'),C=$i('calPanel'),see=()=>root.classList.toggle('ap-page',!!(N&&!N.hidden||C&&!C.hidden));for(const e of [N,C])if(e)new MutationObserver(see).observe(e,{attributes:true,attributeFilter:['hidden']});see()}
 document.addEventListener('touchstart',()=>{},{passive:true});      // iOS lights a pressed button only on a page that listens
