@@ -37,11 +37,16 @@ struct DropTicket: Equatable {
         key = bytes
     }
 
-    var url: URL {
-        let text = key.base64EncodedString().replacingOccurrences(of: "+", with: "-")
+    private var text: String {
+        key.base64EncodedString().replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
-        return URL(string: "\(DropTicket.scheme)://diary/\(name)?k=\(text)")!
     }
+
+    var url: URL { URL(string: "\(DropTicket.scheme)://diary/\(name)?k=\(text)")! }
+
+    // The same by way of a web page that does nothing but open the app (open/index.html in the repository). What stands after
+    // the # stays on the phone; the web server never gets to see it.
+    var page: URL { URL(string: "https://moku143.github.io/sai-test/open/#\(name).\(text)")! }
 
     private static func whole(_ text: String) -> String {
         let plain = text.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
@@ -450,6 +455,7 @@ final class DiaryDrop: NSObject {
     private var sheet: UIActivityViewController?
     private var name = ""
     private var offered = false
+    private var round = 0
     private var fetcher: DropFetcher?
     // How far a diary that is coming has got, for a page that was not there yet when it began.
     private var coming: [String: Any] = [:]
@@ -488,6 +494,7 @@ final class DiaryDrop: NSObject {
         guard let new = DropSender(file: letter, title: title, from: from) else { return false }
         name = title
         offered = false
+        round = 0
         sender = new
         new.tell = { [weak self, weak new] word in
             DispatchQueue.main.async {
@@ -500,8 +507,13 @@ final class DiaryDrop: NSObject {
         return true
     }
 
-    func showAgain() {
-        if sender != nil { offer() }
+    // Asked for once more: if the first link did not open anything over there, the second one goes by way of the web page.
+    // The answer says which of the two it is this time.
+    func showAgain() -> Bool {
+        guard sender != nil else { return false }
+        round += 1
+        offer()
+        return round % 2 == 1
     }
 
     private func hush() {
@@ -622,7 +634,8 @@ final class DiaryDrop: NSObject {
         #if DEBUG
         print("DROP \(sender.ticket.url.absoluteString)")
         #endif
-        let new = UIActivityViewController(activityItems: [DropItem(sender.ticket.url, name)], applicationActivities: nil)
+        let link = round % 2 == 0 ? sender.ticket.url : sender.ticket.page
+        let new = UIActivityViewController(activityItems: [DropItem(link, name)], applicationActivities: nil)
         // The link is good for the phone beside this one and for nothing else.
         var others: [UIActivity.ActivityType] = [.message, .mail, .print, .copyToPasteboard, .assignToContact, .saveToCameraRoll,
             .addToReadingList, .openInIBooks, .markupAsPDF, .postToFacebook, .postToTwitter, .postToWeibo, .postToFlickr,

@@ -10,10 +10,10 @@ xcrun simctl spawn $B defaults write com.apple.launchservices.schemeapproval "co
 say "two phones"
 go(){ SIMCTL_CHILD_RWJS="$(cat lab/sim/first.js)" xcrun simctl launch --terminate-running-process --console-pty $1 app.readwood.ios >> $OUT/$2.txt 2>&1 & }
 at(){ printf '//STEP %s\n%s\n' "$2" "$3" > "$1/step.tmp" && mv "$1/step.tmp" "$1/step.txt"; sleep ${4:-1.6}; }
-ready(){ for i in $(seq 60); do sleep 2; n=$((n+1)); at "$1" "ready$n" "window.RWREADY===true" 1; grep -q "ready$n true" $OUT/$2.txt && break; done; sleep 2; say "$2 ready"; }
+ready(){ for i in $(seq 60); do sleep 2; n=$((n+1)); at "$1" "ready$n" "window.RWREADY===true&&!window.__old" 1; grep -q "ready$n true" $OUT/$2.txt && break; done; sleep 2; say "$2 ready"; }
 pic(){ xcrun simctl io $1 screenshot --type=jpeg "$OUT/$2.jpg" >/dev/null 2>&1; }
-PRE="(()=>{const L=localStorage;L.setItem('sai-lang','ko');L.setItem('sai-consent',JSON.stringify({v:2,lang:'ko',at:new Date().toISOString()}));for(const k of ['sai-tutorial-v1','sai-tutorial-v2','sai-hint-v4'])L.setItem(k,'1');L.setItem('sai-shelf-saved',JSON.stringify([{style:'oak',base:true,tint:{},name:'오크'}]));L.setItem('rw-theme','light');return 1})()"
-go $A A; go $B B; ready "$PA" A; ready "$PB" B; at "$PA" pre "$PRE" 1.5; at "$PB" pre "$PRE" 1.5; go $A A; go $B B; ready "$PA" A; ready "$PB" B
+PRE="(()=>{const L=localStorage;L.setItem('sai-lang','ko');L.setItem('sai-consent',JSON.stringify({v:2,lang:'ko',at:new Date().toISOString()}));for(const k of ['sai-tutorial-v1','sai-tutorial-v2','sai-hint-v4'])L.setItem(k,'1');L.setItem('sai-shelf-saved',JSON.stringify([{style:'oak',base:true,tint:{},name:'오크'}]));L.setItem('rw-theme','light');window.__old=1;return 1})()"
+go $A A; go $B B; ready "$PA" A; ready "$PB" B; at "$PA" pre "$PRE" 1.5; at "$PB" pre "$PRE" 1.5; xcrun simctl terminate $A app.readwood.ios; xcrun simctl terminate $B app.readwood.ios; sleep 2; go $A A; go $B B; ready "$PA" A; ready "$PB" B
 cp lab/sim/rain.saidiary "$PA/rain.json"; cp lab/sim/summer.saidiary "$PA/summer.json"
 hear(){ at "$1" "hear$2" "(()=>{const f=window.RWDROP;window.RWDROP=m=>{console.log('EV$2 '+new Date().toISOString().slice(14,23)+' '+JSON.stringify(m));return f&&f(m)};return Capacitor.nativePromise('BookScan','drop',{op:'state'})})()" 1.2; }
 hear "$PA" A; hear "$PB" B

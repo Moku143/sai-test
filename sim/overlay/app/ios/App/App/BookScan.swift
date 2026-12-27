@@ -73,7 +73,7 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
             switch what {
             case "write": call.resolve(["ok": post.write(text, first: first)])
             case "send": call.resolve(["ok": post.send(title: title, from: from)])
-            case "show": post.showAgain(); call.resolve()
+            case "show": call.resolve(["web": post.showAgain()])
             case "stop": post.stopSending(); call.resolve()
             case "again": post.fetchAgain(); call.resolve()
             case "leave": post.stopFetching(); call.resolve()
