@@ -1,0 +1,13 @@
+/* ===== v148 — the classics of the explanation (src/v100.js) ===== */
+.t3d.drawn .t3d-spine{background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.1) 28%,rgba(0,0,0,0) 62%,rgba(0,0,0,.2)),var(--spine) center/100% 100%,var(--c)}
+.t3d.drawn .t3d-spine b{visibility:hidden}
+.t3d.drawn .t3d-back{background:linear-gradient(270deg,rgba(0,0,0,.22),rgba(255,255,255,.07) 5%,rgba(0,0,0,0) 9%),var(--back) center/cover,var(--c)}
+.t3d.drawn .t3d-front .out{background:linear-gradient(90deg,rgba(0,0,0,.24),rgba(255,255,255,.08) 4%,rgba(0,0,0,.1) 6.5%,rgba(0,0,0,0) 9%),var(--front) center/cover,var(--c)}
+.t3d-page q{quotes:none;font-family:'MaruBuri','Hiragino Mincho ProN',serif;font-size:10.5px;line-height:1.5;color:#33302a;margin-top:3px;word-break:keep-all}
+.t3d-page q::before,.t3d-page q::after{content:none}
+/* the other classics on the board: letters in the colour of their own book, a pair of lines at head and foot as on a cloth binding */
+html[data-theme] body .obp .t3d .t3d-sp b,html[data-theme] body .obp .t3d .t3d-spine b{color:var(--ink)!important}
+.t3d-sp{padding-top:0;align-items:center}
+.t3d-sp::before,.t3d-sp::after{content:'';position:absolute;left:14%;right:14%;height:3px;border:solid var(--ink);border-width:1px 0;opacity:.6}
+.t3d-sp::before{top:5.5%}.t3d-sp::after{bottom:5.5%}
+.t3d-sp b{max-height:80%}

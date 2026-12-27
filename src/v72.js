@@ -18,7 +18,7 @@ const kday=t=>{const d=new Date(t);return `${d.getFullYear()}년 ${d.getMonth()+
 function dress(b){if(!b||(typeof isDiary==='function'&&isDiary(b)))return;
   by.textContent=b.auth?`${b.auth} 지음`:'';by.hidden=!b.auth;
   const real=b.user&&b.mm&&!b.est&&b.src!=='own',rows=[['지은이',b.auth],['펴낸곳',b.pub],['판형',real?b.mm.map(v=>Math.round(v)).join(' × ')+'mm':''],['쪽수',b.pages?b.pages+'쪽':''],['ISBN',b.isbn],['꽂은 날',b.user&&b.added?kday(b.added):'']].filter(r=>r[1]);
-  col.replaceChildren(...rows.flatMap(([k,v])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=k;d.textContent=v;return [t,d]}));col.hidden=!rows.length;
+  col.replaceChildren(...rows.flatMap(([k,v])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=k;d.textContent=v;if(k==='지은이'||k==='펴낸곳')d.dataset.own='1';return [t,d]}));col.hidden=!rows.length;
   // the page direction lives in ⋯, not under the photos
   const bind=$('bkBind'),menu=$('rwMoreMenu');if(bind&&menu&&bind.parentElement!==menu)menu.prepend(bind)}
 const seen=(k,n)=>{let v=0;try{v=+localStorage.getItem(k)||0;localStorage.setItem(k,String(v+1))}catch(e){}return v>=n};

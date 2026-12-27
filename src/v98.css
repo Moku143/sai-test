@@ -3,6 +3,8 @@
 /* letters: the phone's own face, tighter as they grow and a little wider when small; weight makes the order, not size alone */
 html.ap{--rw-serif:-apple-system,'SF Pro Display','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR',sans-serif}
 html.ap body :is(#bookTitle,.cal-head h2,.nt-head h2){font-family:var(--rw-serif)!important;font-size:30px!important;font-weight:700!important;line-height:1.16!important;letter-spacing:-.024em!important}
+/* the first screens as well (v148) */
+html.ap body .obp-text h2{font-family:var(--rw-serif)!important;font-size:28px!important;font-weight:700!important;line-height:1.18!important;letter-spacing:-.022em!important}
 html.ap body :is(.rw-sheet-head b,.bc-head>b,.sheet-head h3,.set-top h2,.ss-card h2,.legal-card h2){font-family:var(--rw-serif)!important;font-size:22px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:-.018em!important}
 html.ap body :is(#rwJournal,.rw-sec,.cal-dh,.saved-head) :is(span,b,h4){letter-spacing:-.012em}
 html.ap body :is(#rwJournal>span,.rw-sec>b,.cal-dh>b,.saved-head>h4){font-size:20px;font-weight:700;line-height:1.25}

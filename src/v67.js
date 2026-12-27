@@ -266,7 +266,7 @@ async function showResult(isbn){BC.isbn=isbn;BC.info=null;const s=$('bcSheet');s
 // the shop's cover came after the book was shown: the picture and the line under it change, the buttons stay where they are;
 // a book already put on the shelf without a cover puts it on
 function lateCover(info){const s=$('bcSheet'),f=info.lv&&info.lv.front;if(!f)return;
-  if(BC.info===info&&!s.hidden){const cv=s.querySelector('.bc-pics .cv'),n=s.querySelector('.note');if(cv)cv.src=f.src;if(n)n.textContent=`표지는 ${SRC[picFrom(info.goods)]?.[0]||''}에서 불러와요`;const a=s.querySelector('#bcAdd span');if(a&&/없이/.test(a.textContent))a.textContent='책장에 꽂기';return}
+  if(BC.info===info&&!s.hidden){const cv=s.querySelector('.bc-pics .cv'),n=s.querySelector('.note');if(cv)cv.src=f.src;if(n)n.textContent=`표지는 ${SRC[picFrom(info.goods)]?.[0]||''}에서 불러와요`;const a=s.querySelector('#bcAdd span[data-bare]');if(a){a.textContent='책장에 꽂기';a.removeAttribute('data-bare')}return}
   const b=liveBooks().find(x=>x.isbn===info.isbn&&x.src==='isbn'&&!x.goods&&x.fdrawn);if(b){b.goods=info.goods;b.tone=null;store.put(userRecord(b)).catch(()=>{});liveShelf(b).catch(()=>{});if(current===b)updatePhoto()}}
 function again(){$('bcSheet').hidden=true;BC.isbn='';startCam()}
 // the book as it will stand: the reader's own cover when there is one, drawn faces for the rest
@@ -295,7 +295,7 @@ async function sheetOf(info){BC.info=info;const s=$('bcSheet'),L=look(info),F=aw
   s.innerHTML=`<i class="rw-grab"></i><div class="bc-found"><span class="bc-pics"><img class="sp" alt="책등" src="${F.spine}"><img class="cv" alt="앞표지" src="${F.front}"></span>
     <span class="bc-meta"><b></b><small class="who"></small><small class="sz">${sizeLine}</small><small class="note"></small></span></div>
     ${info.front||lvF?`<button type="button" class="rw-primary" id="bcAdd">${pi('books')}<span>책장에 꽂기</span></button><button type="button" class="bc-sec" id="bcCover">${lvF?'표지 직접 찍기':'표지 다시 찍기'}</button>`
-      :`<button type="button" class="rw-primary" id="bcCover">${pi('camera')}<span>표지 찍기</span></button><p class="bc-tip">앞표지, 뒤표지 순서로 찍어요. 앞표지만 찍어도 돼요.</p><button type="button" class="bc-sec" id="bcAdd"><span>표지 없이 꽂기</span></button>`}
+      :`<button type="button" class="rw-primary" id="bcCover">${pi('camera')}<span>표지 찍기</span></button><p class="bc-tip">앞표지, 뒤표지 순서로 찍어요. 앞표지만 찍어도 돼요.</p><button type="button" class="bc-sec" id="bcAdd"><span data-bare>표지 없이 꽂기</span></button>`}
     <button type="button" class="bc-sec" id="bcAgain">다른 책 찾기</button>`;
   {const row=document.createElement('div');row.className='bc-pair';const second=s.querySelector('.bc-sec');second.before(row);row.append(...s.querySelectorAll('.bc-sec'))}
   if(lvF)s.querySelector('.bc-pics .cv').src=lvF.src;if(lvS)s.querySelector('.bc-pics .sp').src=lvS.src;
