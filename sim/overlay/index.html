@@ -10318,6 +10318,7 @@ first.addEventListener('pointerdown',e=>e.stopPropagation());first.onclick=()=>$
 function mark(){less$.hidden=!S.canLess;more$.setAttribute('aria-label',`한 단 더 놓기, ${nb()}칸`);
   const none=!liveBooks().length,bay=rowsEl.querySelector('.shelf-bay');if(none&&bay){if(first.parentElement!==bay)bay.append(first)}else first.remove()}
 const _pd=placeDom;placeDom=function(){const r=_pd.apply(this,arguments);mark();return r};
+const _sp=savePlaces;savePlaces=function(){const r=_sp.apply(this,arguments);mark();return r};             // (a book carried out of the last row leaves it empty)
 
 // One more row comes out from under the plinth, and goes back in behind it; the plinth and the buttons travel with the edge. The row
 // is only seen as far as the edge has come (its lower part is cut off there). It can be asked for again while it is still moving.
@@ -10347,6 +10348,12 @@ const _pn=placeNew;placeNew=async function(b){let bi=shelveNewBook(b.id);
   // how a book is taken out and moved is said when there is one (it used to be said to an empty shelf at the first start)
   try{if(!localStorage.getItem('sai-hint-v4')){localStorage.setItem('sai-hint-v4','1');setTimeout(()=>showToast('짧게 눌러 꺼내고, 길게 눌러 집어서 옮겨보세요',2800),3600)}}catch(e){}
   return bi};
+// A book just added, or looked for from 기록: with two bays in a row it is large enough as it is, so the page goes to it and it stirs.
+// (The case was blown up to 1.4 times and stayed like that, with half of it and ＋ outside the screen.) With three or four it is still brought close.
+const _sb=spotlightBook;spotlightBook=function(el,kind){if(!el||!el.isConnected)return;if(SAI_GRID>2)return _sb.apply(this,arguments);
+  if(ZM.z!==1){ZM.z=1;ZM.px=0;zoomApply()}
+  const r=el.getBoundingClientRect(),bot=innerHeight-navRoom();if(r.top<110||r.bottom>bot)scrollTo({top:Math.max(0,scrollY+(r.top+r.bottom)/2-(110+bot)/2),behavior:reducedMotionOK()?'auto':'smooth'});
+  el.classList.remove('found','just-added','spot','spot-new','spot-find');void el.offsetWidth;el.classList.add('spot',kind==='new'?'spot-new':'spot-find');clearTimeout(el._spotT);el._spotT=setTimeout(()=>el.classList.remove('spot','spot-new','spot-find'),3200)};
 // someone who had the shelf of samples: their own books, scattered among them, gather from the first bay on
 if(SHELF_NEW){const _is=initShelf;initShelf=function(){const r=_is.apply(this,arguments);if(liveBooks().length){shelveInOrder(orderOf(place).filter(id=>!books[id].gone));placeDom();savePlaces()}return r}}
 // the little bookcase in 꾸미기 has the colour of its wood from the start; the grain follows when it is ready (on the iPhone simulator the

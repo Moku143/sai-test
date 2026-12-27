@@ -4,7 +4,8 @@
 . lab/sim/lib.sh; setup
 xcrun simctl spawn $U defaults write "Apple Global Domain" AppleLanguages -array ko-KR en-US; xcrun simctl spawn $U defaults write "Apple Global Domain" AppleLocale -string ko_KR
 xcrun simctl shutdown $U; xcrun simctl boot $U; xcrun simctl bootstatus $U -b >/dev/null 2>&1; say "in Korean"
-start; step go0 "document.querySelector('.obp-go').click();1" 2; shot k1
+start; step inst "(()=>{const r=window.RWERR;window.RWERR=(w,e)=>{console.log('RWERR '+w+' '+(e&&e.name)+' '+(e&&e.message)+' @ '+String(e&&e.stack).split('\\n').slice(0,9).join(' < '));return r&&r(w,e)};const P=CanvasRenderingContext2D.prototype;for(const k of ['createPattern','drawImage']){const f=P[k];P[k]=function(x){try{return f.apply(this,arguments)}catch(e){console.log('CV '+k+' '+(x&&x.constructor&&x.constructor.name)+' '+(x&&x.naturalWidth)+'x'+(x&&x.naturalHeight)+' '+(x&&x.width)+' '+(x&&x.complete)+' '+String(x&&x.src).slice(0,60)+' len '+String(x&&x.src).length);throw e}}}return 1})()" .8
+step go0 "document.querySelector('.obp-go').click();1" 2; shot k1
 for i in 2 3 4 5 6 7; do step "go$i" "(()=>{const o=document.getElementById('ob');if(!o||o.hidden)return 'done';for(const x of o.querySelectorAll('input[type=checkbox]'))if(!x.checked)x.click();const w=o.querySelector('.fw-opt,.obp-wood,[role=radio]');if(w)w.click();const g=o.querySelector('.obp-go');g&&g.click();return o.innerText.slice(0,60)})()//$i" 2; [ $i -le 3 ] && shot k$i; done
 sleep 2; shot e0; step st0 "[RWSHELF.rows,document.querySelectorAll('.shelf-bay').length,liveBooks().length,SAI_GRID]" 1
 step gapfn "(()=>{let l=performance.now(),m=0;setInterval(()=>{const n=performance.now();m=Math.max(m,n-l);l=n},30);window.__gap=()=>{const v=Math.round(m);m=0;return v};return 1})()" .6
