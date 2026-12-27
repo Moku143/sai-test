@@ -436,8 +436,8 @@ final class DropItem: NSObject, UIActivityItemSource {
 
     func activityViewControllerLinkMetadata(_ controller: UIActivityViewController) -> LPLinkMetadata? {
         let facts = LPLinkMetadata()
-        facts.originalURL = url
-        facts.url = url
+        // (Under the name the sheet writes the address, which says nothing to anyone. A file's name can stand there instead.)
+        facts.originalURL = URL(fileURLWithPath: say("옆에 있는 아이폰으로 바로", "Straight to the iPhone beside you", "近くのiPhoneへ直接"))
         facts.title = title
         let icons = (Bundle.main.infoDictionary?["CFBundleIcons"] as? [String: Any])?["CFBundlePrimaryIcon"] as? [String: Any]
         if let name = (icons?["CFBundleIconFiles"] as? [String])?.last, let icon = UIImage(named: name) {
