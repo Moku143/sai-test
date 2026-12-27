@@ -27,6 +27,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     // A diary someone sent (AirDrop, a message, Files) opens the app. The page is told once the file is here; while the
     // page is still loading nobody listens, and it asks by itself when it is ready (src/v97.js).
     private func receive(_ contexts: Set<UIOpenURLContext>) {
+        // A link that came with AirDrop says where the diary is to be fetched (DiaryDrop.swift).
+        if let ticket = contexts.lazy.compactMap({ DropTicket($0.url) }).first { DiaryDrop.shared.fetch(ticket) }
         DiaryMail.take(contexts.map { $0.url }) { [weak self] in
             let page = (self?.window?.rootViewController as? CAPBridgeViewController)?.webView
             page?.evaluateJavaScript("window.RWMAIL&&window.RWMAIL()", completionHandler: nil)

@@ -22,7 +22,8 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
         CAPPluginMethod(name: "glass", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "subject", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "mail", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "tap", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "tap", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "drop", returnType: CAPPluginReturnPromise)
     ]
     private var glassNav: AnyObject?
     private var glassBits: AnyObject?
@@ -58,6 +59,30 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
             return
         }
         call.resolve(["files": DiaryMail.waiting()])
+    }
+
+    // A diary straight to the phone beside this one, or from it (DiaryDrop.swift, src/v102.js).
+    @objc func drop(_ call: CAPPluginCall) {
+        let what = call.getString("op") ?? ""
+        let text = call.getString("text") ?? ""
+        let first = call.getBool("first") ?? false
+        let title = call.getString("title") ?? ""
+        let from = call.getString("from") ?? ""
+        DispatchQueue.main.async {
+            let post = DiaryDrop.shared
+            switch what {
+            case "write": call.resolve(["ok": post.write(text, first: first)])
+            case "send": call.resolve(["ok": post.send(title: title, from: from)])
+            case "show": post.showAgain(); call.resolve()
+            case "stop": post.stopSending(); call.resolve()
+            case "again": post.fetchAgain(); call.resolve()
+            case "leave": post.stopFetching(); call.resolve()
+            case "settings":
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                call.resolve()
+            default: call.resolve(["native": true, "coming": post.state()])
+            }
+        }
     }
 
     // The bottom bar as real glass (iOS 26 and later). The page says where its own bar is, which tab is lit and whether
@@ -887,10 +912,11 @@ final class GlassBits: NSObject {
 class MainViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(BookScanPlugin())
-        // LAB ONLY (never on main): a script given at launch runs before the page
+        // LAB ONLY: a script handed in by the simulator run
         if let js = ProcessInfo.processInfo.environment["RWJS"], !js.isEmpty {
             webView?.configuration.userContentController.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         }
+        DiaryDrop.shared.web = webView
         // Between the launch screen and the first drawing of the page: the same ground as both (Splash in the assets, the
         // light and the dark page in src/v74.js), following the phone.
         let ground = UIColor { look in
