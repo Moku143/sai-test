@@ -1,4 +1,1 @@
-try{localStorage.setItem('sai-lang','ko');localStorage.setItem('sai-consent',JSON.stringify({v:2,lang:'ko',at:new Date().toISOString()}));
-for(const k of ['sai-tutorial-v1','sai-tutorial-v2','sai-hint-v4','sai-guide-spine','sai-guide-cover'])localStorage.setItem(k,'1');
-if(!localStorage.getItem('sai-shelf-saved'))localStorage.setItem('sai-shelf-saved',JSON.stringify([{style:'oak',base:true,tint:{},name:'오크'}]))}catch(e){}
 (()=>{let last='';const t=()=>fetch('/step.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(async s=>{if(s&&s!==last&&/^\/\/STEP/.test(s)){last=s;try{const v=await (0,eval)(s);console.log('STEP '+s.split('\n')[0]+' '+JSON.stringify(v??null).slice(0,1500))}catch(e){console.log('STEPERR '+s.split('\n')[0]+' '+e)}}}).catch(()=>{}).finally(()=>setTimeout(t,200));setTimeout(t,1500)})();

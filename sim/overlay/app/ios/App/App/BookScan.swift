@@ -394,7 +394,7 @@ final class PageTextController: UIViewController {
         let glass = UIColor(red: 0.165, green: 0.165, blue: 0.157, alpha: 0.5)
         let edge = UIColor(white: 1, alpha: 0.14).cgColor
 
-        hint.text = "문장"
+        hint.text = say("문장", "Lines", "文章")
         hint.textColor = cream
         if let serif = UIFont.systemFont(ofSize: 17, weight: .semibold).fontDescriptor.withDesign(.serif) {
             hint.font = UIFont(descriptor: serif, size: 17)
@@ -411,7 +411,7 @@ final class PageTextController: UIViewController {
         view.addSubview(hint)
 
         let symbol = UIImage.SymbolConfiguration(pointSize: 17, weight: .semibold)
-        for (button, name, label) in [(lamp, "bolt.fill", "플래시"), (close, "xmark", "닫기")] {
+        for (button, name, label) in [(lamp, "bolt.fill", say("플래시", "Flash", "フラッシュ")), (close, "xmark", say("닫기", "Close", "閉じる"))] {
             button.setImage(UIImage(systemName: name, withConfiguration: symbol), for: .normal)
             button.tintColor = cream
             button.backgroundColor = glass
@@ -431,7 +431,7 @@ final class PageTextController: UIViewController {
             button.titleLabel?.font = .systemFont(ofSize: 15, weight: .medium)
             button.layer.cornerRadius = 19
             button.layer.borderColor = edge
-            button.accessibilityLabel = "\(factor)배"
+            button.accessibilityLabel = say("\(factor)배", "\(factor)×", "\(factor)倍")
             button.addTarget(self, action: #selector(pickZoom(_:)), for: .touchUpInside)
             button.translatesAutoresizingMaskIntoConstraints = false
             view.addSubview(button)
@@ -442,7 +442,7 @@ final class PageTextController: UIViewController {
         shutter.layer.cornerRadius = 40
         shutter.layer.borderWidth = 3
         shutter.layer.borderColor = cream.withAlphaComponent(0.8).cgColor
-        shutter.accessibilityLabel = "이 페이지 찍기"
+        shutter.accessibilityLabel = say("이 페이지 찍기", "Photograph this page", "このページを撮る")
         shutter.addTarget(self, action: #selector(holdStill), for: .touchUpInside)
         shutter.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(shutter)
@@ -560,11 +560,11 @@ final class PageTextController: UIViewController {
                 self.near.isHidden = true
                 self.far.isHidden = true
                 self.waiting.startAnimating()
-                self.hint.text = "글자를 읽는 중이에요…"
+                self.hint.text = say("글자를 읽는 중이에요…", "Reading the words…", "文字を読んでいます…")
                 self.finish(photo)
             } catch {
                 self.shutter.isEnabled = true
-                self.hint.text = "찍지 못했어요. 한 번 더 눌러 주세요"
+                self.hint.text = say("찍지 못했어요. 한 번 더 눌러 주세요", "No photo was taken. Please try again", "撮れませんでした。もう一度押してください")
             }
         }
     }
@@ -630,7 +630,7 @@ final class GlassNav: NSObject {
         pill.isUserInteractionEnabled = false
         bar.contentView.addSubview(pill)
         plus.setImage(UIImage(systemName: "plus", withConfiguration: UIImage.SymbolConfiguration(pointSize: 22, weight: .semibold)), for: .normal)
-        plus.accessibilityLabel = "책 추가"
+        plus.accessibilityLabel = say("책 추가", "Add a book", "本を追加")
         plus.tag = 4
         plus.addTarget(self, action: #selector(pressed(_:)), for: .touchUpInside)
         add.contentView.addSubview(plus)
@@ -900,5 +900,14 @@ class MainViewController: CAPBridgeViewController {
         }
         webView?.backgroundColor = ground
         webView?.scrollView.backgroundColor = ground
+    }
+}
+
+/// The few words this side says by itself, in the phone's language. (The page has its own words: src/i18n/words.txt.)
+func say(_ ko: String, _ en: String, _ ja: String) -> String {
+    switch Bundle.main.preferredLocalizations.first?.prefix(2) {
+    case "ko": return ko
+    case "ja": return ja
+    default: return en
     }
 }
