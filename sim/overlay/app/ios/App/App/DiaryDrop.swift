@@ -178,7 +178,7 @@ final class DropSender {
         }
         door.service = NWListener.Service(name: ticket.name, type: DropNet.service)
         door.serviceRegistrationUpdateHandler = { [weak self, weak door] change in
-            guard let self = self, door === self.listener, case .add = change else { return }
+            guard let self = self, door === self.listener, case .add = change, !self.known else { return }
             self.known = true
             self.tell(.ready)
         }
@@ -359,7 +359,7 @@ final class DropFetcher {
                 self.greet(call)
             case .waiting:
                 // No way there yet; a new call finds one sooner than this one would.
-                self.line.asyncAfter(deadline: .now() + 2.5) { if call.state != .ready { self.again(call) } }
+                self.line.asyncAfter(deadline: .now() + 4) { if call.state != .ready { self.again(call) } }
             case .failed:
                 self.again(call)
             default:
@@ -456,6 +456,8 @@ final class DiaryDrop: NSObject {
 
     private var clock: Timer?
     private var barred = false
+    private var told = false
+    private var barredFor = 0.0
     private var quiet = 0.0
     private var away = false
 
@@ -551,10 +553,9 @@ final class DiaryDrop: NSObject {
     // MARK: what the line says
 
     private func heard(_ word: DropSender.Word) {
-        quiet = 0
         switch word {
         case .barred:
-            barred = true
+            bar()
         case .ready:
             barred = false
             say(["side": "send", "is": "ready"])
@@ -562,6 +563,7 @@ final class DiaryDrop: NSObject {
         case .waiting:
             say(["side": "send", "is": "wait"])
         case .going(let part):
+            quiet = 0
             // The other phone is here: the share sheet has done its work.
             if let open = sheet { sheet = nil; open.dismiss(animated: true) }
             say(["side": "send", "is": "go", "part": part])
@@ -575,15 +577,16 @@ final class DiaryDrop: NSObject {
     }
 
     private func heard(_ word: DropFetcher.Word) {
-        quiet = 0
         switch word {
         case .barred:
-            barred = true
+            bar()
         case .open:
             barred = false
+            if told { told = false; say(["side": "get", "is": "look"]) }
         case .broke:
             say(["side": "get", "is": "look"])
         case .coming(let title, let from, let part):
+            quiet = 0
             say(["side": "get", "is": "go", "title": title, "from": from, "part": part])
         case .done(let file):
             say(["side": "get", "is": "done"])
@@ -596,6 +599,11 @@ final class DiaryDrop: NSObject {
                 self?.web?.evaluateJavaScript("window.RWMAIL&&window.RWMAIL()", completionHandler: nil)
             }
         }
+    }
+
+    private func bar() {
+        if !barred { barredFor = 0 }
+        barred = true
     }
 
     private func say(_ what: [String: Any]) {
@@ -640,6 +648,7 @@ final class DiaryDrop: NSObject {
     // Time counts only while the app is in front: the phone may be asking its owner whether the app may use the local network.
     private func watch() {
         barred = false
+        told = false
         quiet = 0
         UIApplication.shared.isIdleTimerDisabled = true
         guard clock == nil else { return }
@@ -658,8 +667,10 @@ final class DiaryDrop: NSObject {
     private func tick() {
         guard UIApplication.shared.applicationState == .active else { return }
         quiet += 0.5
-        if barred, quiet >= 2 {
+        if barred { barredFor += 0.5 }
+        if barred, barredFor >= 2 {
             barred = false
+            told = true
             if sender != nil { say(["side": "send", "is": "barred"]) }
             if fetcher != nil { say(["side": "get", "is": "barred"]) }
         }
@@ -679,6 +690,7 @@ final class DiaryDrop: NSObject {
 
     @objc private func back() {
         quiet = 0
+        barredFor = 0
         sender?.renew(away)
         fetcher?.renew(away)
         away = false

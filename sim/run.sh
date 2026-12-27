@@ -17,18 +17,17 @@ go $A A; go $B B; ready "$PA" A; ready "$PB" B; at "$PA" pre "$PRE" 1.5; at "$PB
 cp lab/sim/rain.saidiary "$PA/rain.json"; cp lab/sim/summer.saidiary "$PA/summer.json"
 hear(){ at "$1" "hear$2" "(()=>{const f=window.RWDROP;window.RWDROP=m=>{console.log('EV$2 '+new Date().toISOString().slice(14,23)+' '+JSON.stringify(m));return f&&f(m)};return Capacitor.nativePromise('BookScan','drop',{op:'state'})})()" 1.2; }
 hear "$PA" A; hear "$PB" B
-# out: file title pad
-out(){ at "$PA" "write$1$3" "fetch('/$1.json').then(r=>r.text()).then(t=>{if($3){const o=JSON.parse(t);o.pad='A'.repeat($3);t=JSON.stringify(o)}window.T=t;return Capacitor.nativePromise('BookScan','drop',{op:'write',first:true,text:t})}).then(r=>JSON.stringify(r)+' '+T.length)" 3
-  : > $OUT/mark; L0=$(grep -c 'DROP chaekilgi' $OUT/A.txt); at "$PA" "send$1$3" "Capacitor.nativePromise('BookScan','drop',{op:'send',title:'$2',from:'민지'})" 1
-  for i in $(seq 40); do [ $(grep -c 'DROP chaekilgi' $OUT/A.txt) -gt $L0 ] && break; sleep .5; done; LINK=$(grep -o 'DROP chaekilgi://[^ ]*' $OUT/A.txt | tail -1 | cut -c6- | tr -d '\r'); say "link $LINK"; }
-have(){ at "$PB" "have$1" "[liveBooks().map(b=>b.title),document.querySelector('.toast')&&document.querySelector('.toast').textContent]//$1" 1; }
-# 1: the app is open on B
-out rain '비 오는 날' 0; sleep 1; pic $A a1; xcrun simctl openurl $B "$LINK"; sleep 1; pic $B b1; sleep 2; pic $B b2; pic $A a2; sleep 3; pic $B b3; have 1
+link(){ for i in $(seq 40); do [ $(grep -c 'DROP chaekilgi' $OUT/A.txt) -gt $L0 ] && break; sleep .5; done; LINK=$(grep -o 'DROP chaekilgi://[^ ]*' $OUT/A.txt | tail -1 | cut -c6- | tr -d '\r'); say "link $LINK"; }
+have(){ at "$PB" "have$1" "[liveBooks().map(b=>b.title),!document.getElementById('dropCard').hidden]//$1" 1; }
+at "$PA" make "$(cat lab/sim/make.js)" 1; at "$PA" name "localStorage.setItem('sai-myname','민지');1" .5; at "$PA" m1 "__make('비 오는 날',['오늘은 종일 비가 왔다.','창가에 앉아 책을 읽었다.'])" 2.5; at "$PA" m2 "__make('여름 방학',['바다에 갔다.'],'#35607a')" 2.5
+# 1: through the page's own sheet; the app is open on B
+at "$PA" sh1 "__sheet('비 오는 날')" 1.6; pic $A a0; L0=$(grep -c 'DROP chaekilgi' $OUT/A.txt); at "$PA" go1 "document.getElementById('ssGo').click();1" 1; link; sleep 2; pic $A a1; xcrun simctl openurl $B "$LINK"; sleep .7; pic $B b1; sleep 1; pic $B b2; pic $A a2; sleep 3; pic $B b3; pic $A a3; have 1
 # 2: the app is not running on B
-xcrun simctl terminate $B app.readwood.ios; sleep 1; out summer '여름 방학' 0; xcrun simctl openurl $B "$LINK"; sleep 2; pic $B c1; sleep 3; pic $B c2; sleep 5; pic $B c3; pic $A a3
+xcrun simctl terminate $B app.readwood.ios; sleep 1; at "$PA" sh2 "__sheet('여름 방학')" 1.4; L0=$(grep -c 'DROP chaekilgi' $OUT/A.txt); at "$PA" go2 "document.getElementById('ssGo').click();1" 1; link; xcrun simctl openurl $B "$LINK"; sleep 2; pic $B c1; sleep 3; pic $B c2; sleep 5; pic $B c3; pic $A a4
 xcrun simctl terminate $B app.readwood.ios; go $B B; ready "$PB" B; hear "$PB" B; have 2
-# 3: a long one (14 MB)
-out rain '긴 일기장' 14000000; xcrun simctl openurl $B "$LINK"; sleep 9; have 3
+# 3: a long one (14 MB), handed to the native side directly
+at "$PA" write3 "fetch('/rain.json').then(r=>r.text()).then(t=>{const o=JSON.parse(t);o.pad='A'.repeat(14000000);t=JSON.stringify(o);const go=i=>Capacitor.nativePromise('BookScan','drop',{op:'write',first:!i,text:t.slice(i,i+1048576)}).then(()=>i+1048576<t.length?go(i+1048576):t.length);return go(0)})" 6
+L0=$(grep -c 'DROP chaekilgi' $OUT/A.txt); at "$PA" send3 "Capacitor.nativePromise('BookScan','drop',{op:'send',title:'긴 일기장',from:'민지'})" 1; link; xcrun simctl openurl $B "$LINK"; sleep 9; have 3
 # 4: nobody there
 at "$PA" stop "Capacitor.nativePromise('BookScan','drop',{op:'stop'})" 1; xcrun simctl openurl $B "chaekilgi://diary/abcdefgh12345678?k=$(head -c 32 /dev/urandom | base64 | tr '+/' '-_' | tr -d '=')"; sleep 44; have 4; pic $B d1
 xcrun simctl terminate $A app.readwood.ios; xcrun simctl terminate $B app.readwood.ios; say done
