@@ -139,10 +139,10 @@ final class DropSender {
     private var known = false
     private var ended = false
 
-    init?(file: URL, title: String, from: String) {
+    init?(file: URL, title: String, from: String, face: String) {
         let facts = try? FileManager.default.attributesOfItem(atPath: file.path)
         guard let size = (facts?[.size] as? NSNumber)?.intValue, size > 0, size <= DropNet.most,
-              let head = try? JSONSerialization.data(withJSONObject: ["title": title, "from": from, "size": size] as [String: Any]) else {
+              let head = try? JSONSerialization.data(withJSONObject: ["title": title, "from": from, "size": size, "face": face] as [String: Any]) else {
             return nil
         }
         let ticket = DropTicket()
@@ -260,7 +260,7 @@ final class DropSender {
 // MARK: - the phone that fetches
 
 final class DropFetcher {
-    enum Word { case barred, open, coming(title: String, from: String, part: Double), broke, done(URL) }
+    enum Word { case barred, open, named(title: String, from: String, face: String), coming(Double), broke, done(URL) }
 
     let ticket: DropTicket
     var tell: (Word) -> Void = { _ in }
@@ -272,8 +272,6 @@ final class DropFetcher {
     private var host: NWConnection?
     private var place: NWEndpoint?
     private var writer: FileHandle?
-    private var title = ""
-    private var from = ""
     private var size = 0
     private var ended = false
 
@@ -382,13 +380,14 @@ final class DropFetcher {
             guard let head = self.seal.open(piece, "host", 0),
                   let facts = (try? JSONSerialization.jsonObject(with: head)) as? [String: Any],
                   let size = (facts["size"] as? NSNumber)?.intValue, size > 0, size <= DropNet.most else { self.again(call); return }
-            self.title = String((facts["title"] as? String ?? "").prefix(60))
-            self.from = String((facts["from"] as? String ?? "").prefix(40))
+            let title = String((facts["title"] as? String ?? "").prefix(60))
+            let from = String((facts["from"] as? String ?? "").prefix(40))
+            let face = facts["face"] as? String ?? ""
             self.size = size
             FileManager.default.createFile(atPath: self.file.path, contents: nil)
             guard let pen = try? FileHandle(forWritingTo: self.file) else { self.again(call); return }
             self.writer = pen
-            self.tell(.coming(title: self.title, from: self.from, part: 0))
+            self.tell(.named(title: title, from: from, face: face))
             self.gather(call, got: 0, number: 1)
         }
     }
@@ -399,7 +398,7 @@ final class DropFetcher {
             guard let part = self.seal.open(piece, "host", number), got + part.count <= self.size,
                   let pen = self.writer, (try? pen.write(contentsOf: part)) != nil else { self.again(call); return }
             let now = got + part.count
-            self.tell(.coming(title: self.title, from: self.from, part: Double(now) / Double(self.size)))
+            self.tell(.coming(Double(now) / Double(self.size)))
             guard now == self.size else { self.gather(call, got: now, number: number + 1); return }
             try? pen.close()
             self.writer = nil
@@ -459,6 +458,7 @@ final class DiaryDrop: NSObject {
     private var fetcher: DropFetcher?
     // How far a diary that is coming has got, for a page that was not there yet when it began.
     private var coming: [String: Any] = [:]
+    private var known: [String: Any] = [:]
 
     private var clock: Timer?
     private var barred = false
@@ -489,9 +489,10 @@ final class DiaryDrop: NSObject {
         return true
     }
 
-    func send(title: String, from: String) -> Bool {
+    func send(title: String, from: String, face: String) -> Bool {
         hush()
-        guard let new = DropSender(file: letter, title: title, from: from) else { return false }
+        // (its cover, very small, for the card on the other phone)
+        guard let new = DropSender(file: letter, title: title, from: from, face: face.utf8.count < 40_000 ? face : "") else { return false }
         name = title
         offered = false
         round = 0
@@ -597,9 +598,17 @@ final class DiaryDrop: NSObject {
             if told { told = false; say(["side": "get", "is": "look"]) }
         case .broke:
             say(["side": "get", "is": "look"])
-        case .coming(let title, let from, let part):
+        case .named(let title, let from, let face):
             quiet = 0
-            say(["side": "get", "is": "go", "title": title, "from": from, "part": part])
+            known = ["title": title, "from": from]
+            say(["side": "get", "is": "go", "title": title, "from": from, "face": face, "part": 0])
+        case .coming(let part):
+            quiet = 0
+            var now = known
+            now["side"] = "get"
+            now["is"] = "go"
+            now["part"] = part
+            say(now)
         case .done(let file):
             say(["side": "get", "is": "done"])
             coming = [:]
@@ -619,7 +628,12 @@ final class DiaryDrop: NSObject {
     }
 
     private func say(_ what: [String: Any]) {
-        if what["side"] as? String == "get" { coming = what }
+        if what["side"] as? String == "get" {
+            // (the cover is said once; a page that comes later wants it, too)
+            let face = what["is"] as? String == "go" ? coming["face"] : nil
+            coming = what
+            if coming["face"] == nil, let face = face { coming["face"] = face }
+        }
         guard let data = try? JSONSerialization.data(withJSONObject: what), let text = String(data: data, encoding: .utf8) else { return }
         web?.evaluateJavaScript("window.RWDROP&&window.RWDROP(\(text))", completionHandler: nil)
     }

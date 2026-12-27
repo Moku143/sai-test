@@ -10443,6 +10443,8 @@ function show(kind,head,text,{p=0,go=null,alt=null,no=null}={}){clearTimeout(bac
   if(box.hidden){document.activeElement?.blur?.();box.hidden=false}}
 const hide=()=>{clearTimeout(back);box.hidden=true};
 const cover=src=>{bk.style.backgroundImage=okImg(src)?`url("${src}")`:'';bk.classList.toggle('plain',!okImg(src))};
+// the cover as small as the card shows it, for the card on the other phone
+const small=src=>new Promise(r=>{if(!okImg(src))return r('');const i=new Image(),c=document.createElement('canvas');c.width=114;c.height=162;i.onload=()=>{try{c.getContext('2d').drawImage(i,0,0,114,162);r(c.toDataURL('image/jpeg',.72))}catch(e){r('')}};i.onerror=()=>r('');i.src=src});
 const settings=()=>ask({op:'settings'}).catch(()=>{});
 
 // ---------- sending ----------
@@ -10457,7 +10459,7 @@ async function start(j){job=j;cover(j.cover);show('prep','보낼 준비를 하�
   try{// plain letters only: the text goes over in parts, and none may be cut in two
     const t=j.text||(j.text=JSON.stringify(j.card).replace(/[\u0080-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0')));
     for(let i=0;i<t.length;i+=PART){const r=await ask({op:'write',first:!i,text:t.slice(i,i+PART)});if(job!==j)return;if(!r||!r.ok)throw new Error('write')}
-    const r=await ask({op:'send',title:j.title,from:j.from});if(!r||!r.ok)throw new Error('send')
+    const face=await small(j.cover);if(job!==j)return;const r=await ask({op:'send',title:j.title,from:j.from,face});if(!r||!r.ok)throw new Error('send')
   }catch(e){if(job===j){console.warn('drop',e);cut()}}}
 window.RWNEAR={get on(){return can&&!$('ssFile')?.checked},
   send:(card,title,file)=>new Promise(done=>{const o=job;if(o){clearTimeout(o.idle);job=null;o.done(false)}start({card,title,file,done,from:myName(),cover:(DV.b&&DV.b.front)||card.faces?.front})})};
@@ -10476,7 +10478,7 @@ let mine=false;window.RWDROP=function(m){if(!m||!m.side)return;
   // the diary that comes: from the left phone (theirs) to the right one (mine)
   const leave=()=>{mine=false;ask({op:'leave'}).catch(()=>{});hide()},retry=()=>ask({op:'again'}).catch(()=>{});
   if(m.is==='look'){mine=true;cover('');show('near','일기장을 받고 있어요','보낸 아이폰을 찾고 있어요. 두 아이폰을 가까이 두세요.',{no:['그만두기',leave]})}
-  else if(m.is==='go'){mine=true;if(art.dataset.is!=='go'||box.hidden)show('go',`'${String(m.title||'').slice(0,40)}' 일기장을 받고 있어요`,m.from?`${String(m.from).slice(0,20)}님이 보냈어요`:'',{no:['그만두기',leave]});move(m.part||0)}
+  else if(m.is==='go'){mine=true;if(m.face)cover(m.face);if(art.dataset.is!=='go'||box.hidden)show('go',`'${String(m.title||'').slice(0,40)}' 일기장을 받고 있어요`,m.from?`${String(m.from).slice(0,20)}님이 보냈어요`:'',{no:['그만두기',leave]});move(m.part||0)}
   else if(m.is==='done'){if(mine){mine=false;move(1);back=setTimeout(hide,420)}}
   else if(m.is==='barred')show('cut','로컬 네트워크가 꺼져 있어요','옆에 있는 아이폰을 찾으려면 필요해요. 설정에서 책일기의 로컬 네트워크를 켜고 돌아오세요.',{go:['설정 열기',settings],no:['닫기',leave]});
   else if(m.is==='lost')show('cut','보낸 아이폰을 찾지 못했어요','두 아이폰을 가까이 두고, 보낸 쪽 책일기를 켜 둔 채 다시 찾아보세요.',{go:['다시 찾기',retry],no:['닫기',leave]})};

@@ -68,11 +68,12 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
         let first = call.getBool("first") ?? false
         let title = call.getString("title") ?? ""
         let from = call.getString("from") ?? ""
+        let face = call.getString("face") ?? ""
         DispatchQueue.main.async {
             let post = DiaryDrop.shared
             switch what {
             case "write": call.resolve(["ok": post.write(text, first: first)])
-            case "send": call.resolve(["ok": post.send(title: title, from: from)])
+            case "send": call.resolve(["ok": post.send(title: title, from: from, face: face)])
             case "show": call.resolve(["web": post.showAgain()])
             case "stop": post.stopSending(); call.resolve()
             case "again": post.fetchAgain(); call.resolve()
