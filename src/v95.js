@@ -20,7 +20,8 @@ let ins=null;const insets=()=>{const k=innerWidth+'x'+innerHeight;if(ins&&ins.k=
 // as large as fits without losing anything; between the words and the buttons when there is room for all three
 function place(w,h){const W=innerWidth,H=innerHeight,i=insets(),s=Math.min(W/w,H/h),pw=w*s,ph=h*s,head=i.t+104,foot=i.b+112,free=H-head-foot,top=ph<=free?head+(free-ph)*.45:Math.max(0,Math.min(H-ph,head-(ph-free)*.55));return {s,left:(W-pw)/2,top,w:pw,h:ph}}
 const cam=$$('cam'),vid=$$('camV');
-const layCam=()=>{if(!vid.videoWidth)return;const p=place(vid.videoWidth,vid.videoHeight);Object.assign(vid.style,{left:p.left+'px',top:p.top+'px',right:'auto',bottom:'auto',width:p.w+'px',height:p.h+'px'})};
+const layCam=()=>{if(!vid.videoWidth)return;const p=place(vid.videoWidth,vid.videoHeight);Object.assign(vid.style,{left:p.left+'px',top:p.top+'px',right:'auto',bottom:'auto',width:p.w+'px',height:p.h+'px'});
+  const t=insets().t;cam.style.setProperty('--hd',p.top<t+96?t+122+'px':'0px')};                       // (a short phone: the words stand on the picture itself, which is darkened under them)
 for(const e of ['loadedmetadata','resize','playing'])vid.addEventListener(e,layCam);
 camFit=function(){const vw=vid.videoWidth||1,vh=vid.videoHeight||1,p=place(vw,vh);return {s:p.s,ox:p.left,oy:p.top,vw,vh}};
 window.RWCAMV=(vw,vh)=>({x0:0,x1:vw,y0:0,y1:vh});
@@ -29,13 +30,35 @@ const photo=mk(1,1);photo.id='qfPhoto';photo.className='qf-photo';photo.hidden=t
 qfLayout=function(){const img=$$('qfImg');if(!QP||!img)return;const p=place(QP.cw,QP.ch);Object.assign(img.style,{position:'absolute',left:p.left+'px',top:p.top+'px',width:p.w+'px',height:p.h+'px',maxWidth:'none',maxHeight:'none'});follow()};
 const follow=()=>{const s=$$('qfImg').style;for(const k of ['left','top','width','height','transform','transformOrigin'])if(photo.style[k]!==s[k])photo.style[k]=s[k]};      // (the pinch moves the image element; the photo itself goes with it)
 {const st=$$('qfStage'),im=$$('qfImg');if(st&&im){im.after(photo);new MutationObserver(follow).observe(im,{attributes:true,attributeFilter:['style']})}}
-window.addEventListener('resize',()=>{ins=null;layCam();if(QP)qfLayout()});
+window.addEventListener('resize',()=>{ins=null;layCam();if(QP){qfLayout();FILL.still(photo)}});
+
+// ---------- 1b. no black above and below: the picture itself goes on there, out of focus (v143) ----------
+// 사용자: "위 아래 전부 채워주고 버튼을 그 위에 올리는편이 더 좋지 않아? 자연스럽고?". The picture is not made larger for it (a phone's screen
+// is taller than its photographs: filling it that way would hide a third of the width again). What lies past its edges is the
+// strip along that edge turned over and drawn out, so the colours meet, and softened; the words and the buttons stand on it.
+const FILL=(()=>{const M=28,K=.25,mkF=host=>{const d=document.createElement('div');d.className='rw-fill';d.setAttribute('aria-hidden','true');const c=document.createElement('canvas');d.append(c);host.prepend(d);return {d,c,g:c.getContext('2d'),t:mk(1,1)}};
+  const A=mkF(cam),B=mkF($$('qfStage'));let last=0,on=false;
+  const paint=(F,src,sw,sh)=>{const W=innerWidth,H=innerHeight,P=place(sw,sh),cw=Math.round((W+2*M)*K),ch=Math.round((H+2*M)*K),tw=Math.max(2,Math.round(P.w*K)),th=Math.max(2,Math.round(P.h*K)),g=F.g,t=F.t;
+    if(F.c.width!==cw||F.c.height!==ch){F.c.width=cw;F.c.height=ch}if(t.width!==tw||t.height!==th){t.width=tw;t.height=th}
+    const q=t.getContext('2d');q.imageSmoothingEnabled=true;q.imageSmoothingQuality='medium';q.drawImage(src,0,0,tw,th);
+    // only what is close to an edge goes on past it (a seventh of the picture, drawn out as far as it must): a book in the middle is not seen a second time
+    const x=Math.round((P.left+M)*K),y=Math.round((P.top+M)*K),up=y,dn=ch-y-th,lf=x,rt=cw-x-tw,sh2=Math.max(2,Math.round(th*.14)),sw2=Math.max(2,Math.round(tw*.14)),A2=Math.min(sh2,Math.max(1,up)),B2=Math.min(sh2,Math.max(1,dn)),C2=Math.min(sw2,Math.max(1,lf)),D2=Math.min(sw2,Math.max(1,rt));
+    g.setTransform(1,0,0,1,x,y);g.drawImage(t,0,0);
+    const ends=(sy,sh,dh)=>{g.drawImage(t,0,sy,tw,sh,0,0,tw,dh);if(lf>0)g.drawImage(t,0,sy,1,sh,-lf,0,lf,dh);if(rt>0)g.drawImage(t,tw-1,sy,1,sh,tw,0,rt,dh)};
+    if(up>0){g.setTransform(1,0,0,-1,x,y);ends(0,A2,up)}if(dn>0){g.setTransform(1,0,0,-1,x,ch);ends(th-B2,B2,dn)}
+    if(lf>0){g.setTransform(-1,0,0,1,x,y);g.drawImage(t,0,0,C2,th,0,0,lf,th)}if(rt>0){g.setTransform(-1,0,0,1,cw,y);g.drawImage(t,tw-D2,0,D2,th,0,0,rt,th)}
+    g.setTransform(1,0,0,1,0,0);F.d.style.setProperty('--up',Math.max(0,P.top)+'px');F.d.style.setProperty('--dn',Math.max(0,H-P.top-P.h)+'px');F.d.classList.add('up')};
+  // under the camera it follows the picture, ten times a second
+  const tick=n=>{if(cam.hidden||!CAM.stream){on=false;A.d.classList.remove('up');return}if(!vid.paused&&vid.videoWidth&&n-last>95){last=n;try{paint(A,vid,vid.videoWidth,vid.videoHeight)}catch(e){}}requestAnimationFrame(tick)};
+  for(const e of ['playing','loadedmetadata'])vid.addEventListener(e,()=>{last=0;if(!on){on=true;requestAnimationFrame(tick)}});
+  return {still:c=>{try{paint(B,c,c.width,c.height)}catch(e){}},off:()=>B.d.classList.remove('up')}})();
 
 // ---------- 2. the card with the bar ----------
 const WAIT=(()=>{const KEY='rw-wait',FIRST={find:1400,cut:1100};let avg={};try{avg=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
   let box=null,bar,num,sub,an=null,creep=null,raf=0,t0=0,kind='',on=false;
   const make=()=>{box=document.createElement('div');box.id='rwWait';box.className='rw-wait';box.hidden=true;box.setAttribute('role','status');box.setAttribute('aria-live','polite');
-    box.innerHTML='<div class="rww-card"><b>잠시만 기다려 주세요</b><span class="rww-sub"></span><div class="rww-bar"><i></i></div><em class="rww-num">0%</em></div>';document.body.append(box);bar=box.querySelector('i');num=box.querySelector('em');sub=box.querySelector('.rww-sub')};
+    // (v143: the same window as the app's confirm window — its class, so its glass, its corners and its colours in every look)
+    box.innerHTML='<div class="ask-card rww-card"><p class="rww-t">잠시만 기다려 주세요</p><em class="rww-num">0%</em><span class="rww-sub"></span><div class="rww-bar"><i></i></div></div>';document.body.append(box);bar=box.querySelector('i');num=box.querySelector('em');sub=box.querySelector('.rww-sub')};
   const part=()=>{try{const c=creep&&creep.effect.getComputedTiming(),a=an&&an.effect.getComputedTiming();if(c&&c.progress!=null&&c.localTime>=(c.delay||0)&&c.progress>0)return .9+.085*c.progress;if(a&&a.progress!=null)return .02+.88*a.progress}catch(e){}return .02};
   const tick=()=>{if(!on)return;num.textContent=Math.round(part()*100)+'%';raf=requestAnimationFrame(tick)};
   const clear=()=>{cancelAnimationFrame(raf);for(const a of [an,creep])try{a&&a.cancel()}catch(e){}an=creep=null};
@@ -52,6 +75,10 @@ const WAIT=(()=>{const KEY='rw-wait',FIRST={find:1400,cut:1100};let avg={};try{a
   return {show,say,done,hide,get on(){return on},get avg(){return avg}}})();
 window.RWWAIT=WAIT;
 
+// ---------- 2b. the two buttons under the photo: an arrow back on the left, a check on the right (v143) ----------
+// 사용자: "이대로 쓰기랑 다시찍기를 그냥 아이콘으로 처리하는건 어떄? 체크랑 뭐 되돌리기 같은거", "체크랑 되돌리기는 좌우로". The words stay as their names for VoiceOver.
+for(const [id,name,d] of [['qfRetake','다시 찍기','<path d="M4.6 5.2v5h5"/><path d="M5 10.2a7.6 7.6 0 1 1-.5 4.2"/>'],['qfOk','이대로 쓰기','<path d="M5 12.8l4.7 4.7L19.2 7.6"/>']]){const b=$$(id);if(!b)continue;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';b.setAttribute('aria-label',name);b.classList.remove('rw-round')}
+
 // ---------- 3. after the shutter: looked for, shown, and nothing accepted before that ----------
 const SHOT=new WeakMap();                                                 // what is known of a photo on the corner screen
 const G={crop:null,mode:'front'};
@@ -64,7 +91,7 @@ function quality(crop,q,auto){try{const W=120,H=Math.max(8,Math.round(W*crop.hei
     drop(c);if(n<24)return null;const e=auto||q,edge=Math.max(...[p=>p.x<.012,p=>p.x>.988,p=>p.y<.009,p=>p.y>.991].map(f=>e.filter(f).length));      // (a whole side on the photo's own edge)
     return {mean:sum/n,hot:hot/n,rest:n>hot?rest/(n-hot):255,halo:hot?halo/hot:0,edge,q:q.map(p=>[+p.x.toFixed(3),+p.y.toFixed(3)])}}catch(e){return null}}
 function verdict(crop,mode,many){const q=SAMC.crop===crop?SAMC.q:null,sp=mode==='spine';
-  if(q){title(sp?'책등을 이렇게 찾았어요':'표지를 이렇게 찾았어요');say(many?'맞으면 이대로 쓰기. 다른 책이면 그 책을 톡 치세요.':'맞으면 이대로 쓰기를 눌러요. 어긋났으면 점을 끌어 맞춰요.')}
+  if(q){title(sp?'책등을 이렇게 찾았어요':'표지를 이렇게 찾았어요');say(many?'맞으면 체크, 다른 책이면 그 책을 톡 치세요.':'맞으면 체크를 눌러요. 어긋났으면 점을 끌어 맞춰요.')}
   else{title('책을 찾지 못했어요');say('점을 끌어 책 모서리에 맞추거나, 다시 찍어 주세요.')}
   const m=q&&quality(crop,q,(SHOT.get(crop)||{}).auto);let w='';
   if(m){if(m.edge>=2)w='책이 화면 밖으로 나간 것 같아요. 전체가 들어오게 다시 찍어 보세요.';
@@ -93,16 +120,16 @@ samRefine=async function(){};                                              // th
 {const _f=quadFix;quadFix=function(crop,mode,gf){begin(crop,mode);QP={cw:crop.width,ch:crop.height};window.QF_FRAME=null;
     // the photo itself is put on the screen as it is (no JPEG made of it and read back); the image element only keeps its place
     const c=photo;c.width=crop.width;c.height=crop.height;c.getContext('2d').drawImage(crop,0,0);c.hidden=false;if(!crop.toDataURL.rw){const f=()=>'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';f.rw=1;crop.toDataURL=f}
-    const p=_f.apply(this,arguments);qfLayout();begin(crop,mode);
+    const p=_f.apply(this,arguments);qfLayout();FILL.still(c);begin(crop,mode);
     const end=()=>{delete crop.toDataURL;QP=null;c.hidden=true;c.width=c.height=1;if(G.crop===crop)G.crop=null;gate(false);WAIT.hide();warn.hidden=true};p.then(end,end);return p}}
 // another book of the photo, tapped: its corners come from what our net already said
 ynetRepick=async function(at){const crop=PEND.crop,mode=PEND.mode||'spine',S=crop&&SHOT.get(crop);if(!S||!S.run||$$('quadFix').hidden)return false;let q=null;try{q=RWFIND.other(S.run,crop,S.full,mode,at)}catch(e){window.RWERR&&RWERR('other',e)}if(!q)return false;
-  SAMC.crop=crop;SAMC.q=RWFIND.inward(q,crop.width,crop.height);SAMC.touched=false;S.auto=q;S.hiAuto=null;S.again&&S.again();$$('qfAuto').onclick&&$$('qfAuto').onclick();warn.hidden=true;say(mode==='spine'?'그 책등으로 바꿨어요. 맞으면 이대로 쓰기.':'그 표지로 바꿨어요. 맞으면 이대로 쓰기.');return true};
+  SAMC.crop=crop;SAMC.q=RWFIND.inward(q,crop.width,crop.height);SAMC.touched=false;S.auto=q;S.hiAuto=null;S.again&&S.again();$$('qfAuto').onclick&&$$('qfAuto').onclick();warn.hidden=true;say(mode==='spine'?'그 책등으로 바꿨어요. 맞으면 체크를 눌러요.':'그 표지로 바꿨어요. 맞으면 체크를 눌러요.');return true};
 // a box drawn on the photo: looked for again inside it
 redetectIn=async function(r){const crop=PEND.crop,mode=PEND.mode||'spine',S=crop&&shots(crop);if(!crop||$$('quadFix').hidden)return;const mx=r.w*.12,my=r.h*.06,X0=Math.max(0,r.x-mx),Y0=Math.max(0,r.y-my),X1=Math.min(1,r.x+r.w+mx),Y1=Math.min(1,r.y+r.h+my);
   gate(true);WAIT.show('find','네모 안에서 다시 찾고 있어요');await shown();let q=null;try{const cut=c=>{const s=mk((X1-X0)*c.width,(Y1-Y0)*c.height);s.getContext('2d').drawImage(c,X0*c.width,Y0*c.height,(X1-X0)*c.width,(Y1-Y0)*c.height,0,0,s.width,s.height);return s},a=cut(crop),b=S.full?cut(S.full):null,f=await RWFIND.find(a,mode,{full:b});drop(a);drop(b);q=f.q&&f.q.map(p=>({x:X0+p.x*(X1-X0),y:Y0+p.y*(Y1-Y0)}))}catch(e){window.RWERR&&RWERR('box',e)}
   await WAIT.done();if(PEND.crop!==crop||$$('quadFix').hidden)return;gate(false);if(q){SAMC.crop=crop;SAMC.q=RWFIND.inward(q,crop.width,crop.height);SAMC.touched=false;S.auto=q;S.hiAuto=null;S.again&&S.again();$$('qfAuto').onclick&&$$('qfAuto').onclick()}warn.hidden=true;
-  say(q?'네모 안에서 다시 찾았어요. 맞으면 이대로 쓰기.':'네모 안에서 찾지 못했어요. 점을 끌어 맞춰 주세요.')};
+  say(q?'네모 안에서 다시 찾았어요. 맞으면 체크를 눌러요.':'네모 안에서 찾지 못했어요. 점을 끌어 맞춰 주세요.')};
 {const svg=$$('qfSvg');if(svg)svg.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.qf-hit,.qf-mid-hit'))warn.hidden=true},true)}
 
 // ---------- 4. the camera's own large photograph, behind ----------
