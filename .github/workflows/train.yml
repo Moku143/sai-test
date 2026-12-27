@@ -1,5 +1,5 @@
 # Trains the book-finding net on drawn scenes (ml4/, no photographs) on several machines at once; the weights are averaged afterwards.
-# Side branch only. (round 1)
+# Side branch only. (round 2: from the average of round 1)
 name: train
 on:
   push:
@@ -7,7 +7,7 @@ on:
     paths: ['.github/workflows/train.yml']
 jobs:
   train:
-    strategy: { fail-fast: false, matrix: { seed: [1, 2, 3, 4, 5, 6, 7, 8] } }
+    strategy: { fail-fast: false, matrix: { seed: [11, 12, 13, 14, 15, 16, 17, 18, 19, 20] } }
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -15,7 +15,7 @@ jobs:
         with: { ref: icon-lab, fetch-depth: 1 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: ./lab_run.sh ${{ matrix.seed }} 38 2600 start.pt 0.0012
+      - run: ./lab_run.sh ${{ matrix.seed }} 36 2300 start.pt 0.0010
         working-directory: ml4
       - uses: actions/upload-artifact@v4
         if: always()

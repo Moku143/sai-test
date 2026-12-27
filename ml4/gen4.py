@@ -256,6 +256,10 @@ def cover_held(rng):
             if rng.random()<.8:front.append(((sd*(w/2+rng.uniform(16,40)),y+rng.uniform(0,30)),(sd*(w/2-rng.uniform(5,48)),y-rng.uniform(0,30)),11.5))
             if rng.random()<.2:
                 for i in range(3):front.append(((sd*(w/2+30),y+34+i*20),(sd*(w/2-rng.uniform(3,28)),y+30+i*20),r))
+    if grip=='none' and rng.random()<.24 or rng.random()<.02:                           # lying on a bigger book or a magazine: the one on top is meant
+        w2,h2,a2=w*rng.uniform(1.12,1.9),h*rng.uniform(1.06,1.5),rng.uniform(3,14)*rng.choice([-1,1])*math.pi/180;ox,oy=rng.uniform(-.14,.14)*w,rng.uniform(-.1,.1)*h;ca,sa=math.cos(a2),math.sin(a2)
+        q2=np.float32([c2(ox+x*ca-y*sa,oy+x*sa+y*ca,t) for x,y in ((-w2/2,-h2/2),(w2/2,-h2/2),(w2/2,h2/2),(-w2/2,h2/2))]);contact(img,q2,rng,.4,6*mm);put(img,cover4(soft(h2*mm*.8),soft(w2*mm*.8),rng,rng.random()<.4),q2,rng.uniform(.75,1.02))
+        contact(img,np.float32([c2(x,y,t) for x,y in ((-w/2,-h/2),(w/2,-h/2),(w/2,h/2),(-w/2,h/2))]),rng,rng.uniform(.35,.7),rng.uniform(3,9)*mm)
     tc=rcolor(rng)
     for z,name,q in faces(R,T,f,w,h,t):
         if name=='front':fq=q;continue
