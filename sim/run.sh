@@ -14,5 +14,4 @@ t(){ step "$1" "[new Date().toISOString().slice(14,23),__gap(),$2]//$1" $3; }
 sheet(){ t $1a 0 .4; t $1sty "(\$('navStyle').click(),1)" 1; say "$1 opened"; shot $1_0; say "$1 shot0"; t $1b 0 1.2; shot $1_1; say "$1 shot1"; t $1c 0 2; shot $1_2; say "$1 shot2"; t $1d 0 2.5; shot $1_3; say "$1 shot3"; t $1x "(\$('styleClose').click(),1)" 1.5; t $1e 0 .8
 t $1sty2 "(\$('navStyle').click(),1)" 1; shot $1_4; say "$1 shot4"; t $1f 0 1.2; t $1y "(\$('styleClose').click(),1)" 1.5; t $1g 0 .8; }
 sheet n
-cp lab/sim/alt.html "$PUB/index.html"; start; step gapfn2 "(()=>{let l=performance.now(),m=0;setInterval(()=>{const n=performance.now();m=Math.max(m,n-l);l=n},30);window.__gap=()=>{const v=Math.round(m);m=0;return v};return 1})()" 1.5; say "the page before (v148)"; sheet o
 xcrun simctl terminate $U app.readwood.ios; say done
