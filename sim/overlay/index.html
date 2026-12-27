@@ -2426,8 +2426,10 @@ html[data-theme] body .obp .t3d .t3d-sp b,html[data-theme] body .obp .t3d .t3d-s
 .t3d-sp::before{top:5.5%}.t3d-sp::after{bottom:5.5%}
 .t3d-sp b{max-height:80%}
 /* ===== v149 — a small, empty bookcase to begin with (src/v101.js) ===== */
-main.library{background:var(--sh-wall,#1b0f07)}
-html[data-theme=light]{--sh-wall:linear-gradient(#dfdfe2,#ececef 160px,#f4f4f6 420px)}html[data-theme=dark]{--sh-wall:linear-gradient(#050506,#0e0e10 160px,#131315 420px)}
+/* the wall behind and under the case. The foot (plinth, wall, buttons) is opaque and slides over a row that comes or goes; its shadow is the
+   same wall once more below it, for as far as it is up */
+main.library,.shelf-foot{background:var(--sh-wall)}.shelf-foot{position:relative}.shelf-foot.sliding{z-index:2;box-shadow:0 280px 0 0 var(--sh-wall)}
+html{--sh-wall:#1b0f07}html[data-theme=light]{--sh-wall:#f4f4f6}html[data-theme=dark]{--sh-wall:#131315}
 .lib-plinth{position:relative;z-index:1;height:46px!important;box-shadow:inset 0 9px 10px -4px #000a,0 14px 26px -6px rgba(0,0,0,.42),0 3px 5px rgba(0,0,0,.3)}
 .lib-rows{z-index:1}
 .shelf-end{position:relative;display:flex;align-items:stretch;gap:10px;padding:26px 16px calc(120px + env(safe-area-inset-bottom))}
@@ -3364,7 +3366,7 @@ const thumbCache=new Map();
 async function caseThumb(look,size=128){
   const key=JSON.stringify([look.pat,look.fc,look.fb,look.bc,look.lh,size]);if(thumbCache.has(key))return thumbCache.get(key);
   const fr=faceTex(look,'frame'),bk=faceTex(look,'back');if(!fr||!bk)return null;
-  const [fi,bi]=await Promise.all([loadImg(fr),loadImg(bk)]);
+  const [fi,bi]=await Promise.all([fr,bk].map(u=>loadImg(u).then(async i=>{try{i&&i.decode&&await i.decode()}catch(e){}return i})));
   const dpr=Math.min(2,devicePixelRatio||1),c=document.createElement('canvas');c.width=c.height=Math.round(size*dpr);const g=c.getContext('2d');
   const {W,H,D}=CASE,yaw=-28*Math.PI/180,pitch=-10*Math.PI/180,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
   const rot=([x,y,z])=>{const x1=x*cy+z*sy,z1=-x*sy+z*cy;return [x1,y*cp-z1*sp,y*sp+z1*cp]}; // CSS rotateX(pitch) rotateY(yaw)
@@ -10311,7 +10313,7 @@ const S={get rows(){return rows()},more,less,get canLess(){return rows()>1&&used
 // ---------- what stands under the case ----------
 const PLUS='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',MINUS=PLUS.replace('M12 5v14M5','M5');
 end.innerHTML=`<button type="button" class="shelf-more" id="shelfMore">${PLUS}<span>칸 추가</span></button><button type="button" class="shelf-less" id="shelfLess" aria-label="맨 아래 단 빼기" hidden>${MINUS}</button>`;
-libraryEl.append(end);const more$=end.querySelector('#shelfMore'),less$=end.querySelector('#shelfLess');
+const foot=document.createElement('div'),crown=libraryEl.querySelector('.lib-crown');foot.className='shelf-foot';foot.append(libraryEl.querySelector('.lib-plinth'),end);libraryEl.append(foot);const more$=end.querySelector('#shelfMore'),less$=end.querySelector('#shelfLess');
 // a place marked out for the first book, while there is none
 const first=document.createElement('button');first.type='button';first.className='first-book';first.innerHTML='<i></i><span>첫 책을<br>꽂아 보세요</span>';first.setAttribute('aria-label','첫 책 꽂기');
 first.addEventListener('pointerdown',e=>e.stopPropagation());first.onclick=()=>$('navAdd').click();
@@ -10320,18 +10322,34 @@ function mark(){less$.hidden=!S.canLess;more$.setAttribute('aria-label',`한 단
 const _pd=placeDom;placeDom=function(){const r=_pd.apply(this,arguments);mark();return r};
 const _sp=savePlaces;savePlaces=function(){const r=_sp.apply(this,arguments);mark();return r};             // (a book carried out of the last row leaves it empty)
 
-// One more row comes out from under the plinth, and goes back in behind it; the plinth and the buttons travel with the edge. The row
-// is only seen as far as the edge has come (its lower part is cut off there). It can be asked for again while it is still moving.
-const plinth=libraryEl.querySelector('.lib-plinth'),slideY=y=>({translate:`0px ${y.toFixed(1)}px`}),cut=y=>({clipPath:`inset(-200px -200px ${Math.max(0,-y).toFixed(1)}px -200px)`});let go=null,then=null;
-const still=()=>{const y=go?go.stop().x:0;go=null;plinth.style.translate=end.style.translate=rowsEl.style.clipPath='';const t=then;then=null;t&&t();return t?0:y};
-function glide(from,to,done){const A=window.RWAP;then=done||null;if(!A||A.calm()){still();return}const s=new A.Spring(from,{r:.42});s.aim(to,0);go=A.play(s,[[plinth,slideY],[end,slideY],[rowsEl,cut]],still,.3)}
-function more(quiet){const y=still(),H=lib.H,n=rows()+1;if(n>200)return false;keep(n*nb());placeDom();glide(y-H,0);
-  if(!quiet){window.RWAP&&RWAP.tick&&RWAP.tick('shelf');
+// One more row comes out from under the plinth, and goes back in behind it. All that is under the rows (the plinth, the wall, the
+// buttons) is one opaque piece, the foot, and moves as one over the row; nothing has to be cut off. (At first the plinth moved and the
+// row was cut at its edge: two things on two clocks, and on the iPhone simulator a white band stood between them.)
+// When the page has to go along, because the end would leave the screen or the page gets shorter, it is there at once, and the rows, too,
+// start from where they were just seen: rows and foot run on one clock, ＋ stays under the finger, and nothing jumps at the end.
+// It can be asked for again while it is still moving; it goes on from where it is, as fast as it was.
+let moving=[],going=[];const top$=e=>e.getBoundingClientRect().top,plain=()=>{for(const e of [crown,rowsEl,foot])e.style.translate=''};
+function rest(){for(const m of moving)m.stop();moving=[];plain();for(const r of going)r.remove();going=[];foot.classList.remove('sliding');warm()}
+function change(edit,want){const A=window.RWAP,r0=top$(rowsEl),f0=top$(foot),v=[0,0];for(const m of moving)v[m.of]=m.stop().v;moving=[];plain();
+  edit();if(ZM.z>1)zoomApply();const y=Math.max(0,Math.min(want(),scrollY+foot.getBoundingClientRect().bottom-innerHeight));      // (not scrollHeight: rows on their way out still count there)
+  if(Math.abs(y-scrollY)>.5)scrollTo({top:y,behavior:'instant'});
+  if(!A||A.calm()){rest();return}
+  const k=ZM.z||1,from=[(r0-top$(rowsEl))/k,(f0-top$(foot))/k];foot.classList.add('sliding');let left=2;const done=()=>{if(!--left)rest()};
+  [[crown,rowsEl],[foot]].forEach((els,i)=>{if(Math.abs(from[i])<.5&&!v[i]){left--;return}const s=new A.Spring(from[i],{r:.42});s.aim(0,v[i]);
+    const m=A.play(s,els.map(e=>[e,y=>({translate:`0px ${y.toFixed(2)}px`})]),done,.3);m.of=i;moving.push(m)});if(!left)rest()}
+// (what watches the size of the case would lay out every book again now, and take the row on its way out off at once)
+{const _rl=relayout;relayout=function(force){if(!force&&moving.length&&libraryEl.clientWidth===lib.W)return;return _rl.apply(this,arguments)}}
+function more(quiet){const n=rows()+1;if(n>200)return false;const s0=scrollY,b0=more$.getBoundingClientRect().bottom;change(()=>{for(const r of going)r.remove();going=[];keep(n*nb());placeDom()},
     // the button stays under the finger that wants several rows: the page goes along when the end leaves the screen
-    // (reckoned from where things will lie, not from where they are on their way there)
-    const to=libraryEl.offsetTop+end.offsetTop+more$.offsetTop+more$.offsetHeight+14-(innerHeight-navRoom());if(to>scrollY)scrollTo({top:to,behavior:window.RWAP&&RWAP.calm()?'auto':'smooth'})}
-  return true}
-function less(){still();if(!S.canLess)return false;const H=lib.H;keep((rows()-1)*nb());mark();glide(0,-H,placeDom);window.RWAP&&RWAP.tick&&RWAP.tick('shelf');return true}
+    ()=>{const b=more$.getBoundingClientRect().bottom+scrollY-s0,low=innerHeight-navRoom()-14;return quiet||b<=low?s0:s0+b-Math.min(b0,low)});
+  if(!quiet&&window.RWAP&&RWAP.tick)RWAP.tick('shelf');return true}
+function less(){if(!S.canLess)return false;const s0=scrollY,n=rows(),row=rowsEl.children[n-1];
+  change(()=>{if(row){Object.assign(row.style,{top:row.offsetTop+'px',left:'0',right:'0',position:'absolute'});going.push(row)}keep((n-1)*nb());mark()},()=>s0);window.RWAP&&RWAP.tick&&RWAP.tick('shelf');return true}
+// The wood of a row is painted when the row is made, and that takes a moment (0.2 s on the simulator, just when ＋ is pressed): the next
+// row's is painted and unpacked beforehand, while nobody is waiting for anything.
+let warmT=0,next=null;function warm(ms){clearTimeout(warmT);warmT=setTimeout(()=>{if(moving.length||document.hidden||shelfDrag||!$('styleSheet').hidden)return warm(1500);
+  try{const u=rowTile(rowsEl.children.length);if(u&&(!next||next.src!==u)){next=new Image();next.src=u;next.decode&&next.decode().catch(()=>{})}}catch(e){}},ms||900)}
+{const _er=ensureRows;ensureRows=function(){const r=_er.apply(this,arguments);warm();return r}}
 const navRoom=()=>{const r=document.querySelector('.app-nav')?.getBoundingClientRect();return r&&r.height?Math.max(0,innerHeight-r.top)+12:100};
 more$.onclick=()=>more();less$.onclick=()=>less();
 
