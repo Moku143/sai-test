@@ -1,0 +1,821 @@
+import UIKit
+import VisionKit
+import Vision
+import AVFoundation
+import WebKit
+import Capacitor
+
+// The cover scanner: Apple's own document camera (VisionKit). It finds the rectangle, straightens it and hands back flat
+// pictures. The pictures go straight to the page as JPEG and are not written anywhere else. It also reads the text of a
+// page photo (Vision) for collecting sentences.
+@objc(BookScanPlugin)
+public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewControllerDelegate {
+    public let identifier = "BookScanPlugin"
+    public let jsName = "BookScan"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "available", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "scan", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "bar", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "text", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "live", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "nav", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "glass", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "subject", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "mail", returnType: CAPPluginReturnPromise)
+    ]
+    private var glassNav: AnyObject?
+    private var glassBits: AnyObject?
+    private var pending: CAPPluginCall?
+    private var maxPages = 2
+
+    @objc func available(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            call.resolve(["value": VNDocumentCameraViewController.isSupported])
+        }
+    }
+
+    // Diaries sent to this phone that are waiting for their place on the shelf (DiaryMail, SceneDelegate.swift). With
+    // `done` the page names one it has taken.
+    @objc func mail(_ call: CAPPluginCall) {
+        if let id = call.getString("done") {
+            DiaryMail.done(id)
+            call.resolve()
+            return
+        }
+        call.resolve(["files": DiaryMail.waiting()])
+    }
+
+    // The bottom bar as real glass (iOS 26 and later). The page says where its own bar is, which tab is lit and whether
+    // anything covers it (src/v83.js); the glass is laid over that place and a tap goes back to the page. On an earlier
+    // iOS the answer is native:false and the page keeps drawing its own bar.
+    @objc func nav(_ call: CAPPluginCall) {
+        let show = call.getBool("show") ?? false
+        let theme = call.getString("theme") ?? "dark"
+        let active = call.getInt("active") ?? -1
+        let barFrame = BookScanPlugin.frame(call.getObject("bar"))
+        let addFrame = BookScanPlugin.frame(call.getObject("add"))
+        let tabs: [[String: Any]] = (call.getArray("tabs") ?? []).compactMap { $0 as? [String: Any] }
+        let icons: [[String: Any]] = (call.getArray("icons") ?? []).compactMap { $0 as? [String: Any] }
+        DispatchQueue.main.async {
+            if #available(iOS 26.0, *), let web = self.bridge?.webView {
+                let glass = (self.glassNav as? GlassNav) ?? GlassNav(web: web)
+                self.glassNav = glass
+                if !icons.isEmpty { glass.setIcons(icons) }
+                glass.update(show: show, theme: theme, active: active, bar: barFrame, add: addFrame, tabs: tabs)
+                call.resolve(["native": true])
+            } else {
+                call.resolve(["native": false])
+            }
+        }
+    }
+
+    // The phone's own subject lifting (the one behind "lift subject from background" in Photos), on a still photo.
+    // The page sends the photo and gets back, for each thing the phone sees standing out, a small on/off mask.
+    // With no image it only answers whether this phone can do it (iOS 17 and later).
+    @objc func subject(_ call: CAPPluginCall) {
+        guard #available(iOS 17.0, *) else {
+            call.resolve(["native": false])
+            return
+        }
+        guard let text = call.getString("image") else {
+            call.resolve(["native": true])
+            return
+        }
+        DispatchQueue.global(qos: .userInitiated).async {
+            guard let data = Data(base64Encoded: text.components(separatedBy: ",").last ?? text, options: .ignoreUnknownCharacters),
+                  let image = UIImage(data: data)?.cgImage else {
+                call.resolve(["native": true, "masks": [String](), "w": 0, "h": 0])
+                return
+            }
+            let request = VNGenerateForegroundInstanceMaskRequest()
+            let handler = VNImageRequestHandler(cgImage: image, options: [:])
+            do {
+                try handler.perform([request])
+                guard let seen = request.results?.first else {
+                    call.resolve(["native": true, "masks": [String](), "w": 0, "h": 0])
+                    return
+                }
+                var masks: [String] = []
+                var width = 0
+                var height = 0
+                for index in seen.allInstances.prefix(4) {
+                    let buffer = try seen.generateScaledMaskForImage(forInstances: IndexSet(integer: index), from: handler)
+                    if let packed = BookScanPlugin.pack(buffer) {
+                        masks.append(packed.data)
+                        width = packed.w
+                        height = packed.h
+                    }
+                }
+                call.resolve(["native": true, "masks": masks, "w": width, "h": height])
+            } catch {
+                call.resolve(["native": true, "masks": [String](), "w": 0, "h": 0, "error": error.localizedDescription])
+            }
+        }
+    }
+
+    // A mask as the page wants it: at most 512 on its long side, one byte a pixel (255 on, 0 off), base64.
+    static func pack(_ buffer: CVPixelBuffer) -> (data: String, w: Int, h: Int)? {
+        CVPixelBufferLockBaseAddress(buffer, .readOnly)
+        defer { CVPixelBufferUnlockBaseAddress(buffer, .readOnly) }
+        guard let base = CVPixelBufferGetBaseAddress(buffer) else { return nil }
+        let width = CVPixelBufferGetWidth(buffer)
+        let height = CVPixelBufferGetHeight(buffer)
+        let row = CVPixelBufferGetBytesPerRow(buffer)
+        let format = CVPixelBufferGetPixelFormatType(buffer)
+        let floats = format == kCVPixelFormatType_OneComponent32Float
+        if !floats && format != kCVPixelFormatType_OneComponent8 { return nil }
+        let step = max(1, Int((Double(max(width, height)) / 512).rounded(.up)))
+        let w = width / step
+        let h = height / step
+        if w < 4 || h < 4 { return nil }
+        var out = [UInt8](repeating: 0, count: w * h)
+        for y in 0..<h {
+            let line = base.advanced(by: y * step * row)
+            for x in 0..<w {
+                let on: Bool
+                if floats {
+                    on = line.load(fromByteOffset: x * step * 4, as: Float32.self) > 0.5
+                } else {
+                    on = line.load(fromByteOffset: x * step, as: UInt8.self) > 127
+                }
+                if on { out[y * w + x] = 255 }
+            }
+        }
+        return (Data(out).base64EncodedString(), w, h)
+    }
+
+    // Round buttons and small pills of the page, drawn as the system's glass. Looks only: a touch goes through to the page.
+    @objc func glass(_ call: CAPPluginCall) {
+        let items: [[String: Any]] = (call.getArray("items") ?? []).compactMap { $0 as? [String: Any] }
+        let pics: [String: Any] = call.getObject("pics") ?? [:]
+        DispatchQueue.main.async {
+            if #available(iOS 26.0, *), let web = self.bridge?.webView {
+                let bits = (self.glassBits as? GlassBits) ?? GlassBits(web: web)
+                self.glassBits = bits
+                bits.addPictures(pics)
+                bits.update(items: items)
+                call.resolve(["native": true])
+            } else {
+                call.resolve(["native": false])
+            }
+        }
+    }
+
+    static func frame(_ box: [String: Any]?) -> CGRect {
+        func number(_ key: String) -> CGFloat { CGFloat((box?[key] as? NSNumber)?.doubleValue ?? 0) }
+        return CGRect(x: number("x"), y: number("y"), width: number("w"), height: number("h"))
+    }
+
+    // The clock and battery at the top: dark on a light page, light otherwise (the page decides, src/v74.js).
+    @objc func bar(_ call: CAPPluginCall) {
+        let dark = call.getBool("dark") ?? false
+        DispatchQueue.main.async {
+            if let host = self.bridge?.viewController as? CAPBridgeViewController {
+                host.statusBarStyle = dark ? .darkContent : .lightContent
+                host.setNeedsStatusBarAppearanceUpdate()
+            }
+            call.resolve()
+        }
+    }
+
+    // Reads the printed lines in a photo of a page (Apple's Vision, on the phone). Each line comes back with its place in
+    // the picture (0…1, measured from the top left). The picture is not written anywhere.
+    @objc func text(_ call: CAPPluginCall) {
+        guard let raw = call.getString("image") else { call.reject("no image"); return }
+        let wanted = (call.getArray("langs") ?? []).compactMap { $0 as? String }
+        DispatchQueue.global(qos: .userInitiated).async {
+            let encoded = raw.components(separatedBy: ",").last ?? raw
+            guard let data = Data(base64Encoded: encoded, options: .ignoreUnknownCharacters),
+                  let picture = UIImage(data: data) else { call.reject("bad image"); return }
+            do {
+                let lines = try BookScanPlugin.readLines(picture, wanted: wanted)
+                call.resolve(["lines": lines])
+            } catch {
+                call.reject(error.localizedDescription)
+            }
+        }
+    }
+
+    private static func readLines(_ picture: UIImage, wanted: [String]) throws -> [[String: Any]] {
+        guard let image = shrink(picture, longest: 2400).cgImage else { return [] }
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        request.usesLanguageCorrection = true
+        if #available(iOS 16.0, *) {
+            request.revision = VNRecognizeTextRequestRevision3
+        }
+        let known = (try? request.supportedRecognitionLanguages()) ?? []
+        let langs = wanted.filter { known.contains($0) }
+        if !langs.isEmpty { request.recognitionLanguages = langs }
+        try VNImageRequestHandler(cgImage: image, options: [:]).perform([request])
+        var lines: [[String: Any]] = []
+        for found in request.results ?? [] {
+            guard let best = found.topCandidates(1).first else { continue }
+            let box = found.boundingBox
+            // where each character sits across the line, when Vision can say (left and right edge, one pair per character)
+            var places: [Double] = []
+            let words = best.string
+            var at = words.startIndex
+            while at < words.endIndex {
+                let next = words.index(after: at)
+                guard let part = try? best.boundingBox(for: at..<next) else { places = []; break }
+                places.append(Double(part.boundingBox.minX))
+                places.append(Double(part.boundingBox.maxX))
+                at = next
+            }
+            // the line's own four corners (top left, top right, bottom right, bottom left; measured like the box, from
+            // the top left): on a slanting page the box is far taller than the line, and the page needs the line itself
+            let corners: [Double] = [found.topLeft, found.topRight, found.bottomRight, found.bottomLeft].flatMap { [Double($0.x), Double(1 - $0.y)] }
+            lines.append(["t": words, "x": Double(box.minX), "y": Double(1 - box.maxY), "w": Double(box.width), "h": Double(box.height), "c": places, "q": corners])
+        }
+        return lines
+    }
+
+    // The page camera: a plain, steady picture and one button. The still page goes back to the web page as a JPEG together
+    // with its lines, read here; there the reader marks the words they want. Nothing is written anywhere.
+    @objc func live(_ call: CAPPluginCall) {
+        let wanted = (call.getArray("langs") ?? []).compactMap { $0 as? String }
+        let start: () -> Void = {
+            DispatchQueue.main.async {
+                if #available(iOS 17.0, *) {
+                    guard DataScannerViewController.isSupported, DataScannerViewController.isAvailable else { call.reject("unsupported"); return }
+                    guard let host = self.bridge?.viewController, host.presentedViewController == nil else { call.reject("busy"); return }
+                    let page = PageTextController()
+                    page.modalPresentationStyle = .fullScreen
+                    page.onDone = { [weak host] photo in
+                        guard let photo = photo else {
+                            host?.dismiss(animated: true)
+                            call.resolve(["cancelled": true])
+                            return
+                        }
+                        DispatchQueue.global(qos: .userInitiated).async {
+                            let small = BookScanPlugin.shrink(photo, longest: 2400)
+                            let lines = (try? BookScanPlugin.readLines(small, wanted: wanted)) ?? []
+                            let jpeg = small.jpegData(compressionQuality: 0.88)?.base64EncodedString() ?? ""
+                            DispatchQueue.main.async {
+                                host?.dismiss(animated: true)
+                                if jpeg.isEmpty {
+                                    call.reject("no picture")
+                                } else {
+                                    call.resolve(["cancelled": false, "image": "data:image/jpeg;base64," + jpeg, "lines": lines])
+                                }
+                            }
+                        }
+                    }
+                    host.present(page, animated: true)
+                } else {
+                    call.reject("unsupported")
+                }
+            }
+        }
+        switch AVCaptureDevice.authorizationStatus(for: .video) {
+        case .authorized:
+            start()
+        case .notDetermined:
+            AVCaptureDevice.requestAccess(for: .video) { allowed in
+                if allowed { start() } else { call.reject("camera") }
+            }
+        default:
+            call.reject("camera")
+        }
+    }
+
+    @objc func scan(_ call: CAPPluginCall) {
+        let pages = call.getInt("maxPages") ?? 2
+        DispatchQueue.main.async {
+            guard VNDocumentCameraViewController.isSupported else { call.reject("unsupported"); return }
+            guard self.pending == nil, let host = self.bridge?.viewController else { call.reject("busy"); return }
+            self.pending = call
+            self.maxPages = max(1, min(4, pages))
+            let camera = VNDocumentCameraViewController()
+            camera.delegate = self
+            camera.modalPresentationStyle = .fullScreen
+            host.present(camera, animated: true)
+        }
+    }
+
+    public func documentCameraViewController(_ controller: VNDocumentCameraViewController, didFinishWith scan: VNDocumentCameraScan) {
+        let call = pending
+        pending = nil
+        let count = min(scan.pageCount, maxPages)
+        controller.dismiss(animated: true)
+        DispatchQueue.global(qos: .userInitiated).async {
+            var pages: [String] = []
+            for index in 0..<count {
+                autoreleasepool {
+                    if let data = Self.shrink(scan.imageOfPage(at: index), longest: 1600).jpegData(compressionQuality: 0.88) {
+                        pages.append("data:image/jpeg;base64," + data.base64EncodedString())
+                    }
+                }
+            }
+            call?.resolve(["pages": pages, "cancelled": false])
+        }
+    }
+
+    public func documentCameraViewControllerDidCancel(_ controller: VNDocumentCameraViewController) {
+        let call = pending
+        pending = nil
+        controller.dismiss(animated: true)
+        call?.resolve(["pages": [String](), "cancelled": true])
+    }
+
+    public func documentCameraViewController(_ controller: VNDocumentCameraViewController, didFailWithError error: Error) {
+        let call = pending
+        pending = nil
+        controller.dismiss(animated: true)
+        call?.reject(error.localizedDescription)
+    }
+
+    private static func shrink(_ image: UIImage, longest: CGFloat) -> UIImage {
+        let ratio = min(1, longest / max(image.size.width, image.size.height, 1))
+        let size = CGSize(width: max(1, (image.size.width * ratio).rounded()), height: max(1, (image.size.height * ratio).rounded()))
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        return UIGraphicsImageRenderer(size: size, format: format).image { _ in image.draw(in: CGRect(origin: .zero, size: size)) }
+    }
+}
+
+// The page camera for collecting sentences: a plain, steady picture of what the phone sees and one button that takes the
+// page. Nothing is marked or read while the camera is moving; the reader marks the still page afterwards.
+@available(iOS 17.0, *)
+final class PageTextController: UIViewController {
+    var onDone: ((UIImage?) -> Void)?
+    private var scanner: DataScannerViewController?
+    private let hint = UILabel()
+    private let shutter = UIButton(type: .custom)
+    private let waiting = UIActivityIndicatorView(style: .large)
+    private let lamp = UIButton(type: .system)
+    private let close = UIButton(type: .system)
+    private let near = UIButton(type: .system)
+    private let far = UIButton(type: .system)
+    private var finished = false
+
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .portrait }
+    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .black
+
+        let camera = DataScannerViewController(
+            recognizedDataTypes: [.text()],
+            qualityLevel: .accurate,
+            recognizesMultipleItems: false,
+            isHighFrameRateTrackingEnabled: false,
+            isPinchToZoomEnabled: true,
+            isGuidanceEnabled: false,
+            isHighlightingEnabled: false)
+        addChild(camera)
+        camera.view.frame = view.bounds
+        camera.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.addSubview(camera.view)
+        camera.didMove(toParent: self)
+        scanner = camera
+
+        // The same light camera as the rest of the app: the flash at the top left, the close button at the top right,
+        // one word saying what is being taken, and at the bottom the zoom and one button.
+        let cream = UIColor(red: 0.949, green: 0.937, blue: 0.910, alpha: 1)
+        let glass = UIColor(red: 0.165, green: 0.165, blue: 0.157, alpha: 0.5)
+        let edge = UIColor(white: 1, alpha: 0.14).cgColor
+
+        hint.text = "문장"
+        hint.textColor = cream
+        if let serif = UIFont.systemFont(ofSize: 17, weight: .semibold).fontDescriptor.withDesign(.serif) {
+            hint.font = UIFont(descriptor: serif, size: 17)
+        } else {
+            hint.font = .systemFont(ofSize: 17, weight: .semibold)
+        }
+        hint.textAlignment = .center
+        hint.numberOfLines = 2
+        hint.layer.shadowColor = UIColor.black.cgColor
+        hint.layer.shadowOpacity = 0.8
+        hint.layer.shadowRadius = 5
+        hint.layer.shadowOffset = CGSize(width: 0, height: 1)
+        hint.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(hint)
+
+        let symbol = UIImage.SymbolConfiguration(pointSize: 17, weight: .semibold)
+        for (button, name, label) in [(lamp, "bolt.fill", "플래시"), (close, "xmark", "닫기")] {
+            button.setImage(UIImage(systemName: name, withConfiguration: symbol), for: .normal)
+            button.tintColor = cream
+            button.backgroundColor = glass
+            button.layer.cornerRadius = 22
+            button.layer.borderWidth = 1
+            button.layer.borderColor = edge
+            button.accessibilityLabel = label
+            button.translatesAutoresizingMaskIntoConstraints = false
+            view.addSubview(button)
+        }
+        lamp.addTarget(self, action: #selector(switchLamp), for: .touchUpInside)
+        lamp.isHidden = !(AVCaptureDevice.default(for: .video)?.hasTorch ?? false)
+        close.addTarget(self, action: #selector(leave), for: .touchUpInside)
+
+        for (button, factor) in [(near, 1), (far, 2)] {
+            button.tag = factor
+            button.titleLabel?.font = .systemFont(ofSize: 15, weight: .medium)
+            button.layer.cornerRadius = 19
+            button.layer.borderColor = edge
+            button.accessibilityLabel = "\(factor)배"
+            button.addTarget(self, action: #selector(pickZoom(_:)), for: .touchUpInside)
+            button.translatesAutoresizingMaskIntoConstraints = false
+            view.addSubview(button)
+        }
+        showZoom(1)
+
+        shutter.backgroundColor = .clear
+        shutter.layer.cornerRadius = 40
+        shutter.layer.borderWidth = 3
+        shutter.layer.borderColor = cream.withAlphaComponent(0.8).cgColor
+        shutter.accessibilityLabel = "이 페이지 찍기"
+        shutter.addTarget(self, action: #selector(holdStill), for: .touchUpInside)
+        shutter.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(shutter)
+        let disc = UIView()
+        disc.backgroundColor = cream
+        disc.layer.cornerRadius = 33
+        disc.isUserInteractionEnabled = false
+        disc.translatesAutoresizingMaskIntoConstraints = false
+        shutter.addSubview(disc)
+
+        waiting.color = cream
+        waiting.hidesWhenStopped = true
+        waiting.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(waiting)
+
+        let safe = view.safeAreaLayoutGuide
+        NSLayoutConstraint.activate([
+            lamp.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 16),
+            lamp.topAnchor.constraint(equalTo: safe.topAnchor, constant: 12),
+            lamp.widthAnchor.constraint(equalToConstant: 44),
+            lamp.heightAnchor.constraint(equalToConstant: 44),
+
+            close.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -16),
+            close.topAnchor.constraint(equalTo: safe.topAnchor, constant: 12),
+            close.widthAnchor.constraint(equalToConstant: 44),
+            close.heightAnchor.constraint(equalToConstant: 44),
+
+            hint.centerYAnchor.constraint(equalTo: close.centerYAnchor),
+            hint.leadingAnchor.constraint(equalTo: lamp.trailingAnchor, constant: 12),
+            hint.trailingAnchor.constraint(equalTo: close.leadingAnchor, constant: -12),
+
+            shutter.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            shutter.widthAnchor.constraint(equalToConstant: 80),
+            shutter.heightAnchor.constraint(equalToConstant: 80),
+            shutter.bottomAnchor.constraint(equalTo: safe.bottomAnchor, constant: -24),
+            disc.centerXAnchor.constraint(equalTo: shutter.centerXAnchor),
+            disc.centerYAnchor.constraint(equalTo: shutter.centerYAnchor),
+            disc.widthAnchor.constraint(equalToConstant: 66),
+            disc.heightAnchor.constraint(equalToConstant: 66),
+
+            near.trailingAnchor.constraint(equalTo: view.centerXAnchor, constant: -7),
+            far.leadingAnchor.constraint(equalTo: view.centerXAnchor, constant: 7),
+            near.bottomAnchor.constraint(equalTo: shutter.topAnchor, constant: -22),
+            far.centerYAnchor.constraint(equalTo: near.centerYAnchor),
+            near.widthAnchor.constraint(equalToConstant: 38),
+            near.heightAnchor.constraint(equalToConstant: 38),
+            far.widthAnchor.constraint(equalToConstant: 38),
+            far.heightAnchor.constraint(equalToConstant: 38),
+
+            waiting.centerXAnchor.constraint(equalTo: shutter.centerXAnchor),
+            waiting.centerYAnchor.constraint(equalTo: shutter.centerYAnchor)
+        ])
+    }
+
+    // the chosen zoom is amber on a dark disc, as in the web cameras
+    private func showZoom(_ factor: Int) {
+        let cream = UIColor(red: 0.949, green: 0.937, blue: 0.910, alpha: 1)
+        let amber = UIColor(red: 0.922, green: 0.733, blue: 0.447, alpha: 1)
+        for button in [near, far] {
+            let on = button.tag == factor
+            button.setTitle(on ? "\(button.tag)×" : "\(button.tag)", for: .normal)
+            button.setTitleColor(on ? amber : cream, for: .normal)
+            button.backgroundColor = on ? UIColor(red: 0.11, green: 0.106, blue: 0.098, alpha: 0.8) : .clear
+            button.layer.borderWidth = on ? 1 : 0
+        }
+    }
+
+    @objc private func pickZoom(_ sender: UIButton) {
+        guard let camera = scanner else { return }
+        let wanted = Double(sender.tag)
+        camera.zoomFactor = min(max(wanted, camera.minZoomFactor), camera.maxZoomFactor)
+        showZoom(sender.tag)
+    }
+
+    @objc private func switchLamp() {
+        guard let device = AVCaptureDevice.default(for: .video), device.hasTorch else { return }
+        do {
+            try device.lockForConfiguration()
+            let lit = device.torchMode == .on
+            device.torchMode = lit ? .off : .on
+            device.unlockForConfiguration()
+            lamp.tintColor = lit ? UIColor(red: 0.949, green: 0.937, blue: 0.910, alpha: 1) : UIColor(red: 0.922, green: 0.733, blue: 0.447, alpha: 1)
+        } catch {}
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if !finished { try? scanner?.startScanning() }
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        scanner?.stopScanning()
+    }
+
+    private func finish(_ photo: UIImage?) {
+        guard !finished else { return }
+        finished = true
+        onDone?(photo)
+    }
+
+    @objc private func leave() {
+        scanner?.stopScanning()
+        finish(nil)
+    }
+
+    @objc private func holdStill() {
+        guard let camera = scanner, !finished, shutter.isEnabled else { return }
+        shutter.isEnabled = false
+        Task { @MainActor in
+            do {
+                let photo = try await camera.capturePhoto()
+                camera.stopScanning()
+                self.shutter.isHidden = true
+                self.near.isHidden = true
+                self.far.isHidden = true
+                self.waiting.startAnimating()
+                self.hint.text = "글자를 읽는 중이에요…"
+                self.finish(photo)
+            } catch {
+                self.shutter.isEnabled = true
+                self.hint.text = "찍지 못했어요. 한 번 더 눌러 주세요"
+            }
+        }
+    }
+}
+
+// The bottom bar drawn with the system's own glass. It lies over the page's bar, in the same place, and only shows and
+// forwards: which tab is lit and what a tap does stay with the page.
+@available(iOS 26.0, *)
+@MainActor
+final class GlassNav: NSObject {
+    private weak var web: WKWebView?
+    private let bar = UIVisualEffectView(effect: nil)
+    private let add = UIVisualEffectView(effect: nil)
+    private let pill = UIView()
+    private let plus = UIButton(type: .system)
+    private var buttons: [UIButton] = []
+    private var names: [String] = []
+    private var lastTheme = ""
+    private var drawn: [(off: UIImage?, on: UIImage?)] = []
+    private static let symbols = ["books.vertical", "calendar", "note.text", "paintbrush"]
+
+    init(web: WKWebView) {
+        self.web = web
+        super.init()
+        bar.isHidden = true
+        add.isHidden = true
+        bar.isUserInteractionEnabled = false
+        add.isUserInteractionEnabled = false
+        bar.accessibilityElementsHidden = true
+        add.accessibilityElementsHidden = true
+        bar.cornerConfiguration = .capsule()
+        add.cornerConfiguration = .capsule()
+        web.addSubview(bar)
+        web.addSubview(add)
+        pill.isUserInteractionEnabled = false
+        bar.contentView.addSubview(pill)
+        plus.setImage(UIImage(systemName: "plus", withConfiguration: UIImage.SymbolConfiguration(pointSize: 22, weight: .semibold)), for: .normal)
+        plus.accessibilityLabel = "책 추가"
+        plus.tag = 4
+        plus.addTarget(self, action: #selector(pressed(_:)), for: .touchUpInside)
+        add.contentView.addSubview(plus)
+    }
+
+    // The page's own icons, sent once as small pictures, so the glass bar shows the same drawings as the rest of the app.
+    func setIcons(_ list: [[String: Any]]) {
+        func picture(_ value: Any?) -> UIImage? {
+            guard let text = value as? String, let data = Data(base64Encoded: text.components(separatedBy: ",").last ?? text, options: .ignoreUnknownCharacters) else { return nil }
+            return UIImage(data: data, scale: 3)?.withRenderingMode(.alwaysTemplate)
+        }
+        drawn = list.map { (off: picture($0["off"]), on: picture($0["on"])) }
+    }
+
+    func update(show: Bool, theme: String, active: Int, bar barFrame: CGRect, add addFrame: CGRect, tabs: [[String: Any]]) {
+        let light = theme == "light"
+        let ink = light ? UIColor(red: 0.078, green: 0.078, blue: 0.082, alpha: 1) : UIColor(red: 0.949, green: 0.949, blue: 0.953, alpha: 1)
+        let paper = light ? UIColor(red: 0.988, green: 0.988, blue: 0.992, alpha: 1) : UIColor(red: 0.078, green: 0.078, blue: 0.082, alpha: 1)
+        let amber = light ? UIColor(red: 0.549, green: 0.318, blue: 0.094, alpha: 1) : UIColor(red: 0.922, green: 0.733, blue: 0.447, alpha: 1)
+        if theme != lastTheme {
+            lastTheme = theme
+            let look: UIUserInterfaceStyle = light ? .light : .dark
+            bar.overrideUserInterfaceStyle = look
+            add.overrideUserInterfaceStyle = look
+            let glass = UIGlassEffect(style: .regular)
+            bar.effect = glass
+            let tinted = UIGlassEffect(style: .regular)
+            tinted.tintColor = ink
+            add.effect = tinted
+            plus.tintColor = paper
+            pill.backgroundColor = ink.withAlphaComponent(0.1)
+        }
+        bar.frame = barFrame
+        add.frame = addFrame
+        plus.frame = CGRect(origin: .zero, size: addFrame.size)
+
+        let labels = tabs.map { ($0["label"] as? String) ?? "" }
+        if labels != names {
+            names = labels
+            for old in buttons { old.removeFromSuperview() }
+            buttons = []
+            for (index, label) in labels.enumerated() {
+                let button = UIButton(type: .system)
+                var look = UIButton.Configuration.plain()
+                let symbol = index < GlassNav.symbols.count ? GlassNav.symbols[index] : "circle"
+                look.image = UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .medium))
+                look.imagePlacement = .top
+                look.imagePadding = 3
+                look.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0)
+                var title = AttributedString(label)
+                title.font = UIFont.systemFont(ofSize: 11, weight: .semibold)
+                look.attributedTitle = title
+                button.configuration = look
+                button.tag = index
+                button.accessibilityLabel = label
+                button.addTarget(self, action: #selector(pressed(_:)), for: .touchUpInside)
+                bar.contentView.addSubview(button)
+                buttons.append(button)
+            }
+        }
+        for (index, tab) in tabs.enumerated() where index < buttons.count {
+            let place = BookScanPlugin.frame(tab)
+            let button = buttons[index]
+            button.frame = place.offsetBy(dx: -barFrame.minX, dy: -barFrame.minY)
+            var look = button.configuration
+            look?.baseForegroundColor = index == active ? amber : ink.withAlphaComponent(0.82)
+            if index < drawn.count, let own = (index == active ? drawn[index].on : drawn[index].off) ?? drawn[index].off {
+                look?.image = own
+            }
+            button.configuration = look
+        }
+        if active >= 0 && active < buttons.count {
+            pill.isHidden = false
+            pill.frame = buttons[active].frame
+            pill.layer.cornerRadius = pill.bounds.height / 2
+        } else {
+            pill.isHidden = true
+        }
+        let hidden = !show || barFrame.width < 40 || barFrame.height < 20
+        bar.isHidden = hidden
+        add.isHidden = hidden
+    }
+
+    @objc private func pressed(_ sender: UIButton) {
+        web?.evaluateJavaScript("window.RWNAV&&window.RWNAV.tap(\(sender.tag))", completionHandler: nil)
+    }
+}
+
+// Small floating controls of the page (round buttons, short pills) as real glass. The page says where each one is, what
+// picture or word it carries and in which colour; this only draws. Nothing here takes a touch.
+@available(iOS 26.0, *)
+@MainActor
+final class GlassBits: NSObject {
+    private weak var web: WKWebView?
+    private var views: [String: UIVisualEffectView] = [:]
+    private var images: [String: UIImageView] = [:]
+    private var labels: [String: UILabel] = [:]
+    private var looks: [String: Bool] = [:]
+    private var pictures: [String: UIImage] = [:]
+
+    init(web: WKWebView) {
+        self.web = web
+        super.init()
+    }
+
+    func addPictures(_ list: [String: Any]) {
+        for (key, value) in list {
+            guard let text = value as? String,
+                  let data = Data(base64Encoded: text.components(separatedBy: ",").last ?? text, options: .ignoreUnknownCharacters),
+                  let image = UIImage(data: data, scale: 3) else { continue }
+            pictures[key] = image.withRenderingMode(.alwaysTemplate)
+        }
+    }
+
+    private static func color(_ value: Any?) -> UIColor {
+        let parts = (value as? [Any] ?? []).map { CGFloat(($0 as? NSNumber)?.doubleValue ?? 0) }
+        if parts.count < 3 { return .label }
+        return UIColor(red: parts[0] / 255, green: parts[1] / 255, blue: parts[2] / 255, alpha: parts.count > 3 ? parts[3] : 1)
+    }
+
+    func update(items: [[String: Any]]) {
+        guard let web = web else { return }
+        var alive = Set<String>()
+        for item in items {
+            guard let id = item["id"] as? String else { continue }
+            let place = BookScanPlugin.frame(item)
+            if place.width < 20 || place.height < 20 { continue }
+            alive.insert(id)
+            let dark = (item["dark"] as? Bool) ?? true
+            let view: UIVisualEffectView
+            var fresh = false
+            if let old = views[id] {
+                view = old
+            } else {
+                view = UIVisualEffectView(effect: nil)
+                view.isUserInteractionEnabled = false
+                view.accessibilityElementsHidden = true
+                view.cornerConfiguration = .capsule()
+                web.addSubview(view)
+                views[id] = view
+                fresh = true
+            }
+            view.frame = place
+            if looks[id] != dark {
+                looks[id] = dark
+                view.overrideUserInterfaceStyle = dark ? .dark : .light
+                let effect = UIGlassEffect(style: .regular)
+                if fresh {
+                    UIView.animate(withDuration: 0.18) { view.effect = effect }
+                } else {
+                    view.effect = effect
+                }
+            }
+            let tint = GlassBits.color(item["color"])
+            let alpha = CGFloat((item["alpha"] as? NSNumber)?.doubleValue ?? 1)
+            if let key = item["icon"] as? String, let picture = pictures[key] {
+                let image: UIImageView
+                if let old = images[id] {
+                    image = old
+                } else {
+                    image = UIImageView()
+                    image.contentMode = .scaleAspectFit
+                    view.contentView.addSubview(image)
+                    images[id] = image
+                }
+                image.image = picture
+                image.tintColor = tint
+                image.alpha = alpha
+                image.frame = BookScanPlugin.frame(item["ibox"] as? [String: Any])
+                image.isHidden = false
+            } else {
+                images[id]?.isHidden = true
+            }
+            if let text = item["text"] as? String {
+                let label: UILabel
+                if let old = labels[id] {
+                    label = old
+                } else {
+                    label = UILabel()
+                    label.textAlignment = .center
+                    label.adjustsFontSizeToFitWidth = true
+                    label.minimumScaleFactor = 0.7
+                    view.contentView.addSubview(label)
+                    labels[id] = label
+                }
+                let size = CGFloat((item["size"] as? NSNumber)?.doubleValue ?? 15)
+                let heavy = ((item["weight"] as? NSNumber)?.doubleValue ?? 500) >= 600
+                var font = UIFont.systemFont(ofSize: size, weight: heavy ? .semibold : .medium)
+                if (item["serif"] as? Bool) == true, let design = font.fontDescriptor.withDesign(.serif) {
+                    font = UIFont(descriptor: design, size: size)
+                }
+                label.font = font
+                label.text = text
+                label.textColor = tint
+                label.alpha = alpha
+                let spot = BookScanPlugin.frame(item["tbox"] as? [String: Any])
+                label.frame = spot.width > 1 ? spot.insetBy(dx: -3, dy: -2) : CGRect(origin: .zero, size: place.size).insetBy(dx: 4, dy: 0)
+                label.isHidden = false
+            } else {
+                labels[id]?.isHidden = true
+            }
+        }
+        let gone = views.keys.filter { !alive.contains($0) }
+        for id in gone {
+            views[id]?.removeFromSuperview()
+            views[id] = nil
+            images[id] = nil
+            labels[id] = nil
+            looks[id] = nil
+        }
+    }
+}
+
+class MainViewController: CAPBridgeViewController {
+    override func capacitorDidLoad() {
+        bridge?.registerPluginInstance(BookScanPlugin())
+        // LAB ONLY (never on main): a script given at launch runs before the page
+        if let js = ProcessInfo.processInfo.environment["RWJS"], !js.isEmpty {
+            webView?.configuration.userContentController.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
+        // Between the launch screen and the first drawing of the page: the same ground as both (Splash in the assets, the
+        // light and the dark page in src/v74.js), following the phone.
+        let ground = UIColor { look in
+            look.userInterfaceStyle == .dark
+                ? UIColor(red: 13 / 255, green: 13 / 255, blue: 14 / 255, alpha: 1)
+                : UIColor(red: 245 / 255, green: 245 / 255, blue: 246 / 255, alpha: 1)
+        }
+        webView?.backgroundColor = ground
+        webView?.scrollView.backgroundColor = ground
+    }
+}
