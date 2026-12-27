@@ -12,7 +12,10 @@ def rep(a,b,n=None):
     s=s.replace(a,b)
 i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v144'",1)
+rep("const SAI_VER='v89'","const SAI_VER='v145'",1)
+# v145: a turning leaf rose along its own face, so near upright it stood 8 pt off the spine and past upright its near edge went under the page.
+# It rises straight up from the book now, and a cover, which is hinged on the spine, does not rise at all (src/v90.js)
+rep("T.leaf.style.transform=`rotateY(${a.toFixed(2)}deg) translateZ(${(lift*16).toFixed(1)}px)`;","T.leaf.style.transform=`translateZ(${(1.5+(T.cover?0:lift*9)).toFixed(1)}px) rotateY(${a.toFixed(2)}deg)`;",1)
 # v139: the shutter asks for a real still (src/v92.js) while the sharpest frame is picked, and cuts the cover from it when it can
 rep("    const full=document.createElement('canvas');full.width=vw;full.height=vh;const fg=full.getContext('2d');let best=-1,kept=0;","    const still=window.RWSTILL&&RWSTILL.begin?RWSTILL.begin(CAM.stream):null;try{$('camTitle').textContent='찍는 중…'}catch(e){}\n    const full=document.createElement('canvas');full.width=vw;full.height=vh;const fg=full.getContext('2d');let best=-1,kept=0;",1)
 # v137: our own model's shape goes through the same side-by-side fitting (src/v91.js) as the phone's

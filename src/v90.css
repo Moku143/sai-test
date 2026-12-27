@@ -1,24 +1,61 @@
-
-/* ===== v133 — the covers of the reading view turn like a book's (src/v90.js) =====
-   While a cover is turning, the side of the open book it is coming to (or has left) is not there: no board, no page
-   edges, no shadow of a page, no shade. (Before, the whole two-page shadow lay there from the first frame — the reader's
-   "책 잔상".) dy-half-r = only the right half exists; dy-half-l = only the left. The spine itself (shadow, ribbon) stays. */
-.dv-book.dy-half-r::after{left:50%}
-.dv-book.dy-half-l::after{right:50%}
-.dv-back.dy-half-r{clip-path:inset(-90px -90px -90px calc(50% - 8px))}
-.dv-back.dy-half-l{clip-path:inset(-90px calc(50% - 8px) -90px -90px)}
+/* ===== v145 — the reading view's book is one body (src/v90.js); v133's cover turns, drawn anew =====
+   사용자: "책 저 부분이 따로 논다 책 표지 바꾼게 일체형이 되는게 아니라".
+   The bound book — boards, spine, shadow — lies there all the time; the cover is its front (or back) board, as large as the
+   board and hinged on the spine. dy-half-r = only the right half exists (its cover is turning, or shut); dy-half-l = only the
+   left; dy-shut-f / dy-shut-b = the shut book, front or back up. */
+#diaryView:not(.dy-flat) .dv-back.closed{opacity:1}
+.dv-cast,.dv-spine{position:absolute;display:block;pointer-events:none}
+/* the shadow on the table: one half under each board (they overlap under the spine, so no seam shows between them) */
+.dv-cast{top:0;bottom:0;border-radius:6px;box-shadow:0 22px 50px #000c,0 4px 10px #0008;will-change:transform,opacity}
+.dv-back{will-change:transform}
+.dv-back .dv-board,.dv-back.two .dv-board{box-shadow:inset 0 0 0 1px #0003}
+.dv-back .dv-board::after{display:none}
+.dv-cl{display:none;transform-origin:calc(100% - 10px) 50%}.dv-cr{left:0;right:0;transform-origin:10px 50%}
+.dv-back.two .dv-cl{display:block;left:0;right:calc(50% - 10px)}
+.dv-back.two .dv-cr{left:calc(50% - 10px);right:0}
+/* the spine: in the middle of the open book, at the hinge of a shut one; its own colours, rounded by light */
+.dv-spine{top:-1px;bottom:-1px;left:calc(50% - 10px);width:20px;border-radius:3px;
+  background:linear-gradient(90deg,#0009 0,#fff2 24%,#0000 38%,#0006 50%,#0000 62%,#fff2 76%,#0009 100%),var(--spi,none) center/100% 100% no-repeat,var(--spc,#6d3b2a)}
+.dv-back:not(.two) .dv-spine{display:none}
+.dv-back.dy-shut-f .dv-spine{display:block;left:0;opacity:var(--sp,1)}
+.dv-back.dy-shut-b .dv-spine{display:block;left:auto;right:0;opacity:var(--sp,1)}
+.dv-back.dy-shut-f.dy-mid .dv-ribbon{left:44px}   /* dy-mid: this shut book opens to two pages */
+.dv-ribbon{transition:opacity .2s}
+.dv-back:is(.dy-half-l,.dy-shut-b.dy-mid) .dv-ribbon{opacity:0}
+.dv-back.dy-half-r .dv-board{clip-path:inset(0 0 0 50%)}
+.dv-back.dy-half-l .dv-board{clip-path:inset(0 50% 0 0)}
+.dv-back.dy-half-r .dv-edge.l,.dv-back.dy-half-l .dv-edge.r{visibility:hidden}.dv-back.dy-shut-b .dv-edge.r{opacity:calc(1 - var(--sp,1))}
+/* the pages' own shadow on the boards, in two halves as well */
+.dv-book.dy-two::after{left:calc(50% - 10px);opacity:var(--pr,1)}
+.dv-book.dy-two::before{content:'';position:absolute;inset:-1px calc(50% - 10px) -1px -1px;pointer-events:none;box-shadow:0 18px 40px #000a;border-radius:4px;z-index:-1;opacity:var(--pl,1)}
 .dv-book.dy-half-r .dy-shade{clip-path:inset(0 0 0 50%)}
 .dv-book.dy-half-l .dy-shade{clip-path:inset(0 50% 0 0)}
-/* a shut book lying back cover up has its spine on the right */
-.dv-book.dy-shut .dy-slot .dy-closed:not(.dy-frontc){border-radius:7px 3px 3px 7px}
+/* a cover is the board: it reaches as far as the board does, from the spine outwards (1 px over the hinge, so no hair of the
+   page shows between them) */
+#diaryView:not(.dy-flat) .dy-closed{box-shadow:inset 0 0 0 1px #0003}
+#diaryView:not(.dy-flat) .dy-closed.dy-frontc{inset:-10px -10px -10px -1px;border-radius:2px 6px 6px 2px;background-size:var(--cvf,cover)}
+#diaryView:not(.dy-flat) .dy-closed:not(.dy-frontc){inset:-10px -1px -10px -10px;border-radius:6px 2px 2px 6px;background-size:var(--cvb,cover)}
+/* a photographed cover, bound: the groove beside the spine, and the light along it (a drawn cover has its own) */
+#diaryView.dy-photo:not(.dy-flat) .dy-closed::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(90deg,#0005 0,#0000 1.6%,#fff1 3.4%,#0000 4.4%,#0004 5.4%,#fff2 6.4%,#0000 8%)}
+#diaryView.dy-photo:not(.dy-flat) .dy-closed:not(.dy-frontc)::after{transform:scaleX(-1)}
+/* (the light on it ends at the hinge too: anything that reaches past the hinge goes under the page while the cover stands, and
+   the browser then cuts the whole cover along that line) */
+.dy-leaf.dy-cv .dy-of .dy-gloss{inset:-10px -10px -10px -1px}
+.dy-leaf.dy-cv .dy-ob .dy-gloss{inset:-10px -1px -10px -10px}
 /* the inside of a cover is a page pasted on a board: the board's rim shows round it, as round the open book */
-.dy-leaf.dy-cv .dy-rim{position:absolute;top:-10px;bottom:-10px;background:var(--board) center/cover no-repeat;border-radius:6px;pointer-events:none}
+.dy-leaf.dy-cv .dy-rim{position:absolute;top:-10px;bottom:-10px;background:var(--board) center/cover no-repeat;border-radius:6px;overflow:hidden;pointer-events:none}
 .dy-leaf.dy-cv .dy-rim.dy-hl{left:0;right:-10px}
 .dy-leaf.dy-cv .dy-rim.dy-hr{left:-10px;right:0}
-/* No shadow rides on a turning leaf. A shadow on a leaf's face made the page underneath show through a strip of the
-   leaf next to the spine (seen in the reader's capture too, as a dark strip between the spine and the cover). The shadow
-   of the shut book lies under it instead, on the half it is made of, and fades as the book opens (--cvs, set per frame). */
-.dy-leaf .dy-face .dy-closed,.dy-leaf.dy-cover .dy-face.dy-f{box-shadow:inset 0 0 0 1px #0003}
-.dy-slot.dy-cvu{box-shadow:0 14px 34px rgba(0,0,0,var(--cvs,0));border-radius:4px}
-.dv-book::after{transition:left .2s ease,right .2s ease}
-.dv-book.dy-cvn::after{transition:none}
+/* (at the hinge the rim is the spine's near half, and the edges of the pages show beside the page: as in the open book, so nothing
+   changes when the cover comes to rest and the open book is drawn in its place) */
+.dy-leaf.dy-cv .dy-rim.dy-hr{background:linear-gradient(90deg,#0009 0,#fff2 48%,#0000 76%,#0006 100%) right/10px 100% no-repeat,var(--spi,none) right/10px 100% no-repeat,linear-gradient(var(--spc),var(--spc)) right/10px 100% no-repeat,var(--board) center/cover no-repeat}
+.dy-leaf.dy-cv .dy-rim.dy-hl{background:linear-gradient(90deg,#0006 0,#0000 24%,#fff2 52%,#0009 100%) left/10px 100% no-repeat,var(--spi,none) left/10px 100% no-repeat,linear-gradient(var(--spc),var(--spc)) left/10px 100% no-repeat,var(--board) center/cover no-repeat}
+.dy-leaf.dy-cv .dy-rim::before{content:'';position:absolute;z-index:1;top:10px;bottom:10px;background:repeating-linear-gradient(90deg,#f4ecdd 0 1px,#d8cbb2 1px 2px)}
+.dy-leaf.dy-cv .dy-rim.dy-hr::before{right:calc(100% - 10px);width:var(--el,0px)}
+.dy-leaf.dy-cv .dy-rim.dy-hl::before{left:calc(100% - 10px);width:var(--er,3px)}
+/* (its page shades it as the open book's pages shade theirs, so the rim does not change as the cover comes to rest) */
+.dy-leaf.dy-cv .dy-rim::after{content:'';position:absolute;inset:9px 10px 9px 0;border-radius:4px;box-shadow:0 18px 40px #000a}
+.dy-leaf.dy-cv .dy-rim.dy-hr::after{inset:9px 0 9px 10px}
+/* no shadow rides on a turning leaf */
+.dy-leaf.dy-cover .dy-face.dy-f{box-shadow:inset 0 0 0 1px #0003}
