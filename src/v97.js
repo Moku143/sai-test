@@ -19,6 +19,7 @@ function toShelf(){let moved=false;const shut=(is,f)=>{try{if(is){f();moved=true
 async function go(){if(on)return;on=true;
   try{while(!window.RWREADY)await nap(200);
     while(box.length){
+      if(shown(el('dropCard'))){await nap(120);continue}      // v150: the card that shows it coming goes down first (src/v102.js)
       if(held()){if(!told&&!shown(el('ob'))){told=true;showToast('받은 일기장이 있어요. 이 화면을 닫으면 책장에 꽂아요',2800)}await nap(400);continue}
       told=false;const f=box.shift();if(toShelf())await nap(520);
       await ask({done:f.id}).catch(()=>{});await importDiary({name:f.id,text:async()=>f.text});if(box.length)await nap(2400)}

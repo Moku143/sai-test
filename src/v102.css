@@ -1,0 +1,22 @@
+/* ===== v150 — a diary on its way to the phone beside this one (src/v102.js) ===== */
+#dropCard{z-index:1400}   /* over the first explanation, too: a link may be what opens the app for the very first time */
+.dc{align-items:stretch;text-align:center;gap:10px!important}
+.dc-art{--p:0;--w:236px;position:relative;width:var(--w);height:128px;margin:10px auto 6px;display:flex;align-items:center;justify-content:space-between}
+.dc-ph{position:relative;display:block;width:60px;height:122px;border-radius:15px;box-shadow:inset 0 0 0 2.5px var(--rw-t1),0 6px 18px rgba(0,0,0,.12);background:color-mix(in srgb,var(--rw-t1) 7%,transparent)}
+.dc-ph::before{content:'';position:absolute;top:8px;left:50%;width:18px;height:5px;margin-left:-9px;border-radius:3px;background:var(--rw-t1)}
+.dc-ph::after{content:'';position:absolute;left:9px;right:9px;bottom:20px;height:3px;border-radius:1.5px;background:color-mix(in srgb,var(--rw-t1) 34%,transparent)}
+.dc-dots{display:flex;gap:9px}.dc-dots i{width:5px;height:5px;border-radius:50%;background:var(--rw-t1);opacity:.22}
+.dc-bk{position:absolute;left:11px;bottom:26px;width:38px;height:54px;border-radius:2px 4px 4px 2px;background:#7a4a2e center/100% 100% no-repeat;box-shadow:inset 3px 0 3px -2px rgba(0,0,0,.45),inset 0 0 0 .5px rgba(0,0,0,.18),0 5px 12px rgba(0,0,0,.3);transform:translate(calc(var(--p)*(var(--w) - 60px)),calc(-14px*4*var(--p)*(1 - var(--p)))) rotate(calc(-5deg*4*var(--p)*(1 - var(--p))));transition:transform .34s cubic-bezier(.25,.75,.25,1)}
+.dc-bk.plain::before{content:'';position:absolute;left:9px;right:6px;top:11px;height:3px;border-radius:2px;background:rgba(255,240,214,.8);box-shadow:0 7px 0 rgba(255,240,214,.38)}
+.dc-art[data-is=near] .dc-dots i{animation:dcDot 1.5s ease-in-out infinite}.dc-dots i:nth-child(2){animation-delay:.13s!important}.dc-dots i:nth-child(3){animation-delay:.26s!important}.dc-dots i:nth-child(4){animation-delay:.39s!important}.dc-dots i:nth-child(5){animation-delay:.52s!important}
+.dc-art[data-is=near] .dc-bk{animation:dcWait 1.5s ease-in-out infinite}
+.dc-art[data-is=cut] .dc-dots i:nth-child(3){opacity:0}.dc-art[data-is=cut] .dc-bk{filter:saturate(.35) opacity(.75)}
+.dc-art[data-is=done] .dc-ph:last-of-type{box-shadow:inset 0 0 0 2.5px var(--rw-amber),0 6px 18px rgba(0,0,0,.12)}
+@keyframes dcDot{0%,60%,100%{opacity:.18;transform:none}30%{opacity:.95;transform:scale(1.35)}}
+@keyframes dcWait{0%,100%{translate:0 0}40%{translate:5px -3px}}
+.dc h2{text-align:center}.dc .ss-who{text-align:center;min-height:1.5em;padding:0 6px;text-wrap:balance}
+.dc .ss-go,.dc .ss-other{margin-top:4px}
+@media (prefers-reduced-motion:reduce){.dc-dots i,.dc-bk{animation:none!important;transition:none!important}}
+
+/* the second button of a sheet had cream letters on white in the light look */
+html body .ss-other{color:var(--rw-t1)!important}

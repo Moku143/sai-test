@@ -22,12 +22,14 @@ if(RWLANG!=='ko')speak(RWLANG);samples(RWLANG);
 // the few notes already written in the sample books: in the reader's language, as long as nobody changed them
 function samples(lang){try{const S=/*SAMPLES*/[],c=lang==='ko'?0:lang==='ja'?2:1;for(const b of books){if(b.user||b.gone||!b.diary||!b.diary.entries)continue;let n=0;for(const e of b.diary.entries){const r=S.find(r=>r.includes(e.text));if(r&&r[c]!==e.text){e.text=r[c];n++}}if(n)saveBook(b)}}catch(e){console.warn('samples',e)}}
 
-function speak(lang){
+// a single phrase in a language that has not been chosen yet (src/v102.js: a link can open the app for the very first time)
+window.RWIN=l=>speak(l,true);
+function speak(lang,only){
 const W=/*WORDS*/[],col=lang==='ja'?2:1,H=/[가-힣]/,JA=col===2;
-try{document.documentElement.lang=lang}catch(e){}
+if(!only)try{document.documentElement.lang=lang}catch(e){}
 // the first screens kept words of their own, which had fallen behind (and none in Japanese): they are made in Korean and said like the rest
-try{T61.en=T61.ko;if(JA)T61.ja=T61.ko;delete T61W.ja}catch(e){}
-if(JA)try{FONTS.serif.fam="'Hiragino Mincho ProN','AppleMyungjo','Nanum Myeongjo','Noto Serif CJK JP','Noto Serif KR',serif"}catch(e){}   // (measured with the face it is shown in: src/v99.css)
+if(!only)try{T61.en=T61.ko;if(JA)T61.ja=T61.ko;delete T61W.ja}catch(e){}
+if(JA&&!only)try{FONTS.serif.fam="'Hiragino Mincho ProN','AppleMyungjo','Nanum Myeongjo','Noto Serif CJK JP','Noto Serif KR',serif"}catch(e){}   // (measured with the face it is shown in: src/v99.css)
 // the little words after a name ('을' or '를') depend on the name: the key says 을(를), the screen may say any of the three
 const exact=new Map(),pat=[],ends=[['을(를)','을','를'],['은(는)','은','는'],['이(가)','이','가'],['와(과)','와','과'],['(으)로','으로','로']],raw=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const esc=s=>ends.reduce((t,e)=>t.split(raw(e[0])).join('(?:'+e.map(raw).join('|')+')'),raw(s));
@@ -47,14 +49,14 @@ const DATES=[
   [/^(\d{1,2})월$/,m=>JA?`${m}月`:MO[m-1]],[/^(\d{1,2})일$/,d=>JA?`${d}日`:d]];
 const date=t=>{for(const [r,f] of DATES){const m=r.exec(t);if(m)return f(...m.slice(1))}return null};
 // ---------- one phrase ----------
-const memo=new Map(),miss=window.__miss=new Set();
+const memo=new Map(),miss=only?new Set():window.__miss=new Set();
 // what stands in a phrase: {} a word of the app, said as well; {*} the reader's or a bookshop's, left alone; {@} a person's name (only the
 // stand-ins for a name are said)
 const STAND=['상대','친구','보낸 분','만든 분','받은 분','처음 받은 분'],part=(x,k)=>k==='*'||k==='n'||!H.test(x)?x:k==='@'?(STAND.includes(x)?exact.get(x)??x:x):say(x)??(x.includes(', ')?x.split(', ').map(y=>say(y)??y).join(JA?'、':', '):x);
 function say(t){if(memo.has(t))return memo.get(t);let r=exact.get(t)??date(t);
   if(r==null)for(const [re,to,,kind] of pat){const m=re.exec(t);if(m){r=to.replace(/\{(\d)\|([^|}]*)\|([^}]*)\}/g,(_,i,a,b)=>String(m[i]).replace(/,/g,'')==='1'?a:b).replace(/\{(\d)\}/g,(_,i)=>part(m[i]??'',kind[i-1]));break}}
   if(memo.size>3000)memo.clear();memo.set(t,r??null);return r??null}
-window.RWSAY=t=>say(String(t).replace(/\s+/g,' ').trim())??t;
+const sayIt=t=>say(String(t).replace(/\s+/g,' ').trim())??t;if(only)return sayIt;window.RWSAY=sayIt;
 // ---------- the screen ----------
 // not ours to translate: what the reader or a bookshop wrote
 const LEAVE='.book-slot,.dy-text,.dy-tp h2,.dy-by,#bookTitle,#dvTitle,#pageTitle,.rw-q .t,.rw-qt,.rw-qsheet .bc-head span,.cal-tx>b,.nt-title,.nt-cover,.shelf-spine,.object .face,.ap-flight,.t3d-sp,.dy-measure,.pp-pre:not(.empty),script,style,textarea,[data-own]';

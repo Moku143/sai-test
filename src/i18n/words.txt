@@ -583,7 +583,7 @@ DIARY 글자‖The word DIARY‖DIARYの文字
 저장 위치:‖Where it is kept:‖保存場所:
 이 기기. 백업이나 동기화는 제공하지 않아요. 앱을 삭제하면 모든 기록이 함께 삭제돼요.‖This device. There is no backup or sync. Deleting the app deletes everything.‖この端末です。バックアップや同期はありません。アプリを削除するとすべての記録も削除されます。
 일기장 보내기:‖Sending a diary:‖日記帳を送る:
-에어드롭 등 기기의 공유 기능으로 일기장 파일을 보낼 때, 그 파일은 받는 사람의 기기로만 전달돼요. 보낼 때 사진을 뺄 수 있어요. 두 사람이 주고받은 글은 두 기기만 가진 열쇠로 잠가서 보내요. 열쇠는 각 기기 안에만 있고 서버로 가지 않으며, 앱을 지우면 함께 사라져요.‖When you send a diary with AirDrop or another sharing function, the file goes only to the recipient’s device. You can leave out the photos. Entries exchanged between two people are locked with keys that only the two devices hold. The keys stay on each device, never go to a server, and are lost when the app is deleted.‖AirDropなどの共有機能で日記帳を送ると、ファイルは相手の端末だけに届きます。写真を外して送ることもできます。二人でやりとりした文章は、二台の端末だけが持つ鍵をかけて送ります。鍵は各端末の中だけにあり、サーバーには送られず、アプリを削除すると一緒に消えます。
+옆에 있는 아이폰으로 보낼 때는 에어드롭으로 링크만 가고, 일기장은 두 기기 사이에서 직접 암호화해 옮겨요. 이때 아이폰의 로컬 네트워크 권한을 쓰고, 서버는 거치지 않아요. 링크가 바로 열리지 않아 다시 보낼 때는 앱을 여는 일만 하는 웹 페이지(GitHub Pages)를 한 번 거치는데, 일기장과 열쇠는 그 페이지로 가지 않아요. 파일로 보낼 때도 그 파일은 받는 사람의 기기로만 전달돼요. 보낼 때 사진을 뺄 수 있어요. 두 사람이 주고받은 글은 두 기기만 가진 열쇠로 잠가서 보내요. 열쇠는 각 기기 안에만 있고 서버로 가지 않으며, 앱을 지우면 함께 사라져요.‖When you send a diary to the iPhone beside you, AirDrop carries only a link, and the diary moves encrypted, directly between the two devices. This uses the iPhone’s Local Network permission and goes through no server. If the link does not open and is sent again, it goes by way of a web page (GitHub Pages) that only opens the app; neither the diary nor its key is sent to that page. When you send it as a file, that file, too, goes only to the recipient’s device. You can leave out the photos. Entries exchanged between two people are locked with keys that only the two devices hold. The keys stay on each device, never go to a server, and are lost when the app is deleted.‖近くのiPhoneへ送るときは、AirDropではリンクだけが届き、日記帳は二台の端末の間で直接、暗号化して移します。このときiPhoneのローカルネットワークの許可を使い、サーバーは通りません。リンクが開かずもう一度送るときは、アプリを開くだけのウェブページ（GitHub Pages）を一度通りますが、日記帳と鍵はそのページには送られません。ファイルで送る場合も、そのファイルは相手の端末だけに届きます。写真を外して送ることもできます。二人でやりとりした文章は、二台の端末だけが持つ鍵をかけて送ります。鍵は各端末の中だけにあり、サーバーには送られず、アプリを削除すると一緒に消えます。
 광고·결제:‖Advertising and payment:‖広告・支払い:
 책일기는 광고를 보여 주지 않고 인앱 결제도 없어요. 광고 회사나 결제 회사로 보내는 정보가 없어요.‖The app shows no advertising and has no in-app purchases. Nothing is sent to advertising or payment companies.‖このアプリは広告を表示せず、アプリ内課金もありません。広告会社や決済会社に送る情報はありません。
 이용약관 (요약)‖Terms of use (summary)‖利用規約（要約）
@@ -855,3 +855,32 @@ K 블랙‖K black‖K ブラック
 책장이 꽉 차서 한 단 늘렸어요‖The shelf was full, so a row was added‖本棚がいっぱいなので1段増やしました
 최근 오류 {*}‖Last error {1}‖最近のエラー {1}
 최근 촬영 {*}‖Last photo {1}‖最近の撮影 {1}
+# ---- 옆에 있는 아이폰으로 바로 (v150)
+파일로 보내기‖Send as a file‖ファイルで送る
+멀리 있는 사람에게 메시지나 메일로 보낼 때 켜세요. 받은 사람은 파일을 눌러 책일기로 열어요.‖For someone who is far away, by message or mail. They tap the file and open it in 책일기.‖離れた人にメッセージやメールで送るときはオンにします。受け取った人はファイルを押して책일기で開きます。
+옆에 있는 아이폰으로 바로 가요. 상대가 받기를 누르면 책일기가 열리면서 책장에 꽂혀요. 서버에는 올라가지 않아요.‖It goes straight to the iPhone beside you. When they accept, 책일기 opens and puts it on their shelf. Nothing goes to a server.‖近くのiPhoneへ直接届きます。相手が受け取ると책일기が開いて本棚に入ります。サーバーには送られません。
+에어드롭, 메시지, 메일로 보낼 수 있어요. 서버에는 올라가지 않아요.‖By AirDrop, message or mail. Nothing goes to a server.‖AirDrop、メッセージ、メールで送れます。サーバーには送られません。
+보낼 준비를 하고 있어요‖Getting it ready‖送る準備をしています
+잠깐만 기다려 주세요.‖Just a moment.‖少しお待ちください。
+상대가 받기를 누르면 바로 가요‖It goes as soon as they accept‖相手が受け取るとすぐに届きます
+두 아이폰을 가까이 두고 이 화면을 켜 두세요.‖Keep the two iPhones close and stay on this screen.‖2台のiPhoneを近づけて、この画面のままにしてください。
+다시 보내기‖Send again‖もう一度送る
+이번에는 사파리를 거쳐 열려요. 상대가 열기를 누르면 바로 가요.‖This time it opens by way of Safari. It goes as soon as they tap Open.‖今回はSafariを通って開きます。相手が「開く」を押すとすぐに届きます。
+보내고 있어요‖Sending‖送っています
+상대 책장에 꽂혔어요‖It is on their shelf‖相手の本棚に入りました
+로컬 네트워크가 꺼져 있어요‖Local Network is off‖ローカルネットワークがオフです
+옆에 있는 아이폰을 찾으려면 필요해요. 설정에서 책일기의 로컬 네트워크를 켜고 돌아오세요.‖It is needed to find the iPhone beside you. Turn on Local Network for 책일기 in Settings, then come back.‖近くのiPhoneを見つけるために必要です。設定で책일기のローカルネットワークをオンにして戻ってください。
+설정 열기‖Open Settings‖設定を開く
+보내다가 끊겼어요‖The connection was lost‖途中で切れました
+두 아이폰을 가까이 두고 다시 보내 주세요.‖Keep the two iPhones close and send it again.‖2台のiPhoneを近づけて、もう一度送ってください。
+일기장을 받고 있어요‖Receiving a diary‖日記を受け取っています
+보낸 아이폰을 찾고 있어요. 두 아이폰을 가까이 두세요.‖Looking for the iPhone that sent it. Keep the two iPhones close.‖送ったiPhoneを探しています。2台のiPhoneを近づけてください。
+'{*}' 일기장을 받고 있어요‖Receiving “{1}”‖「{1}」を受け取っています
+{@}님이 보냈어요‖From {1}‖{1}さんから
+보낸 아이폰을 찾지 못했어요‖The iPhone that sent it was not found‖送ったiPhoneが見つかりませんでした
+두 아이폰을 가까이 두고, 보낸 쪽 책일기를 켜 둔 채 다시 찾아보세요.‖Keep the two iPhones close, leave 책일기 open on the other one, and look again.‖2台のiPhoneを近づけ、送った側の책일기を開いたまま、もう一度探してください。
+다시 찾기‖Look again‖もう一度探す
+그만두기‖Stop‖やめる
+'{*}'‖“{1}”‖「{1}」
+'{*}' 일기장을 받았어요‖“{1}” has arrived‖「{1}」を受け取りました
+시작 안내를 마치면 책장에 꽂혀요.‖It goes on your shelf when you have finished getting started.‖はじめの案内が終わると本棚に入ります。

@@ -211,10 +211,11 @@ function leave(s,from,v){const e=s.el(),w=host(s);if(!e||!w)return;s.ghost&&s.gh
   c.style.translate=`0px ${from.toFixed(1)}px`;if(s.wrap)g.style.setProperty('--ap-dim',dimAt(s,from));
   const sp=new Spring(from,{r:.36});sp.aim(h+30,v||0);const o={get y(){return o.go.at().x},end(){o.go.stop();g.remove();dg&&dg.remove();if(s.ghost===o)s.ghost=null}};
   o.go=play(sp,slideParts(s,c,dg,s.wrap&&g),()=>o.end(),1);s.ghost=o}
-for(const s of SH){const w=host(s);if(!w)continue;let was=vis(w);
+const watchSheet=s=>{const w=host(s);if(!w)return;let was=vis(w);
   new MutationObserver(()=>{const is=vis(w);if(is===was)return;was=is;if(!A.on||calm()){return}
     if(is){const e=s.el(),y0=s.ghost?s.ghost.y:null;s.ghost&&s.ghost.end();s.disp=getComputedStyle(w).display;s.go&&s.go.stop();s.go=null;setY(s,y0??e.offsetHeight+20);slide(s,0,0,{r:.4})}
-    else{hold2(s);const y=s.y,h=s.h;setY(s,0);s.h=h;if(!s.quiet)leave(s,y,s.v||0);s.quiet=false;s.v=0}}).observe(w,{attributes:true,attributeFilter:['hidden','style','class']})}
+    else{hold2(s);const y=s.y,h=s.h;setY(s,0);s.h=h;if(!s.quiet)leave(s,y,s.v||0);s.quiet=false;s.v=0}}).observe(w,{attributes:true,attributeFilter:['hidden','style','class']})};
+SH.forEach(watchSheet);A.sheet=s=>{s.y=0;SH.push(s);watchSheet(s)};   // (one that a later part of the page adds)
 let D=null,hush=0;addEventListener('click',x=>{if(now()<hush&&x.isTrusted){x.stopPropagation();x.preventDefault()}},true);const own='input,textarea,select,canvas,.case-stage,[contenteditable],.set-seg';
 const inScroll=(t,root)=>{for(let e=t;e&&e!==root.parentElement;e=e.parentElement){if(e.scrollHeight>e.clientHeight+2&&/(auto|scroll)/.test(getComputedStyle(e).overflowY)&&e.scrollTop>0)return true}return false};
 document.addEventListener('pointerdown',e=>{if(!A.on||calm()||D||(e.button||0)>0||!e.target.closest)return;const s=SH.find(s=>{const x=s.el();return x&&x.contains(e.target)&&vis(host(s))});if(!s)return;

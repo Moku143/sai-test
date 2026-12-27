@@ -21,7 +21,7 @@ const first=document.createElement('button');first.type='button';first.className
 first.addEventListener('pointerdown',e=>e.stopPropagation());first.onclick=()=>$('navAdd').click();
 function mark(){less$.hidden=!S.canLess;more$.setAttribute('aria-label',`한 단 더 놓기, ${nb()}칸`);
   const none=!liveBooks().length,bay=rowsEl.querySelector('.shelf-bay');if(none&&bay){if(first.parentElement!==bay)bay.append(first)}else first.remove()}
-const _pd=placeDom;placeDom=function(){const r=_pd.apply(this,arguments);mark();return r};
+const _pd=placeDom;placeDom=function(){const r=_pd.apply(this,arguments);mark();if(rowsEl.firstChild)document.documentElement.classList.add('rw-up');return r};
 const _sp=savePlaces;savePlaces=function(){const r=_sp.apply(this,arguments);mark();return r};             // (a book carried out of the last row leaves it empty)
 
 // One more row comes out from under the plinth, and goes back in behind it. All that is under the rows (the plinth, the wall, the

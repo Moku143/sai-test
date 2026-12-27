@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>책일기</title>
+<style>
+:root{--bg:#f4f4f6;--t1:#1c1c1e;--t2:#55555b;--on:#1c1c1e;--ink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#131315;--t1:#f2f2f4;--t2:#a9a9b0;--on:#f2f2f4;--ink:#1c1c1e}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:var(--bg);color:var(--t1);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans",sans-serif;word-break:keep-all}
+main{width:100%;max-width:420px;padding:32px max(24px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));text-align:center}
+h1{margin:0 0 8px;font-size:24px;line-height:1.25;letter-spacing:-.02em}
+p{margin:0;color:var(--t2)}
+a{display:block;margin:28px 0 16px;padding:15px 20px;border-radius:999px;background:var(--on);color:var(--ink);font-weight:600;text-decoration:none}
+a:active{opacity:.8}
+a[hidden]{display:none}
+.s{font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1 id="h"></h1>
+<p id="p"></p>
+<a id="go" hidden></a>
+<p class="s" id="s"></p>
+</main>
+<script>
+// Opens 책일기 with a diary that waits on the iPhone beside this one. What stands after the # is only read here, on the phone.
+(()=>{
+const L=(navigator.language||'ko').slice(0,2),T={
+ ko:['일기장이 기다리고 있어요','두 아이폰을 가까이 두고 아래를 눌러 주세요.','책일기로 열기','책일기 앱이 있어야 열 수 있어요.','열 수 없는 주소예요','보낸 분에게 다시 보내 달라고 해 주세요.'],
+ ja:['日記帳が待っています','2台のiPhoneを近づけて、下を押してください。','책일기で開く','책일기アプリが必要です。','開けないアドレスです','送った方にもう一度送ってもらってください。'],
+ en:['A diary is waiting for you','Keep the two iPhones close and tap below.','Open in 책일기','You need the 책일기 app to open it.','This link cannot be opened','Please ask the sender to send it again.']}[L]||null,W=T||['A diary is waiting for you','Keep the two iPhones close and tap below.','Open in 책일기','You need the 책일기 app to open it.','This link cannot be opened','Please ask the sender to send it again.'];
+document.documentElement.lang=T?L:'en';const $=i=>document.getElementById(i),m=/^#([0-9a-z]{16})\.([A-Za-z0-9_-]{43})$/.exec(location.hash);
+if(!m){$('h').textContent=W[4];$('p').textContent=W[5];return}
+const to='chaekilgi://diary/'+m[1]+'?k='+m[2];$('h').textContent=W[0];$('p').textContent=W[1];$('go').textContent=W[2];$('go').href=to;$('go').hidden=false;$('s').textContent=W[3];
+try{history.replaceState(null,'',location.pathname)}catch(e){}   // the key is not left behind in the history
+location.href=to;
+})();
+</script>
+</body>
+</html>

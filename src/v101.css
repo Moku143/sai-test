@@ -6,6 +6,11 @@ main.library,.shelf-foot{background:var(--sh-wall)}.shelf-foot{position:relative
 html{--sh-wall:#1b0f07}html[data-theme=light]{--sh-wall:#f4f4f6}html[data-theme=dark]{--sh-wall:#131315}
 .lib-plinth{position:relative;z-index:1;height:46px!important;box-shadow:inset 0 9px 10px -4px #000a,0 14px 26px -6px rgba(0,0,0,.42),0 3px 5px rgba(0,0,0,.3)}
 .lib-rows{z-index:1}
+/* until its rows are made there is no case: its top board and, since v149, the plinth with ＋ under it stood for a moment at the top of an
+   empty screen each time the app was opened. Then it is there, all at once and softly. */
+html:not(.rw-up) :is(.lib-crown,.lib-plinth,.shelf-foot){visibility:hidden}
+.rw-up main.library{animation:rwUp .26s ease-out}@keyframes rwUp{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.rw-up main.library{animation:none}}
 .shelf-end{position:relative;display:flex;align-items:stretch;gap:10px;padding:26px 16px calc(120px + env(safe-area-inset-bottom))}
 .shelf-end button{border:0;display:flex;align-items:center;justify-content:center;gap:8px;height:64px;border-radius:20px;font:600 16px/1 var(--rw-sans);letter-spacing:-.01em;color:var(--sh-ink);background:var(--sh-tile);-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .18s cubic-bezier(.2,.8,.2,1),background .18s}
 .shelf-end button[hidden]{display:none}

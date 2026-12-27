@@ -26,7 +26,8 @@ async function facesFor(b,withPhotos){let faces={front:b.front,spine:b.spine,bac
   if(!withPhotos&&b.diary.faces&&Object.values(b.diary.faces).some(f=>f?.img)){const F=b.diary.faces;
     faces={front:await composeFace('front',{...F.front,img:null},b.title),spine:await composeFace('spine',{...F.spine,img:null},b.title),back:await composeFace('back',{...F.back,img:null},b.title)}}
   return faces}
-async function shareFile(card,title){
+async function shareFile(card,title,plain){
+  if(!plain&&window.RWNEAR&&RWNEAR.on)return RWNEAR.send(card,title,()=>shareFile(card,title,true));   // v150: straight to the phone beside this one (src/v102.js)
   const name=(title||'일기장').replace(/[\\/:*?"<>|]+/g,' ').slice(0,40),json=JSON.stringify(card);
   const files=[new File([json],name+'.saidiary',{type:'application/json'}),new File([json],name+'.saidiary.txt',{type:'text/plain'})];
   for(const f of files){try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title});return true}}catch(e){if(e.name==='AbortError')return false}}
