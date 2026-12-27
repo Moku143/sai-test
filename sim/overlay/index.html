@@ -2360,14 +2360,15 @@ html.ap body .set-card::before{content:'';align-self:center;flex:none;width:36px
 html.ap body :is(#addMenu .rw-sheet-head,.bc-sheet .rw-grab,.bc-sheet .bc-head,.set-top,.ss-grip,.sheet-head){touch-action:none}
 /* the page fades out under what floats over it; no line is drawn */
 html.ap body::before{content:'';position:fixed;z-index:4;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 18px);pointer-events:none;background:linear-gradient(var(--rw-ground,transparent) 35%,transparent);opacity:0;transition:opacity .2s}
-html.ap:has(.notes-panel:not([hidden])) body::before,html.ap:has(#calPanel:not([hidden])) body::before{opacity:1}
+html.ap.ap-page body::before{opacity:1}
 /* a press answers at once, on the finger's way down */
 html.ap body :is(button:not(.book-slot),.rw-row,[role=menuitem],.set-act,.cal-c,.nt-card,label.dm-check,.style-opt){transition:scale .28s cubic-bezier(.2,.9,.25,1),background-color .16s,opacity .16s}
 html.ap body :is(button,.rw-row,[role=menuitem],.style-opt,.nt-card):not(:disabled):not(.book-slot):not(.cal-c):active{scale:.965;transition-duration:.07s}
 html.ap body :is(.rw-row,.set-act,[role=menuitem]):active{background-color:color-mix(in srgb,var(--rw-t1) 9%,transparent)!important;scale:1!important}
 /* the springs draw these; the clocks are off */
 html.ap body :is(#addMenu,.bc-sheet,.set-card,.ss-card,#styleSheet,.rw-menu,.grid-pop,.dv-menu){animation:none!important}
-html.ap body :is(#settings,.send-sheet){animation:none!important;background:rgb(0 0 0 / calc(.36*var(--ap-dim,1)))!important}
+html.ap body :is(#settings,.send-sheet){animation:none!important;background:none!important}
+html.ap body :is(#settings,.send-sheet)::before{content:'';position:absolute;inset:0;background:#000;opacity:calc(.36*var(--ap-dim,1))}html.ap body :is(.set-card,.ss-card){position:relative}
 html.ap body :is(.ap-ghost,.ap-veil,.ap-flight){pointer-events:none!important}html.ap body :is(.ap-ghost,.ap-ghost *){animation:none!important;transition:none!important}
 .ap-flight{position:fixed;z-index:19;display:flex;align-items:center;justify-content:center;pointer-events:none;will-change:transform}
 .ap-flight .object{will-change:transform;transform-style:preserve-3d}
@@ -9995,6 +9996,15 @@ function run(sp,draw,rest,eps=.4){let raf=0,live=true;const step=t=>{if(!live)re
     if(Math.abs(c.x-sp.to)<eps&&Math.abs(c.v)<eps*12){live=false;draw(sp.to,0);rest&&rest();return}
     if(draw(c.x,c.v)===false){live=false;return}raf=requestAnimationFrame(step)};
   raf=requestAnimationFrame(step);return {stop(){if(live){live=false;cancelAnimationFrame(raf)}return sp.at()},get live(){return live}}}
+// The same spring, played by the phone itself: its whole course is worked out beforehand and handed over as key frames, so
+// the page is not asked for every frame. (Scaling a book by hand stopped the page for half a minute on the iPhone simulator:
+// WebKit draws the pictures anew at every new size.) It can be stopped anywhere; then it says where it was, and how fast.
+// parts: [element, x → styles, options]
+function play(sp,parts,rest,eps=.4){const X=[];for(let i=0;i<150;i++){const c=sp.at(sp.t0+i*1000/60);X.push(c.x);if(i>2&&Math.abs(c.x-sp.to)<eps&&Math.abs(c.v)<eps*12)break}X.push(sp.to);
+  const dur=(X.length-1)*1000/60,an=parts.map(([e,f,o])=>e.animate(X.map(f),{duration:dur,easing:'linear',fill:'both',...o}));let live=true,raf=0;
+  const put=x=>parts.forEach(([e,f,o],i)=>{if(!o)Object.assign(e.style,f(x));an[i].cancel()}),at=()=>sp.at(sp.t0+Math.min(dur,+an[0].currentTime||0));
+  const watch=()=>{if(!live)return;if(an[0].playState==='finished'||(+an[0].currentTime||0)>=dur-.5){live=false;put(sp.to);rest&&rest();return}raf=requestAnimationFrame(watch)};raf=requestAnimationFrame(watch);
+  return {stop(){const c=at();if(live){live=false;cancelAnimationFrame(raf);put(c.x)}return c},at,get live(){return live}}}
 // where a flick comes to rest (Designing Fluid Interfaces), and how an end gives way
 const project=(v,d=.998)=>v/1000*d/(1-d);
 const rubber=(o,dim,c=.55)=>o*dim*c/(dim+c*Math.abs(o));
@@ -10003,7 +10013,7 @@ class Trail{constructor(){this.h=[]}add(x,y,t){this.h.push([t,x,y]);while(this.h
   speed(t){const h=this.h,b=h[h.length-1];if(h.length<2||t-b[0]>70)return [0,0];const a=h[0],d=Math.max(8,b[0]-a[0]);return [(b[1]-a[1])/d*1000,(b[2]-a[2])/d*1000]}}
 // a tick under the finger, only where something lands (the app's own native part; silent elsewhere)
 const tick=kind=>{try{const C=window.Capacitor;if(SAI_APP&&C&&C.nativePromise)C.nativePromise('BookScan','tap',{kind}).catch(()=>{})}catch(e){}};
-Object.assign(A,{Spring,run,project,rubber,Trail,tick,calm});
+Object.assign(A,{Spring,run,play,project,rubber,Trail,tick,calm});
 
 // ================= pages =================
 // A leaf is held where the finger took it: the point of the paper under the finger stays under it, seen in the same
@@ -10091,10 +10101,9 @@ A.page={get T(){return T},get sp(){return sp},get H(){return H},solve,at,land};
 // shelf and 0 in the hand, on a spring: closing a book that is still on its way out turns it round where it is.
 let F=null;const homeOf=btn=>{const r=btn.getBoundingClientRect(),m=getComputedStyle(btn).transform.match(/matrix\(([^)]+)\)/),v=m?m[1].split(',').map(Number):[1,0];
   return {x:r.left+r.width/2,y:r.top+r.height/2,a:Math.atan2(v[1],v[0]),h:btn.offsetHeight||r.height,w:btn.offsetWidth||r.width}};
-function drawFly(f,q){const k=Math.max(-.06,Math.min(1.06,q)),L=(a,b)=>a+(b-a)*k,H=f.home;
-  f.obj.style.transform=`rotateX(${L(f.rx,0).toFixed(2)}deg) rotateY(${L(f.ry,f.ry1).toFixed(2)}deg) scale(${L(f.zoom,1).toFixed(4)})`;
-  f.el.style.transform=`translate(${(f.dx*k).toFixed(1)}px,${(f.dy*k).toFixed(1)}px) scale(${L(1,f.k).toFixed(4)}) rotate(${(H.a*Math.max(0,Math.min(1,k))).toFixed(4)}rad)`;
-  if(f.veil)f.veil.style.opacity=Math.max(0,1-k*1.7).toFixed(3)}
+const flyEl=f=>q=>{const k=Math.max(-.06,Math.min(1.06,q));return {transform:`translate(${(f.dx*k).toFixed(1)}px,${(f.dy*k).toFixed(1)}px) scale(${(1+(f.k-1)*k).toFixed(4)}) rotate(${(f.home.a*Math.max(0,Math.min(1,k))).toFixed(4)}rad)`}};
+const flyObj=f=>q=>{const k=Math.max(-.06,Math.min(1.06,q));return {transform:`rotateX(${(f.rx*(1-k)).toFixed(2)}deg) rotateY(${(f.ry+(f.ry1-f.ry)*k).toFixed(2)}deg) scale(${(f.zoom+(1-f.zoom)*k).toFixed(4)})`}};
+const flyVeil=q=>({opacity:Math.max(0,1-Math.max(0,q)*1.7).toFixed(3)});
 function endFly(f,home){if(F!==f)return;F=null;f.go&&f.go.stop();f.mo&&f.mo.disconnect();f.el.remove();f.veil&&f.veil.remove();modal.classList.remove('ap-fly');f.btn.classList.remove('ap-out');
   if(home){tick('shelf');try{bookSfx('drop')}catch(e){}}else{object.style.opacity=1;object.style.transition='none';rx=f.rx;ry=f.ry;transform()}}
 const goal=f=>{f.dx=f.home.x-f.cx-f.ox;f.dy=f.home.y-f.cy-f.oy};
@@ -10107,16 +10116,18 @@ function makeFly(b,btn,at0){const S=$i('stage').getBoundingClientRect(),el=docum
   const f={b,btn,el,obj,rx,ry,zoom,ry1:90+360*Math.round((ry-90)/360),dx:0,dy:0,k:1,home:homeOf(btn)};
   // where the spine is drawn when it faces us, so that it lands on the book's own place at its own size
   obj.style.transform='rotateX(0deg) rotateY(90deg)';const sp=obj.querySelector('.left')||obj.querySelector('#left'),r=sp?sp.getBoundingClientRect():S;f.k=f.home.h/(r.height||S.height*.7);
-  f.cx=S.left+S.width/2;f.cy=S.top+S.height/2;f.ox=(r.left+r.width/2-f.cx)*f.k;f.oy=(r.top+r.height/2-f.cy)*f.k;goal(f);f.sp=new Spring(at0,{r:.46});drawFly(f,at0);
+  f.cx=S.left+S.width/2;f.cy=S.top+S.height/2;f.ox=(r.left+r.width/2-f.cx)*f.k;f.oy=(r.top+r.height/2-f.cy)*f.k;goal(f);f.sp=new Spring(at0,{r:.46});Object.assign(el.style,flyEl(f)(at0));Object.assign(obj.style,flyObj(f)(at0));
   // a cover whose tone is matched to its spine a moment after the book opens changes on the way as well, not on landing
   f.mo=new MutationObserver(()=>{if(current!==b)return;for(const id of ['front','back','left']){const a=$i(id),c=obj.querySelector('#'+id),x=a&&a.querySelectorAll('img'),y=c&&c.querySelectorAll('img');if(!x||!y)continue;if(x.length!==y.length)c.innerHTML=a.innerHTML;else x.forEach((im,i)=>{if(y[i].src!==im.src)y[i].src=im.src})}});f.mo.observe(object,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});return f}
-const aimFly=(f,to,o)=>{f.sp.aim(to,null,o);f.go&&f.go.stop();f.to=to;f.go=run(f.sp,x=>{if(F!==f)return false;if(to===1){f.home=homeOf(f.btn);goal(f)}drawFly(f,x);if(to===1&&x>.997){endFly(f,true);return false}},()=>endFly(f,to===1),.0025)};
+function aimFly(f,to,o){const c=f.go?f.go.stop():{x:f.sp.at().x,v:0};f.sp=new Spring(c.x,o);f.sp.aim(to,c.v);f.to=to;f.go=play(f.sp,[[f.el,flyEl(f)],[f.obj,flyObj(f)],...(f.veil?[[f.veil,flyVeil]]:[])],()=>endFly(f,to===1),.003)}
+// the shelf moved while a book was on its way home: it makes for where its place is now
+addEventListener('scroll',()=>{const f=F;if(!f||f.to!==1||!f.go)return;f.home=homeOf(f.btn);goal(f);aimFly(f,1,{r:.4,z:1})},{passive:true});
 {const c0=closeBook,home=()=>{const b=current,btn=b&&bookButtons[b.id];
   if(!A.on||calm()||!b||b.gone||!btn||!btn.isConnected||opened)return c0();A.halt3();
   try{const seen=()=>{const r=btn.getBoundingClientRect();return r.width>0&&r.bottom>90&&r.top<innerHeight-120};if(!seen())btn.scrollIntoView({block:'center'});if(!seen())return c0();
     let f=F&&F.b===b?F:null;if(F&&!f)endFly(F,true);
-    if(!f){f=makeFly(b,btn,0);F=f}else f.home=homeOf(btn);
-    const y=modal.scrollTop,v=modal.cloneNode(true);v.classList.add('ap-veil','open');v.querySelectorAll('.object').forEach(o=>o.style.visibility='hidden');f.veil&&f.veil.remove();c0();document.body.append(v);v.scrollTop=y;f.veil=v;btn.classList.add('ap-out');aimFly(f,1,{r:.6,z:1})}
+    if(!f){f=makeFly(b,btn,0);F=f}
+    const y=modal.scrollTop,v=modal.cloneNode(true);v.classList.add('ap-veil','open');v.querySelectorAll('.object').forEach(o=>o.style.visibility='hidden');f.veil&&f.veil.remove();c0();document.body.append(v);v.scrollTop=y;f.veil=v;f.home=homeOf(btn);goal(f);btn.classList.add('ap-out');aimFly(f,1,{r:.6,z:1})}
   catch(e){console.warn('home',e);if(F)endFly(F,true);if(current)c0()}};
  closeBook=home;for(const i of ['close','return'])if($i(i))$i(i).onclick=home;
  const o0=openBook;openBook=function(b,btn){if(!A.on||calm())return o0.apply(this,arguments);A.halt3();btn=btn||bookButtons[b.id];const f0=F&&F.b===b?F:null;if(F&&!f0)endFly(F,true);
@@ -10136,44 +10147,52 @@ const SH=[
   {el:()=>$i('bcSheet'),shut:()=>($i('bcAgain')||$i('bcBack')||$i('bcX')).click()},
   {el:()=>$i('styleSheet'),shut:()=>$i('styleClose').click()}];
 for(const s of SH)s.y=0;
-const setY=(s,y)=>{const e=s.el();if(!e)return;s.y=y;e.style.translate=Math.abs(y)>.05?`0 ${y.toFixed(1)}px`:'';const h=e.offsetHeight||400,k=Math.max(0,Math.min(1,1-y/h)),d=s.dim&&s.dim(),w=s.wrap&&s.wrap();if(d)d.style.opacity=k<.999?k.toFixed(3):'';if(w)w.style.setProperty('--ap-dim',k.toFixed(3))};
+const dimAt=(s,y)=>Math.max(0,Math.min(1,1-y/(s.h||400)));
+const setY=(s,y)=>{const e=s.el();if(!e)return;s.y=y;s.h=e.offsetHeight||s.h||400;e.style.translate=Math.abs(y)>.05?`0px ${y.toFixed(1)}px`:'';const k=dimAt(s,y),d=s.dim&&s.dim(),w=s.wrap&&s.wrap();if(d)d.style.opacity=k<.999?k.toFixed(3):'';if(w)k<.999?w.style.setProperty('--ap-dim',k.toFixed(3)):w.style.removeProperty('--ap-dim')};
+const slideParts=(s,c,d,w)=>[[c,y=>({translate:`0px ${y.toFixed(1)}px`})],...(d?[[d,y=>({opacity:dimAt(s,y).toFixed(3)})]]:[]),...(w?[[w,y=>({opacity:(.36*dimAt(s,y)).toFixed(3)}),{pseudoElement:'::before'}]]:[])];
+// a sheet on its spring, from where it is to its place
+const slide=(s,to,v,o)=>{const e=s.el();if(!e)return;s.go&&s.go.stop();const sp=new Spring(s.y,o);sp.aim(to,v||0);s.go=play(sp,slideParts(s,e,s.dim&&s.dim(),s.wrap&&s.wrap()),()=>{s.go=null;setY(s,to)},.6)};
+const hold2=s=>{if(!s.go)return 0;const c=s.go.stop();s.go=null;setY(s,c.x);return c.v};
 const host=s=>s.wrap?s.wrap():s.el();
 // leaving by a button: the page has already put it away; its likeness goes down in its stead
 function leave(s,from,v){const e=s.el(),w=host(s);if(!e||!w)return;s.ghost&&s.ghost.end();const g=w.cloneNode(true),c=s.wrap?g.querySelector('.'+e.classList[0]):g,h=s.h||400,d=s.dim&&s.dim();g.hidden=false;g.classList.add('ap-ghost');g.style.display=s.disp||'';
   g.querySelectorAll('textarea,input').forEach((x,i)=>{const o=w.querySelectorAll('textarea,input')[i];if(o&&x.type!=='file')try{x.value=o.value}catch(e){}});w.after(g);c.scrollTop=s.st||0;let dg=null;if(d){dg=d.cloneNode();dg.hidden=false;dg.classList.add('ap-ghost');g.before(dg)}
-  const sp=new Spring(from,{r:.36});sp.aim(h+30,v||0);const o={y:from,end(){o.go.stop();g.remove();dg&&dg.remove();if(s.ghost===o)s.ghost=null}};
-  const put=y=>{o.y=y;c.style.translate=`0 ${y.toFixed(1)}px`;const k=Math.max(0,1-y/h);if(dg)dg.style.opacity=k;if(s.wrap)g.style.setProperty('--ap-dim',k.toFixed(3))};put(from);o.go=run(sp,put,()=>o.end(),1);s.ghost=o}
+  c.style.translate=`0px ${from.toFixed(1)}px`;if(s.wrap)g.style.setProperty('--ap-dim',dimAt(s,from));
+  const sp=new Spring(from,{r:.36});sp.aim(h+30,v||0);const o={get y(){return o.go.at().x},end(){o.go.stop();g.remove();dg&&dg.remove();if(s.ghost===o)s.ghost=null}};
+  o.go=play(sp,slideParts(s,c,dg,s.wrap&&g),()=>o.end(),1);s.ghost=o}
 for(const s of SH){const w=host(s);if(!w)continue;let was=vis(w);
   new MutationObserver(()=>{const is=vis(w);if(is===was)return;was=is;if(!A.on||calm()){return}
-    if(is){const e=s.el(),y0=s.ghost?s.ghost.y:null;s.ghost&&s.ghost.end();s.disp=getComputedStyle(w).display;s.h=e.offsetHeight;const sp=new Spring(y0??s.h+20,{r:.4});sp.aim(0,0);s.go&&s.go.stop();setY(s,y0??s.h+20);s.go=run(sp,y=>setY(s,y),()=>setY(s,0))}
-    else{s.go&&s.go.stop();s.go=null;const y=s.y;setY(s,0);if(!s.quiet)leave(s,y,s.v||0);s.quiet=false;s.v=0}}).observe(w,{attributes:true,attributeFilter:['hidden','style','class']})}
+    if(is){const e=s.el(),y0=s.ghost?s.ghost.y:null;s.ghost&&s.ghost.end();s.disp=getComputedStyle(w).display;s.go&&s.go.stop();s.go=null;setY(s,y0??e.offsetHeight+20);slide(s,0,0,{r:.4})}
+    else{hold2(s);const y=s.y,h=s.h;setY(s,0);s.h=h;if(!s.quiet)leave(s,y,s.v||0);s.quiet=false;s.v=0}}).observe(w,{attributes:true,attributeFilter:['hidden','style','class']})}
 let D=null,hush=0;addEventListener('click',x=>{if(now()<hush&&x.isTrusted){x.stopPropagation();x.preventDefault()}},true);const own='input,textarea,select,canvas,.case-stage,[contenteditable],.set-seg';
 const inScroll=(t,root)=>{for(let e=t;e&&e!==root.parentElement;e=e.parentElement){if(e.scrollHeight>e.clientHeight+2&&/(auto|scroll)/.test(getComputedStyle(e).overflowY)&&e.scrollTop>0)return true}return false};
 document.addEventListener('pointerdown',e=>{if(!A.on||calm()||D||(e.button||0)>0||!e.target.closest)return;const s=SH.find(s=>{const x=s.el();return x&&x.contains(e.target)&&vis(host(s))});if(!s)return;
   const x=s.el(),r=x.getBoundingClientRect(),head=e.clientY<r.top+64;if(!head&&(e.target.closest(own)||inScroll(e.target,x)))return;
-  D={s,head,id:e.pointerId,x:e.clientX,y:e.clientY,tr:new Trail(),h:x.offsetHeight,y0:s.y,go:s.go&&s.go.live};D.tr.add(e.clientX,e.clientY,now());if(D.go){s.go.stop();s.go=null}},true);
+  D={s,head,id:e.pointerId,x:e.clientX,y:e.clientY,tr:new Trail(),h:x.offsetHeight,y0:s.y,go:s.go&&s.go.live};D.tr.add(e.clientX,e.clientY,now());if(D.go){hold2(s);D.y0=s.y}},true);
 addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.id)return;D.tr.add(e.clientX,e.clientY,now());const dx=e.clientX-D.x,dy=e.clientY-D.y;
   if(!D.on){if(Math.hypot(dx,dy)<9)return;if(!D.go&&(dy<0&&!D.head||Math.abs(dy)<Math.abs(dx)*1.2)){D=null;return}D.on=true;D.y=e.clientY-(dy>0?9:-9);document.activeElement?.blur?.()}
   const y=D.y0+e.clientY-D.y;setY(D.s,y>=0?y:-rubber(-y,D.h*.6))},true);
 addEventListener('touchmove',e=>{if(!D||!e.cancelable)return;const t=e.touches[0],dx=t.clientX-D.x,dy=t.clientY-D.y;if(D.on||(Math.abs(dy)>Math.abs(dx)&&(dy>1||D.head)))e.preventDefault()},{passive:false,capture:true});   // (else iOS takes the finger for scrolling)
-function drop(e,cancel){if(!D||e.pointerId!==D.id)return;const d=D;D=null;const s=d.s;if(!d.on){if(d.go){const sp=new Spring(s.y,{r:.4});sp.aim(0,0);s.go=run(sp,y=>setY(s,y),()=>setY(s,0))}return}
+function drop(e,cancel){if(!D||e.pointerId!==D.id)return;const d=D;D=null;const s=d.s;if(!d.on){if(d.go)slide(s,0,0,{r:.4});return}
   hush=now()+90;const v=cancel?0:d.tr.speed(now())[1],end=s.y+project(v);
-  if(!cancel&&end>d.h*.5){s.v=v;s.h=d.h;s.st=s.el().scrollTop;try{s.shut()}catch(err){}if(vis(host(s))&&s.el().contains(document.body)===false&&!s.ghost){const sp=new Spring(s.y,{r:.3,z:.8});sp.aim(0,0);s.go=run(sp,y=>setY(s,y),()=>setY(s,0))}tick('sheet')}
-  else{const sp=new Spring(s.y,{r:.3,z:.8});sp.aim(0,v);s.go=run(sp,y=>setY(s,y),()=>setY(s,0))}}
+  if(!cancel&&end>d.h*.5){s.v=v;s.h=d.h;s.st=s.el().scrollTop;try{s.shut()}catch(err){}if(vis(host(s))&&!s.ghost)slide(s,0,0,{r:.3,z:.8});tick('sheet')}
+  else slide(s,0,v,{r:.3,z:.8})}
 addEventListener('pointerup',e=>drop(e,false),true);addEventListener('pointercancel',e=>drop(e,true),true);
 
 // ================= menus =================
 // A menu grows out of the button that called it, and goes back into it.
 const POP=[[()=>$i('gridPop'),()=>$i('gridBtn')],[()=>document.querySelector('.rw-menu'),()=>document.querySelector('.rw-more')],[()=>$i('dvMenu'),()=>$i('dvMore')]];
 for(const [el,by] of POP){const e=el();if(!e)continue;let was=vis(e),g=null,go=null;const origin=()=>{const b=by(),r=e.getBoundingClientRect(),q=b&&b.getBoundingClientRect();return q&&q.width?`${q.left+q.width/2-r.left}px ${q.top+q.height/2-r.top}px`:'50% 0'};
-  const put=(n,k)=>{n.style.scale=(.32+.68*k).toFixed(4);n.style.opacity=Math.min(1,k*1.5).toFixed(3);n.style.filter=k<.98?`blur(${((1-k)*7).toFixed(1)}px)`:''},clear=n=>{n.style.scale=n.style.opacity=n.style.filter=''};
+  const grow=k=>({scale:(.32+.68*k).toFixed(4),opacity:Math.min(1,Math.max(0,k*1.5)).toFixed(3),filter:`blur(${(Math.max(0,1-k)*7).toFixed(1)}px)`}),clear=n=>{n.style.scale=n.style.opacity=n.style.filter=''};
   new MutationObserver(()=>{const is=vis(e);if(is===was)return;was=is;if(!A.on||calm())return;go&&go.stop();
-    if(is){if(g){g.remove();g=null}e.style.transformOrigin=origin();const s=new Spring(0,{r:.32});s.aim(1,0);put(e,0);go=run(s,k=>put(e,k),()=>clear(e),.004)}
-    else{clear(e);g=e.cloneNode(true);g.hidden=false;g.classList.add('ap-ghost');g.style.display='flex';e.after(g);const me=g,s=new Spring(1,{r:.24});s.aim(0,0);go=run(s,k=>put(me,k),()=>me.remove(),.02)}}).observe(e,{attributes:true,attributeFilter:['hidden']})}
+    if(is){if(g){g.remove();g=null}e.style.transformOrigin=origin();const s=new Spring(0,{r:.32});s.aim(1,0);go=play(s,[[e,grow]],()=>clear(e),.006)}
+    else{clear(e);g=e.cloneNode(true);g.hidden=false;g.classList.add('ap-ghost');g.style.display='flex';e.after(g);const me=g,s=new Spring(1,{r:.24});s.aim(0,0);go=play(s,[[g,grow]],()=>me.remove(),.02)}}).observe(e,{attributes:true,attributeFilter:['hidden']})}
 
 // ================= the reader's own settings of the phone =================
 // text size (설정 → 디스플레이 및 밝기 → 텍스트 크기): 17 is the phone's middle; pages of a book are laid out by us and stay
 {const probe=document.createElement('span');probe.style.cssText='font:-apple-system-body;position:absolute;visibility:hidden';probe.textContent='가';const fit=()=>{if(!A.on){root.style.webkitTextSizeAdjust='';return}document.body.append(probe);const s=parseFloat(getComputedStyle(probe).fontSize)||17;probe.remove();const k=/iPhone|iPad/.test(navigator.userAgent)?Math.max(.9,Math.min(1.2,s/17)):1;root.style.webkitTextSizeAdjust=Math.round(k*100)+'%'};fit();A.watch.push(fit);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fit()});A.fit=fit}
+// 달력 and 기록 fade out under the clock (told by a class: a rule that looks into the whole page is dear in WebKit)
+{const N=$i('notesPanel'),C=$i('calPanel'),see=()=>root.classList.toggle('ap-page',!!(N&&!N.hidden||C&&!C.hidden));for(const e of [N,C])if(e)new MutationObserver(see).observe(e,{attributes:true,attributeFilter:['hidden']});see()}
 document.addEventListener('touchstart',()=>{},{passive:true});      // iOS lights a pressed button only on a page that listens
 })();
 

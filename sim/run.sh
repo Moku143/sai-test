@@ -6,15 +6,16 @@ DARK='(()=>{const h=document.scrollingElement;scrollTo(0,h.scrollHeight);return 
 theme(){ step "th$1$2" "localStorage.setItem('rw-theme','$1');RWTHEME.apply();document.documentElement.dataset.theme//$2" 1.5; }
 theme light a; step d1 "$DARK" 2.4; shot g_light; theme dark a; shot g_dark; theme light b
 step book "$(cat lab/sim/book.js)" 2; step mk "__book()" 2.5; say "book made"
+step gapfn "(()=>{let l=performance.now(),m=0;const L=[];setInterval(()=>{const n=performance.now();m=Math.max(m,n-l);l=n},30);window.__gap=()=>{const v=Math.round(m);m=0;return v};return 1})()" .6
 for ap in 1 0; do
  step "ap$ap" "RWAP.set(!!$ap);RWAP.on" 1; step "sc$ap" "bookButtons[BK.id].scrollIntoView({block:'center'});1//$ap" .8
  xcrun simctl io $U recordVideo --codec h264 --force $OUT/v_$ap.mp4 >/dev/null 2>&1 & VP=$!; sleep 1.5
- step "op$ap" "openBook(BK,bookButtons[BK.id]);1//$ap" 2.2; step "x0$ap" "\$('close').click();1//$ap" 1.6; step "op2$ap" "openBook(BK,bookButtons[BK.id]);1//$ap" 1.6
- step "rd$ap" "openDiary(BK);1//$ap" 3.2
- step "sw$ap" "(async()=>{const r=\$('dvBook').getBoundingClientRect(),R=r.left+r.width*.88,L=r.left+r.width*.12,Y=r.top+r.height*.6,o=[];o.push(await __finger(R,Y,L,Y,1100));await __nap(900);for(let i=0;i<3;i++){o.push(await __finger(R,Y,R-130,Y,110));await __nap(110)}await __nap(900);o.push(DV.vi);return o})()//$ap" 5
- shot s_${ap}_read; step "cl$ap" "closeDiary();1//$ap" .8; shot s_${ap}_book; step "x$ap" "\$('close').click();1//$ap" 1.6
- step "ad$ap" "\$('navAdd').click();1//$ap" 1.6; shot s_${ap}_add; step "pl$ap" "(async()=>{const r=\$('addMenu').getBoundingClientRect();await __finger(195,r.top+26,200,r.top+230,320);return \$('addMenu').hidden})()//$ap" 1.8; step "ax$ap" "\$('addMenu').hidden=true;1//$ap" .8
- step "gm$ap" "\$('gridBtn').click();1//$ap" 1.2; shot s_${ap}_menu; step "gx$ap" "\$('gridPop').hidden=true;1//$ap" .8
+ step "op$ap" "openBook(BK,bookButtons[BK.id]);__gap()//$ap" 2.2; step "x0$ap" "\$('close').click();__gap()//$ap" 1.6; step "op2$ap" "openBook(BK,bookButtons[BK.id]);__gap()//$ap" 1.6
+ step "rd$ap" "openDiary(BK);__gap()//$ap" 3.2
+ step "sw$ap" "(async()=>{const r=\$('dvBook').getBoundingClientRect(),R=r.left+r.width*.88,L=r.left+r.width*.12,Y=r.top+r.height*.6,o=[];o.push(await __finger(R,Y,L,Y,1100));await __nap(900);for(let i=0;i<3;i++){o.push(await __finger(R,Y,R-130,Y,110));await __nap(110)}await __nap(900);o.push(DV.vi);o.push('gap '+__gap());return o})()//$ap" 6
+ shot s_${ap}_read; step "cl$ap" "closeDiary();__gap()//$ap" .8; shot s_${ap}_book; step "x$ap" "\$('close').click();__gap()//$ap" 1.6
+ step "ad$ap" "\$('navAdd').click();__gap()//$ap" 1.6; shot s_${ap}_add; step "pl$ap" "(async()=>{const r=\$('addMenu').getBoundingClientRect();await __finger(195,r.top+26,200,r.top+230,320);return [\$('addMenu').hidden,__gap()]})()//$ap" 2; step "ax$ap" "\$('addMenu').hidden=true;__gap()//$ap" .8
+ step "gm$ap" "\$('gridBtn').click();__gap()//$ap" 1.2; shot s_${ap}_menu; step "gx$ap" "\$('gridPop').hidden=true;__gap()//$ap" .8
  kill -INT $VP; sleep 2; say "film $ap"
  for t in navCal navNotes navStyle; do step "$t$ap" "\$('$t').click();1//$ap" 1.8; shot s_${ap}_$t; done; step "sh$ap" "\$('styleClose').click();\$('navShelf').click();\$('setBtn').click();1//$ap" 1.6; shot s_${ap}_set; step "sx$ap" "document.querySelector('.set-x').click();1//$ap" 1
  say "screens $ap"
