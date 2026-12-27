@@ -1,9 +1,0 @@
-{
-  "appId": "app.readwood.ios",
-  "appName": "책일기",
-  "webDir": "www",
-  "ios": {
-    "contentInset": "never",
-    "scrollEnabled": true
-  }
-}
