@@ -22,6 +22,7 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
         CAPPluginMethod(name: "glass", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "subject", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "mail", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "tap", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "lab", returnType: CAPPluginReturnPromise)
     ]
     private var glassNav: AnyObject?
@@ -32,6 +33,20 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
     @objc func available(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             call.resolve(["value": VNDocumentCameraViewController.isSupported])
+        }
+    }
+
+    // A tick under the finger when something lands: a page on the book, a book on its shelf, a sheet put away.
+    private var ticks: [String: UIImpactFeedbackGenerator] = [:]
+    @objc func tap(_ call: CAPPluginCall) {
+        let kind = call.getString("kind") ?? ""
+        DispatchQueue.main.async {
+            let style: UIImpactFeedbackGenerator.FeedbackStyle = kind == "shelf" ? .medium : (kind == "page" ? .soft : .light)
+            let tick = self.ticks[kind] ?? UIImpactFeedbackGenerator(style: style)
+            self.ticks[kind] = tick
+            tick.impactOccurred(intensity: kind == "sheet" ? 0.5 : 0.75)
+            tick.prepare()
+            call.resolve()
         }
     }
 
