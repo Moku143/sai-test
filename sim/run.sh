@@ -9,7 +9,8 @@ WH="(()=>{const q=s=>{const r=document.querySelector(s).getBoundingClientRect();
 run(){ echo "" > "$PUB/step.txt"; xcrun simctl terminate $U app.readwood.ios; sleep 2; film v_$1; (SIMCTL_CHILD_RWJS="$(cat lab/sim/first.js)" xcrun simctl launch --console-pty $U app.readwood.ios >> $OUT/console.txt 2>&1 &); sleep 10; cutf; shot s_$1; step w_$1 "$WH" 1.2; say "$1"; }
 run light
 P="\$('shelfMore').click()"
-film v_plus; step m1 "($P,1)" 1.5; step m2 "($P,1)" 1.5; step m3 "(\$('shelfLess').click(),1)" 1.5; step m4 "(\$('shelfLess').click(),1)" 1.5; cutf
+film v_plus; step m1 "($P,1)" 1.5; step m2 "($P,1)" 1.5; for i in 1 2 3; do step k$i "($P,1)" .8; done; step m3 "(\$('shelfLess').click(),1)" 1.5; for i in 4 5 6; do step k$i "(\$('shelfLess').click(),1)" .8; done; step m4 "(\$('shelfLess').click(),1)" 1.5; cutf; step w_p "$WH" 1.2
+film v_scroll; for i in 1 2 3 4 5; do step p$i "($P,1)" .7; done; step up "(scrollTo({top:0,behavior:'smooth'}),1)" 1.6; step dn "(scrollTo({top:9999,behavior:'smooth'}),1)" 1.6; step up2 "(scrollTo(0,0),1)" 1; step dn2 "(scrollTo(0,9999),1)" 1; cutf; for i in 1 2 3 4 5; do step q$i "(\$('shelfLess').click(),1)" .6; done
 step th "(localStorage.setItem('rw-theme','dark'),1)" 8; run dark
 step th2 "(localStorage.setItem('rw-theme','brown'),1)" 8; run brown
 step en "(localStorage.setItem('sai-lang','en'),localStorage.setItem('rw-theme','light'),1)" 8; run en; step p1 "($P,1)" 1.5; shot s_en2
