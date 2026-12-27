@@ -296,7 +296,7 @@ function livePics(goods){goods=String(goods||'');if(!/^\d+$/.test(goods))return 
     Y24PICS.set(goods,Promise.all(['/XL','/BACK/XL','/SIDE/XL'].map(p=>loadCORS(base+p))).then(([f,k,sp])=>({front:noImg(f)?null:f,back:noImg(k)?null:k,spine:noImg(sp)?null:sp})))}
   return Y24PICS.get(goods)}
 const liveBook=b=>!!(b&&b.user&&!b.gone&&b.goods&&b.src==='isbn'&&b.fdrawn&&b.front&&b.front.length===b.fdrawn&&!(typeof isDiary==='function'&&isDiary(b)));
-window.RWLIVE={pics:livePics,is:liveBook};
+window.RWLIVE={pics:livePics,is:liveBook,all:()=>liveAll()};
 // on the shelf: YES24's own spine where it has one; and once, the drawn spine takes the cover's colour
 async function liveShelf(b){if(!liveBook(b))return;const p=await livePics(b.goods);if(!liveBook(b))return;const el=bookButtons[b.id];
   if(!b.tone&&(p.front||p.spine)){try{const info={title:b.title,auth:b.auth,pub:b.pub,mm:b.mm,lv:p},{color,ink}=colours(info);

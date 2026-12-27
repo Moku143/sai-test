@@ -1,8 +1,10 @@
 
-/* ===== v142 — the whole picture in the camera and after it; the card with the bar (src/v95.js) ===== */
+/* ===== v142 — the picture as it was taken, where it was; the card with the bar (src/v95.js) ===== */
 html body #cam{background:#000}
-html body #cam video{inset:auto;object-fit:contain;transition:none}
-html body #cam .cam-top,html body #cam .cam-bot{background:none!important}
+html body #cam video{transition:none}
+html body #cam .cam-top{background:none!important;z-index:2}
+/* the words stand on the picture itself: it is darkened under them */
+html body #cam::before{content:'';position:absolute;left:0;right:0;top:0;height:calc(150px + env(safe-area-inset-top));z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.56),rgba(0,0,0,.42) 62%,rgba(0,0,0,0))}
 html body #cam #camTip{max-width:calc(100vw - 128px)}
 html body #cam #camTip span,html body #cam #camTip span+span{color:rgba(242,239,232,.92)}
 /* the photo that was taken stands where the camera's picture stood */
@@ -11,24 +13,14 @@ html body #cam #camTip span,html body #cam #camTip span+span{color:rgba(242,239,
 html body #quadFix #qfImg{opacity:0}
 html body #quadFix .qf-stage{background:#000}
 html body #quadFix{background:#000}
-html body #quadFix .qf-top{background:none!important;padding:calc(14px + env(safe-area-inset-top)) 20px 0!important}
-html body #quadFix .qf-btns{background:none!important;padding-top:12px!important}
 html body #quadFix #qfNote{margin-top:4px}
 html body #quadFix #qfWarn{margin-top:4px;max-width:340px}
 html body #quadFix .qf-shade{fill:rgba(0,0,0,.5)!important}
 html.qf-finding body #quadFix #qfStage::after{display:none!important}
 html.qf-finding body #quadFix .qf-top{visibility:hidden}
 html.qf-finding body #quadFix .qf-btns{opacity:.35;transition:opacity .15s}
-/* what goes on past the photo's edges (src/v95.js 1b); darker towards the ends of the screen, where the words and the buttons stand, and not at all where it meets the photo */
-.rw-fill{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .25s}
-.rw-fill.up{opacity:1}
-.rw-fill canvas{position:absolute;left:-28px;top:-28px;width:calc(100% + 56px);height:calc(100% + 56px);max-width:none;max-height:none;filter:blur(20px)}
-.rw-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.58),rgba(0,0,0,.53) 60%,rgba(0,0,0,.46) 82%,rgba(0,0,0,0)) 0 0/100% var(--up,0px) no-repeat,linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,.34) 55%,rgba(0,0,0,0)) 0 100%/100% var(--dn,0px) no-repeat}
-#quadFix .rw-fill{transition:none}
-html body #cam::before{content:'';position:absolute;left:0;right:0;top:0;height:var(--hd,0px);z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.44) 68%,rgba(0,0,0,0))}
-html body #cam .cam-top{z-index:2}
 /* the two buttons under the photo: left the arrow back, glass like the camera's X; right the check, as light as the shutter; the same size */
-html body #quadFix .qf-btns{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:center!important;justify-items:center!important;gap:0!important;padding:18px 24px calc(30px + env(safe-area-inset-bottom))!important}
+html body #quadFix .qf-btns{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:center!important;justify-items:center!important;gap:0!important;padding:56px 24px calc(30px + env(safe-area-inset-bottom))!important}
 html body #quadFix .qf-btns>:is(#qfRetake,#qfOk){display:grid!important;place-items:center!important;grid-row:1;width:68px!important;height:68px!important;min-width:0!important;margin:0!important;padding:0!important;border-radius:50%!important;box-shadow:none!important}
 html body #quadFix .qf-btns #qfRetake{grid-column:1;border:1px solid rgba(255,255,255,.2)!important;background:rgba(42,42,40,.46)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4)!important;backdrop-filter:blur(18px) saturate(1.4)!important;color:#f2efe8!important}
 html body #quadFix .qf-btns #qfOk{grid-column:2;border:0!important;background:#f2efe8!important;color:#181817!important}
