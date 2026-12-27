@@ -2435,7 +2435,7 @@ html{--sh-wall:#1b0f07}html[data-theme=light]{--sh-wall:#f4f4f6}html[data-theme=
 .lib-rows{z-index:1}
 /* until its rows are made there is no case: its top board and, since v149, the plinth with ＋ under it stood for a moment at the top of an
    empty screen each time the app was opened. Then it is there, all at once and softly. */
-html:not(.rw-up) :is(.lib-crown,.lib-plinth,.shelf-foot){visibility:hidden}
+html:not(.rw-up) :is(.lib-crown,.lib-plinth,.shelf-foot,.grid-btn,.set-btn,.app-nav){visibility:hidden!important}
 .rw-up main.library{animation:rwUp .26s ease-out}@keyframes rwUp{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.rw-up main.library{animation:none}}
 /* the wall under the plinth: room for the bar (78 points and the edge of the iPhone) and 8 more, or, on a screen that is higher, what is left
@@ -10374,7 +10374,10 @@ const first=document.createElement('button');first.type='button';first.className
 first.addEventListener('pointerdown',e=>e.stopPropagation());first.onclick=()=>$('navAdd').click();
 function mark(){ground();less$.hidden=!S.canLess;more$.setAttribute('aria-label',`한 단 더 놓기, ${nb()}칸`);
   const none=!liveBooks().length,bay=rowsEl.querySelector('.shelf-bay');if(none&&bay){if(first.parentElement!==bay)bay.append(first)}else first.remove()}
-const _pd=placeDom;placeDom=function(){const r=_pd.apply(this,arguments);mark();if(rowsEl.firstChild)document.documentElement.classList.add('rw-up');return r};
+// The case, the two buttons at the top and the bar come up together, when there are rows. (v149: the plinth stood at the top of an empty screen;
+// v151: so did the two buttons, for a moment even under the clock, and the bar came last.) Should the rows ever fail to come, the buttons do.
+const up=()=>{const c=document.documentElement.classList;if(c.contains('rw-up'))return;c.add('rw-up');for(const t of [0,60,140])setTimeout(()=>{try{window.RWNAV&&RWNAV.sync()}catch(e){}},t)};setTimeout(up,7000);
+const _pd=placeDom;placeDom=function(){const r=_pd.apply(this,arguments);mark();if(rowsEl.firstChild)up();return r};
 const _sp=savePlaces;savePlaces=function(){const r=_sp.apply(this,arguments);mark();return r};             // (a book carried out of the last row leaves it empty)
 
 // One more row comes out from under the plinth, and goes back in behind it. All that is under the rows (the plinth, the wall, the
