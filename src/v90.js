@@ -68,7 +68,7 @@ function coverTurn(dir,to){
   leaf.classList.add('dy-cv');leaf.style.setProperty('--board',`url(${DV.board})`);for(const v of ['--el','--er'])leaf.style.setProperty(v,back.style.getPropertyValue(v));
   book.append(leaf,shade);
   const T={dir,to,same:true,cover:true,gn:viewGeom(nxt),gc:g,leaf,shade,start,end,p:0,closing:false,opening:false,
-    glosses:leaf.querySelectorAll('.dy-gloss'),fF:leaf.querySelector('.dy-face.dy-f'),fB:leaf.querySelector('.dy-face.dy-b'),
+    glosses:leaf.querySelectorAll('.dy-gloss'),fF:leaf.querySelector('.dy-face.dy-f'),fB:leaf.querySelector('.dy-face.dy-b'),slide:p=>x0+(x1-x0)*p,
     // p = 0…1 through the turn; k = how shut the book is (1 shut, 0 open). The book slides. The half it is shut on stays as
     // it is; of the other half only a shadow is drawn, as wide as the cover standing over it and fuller the lower it comes,
     // and — once the cover lies there — the shadow of its pages.

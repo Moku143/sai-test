@@ -1,0 +1,69 @@
+
+/* ===== v147 — 애플식 글자·유리·누름 (src/v98.js) ===== */
+/* letters: the phone's own face, tighter as they grow and a little wider when small; weight makes the order, not size alone */
+html.ap{--rw-serif:-apple-system,'SF Pro Display','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR',sans-serif}
+html.ap body :is(#bookTitle,.cal-head h2,.nt-head h2){font-family:var(--rw-serif)!important;font-size:30px!important;font-weight:700!important;line-height:1.16!important;letter-spacing:-.024em!important}
+html.ap body :is(.rw-sheet-head b,.bc-head>b,.sheet-head h3,.set-top h2,.ss-card h2,.legal-card h2){font-family:var(--rw-serif)!important;font-size:22px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:-.018em!important}
+html.ap body :is(#rwJournal,.rw-sec,.cal-dh,.saved-head) :is(span,b,h4){letter-spacing:-.012em}
+html.ap body :is(#rwJournal>span,.rw-sec>b,.cal-dh>b,.saved-head>h4){font-size:20px;font-weight:700;line-height:1.25}
+html.ap body .cal-tx>b{font-family:var(--rw-serif)!important;letter-spacing:-.008em}
+html.ap body #modal .rw-stat button{font-family:var(--rw-serif)!important;letter-spacing:-.004em}html.ap body #modal .rw-stat button.on{font-weight:700!important}
+html.ap body #modal .rw-dates :is(.rw-d,.rw-d span,.rw-dsep){font-family:var(--rw-serif)!important;font-weight:600!important;font-variant-numeric:tabular-nums;letter-spacing:-.022em}
+html.ap body :is(.rw-by,.cal-sum,#ntCount,.set-val,.rw-rt small){letter-spacing:-.002em}
+html.ap body :is(.lb,.nt-meta,.case-hint,.rw-qhint,.rw-dcap,.set-sub,.cal-wd span,.style-opt span){letter-spacing:.012em}
+/* words lying on glass: darker and a shade heavier than the same words on paper */
+html.ap body :is(#addMenu,.bc-sheet,.set-card,#styleSheet,.ss-card,.rw-menu,.grid-pop,.dv-menu){--rw-t2:color-mix(in srgb,var(--rw-t1) 80%,transparent);--rw-t3:color-mix(in srgb,var(--rw-t1) 68%,transparent)}
+html.ap body :is(#addMenu,.bc-sheet,.set-card,#styleSheet,.ss-card) :is(small,.set-sub,.rw-qhint,.case-hint,.bc-head span){font-weight:500}
+/* only what is needed: the book shows by itself that it turns; pages are turned by hand, so the arrows go */
+html.ap body #modal .book-hint{display:none!important}
+html.ap body .dv-bar :is(#dvPrev,#dvNext){position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)}   /* (still there for VoiceOver) */
+html.ap body .dv-bar{justify-content:center}
+html.ap body #dvPage{font-size:13px;font-weight:600;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+/* the larger the sheet, the thicker its glass and the deeper its shadow; menus are thin */
+html.ap body :is(#addMenu.rw-sheet,.set-card,.bc-sheet,.ss-card){border-radius:34px 34px 0 0!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.55),0 -2px 8px rgba(0,0,0,.08),0 -24px 70px rgba(0,0,0,.34)!important;-webkit-backdrop-filter:blur(38px) saturate(1.9)!important;backdrop-filter:blur(38px) saturate(1.9)!important}
+html.ap body :is(.rw-menu,.grid-pop,.dv-menu){box-shadow:inset 0 .5px 0 rgba(255,255,255,.5),0 8px 28px rgba(0,0,0,.22)!important;-webkit-backdrop-filter:blur(22px) saturate(1.9)!important;backdrop-filter:blur(22px) saturate(1.9)!important}
+html.ap body :is(#addMenu .rw-grab,.bc-sheet .rw-grab,.ss-grip){width:36px;height:5px;background:color-mix(in srgb,var(--rw-t1) 26%,transparent)}
+html.ap body .set-card::before{content:'';align-self:center;flex:none;width:36px;height:5px;border-radius:3px;margin:-2px 0 -8px;background:color-mix(in srgb,var(--rw-t1) 26%,transparent)}
+html.ap body :is(#addMenu .rw-sheet-head,.bc-sheet .rw-grab,.bc-sheet .bc-head,.set-top,.ss-grip,.sheet-head){touch-action:none}
+/* the page fades out under what floats over it; no line is drawn */
+html.ap body::before{content:'';position:fixed;z-index:4;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 18px);pointer-events:none;background:linear-gradient(var(--rw-ground,transparent) 35%,transparent);opacity:0;transition:opacity .2s}
+html.ap.ap-page body::before{opacity:1}
+/* a press answers at once, on the finger's way down */
+html.ap body :is(button:not(.book-slot),.rw-row,[role=menuitem],.set-act,.cal-c,.nt-card,label.dm-check,.style-opt){transition:scale .28s cubic-bezier(.2,.9,.25,1),background-color .16s,opacity .16s}
+html.ap body :is(button,.rw-row,[role=menuitem],.style-opt,.nt-card):not(:disabled):not(.book-slot):not(.cal-c):active{scale:.965;transition-duration:.07s}
+html.ap body :is(.rw-row,.set-act,[role=menuitem]):active{background-color:color-mix(in srgb,var(--rw-t1) 9%,transparent)!important;scale:1!important}
+/* the springs draw these; the clocks are off */
+html.ap body :is(#addMenu,.bc-sheet,.set-card,.ss-card,#styleSheet,.rw-menu,.grid-pop,.dv-menu){animation:none!important}
+html.ap body :is(#settings,.send-sheet){animation:none!important;background:none!important}
+html.ap body :is(#settings,.send-sheet)::before{content:'';position:absolute;inset:0;background:#000;opacity:calc(.36*var(--ap-dim,1))}html.ap body :is(.set-card,.ss-card){position:relative}
+html.ap body :is(.ap-ghost,.ap-veil,.ap-flight){pointer-events:none!important}html.ap body :is(.ap-ghost,.ap-ghost *){animation:none!important;transition:none!important}
+.ap-flight{position:fixed;z-index:19;display:flex;align-items:center;justify-content:center;pointer-events:none;will-change:transform}
+.ap-flight .object{will-change:transform;transform-style:preserve-3d}.ap-flight.ap-lay{z-index:905}
+html.ap body .ap-veil{animation:none!important;overflow:hidden!important}
+html.ap .modal.ap-fly .object{visibility:hidden!important}html.ap .modal.ap-fly .stage::after{opacity:.4}
+html.ap .flying{display:none!important}html.ap .book-slot.ap-out{opacity:0!important}
+html.ap body .modal.open{animation:fade .24s ease-out}
+html.ap #dvStage{touch-action:none}
+/* the reader asked the phone for less */
+@media (prefers-reduced-motion:reduce){html.ap body :is(#addMenu,.bc-sheet,.set-card,.ss-card,#styleSheet,.rw-menu,.grid-pop,.dv-menu,.modal.open){animation:apFade .18s ease-out!important}html.ap body button:active{scale:1!important;opacity:.6}}
+@keyframes apFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){html.ap body :is(#addMenu.rw-sheet,.set-card,.bc-sheet,.ss-card,#styleSheet,.rw-menu,.grid-pop,.dv-menu,.app-nav,.bc-sheet.rw-qsheet,#bcSheet.bc-sheet){background:var(--rw-ground)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@media (prefers-contrast:more){html.ap body{--rw-t2:var(--rw-t1);--rw-t3:var(--rw-t1)}html.ap body :is(#addMenu.rw-sheet,.set-card,.bc-sheet,.ss-card,.rw-menu,.grid-pop,.dv-menu,.app-nav){border:1.5px solid var(--rw-t1)!important}}
+/* larger letters asked of the phone: the words of the app grow; what is printed on a book does not */
+html.ap :is(.dy-measure,.dv-book,.dy-pg,.book-slot,.object,.ap-flight,.nt-cover,.cal-th,.dm-box,#dmBox,.case3d,.pp-view,.first-wood){-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.ap body .tint-top{flex-wrap:wrap;row-gap:6px}html.ap body .tint-top *{white-space:nowrap}
+/* a question: short, in the middle, its answers side by side and as wide as each other */
+html.ap body .ask{background:rgba(0,0,0,.3)!important;animation:none!important}
+html.ap body .ask-card{width:min(306px,calc(100vw - 72px))!important;border-radius:34px!important;padding:24px 14px 14px!important;text-align:center;animation:none!important}
+html.ap body .ask-card p{margin:0 8px 18px!important;font-size:17px!important;font-weight:600;line-height:1.36!important;letter-spacing:-.012em;text-wrap:balance;word-break:keep-all}
+html.ap body .ask-card input{text-align:center;border-radius:22px!important;height:46px}
+html.ap body .ask-btns{justify-content:stretch!important;gap:8px}
+html.ap body .ask-btns button{flex:1 1 0;min-width:0;height:48px;min-height:48px;border-radius:24px!important;padding:0 10px!important;font-size:17px!important;letter-spacing:-.008em}
+html.ap body #dvStyle{font-family:var(--rw-serif)!important;letter-spacing:-.02em}
+html.ap body .dy-top #dvTitle{letter-spacing:-.012em}
+/* the sliding mark lies under the words of the row */
+html.ap .ap-thumb{position:absolute;pointer-events:none;z-index:0;will-change:transform}
+html.ap .ap-slide>button{position:relative;z-index:1}html.ap .ap-slide>button.on{background:none!important;box-shadow:none!important}
+
+/* the last row runs on under the home bar instead of being cut above it (the panel keeps the room for the bar inside itself) */
+#diaryMaker{padding-bottom:0}

@@ -21,7 +21,8 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
         CAPPluginMethod(name: "nav", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "glass", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "subject", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "mail", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "mail", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "tap", returnType: CAPPluginReturnPromise)
     ]
     private var glassNav: AnyObject?
     private var glassBits: AnyObject?
@@ -31,6 +32,20 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
     @objc func available(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             call.resolve(["value": VNDocumentCameraViewController.isSupported])
+        }
+    }
+
+    // A tick under the finger when something lands: a page on the book, a book on its shelf, a sheet put away.
+    private var ticks: [String: UIImpactFeedbackGenerator] = [:]
+    @objc func tap(_ call: CAPPluginCall) {
+        let kind = call.getString("kind") ?? ""
+        DispatchQueue.main.async {
+            let style: UIImpactFeedbackGenerator.FeedbackStyle = kind == "shelf" ? .medium : (kind == "page" ? .soft : .light)
+            let tick = self.ticks[kind] ?? UIImpactFeedbackGenerator(style: style)
+            self.ticks[kind] = tick
+            tick.impactOccurred(intensity: kind == "sheet" ? 0.5 : 0.75)
+            tick.prepare()
+            call.resolve()
         }
     }
 
@@ -555,6 +570,31 @@ final class PageTextController: UIViewController {
     }
 }
 
+// Glass takes the side of what lies behind it: over an empty bay of the shelf it turns dark even while the page is light, and
+// black words on it were lost (seen on iOS 26.5). A colour that has been through here is the page's own while the glass agrees
+// with the page, and its counterpart as soon as the glass has changed sides.
+@available(iOS 26.0, *)
+enum GlassInk {
+    static func follow(_ base: UIColor) -> UIColor {
+        var red: CGFloat = 0
+        var green: CGFloat = 0
+        var blue: CGFloat = 0
+        var alpha: CGFloat = 0
+        guard base.getRed(&red, green: &green, blue: &blue, alpha: &alpha) else { return base }
+        let light = 0.2126 * red + 0.7152 * green + 0.0722 * blue
+        let grey = max(red, green, blue) - min(red, green, blue) < 0.06
+        let rosy = red > green * 2.2
+        let onDark = grey ? UIColor(white: 0.95, alpha: alpha)
+            : rosy ? UIColor(red: 1, green: 0.54, blue: 0.46, alpha: alpha) : UIColor(red: 0.922, green: 0.733, blue: 0.447, alpha: alpha)
+        let onLight = grey ? UIColor(white: 0.08, alpha: alpha)
+            : rosy ? UIColor(red: 0.7, green: 0.25, blue: 0.18, alpha: alpha) : UIColor(red: 0.549, green: 0.318, blue: 0.094, alpha: alpha)
+        return UIColor { look in
+            if look.userInterfaceStyle == .dark { return light < 0.45 ? onDark : base }
+            return light > 0.55 ? onLight : base
+        }
+    }
+}
+
 // The bottom bar drawn with the system's own glass. It lies over the page's bar, in the same place, and only shows and
 // forwards: which tab is lit and what a tap does stay with the page.
 @available(iOS 26.0, *)
@@ -569,6 +609,9 @@ final class GlassNav: NSObject {
     private var names: [String] = []
     private var lastTheme = ""
     private var drawn: [(off: UIImage?, on: UIImage?)] = []
+    private var clear = UIGlassEffect(style: .regular)
+    private var filled = UIGlassEffect(style: .regular)
+    private var shown = false
     private static let symbols = ["books.vertical", "calendar", "note.text", "paintbrush"]
 
     init(web: WKWebView) {
@@ -612,13 +655,15 @@ final class GlassNav: NSObject {
             let look: UIUserInterfaceStyle = light ? .light : .dark
             bar.overrideUserInterfaceStyle = look
             add.overrideUserInterfaceStyle = look
-            let glass = UIGlassEffect(style: .regular)
-            bar.effect = glass
-            let tinted = UIGlassEffect(style: .regular)
-            tinted.tintColor = ink
-            add.effect = tinted
+            clear = UIGlassEffect(style: .regular)
+            filled = UIGlassEffect(style: .regular)
+            filled.tintColor = ink
+            if shown {
+                bar.effect = clear
+                add.effect = filled
+            }
             plus.tintColor = paper
-            pill.backgroundColor = ink.withAlphaComponent(0.1)
+            pill.backgroundColor = GlassInk.follow(ink.withAlphaComponent(0.1))
         }
         bar.frame = barFrame
         add.frame = addFrame
@@ -653,22 +698,60 @@ final class GlassNav: NSObject {
             let button = buttons[index]
             button.frame = place.offsetBy(dx: -barFrame.minX, dy: -barFrame.minY)
             var look = button.configuration
-            look?.baseForegroundColor = index == active ? amber : ink.withAlphaComponent(0.82)
+            look?.baseForegroundColor = GlassInk.follow(index == active ? amber : ink.withAlphaComponent(0.82))
             if index < drawn.count, let own = (index == active ? drawn[index].on : drawn[index].off) ?? drawn[index].off {
                 look?.image = own
             }
             button.configuration = look
         }
         if active >= 0 && active < buttons.count {
+            let place = buttons[active].frame
+            pill.layer.cornerRadius = place.height / 2
+            if pill.isHidden || !shown {
+                pill.frame = place
+            } else if pill.frame != place {
+                // the mark slides to the tab that was chosen
+                UIView.animate(springDuration: 0.36, bounce: 0) { self.pill.frame = place }
+            }
             pill.isHidden = false
-            pill.frame = buttons[active].frame
-            pill.layer.cornerRadius = pill.bounds.height / 2
         } else {
             pill.isHidden = true
         }
-        let hidden = !show || barFrame.width < 40 || barFrame.height < 20
-        bar.isHidden = hidden
-        add.isHidden = hidden
+        appear(show && barFrame.width >= 40 && barFrame.height >= 20)
+    }
+
+    // Glass forms and dissolves; it does not switch on and off.
+    private func appear(_ show: Bool) {
+        guard show != shown else { return }
+        shown = show
+        if show {
+            if bar.isHidden {
+                bar.effect = nil
+                add.effect = nil
+                bar.contentView.alpha = 0
+                add.contentView.alpha = 0
+                bar.isHidden = false
+                add.isHidden = false
+            }
+            UIView.animate(withDuration: 0.24, delay: 0, options: [.beginFromCurrentState, .curveEaseOut]) {
+                self.bar.effect = self.clear
+                self.add.effect = self.filled
+                self.bar.contentView.alpha = 1
+                self.add.contentView.alpha = 1
+            }
+        } else {
+            UIView.animate(withDuration: 0.13, delay: 0, options: [.beginFromCurrentState, .curveEaseIn], animations: {
+                self.bar.effect = nil
+                self.add.effect = nil
+                self.bar.contentView.alpha = 0
+                self.add.contentView.alpha = 0
+            }, completion: { _ in
+                if !self.shown {
+                    self.bar.isHidden = true
+                    self.add.isHidden = true
+                }
+            })
+        }
     }
 
     @objc private func pressed(_ sender: UIButton) {
@@ -741,7 +824,7 @@ final class GlassBits: NSObject {
                     view.effect = effect
                 }
             }
-            let tint = GlassBits.color(item["color"])
+            let tint = GlassInk.follow(GlassBits.color(item["color"]))
             let alpha = CGFloat((item["alpha"] as? NSNumber)?.doubleValue ?? 1)
             if let key = item["icon"] as? String, let picture = pictures[key] {
                 let image: UIImageView

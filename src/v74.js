@@ -20,8 +20,12 @@ function lum(c){const m=/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))
 // the last.
 function underClock(){let e=document.elementFromPoint(innerWidth/2,3);
   {const t=e&&e.closest&&e.closest('.rw-tint');if(t){if(t.dataset.rwTop)return t.dataset.rwTop==='1';const l=lum(t.style.getPropertyValue('--bk-top'));if(l!==null)return l>.6}}
-  while(e&&e!==document.documentElement){const c=getComputedStyle(e);
-    if(c.backgroundImage&&c.backgroundImage!=='none')return false;const l=lum(c.backgroundColor);if(l!==null)return l>.6;e=e.parentElement}return false}
+  // v147: a thin dark layer over the page (behind 설정, behind a question) does not decide by itself, it darkens what lies
+  // under it; the layer may be the element's own ::before. (The clock stood black on the dimmed shelf.)
+  let k=1;const thin=(c,o)=>{const m=/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/.exec(c);if(m)k*=1-(m[4]===undefined?1:+m[4])*o*(1-(.299*m[1]+.587*m[2]+.114*m[3])/255)};
+  for(const e of document.elementsFromPoint(innerWidth/2,3)){if(e===document.documentElement)break;const c=getComputedStyle(e),b=getComputedStyle(e,'::before');
+    if(b.content!=='none'&&b.position==='absolute'&&(!b.backgroundImage||b.backgroundImage==='none'))thin(b.backgroundColor,+b.opacity);
+    if(c.backgroundImage&&c.backgroundImage!=='none')return false;const l=lum(c.backgroundColor);if(l!==null)return l*k>.6;thin(c.backgroundColor,1)}return false}
 let again=false;
 function check(){tick=0;let dark=false;try{dark=underClock()}catch(e){}
   if(dark!==last){last=dark;try{window.Capacitor?.nativePromise('BookScan','bar',{dark}).catch(()=>{})}catch(e){}}
