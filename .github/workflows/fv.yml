@@ -18,7 +18,7 @@ jobs:
           xcrun swiftc -O sim/fv/host.swift -o out/host && (out/host sim/fv | tee out/host.txt); mv out/report.txt out/report-host.txt; rm -f out/host
           RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;r=[x for x in json.load(sys.stdin)['runtimes'] if x.get('isAvailable') and x['platform']=='iOS'];r.sort(key=lambda x:[int(v) for v in x['version'].split('.')]);print('all',[x['version'] for x in r],file=sys.stderr);print(r[-1]['identifier'])" 2>out/runtimes.txt); echo "$RT" | tee -a out/runtimes.txt
           U=$(xcrun simctl create fv com.apple.CoreSimulator.SimDeviceType.iPhone-16 "$RT"); xcrun simctl boot $U; xcrun simctl bootstatus $U -b >/dev/null 2>&1
-          for i in $(seq 40); do [ -s out/report.txt ] && break; xcrun simctl openurl $U "http://127.0.0.1:8765/index.html?$i"; for k in 1 2 3 4; do sleep 5; [ -s out/report.txt ] && break; done; done; sleep 3
+          for i in $(seq 40); do [ -s out/report.txt ] && break; xcrun simctl openurl $U "http://127.0.0.1:8765/app.html?$i"; for k in 1 2 3 4; do sleep 5; [ -s out/report.txt ] && break; done; done; sleep 3
           xcrun simctl io $U screenshot --type=jpeg out/shot.jpg; cat out/report*.txt
       - uses: actions/upload-artifact@v4
         if: always()

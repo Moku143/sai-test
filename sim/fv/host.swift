@@ -11,6 +11,6 @@ for name in try! FileManager.default.contentsOfDirectory(atPath: dir).sorted() w
 }
 let app = NSApplication.shared
 let view = WKWebView(frame: .init(x: 0, y: 0, width: 400, height: 600))
-view.load(URLRequest(url: URL(string: "http://127.0.0.1:8765/index.html?host")!))
+view.load(URLRequest(url: URL(string: "http://127.0.0.1:8765/app.html?host")!))
 Timer.scheduledTimer(withTimeInterval: 60, repeats: false) { _ in exit(0) }
 app.run()
