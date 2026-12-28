@@ -38,13 +38,14 @@ html.ap body :is(.rw-row,.set-act,[role=menuitem]):active{background-color:color
 html.ap body :is(#addMenu,.bc-sheet,.set-card,.ss-card,#styleSheet,.rw-menu,.grid-pop,.dv-menu){animation:none!important}
 html.ap body :is(#settings,.send-sheet){animation:none!important;background:none!important}
 html.ap body :is(#settings,.send-sheet)::before{content:'';position:absolute;inset:0;background:#000;opacity:calc(.36*var(--ap-dim,1))}html.ap body :is(.set-card,.ss-card){position:relative}
-html.ap body :is(.ap-ghost,.ap-veil,.ap-flight){pointer-events:none!important}html.ap body :is(.ap-ghost,.ap-ghost *){animation:none!important;transition:none!important}
+html.ap body :is(.ap-ghost,.ap-bye,.ap-flight){pointer-events:none!important}html.ap body :is(.ap-ghost,.ap-ghost *){animation:none!important;transition:none!important}
 .ap-flight{position:fixed;z-index:19;display:flex;align-items:center;justify-content:center;pointer-events:none;will-change:transform}
 .ap-flight .object{will-change:transform;transform-style:preserve-3d}.ap-flight.ap-lay{z-index:905}
-html.ap body .ap-veil{animation:none!important;overflow:hidden!important}
+html.ap body .modal.ap-bye{animation:none!important;overflow:hidden!important}
+html.ap body :is(.grid-btn,.set-btn){transition:opacity .16s ease-out,scale .28s cubic-bezier(.2,.9,.25,1)}html.ap-over body :is(.grid-btn,.set-btn){opacity:0!important;transition:none!important}
 html.ap .modal.ap-fly .object{visibility:hidden!important}html.ap .modal.ap-fly .stage::after{opacity:.4}
 html.ap .flying{display:none!important}html.ap .book-slot.ap-out{opacity:0!important}
-html.ap body .modal.open{animation:fade .24s ease-out}
+html.ap body .modal.open{animation:none}/* (v154: it comes with the book, on the same clock: src/v98.js, flyVeil) */
 html.ap #dvStage{touch-action:none}
 /* the reader asked the phone for less */
 @media (prefers-reduced-motion:reduce){html.ap body :is(#addMenu,.bc-sheet,.set-card,.ss-card,#styleSheet,.rw-menu,.grid-pop,.dv-menu,.modal.open){animation:apFade .18s ease-out!important}html.ap body button:active{scale:1!important;opacity:.6}}

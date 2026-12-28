@@ -95,17 +95,19 @@ function dress(b){const my=++worn,st=stage.style,set=(n,v)=>v?st.setProperty(n,v
   set('--spc',b&&b.color||'#6d3b2a');set('--spi','');set('--cvf','');set('--cvb','');const shot=[journal&&DV.cover&&(DV.cover===b.front||isPic(DV.cover)&&!/^data:/.test(DV.cover))?DV.cover:null,journal?DV.backc||b.back:null];
   document.getElementById('diaryView').classList.toggle('dy-photo',isPic(shot[0]));
   shot.forEach((src,i)=>{if(isPic(src))pic(src).then(im=>{if(my!==worn||!im.naturalHeight)return;const r=im.naturalWidth/im.naturalHeight/((DY.PW+RIM)/(DY.PH+RIM*2));if(r>.86&&r<1.16)set(i?'--cvb':'--cvf','100% 100%')}).catch(()=>{})});
-  if(b&&isPic(b.spine)&&!/^http/.test(b.spine))pic(b.spine).then(im=>{if(my!==worn)return;const N=12,c=document.createElement('canvas');c.width=6;c.height=N*4;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(im,0,0,6,N*4);
+  if(b&&isPic(b.spine)&&!/^http/.test(b.spine))band(b.spine).then(u=>{if(my===worn)set('--spi',u)}).catch(()=>{})}
+// (v154: worked out once for each spine, and for the diaries on the screen before they are opened)
+const BAND=new Map(),band=spine=>{let p=BAND.get(spine);if(p)return p;p=pic(spine).then(im=>{const N=12,c=document.createElement('canvas');c.width=6;c.height=N*4;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(im,0,0,6,N*4);
       const d=g.getImageData(0,0,6,N*4).data,o=document.createElement('canvas');o.width=1;o.height=N;const q=o.getContext('2d');
       for(let y=0;y<N;y++){const m=[0,1,2].map(ch=>{const v=[];for(let i=y*24;i<(y+1)*24;i++)v.push(d[i*4+ch]);v.sort((a,b)=>a-b);return v[12]});q.fillStyle=`rgb(${m})`;q.fillRect(0,y,1,1)}
-      set('--spi',`url(${o.toDataURL('image/png')})`)}).catch(()=>{})}
+      return `url(${o.toDataURL('image/png')})`});BAND.set(spine,p);p.catch(()=>BAND.delete(spine));if(BAND.size>30)BAND.delete(BAND.keys().next().value);return p};
 // On entering: the shut book, front cover up, in the middle — then its cover opens the same way (asked by openDiary, patched
 // in src/build.py; it answers false to leave the old opening in place, which '한 장' still uses).
 function enter(b){try{dress(b)}catch(e){try{window.RWERR&&RWERR('dress',e)}catch(x){}}
   try{if(DV.mode==='one'||DV.views.length<3)return false;typeFinish();DV.vi=0;dvRender(0);DV.turning=true;
     setTimeout(()=>{if(DV.b!==b||DV.vi!==0){DV.turning=false;return}DV.turning=false;const T=dvPrepare(1);if(!T)return;
-      const t0=performance.now(),dur=940,step=now=>{if(DV.b!==b){DV.turning=false;return}const k=Math.min(1,(now-t0)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;dvSetP(T,e);
-        if(k<1){requestAnimationFrame(step);return}DV.turning=false;back.style.opacity='';dvShow(T.to)};requestAnimationFrame(step)},300);
+      let t0=0;const dur=940,step=now=>{if(DV.b!==b){DV.turning=false;return}t0=t0||now;const k=Math.min(1,(now-t0)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;dvSetP(T,e);
+        if(k<1){requestAnimationFrame(step);return}DV.turning=false;back.style.opacity='';dvShow(T.to)};requestAnimationFrame(()=>requestAnimationFrame(step))},300);   // (drawn first, then it moves: src/v98.js, play)
     return true}catch(e){DV.turning=false;try{window.RWERR&&RWERR('enter',e)}catch(x){}return false}}
-window.RWCV={enter,tidy,dress};
+window.RWCV={enter,tidy,dress,band};
 })();

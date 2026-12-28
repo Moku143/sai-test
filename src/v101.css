@@ -9,7 +9,7 @@ html{--sh-wall:#1b0f07}html[data-theme=light]{--sh-wall:#f4f4f6}html[data-theme=
 /* until its rows are made there is no case: its top board and, since v149, the plinth with ＋ under it stood for a moment at the top of an
    empty screen each time the app was opened. Then it is there, all at once and softly. */
 html:not(.rw-up) :is(.lib-crown,.lib-rows,.lib-plinth,.shelf-foot,.grid-btn,.set-btn,.app-nav){visibility:hidden!important}/* (v153: the rows as well. Since v152 they wait for their wood, and stood there without the top board and the plinth meanwhile) */
-.rw-up main.library{animation:rwUp .26s ease-out}@keyframes rwUp{from{opacity:0}}
+.rw-up:not(.rw-was) main.library{animation:rwUp .26s ease-out}/* (v154: at the start only; it ran again at every return from 달력 and 기록) */@keyframes rwUp{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.rw-up main.library{animation:none}}
 /* the wall under the plinth: room for the bar (78 points and the edge of the iPhone) and 8 more, or, on a screen that is higher, what is left
    when the top board (20 and the notch), the shortest case and the plinth (46) stand on it */

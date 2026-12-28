@@ -31,11 +31,15 @@ function mark(){ground();less$.hidden=!S.canLess;more$.setAttribute('aria-label'
   const none=!liveBooks().length,bay=rowsEl.querySelector('.shelf-bay');if(none&&bay){if(first.parentElement!==bay)bay.append(first)}else first.remove()}
 // The case, the two buttons at the top and the bar come up together, when there are rows. (v149: the plinth stood at the top of an empty screen;
 // v151: so did the two buttons, for a moment even under the clock, and the bar came last.) Should the rows ever fail to come, the buttons do.
-const up=()=>{const c=document.documentElement.classList;if(c.contains('rw-up'))return;c.add('rw-up');for(const t of [0,60,140])setTimeout(()=>{try{window.RWNAV&&RWNAV.sync()}catch(e){}},t)};setTimeout(up,7000);
+const up=()=>{const c=document.documentElement.classList;if(c.contains('rw-up'))return;c.add('rw-up');setTimeout(()=>c.add('rw-was'),700);
+  // v154: the phone's own glass (the bar, the buttons) comes when the case has been drawn; it was there a quarter of a second before the case on a slow phone
+  let there=false;window.RWHOLD=true;const show=()=>{if(there)return;there=true;window.RWHOLD=false;for(const t of [0,60,140])setTimeout(()=>{try{window.RWNAV&&RWNAV.sync()}catch(e){}},t)};setTimeout(show,450);if(window.RWAP&&RWAP.caught)RWAP.caught(show);else show()};setTimeout(up,7000);
 // v152: and with their wood. (On the iPhone simulator the case stood there for a moment in plain colours: its pictures were made, but not unpacked.)
 let rising=false;const rise=()=>{if(rising)return;rising=true;const n=Math.ceil(innerHeight/lib.H),U=lib.tiles?[lib.tiles.crown,lib.tiles.plinth,...Array.from({length:Math.min(n,rowsEl.children.length)},(_,i)=>rowTile(i))]:[];
-  const one=u=>new Promise(r=>{if(!u)return r();const i=new Image();i.onload=()=>i.decode?i.decode().then(r,r):r();i.onerror=r;i.src=u});
-  Promise.race([Promise.all(U.map(one)),new Promise(r=>setTimeout(r,700))]).then(up,up)};
+  const one=u=>new Promise(r=>{if(!u)return r();const i=new Image();i.onload=()=>i.decode?i.decode().then(r,r):r();i.onerror=r;i.src=RWU(u)});
+  // (v154: and the spines in sight; they stood there in plain colours and got their photographs a moment later)
+  const S=[...rowsEl.querySelectorAll('.spine-photo')].filter(i=>i.getBoundingClientRect().top<innerHeight).slice(0,60).map(i=>i.decode?i.decode().catch(()=>{}):0);
+  Promise.race([Promise.all([...U.map(one),...S]),new Promise(r=>setTimeout(r,700))]).then(up,up)};
 const _pd=placeDom;placeDom=function(){const r=_pd.apply(this,arguments);mark();if(rowsEl.firstChild)rise();return r};
 const _sp=savePlaces;savePlaces=function(){const r=_sp.apply(this,arguments);mark();return r};             // (a book carried out of the last row leaves it empty)
 
@@ -66,8 +70,8 @@ function less(){if(!S.canLess)return false;const s0=scrollY,n=rows(),row=rowsEl.
   change(()=>{if(row){Object.assign(row.style,{top:row.offsetTop+'px',left:'0',right:'0',position:'absolute'});going.push(row)}keep((n-1)*nb());mark()},()=>s0);window.RWAP&&RWAP.tick&&RWAP.tick('shelf');return true}
 // The wood of a row is painted when the row is made, and that takes a moment (0.2 s on the simulator, just when ＋ is pressed): the next
 // row's is painted and unpacked beforehand, while nobody is waiting for anything.
-let warmT=0,next=null;function warm(ms){clearTimeout(warmT);warmT=setTimeout(()=>{if(moving.length||document.hidden||shelfDrag||!$('styleSheet').hidden)return warm(1500);
-  try{const u=rowTile(rowsEl.children.length);if(u&&(!next||next.src!==u)){next=new Image();next.src=u;next.decode&&next.decode().catch(()=>{})}}catch(e){}},ms||900)}
+let warmT=0;function warm(ms){clearTimeout(warmT);warmT=setTimeout(()=>{if(moving.length||document.hidden||shelfDrag||!$('styleSheet').hidden)return warm(1500);
+  try{const u=rowTile(rowsEl.children.length);if(u)RWU(u)}catch(e){}},ms||900)}
 {const _er=ensureRows;ensureRows=function(){const r=_er.apply(this,arguments);warm();return r}}
 const navRoom=()=>{const r=document.querySelector('.app-nav')?.getBoundingClientRect();return r&&r.height?Math.max(0,innerHeight-r.top)+12:100};
 more$.onclick=()=>more();less$.onclick=()=>less();

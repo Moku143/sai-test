@@ -9,10 +9,14 @@ const call=window.Capacitor&&window.Capacitor.nativePromise;const nav=document.q
 const root=document.documentElement,TABS=['navShelf','navCal','navNotes','navStyle'];let native=null,lastNav='',lastBits='',busy=false,again=false;
 const r1=v=>Math.round(v*10)/10,box=r=>({x:r1(r.left),y:r1(r.top),w:r1(r.width),h:r1(r.height)});
 const theme=()=>root.dataset.theme||'brown';
+// v154: a page or a sheet on its way out takes no touch any more, but it is still there to be seen: the glass over what lies under it waits until it is gone.
+// (The round buttons of the shelf stood on the sheet that was still going down.)
+const LEAVE='.ap-bye,.ap-ghost',leaving=()=>[...document.querySelectorAll(LEAVE)].map(e=>({r:e.getBoundingClientRect(),o:+getComputedStyle(e).opacity})).filter(q=>q.o>.35&&q.r.width>40&&q.r.height>40);
+const under=(L,x,y)=>L.some(({r})=>x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom);
 function navState(){const tabs=TABS.map(id=>document.getElementById(id)).filter(Boolean),add=document.getElementById('navAdd');if(tabs.length<2||!add)return null;
   const n=nav.getBoundingClientRect(),a=add.getBoundingClientRect(),bar={left:n.left,top:n.top,width:Math.max(0,a.left-10-n.left),height:n.height};
   const top=document.elementFromPoint(bar.left+bar.width/2,bar.top+bar.height/2);
-  const show=!!top&&nav.contains(top)&&n.width>60&&getComputedStyle(nav).display!=='none'&&getComputedStyle(nav).visibility!=='hidden';
+  const show=!window.RWHOLD&&!!top&&nav.contains(top)&&!under(leaving(),bar.left+bar.width/2,bar.top+bar.height/2)&&n.width>60&&getComputedStyle(nav).display!=='none'&&getComputedStyle(nav).visibility!=='hidden';
   // the style sheet lights 꾸미기 as well as the page under it: the page's own tab is the one that counts
   let active=tabs.findIndex(t=>t.classList.contains('active')&&t.id!=='navStyle');if(active<0)active=tabs.findIndex(t=>t.classList.contains('active'));
   if(tabs.some(t=>t.id==='navStyle'&&t.classList.contains('active')))active=tabs.findIndex(t=>t.id==='navStyle');
@@ -37,18 +41,19 @@ function pic(svg,q){const key=hash(svg.outerHTML);if(pics.has(key))return pics.g
 
 // ---- the small things: round buttons and short pills that float over a page ----
 const BITS='.grid-btn,.set-btn,#close,.rw-more,.rw-fav,#dvClose,#dvStyle,#dvMore,#dvPrev,#dvNext,#dvMode,#dmClose,#deCancel,#camX,#camTorch,#bcTorch,.bc-x,.cam-zoom button';
-let seen=new Map(),uid=0;const marked=new Set();
+let seen=new Map(),uid=0;const marked=new Set(),names=new WeakMap(),nameOf=el=>names.get(el)||(names.set(el,'g'+(++uid)),names.get(el));   // (the same name for a control each time it comes back)
 const textNode=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);for(let n=w.nextNode();n;n=w.nextNode())if(n.nodeValue.trim()&&!n.parentElement.closest('svg'))return n;return null};
 const rgba=c=>{const m=String(c).match(/[\d.]+/g)||[];return m.length>=3?[+m[0],+m[1],+m[2],m.length>3?+m[3]:1]:[128,128,128,1]};
-function bitsState(){const items=[],els=[],now=performance.now(),next=new Map();let wait=false;
+function bitsState(){const items=[],els=[],now=performance.now(),next=new Map(),L=leaving();let wait=L.length>0;if(window.RWHOLD)return {items,els,wait:false};
   for(const el of document.querySelectorAll(BITS)){const r=el.getBoundingClientRect();if(r.width<30||r.height<30||r.height>76||r.width>170)continue;
     const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')continue;const own=parseFloat(cs.opacity);if(!(own>.25))continue;
     if((parseFloat(cs.borderTopLeftRadius)||0)<Math.min(r.width,r.height)/2-1.5)continue;
-    const top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!top||!el.contains(top))continue;
+    const top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!top||!el.contains(top))continue;if(L.length&&under(L,r.left+r.width/2,r.top+r.height/2))continue;
     let a=1;for(let p=el.parentElement;p&&p!==document.body&&a>=.98;p=p.parentElement)a*=parseFloat(getComputedStyle(p).opacity);if(a<.98){wait=true;continue}
-    const m=seen.get(el)||{id:'g'+(++uid)},k=[r1(r.left),r1(r.top),r1(r.width),r1(r.height)].join();if(m.k!==k){m.k=k;m.t=now}next.set(el,m);
+    const m=seen.get(el)||{id:nameOf(el)},k=[r1(r.left),r1(r.top),r1(r.width),r1(r.height)].join();if(m.k!==k){m.k=k;m.t=now}next.set(el,m);
     if(now-m.t<50){wait=true;continue}                                  // still moving, or only just there
     const it={id:m.id,...box(r),alpha:r1(own)};
+    if(el.matches('.grid-btn,.set-btn')&&window.RWWOOD&&RWWOOD.deep&&RWWOOD.deep())it.back=true;   // over dark wood: dark glass at once
     const svg=[...el.querySelectorAll('svg')].find(s=>{const q=s.getBoundingClientRect();return q.width>6&&q.height>6});
     if(svg){const q=svg.getBoundingClientRect(),key=pic(svg,q);if(key===null){wait=true;continue}if(key){it.icon=key;it.ibox={x:r1(q.left-r.left),y:r1(q.top-r.top),w:r1(q.width),h:r1(q.height)};it.color=rgba(getComputedStyle(svg).color)}}
     const tn=textNode(el);if(tn){const t=tn.nodeValue.trim();if(t.length<=8){const g=document.createRange();g.selectNodeContents(tn);const q=g.getBoundingClientRect(),ts=getComputedStyle(tn.parentElement),ff=ts.fontFamily.split(',')[0];
@@ -59,12 +64,15 @@ function bitsState(){const items=[],els=[],now=performance.now(),next=new Map();
   seen=next;return {items,els,wait}}
 
 function mark(v){native=v;if(v)root.classList.add('native-nav')}
+// v154: the phone draws its glass at once, the page a moment later. What is to go because something comes over it stays until that has been drawn. (The bar and the
+// buttons went first and left the shelf bare for a moment before the opened book was there.)
+let shows=false,had=0;const drawn=()=>new Promise(r=>{const A=window.RWAP;let done=false;const f=()=>{if(!done){done=true;r()}};setTimeout(f,260);A&&A.caught?A.caught(f):requestAnimationFrame(()=>requestAnimationFrame(f))});
 async function sync(){if(native===false)return;if(busy){again=true;return}busy=true;
-  try{const st=navState();if(st){const key=JSON.stringify(st);if(key!==lastNav){
+  try{let st=navState();if(st&&native&&shows&&!st.show){await drawn();st=navState()}if(st){const key=JSON.stringify(st);if(key!==lastNav){shows=st.show;
       if(native&&!sentIcons&&!icons){try{icons=await makeIcons()}catch(e){icons=null}}
       const msg=(!sentIcons&&icons)?{...st,icons}:st;const r=await call('BookScan','nav',msg);lastNav=key;if(msg.icons)sentIcons=true;if(native===null)mark(!!(r&&r.native))}}
-    if(native){const b=bitsState(),key=JSON.stringify(b.items);
-      if(key!==lastBits){const keep=new Set(b.els);for(const el of [...marked])if(!keep.has(el)){el.classList.remove('rw-ng');marked.delete(el)}   // what leaves is drawn by the page again at once
+    if(native){let b=bitsState();if(b.items.length<had){await drawn();b=bitsState()}const key=JSON.stringify(b.items);
+      if(key!==lastBits){had=b.items.length;const keep=new Set(b.els);for(const el of [...marked])if(!keep.has(el)){el.classList.remove('rw-ng');marked.delete(el)}   // what leaves is drawn by the page again at once
         const need={};for(const it of b.items)if(it.icon&&!sentPics.has(it.icon))need[it.icon]=pics.get(it.icon);
         const r=await call('BookScan','glass',{items:b.items,pics:need});lastBits=key;for(const k of Object.keys(need))sentPics.add(k);
         if(r&&r.native)for(const el of b.els){el.classList.add('rw-ng');marked.add(el)}}

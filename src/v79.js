@@ -29,7 +29,7 @@ const lab=document.createElement('label');lab.className='dm-check';lab.id='dmLab
 {const nameRow=$('dmShowTitle').parentElement;$('dmTitle').after(opts);opts.append(nameRow,sub,lab)}
 $('dmSub').onchange=e=>{for(const k in DM.faces)DM.faces[k].sub=e.target.checked?null:false;dmPreview()};
 $('dmLabel').onchange=e=>{for(const k in DM.faces)DM.faces[k].label=e.target.checked?null:'plain';dmPreview()};
-let shown=false;const pics=()=>{if(shown)return;shown=true;for(const b of row.querySelectorAll('[data-p]'))if(b.dataset.p)b.style.backgroundImage=`url("${WOOD_TEX[b.dataset.p]}")`};
+let shown=false;const pics=()=>{if(shown)return;shown=true;for(const b of row.querySelectorAll('[data-p]'))if(b.dataset.p)b.style.backgroundImage=`url("${(window.WOOD_THUMB||WOOD_TEX)[b.dataset.p]||WOOD_TEX[b.dataset.p]}")`};
 const mark=()=>{if(!DM.faces)return;const f=DM.faces[DM.face]||{},cur=f.pat||'';for(const b of row.querySelectorAll('[data-p]')){const on=b.dataset.p===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}
   $('dmTint').checked=!!f.tint;tint.hidden=!cur;$('dmSub').checked=f.sub!==false;$('dmLabel').checked=f.label!=='plain';sub.hidden=!f.title||DM.face!=='front';lab.hidden=!f.title||DM.face==='back'||!(f.img||cur);if(cur!==mark.was){mark.was=cur;const on=row.querySelector('.on');if(on&&row.clientWidth)row.scrollLeft=Math.max(0,on.offsetLeft-row.clientWidth/2+28)}};
 row.onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const v=b.dataset.p||null;for(const k in DM.faces){DM.faces[k].pat=v;if(!v)DM.faces[k].tint=false}dmPreview()};

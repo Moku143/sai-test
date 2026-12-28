@@ -34,9 +34,14 @@ function run(sp,draw,rest,eps=.4){let raf=0,live=true;const step=t=>{if(!live)re
 // the page is not asked for every frame. (Scaling a book by hand stopped the page for half a minute on the iPhone simulator:
 // WebKit draws the pictures anew at every new size.) It can be stopped anywhere; then it says where it was, and how fast.
 // parts: [element, x → styles, options]
+// (calls back when what was changed has been drawn: at the second frame, or, if that one was held up, at the first that comes in time again)
+const caught=(f,from=now(),last=0)=>requestAnimationFrame(()=>{const n=now();if(!last||n-last>42&&n-from<700)caught(f,from,n);else f()});A.caught=caught;
 function play(sp,parts,rest,eps=.4){const X=[];for(let i=0;i<150;i++){const c=sp.at(sp.t0+i*1000/60);X.push(c.x);if(i>2&&Math.abs(c.x-sp.to)<eps&&Math.abs(c.v)<eps*12)break}X.push(sp.to);
-  const dur=(X.length-1)*1000/60,an=parts.map(([e,f,o])=>e.animate(X.map(f),{duration:dur,easing:'linear',fill:'both',...o}));let live=true,raf=0,last=null;
-  const put=x=>parts.forEach(([e,f,o],i)=>{if(!o)Object.assign(e.style,f(x));an[i].cancel()}),at=()=>last||sp.at(sp.t0+Math.min(dur,+an[0].currentTime||0));
+  const dur=(X.length-1)*1000/60,an=parts.map(([e,f,o])=>e.animate(X.map(f),{duration:dur,easing:'linear',fill:'both',...o}));let live=true,raf=0,last=null,wc=null;
+  // v154: from rest, what is to move is drawn first, where it stands, and sets out in the frame after that. (The clock used to run from the press on. When the
+  // first picture of a sheet or a book took its time, the movement was half over, or all of it, before anything was to be seen: a jump instead of a slide.)
+  if(Math.abs(sp.v0)<Math.abs(sp.to-sp.x0)*.2){wc=parts.map(([e,f,o])=>{if(o)return null;const k=Object.keys(f(sp.x0)),w=e.style.willChange,c=[k.some(q=>/^(transform|translate|scale|rotate)$/.test(q))&&'transform',k.includes('opacity')&&'opacity'].filter(Boolean).join(', ');if(c)e.style.willChange=c;return w});for(const a of an)a.pause();caught(()=>{if(live)an.forEach(a=>a.play())})}
+  const put=x=>parts.forEach(([e,f,o],i)=>{if(!o)Object.assign(e.style,f(x));if(wc&&wc[i]!=null)e.style.willChange=wc[i];an[i].cancel()}),at=()=>last||sp.at(sp.t0+Math.min(dur,+an[0].currentTime||0));
   const watch=()=>{if(!live)return;if(an[0].playState==='finished'||(+an[0].currentTime||0)>=dur-.5){live=false;last={x:sp.to,v:0};put(sp.to);rest&&rest();return}raf=requestAnimationFrame(watch)};raf=requestAnimationFrame(watch);
   return {stop(){const c=at();if(live){live=false;last=c;cancelAnimationFrame(raf);put(c.x)}return c},at,get live(){return live}}}
 // where a flick comes to rest (Designing Fluid Interfaces), and how an end gives way
@@ -148,11 +153,14 @@ let F=null;const homeOf=btn=>{const r=btn.getBoundingClientRect(),m=getComputedS
   return {x:r.left+r.width/2,y:r.top+r.height/2,a:Math.atan2(v[1],v[0]),h:btn.offsetHeight*z||r.height,w:btn.offsetWidth*z||r.width}};
 // while the finger is still on a book its pictures are made ready, so that it does not set out with a blank cover
 const warm=new Map();document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.book-slot');if(!t)return;const b=books.find(b=>bookButtons[b.id]===t);if(!b||warm.has(b))return;
-  warm.set(b,[b.front,b.spine].filter(s=>typeof s==='string'&&/^data:image/.test(s)).map(s=>{const im=new Image();im.src=s;im.decode&&im.decode().catch(()=>{});return im}));if(warm.size>4)warm.delete(warm.keys().next().value)},true);
+  warm.set(b,['front','spine'].filter(k=>typeof b[k]==='string'&&/^data:image/.test(b[k])).map(k=>window.RWWOOD?RWWOOD.shown(b,k):b[k]).map(s=>{const im=new Image();im.src=s;im.decode&&im.decode().catch(()=>{});return im}));if(warm.size>4)warm.delete(warm.keys().next().value)},true);
 const flyEl=f=>q=>{const k=Math.max(-.06,Math.min(1.06,q));return {transform:`translate(${(f.dx*k).toFixed(1)}px,${(f.dy*k).toFixed(1)}px) scale(${(1+(f.k-1)*k).toFixed(4)}) rotate(${(f.home.a*Math.max(0,Math.min(1,k))).toFixed(4)}rad)`}};
 const flyObj=f=>q=>{const k=Math.max(-.06,Math.min(1.06,q));return {transform:`rotateX(${(f.rx*(1-k)).toFixed(2)}deg) rotateY(${(f.ry+(f.ry1-f.ry)*k).toFixed(2)}deg) scale(${(f.zoom+(1-f.zoom)*k).toFixed(4)})`}};
 const flyVeil=q=>({opacity:Math.max(0,1-Math.max(0,q)*1.7).toFixed(3)});
-function endFly(f,home){if(F!==f)return;F=null;f.go&&f.go.stop();f.mo&&f.mo.disconnect();f.el.remove();f.veil&&f.veil.remove();modal.classList.remove('ap-fly');f.btn.classList.remove('ap-out');
+// the page the book was looked at on fades while the book goes home: the page itself. (v154: a copy of all of it was made for that, and laid out, while the
+// book should already have been moving.) It is shut for everything else from the first moment on.
+const veilOff=f=>{if(!f.veil)return;f.veil=null;modal.classList.remove('ap-bye');modal.style.removeProperty('display');modal.style.opacity=''};
+function endFly(f,home){if(F!==f)return;F=null;f.go&&f.go.stop();f.mo&&f.mo.disconnect();f.el.remove();veilOff(f);modal.classList.remove('ap-fly');f.btn.classList.remove('ap-out');
   if(home){tick('shelf');try{bookSfx('drop')}catch(e){}}else{object.style.opacity=1;object.style.transition='none';rx=f.rx;ry=f.ry;transform()}}
 // The book on the stage takes over once its own pictures are ready to be drawn; until then the one that flew here stays where
 // it landed. (On the iPhone simulator the first book taken out stood there without its cover for half a second.)
@@ -179,13 +187,13 @@ addEventListener('scroll',()=>{const f=F;if(!f||f.to!==1||!f.go)return;f.home=ho
   try{const seen=()=>{const r=btn.getBoundingClientRect();return r.width>0&&r.bottom>90&&r.top<innerHeight-120};if(!seen())btn.scrollIntoView({block:'center'});if(!seen())return c0();
     let f=F&&F.b===b?F:null;if(F&&!f)endFly(F,true);
     if(!f){f=makeFly(b,btn,0);F=f}
-    const y=modal.scrollTop,v=modal.cloneNode(true);v.classList.add('ap-veil','open');v.querySelectorAll('.object').forEach(o=>o.style.visibility='hidden');f.veil&&f.veil.remove();c0();document.body.append(v);v.scrollTop=y;f.veil=v;f.home=homeOf(btn);goal(f);btn.classList.add('ap-out');aimFly(f,1,{r:.6,z:1})}
+    modal.classList.add('ap-bye','ap-fly');modal.style.setProperty('display','block','important');f.veil=modal;root.classList.add('ap-over');setTimeout(()=>root.classList.remove('ap-over'),320);c0();f.home=homeOf(btn);goal(f);btn.classList.add('ap-out');aimFly(f,1,{r:.6,z:1})}
   catch(e){console.warn('home',e);if(F)endFly(F,true);if(current)c0()}};
  closeBook=home;for(const i of ['close','return'])if($i(i))$i(i).onclick=home;
- const o0=openBook;openBook=function(b,btn){if(!A.on||calm())return o0.apply(this,arguments);A.halt3();btn=btn||bookButtons[b.id];const f0=F&&F.b===b?F:null;if(F&&!f0)endFly(F,true);
+ const o0=openBook;openBook=function(b,btn){if(!A.on||calm())return o0.apply(this,arguments);A.halt3();btn=btn||bookButtons[b.id];const f0=F&&F.b===b?F:null;if(F&&!f0)endFly(F,true);if(f0)veilOff(f0);
   const r=o0.apply(this,arguments);try{for(const x of document.querySelectorAll('.flying'))x.remove();modal.scrollTop=0;rx=-12;ry=-28;zoom=1;let f=f0;
-    if(f){f.veil&&f.veil.remove();f.veil=null}else{f=makeFly(b,btn,1);F=f}
-    modal.classList.add('ap-fly');btn.classList.add('ap-out');aimFly(f,0,{r:.6,z:1})}catch(e){console.warn('out',e);if(F)endFly(F,false)}return r}}
+    if(!f){f=makeFly(b,btn,1);F=f}
+    f.veil=modal;modal.classList.add('ap-fly');btn.classList.add('ap-out');aimFly(f,0,{r:.6,z:1})}catch(e){console.warn('out',e);if(F)endFly(F,false)}return r}}
 
 // ================= sheets =================
 // A sheet rises from below and goes back below. It can be taken anywhere it does not itself scroll (or once it is at its
@@ -206,16 +214,18 @@ const slideParts=(s,c,d,w)=>[[c,y=>({translate:`0px ${y.toFixed(1)}px`})],...(d?
 const slide=(s,to,v,o)=>{const e=s.el();if(!e)return;s.go&&s.go.stop();const sp=new Spring(s.y,o);sp.aim(to,v||0);s.go=play(sp,slideParts(s,e,s.dim&&s.dim(),s.wrap&&s.wrap()),()=>{s.go=null;setY(s,to)},.6)};
 const hold2=s=>{if(!s.go)return 0;const c=s.go.stop();s.go=null;setY(s,c.x);return c.v};
 const host=s=>s.wrap?s.wrap():s.el();
-// leaving by a button: the page has already put it away; its likeness goes down in its stead
-function leave(s,from,v){const e=s.el(),w=host(s);if(!e||!w)return;s.ghost&&s.ghost.end();const g=w.cloneNode(true),c=s.wrap?g.querySelector('.'+e.classList[0]):g,h=s.h||400,d=s.dim&&s.dim();g.hidden=false;g.classList.add('ap-ghost');g.style.display=s.disp||'';
-  g.querySelectorAll('textarea,input').forEach((x,i)=>{const o=w.querySelectorAll('textarea,input')[i];if(o&&x.type!=='file')try{x.value=o.value}catch(e){}});w.after(g);c.scrollTop=s.st||0;let dg=null;if(d){dg=d.cloneNode();dg.hidden=false;dg.classList.add('ap-ghost');g.before(dg)}
-  c.style.translate=`0px ${from.toFixed(1)}px`;if(s.wrap)g.style.setProperty('--ap-dim',dimAt(s,from));
-  const sp=new Spring(from,{r:.36});sp.aim(h+30,v||0);const o={get y(){return o.go.at().x},end(){o.go.stop();g.remove();dg&&dg.remove();if(s.ghost===o)s.ghost=null}};
-  o.go=play(sp,slideParts(s,c,dg,s.wrap&&g),()=>o.end(),1);s.ghost=o}
+// leaving by a button: the page has already put it away; it stays to be seen until it is down, and can be called back on the way.
+// (v154: a copy of the whole sheet used to go down in its stead; making it, and laying it out, took longer than a frame, for 꾸미기 seven of them.)
+function leave(s,from,v){const e=s.el(),w=host(s);if(!e||!w)return;s.ghost&&s.ghost.end();const over=s.rest!=null&&s.rest<84;if(over)root.classList.add('ap-over');   // (the buttons at the top are under it until it is down)
+  const h=s.h||400,d=s.dim&&s.dim(),L=[[w,s.disp],...(d&&d!==w?[[d,s.ddisp]]:[])];
+  for(const [x,k] of L){x.classList.add('ap-bye');x.style.setProperty('display',k&&k!=='none'?k:'block','important')}
+  const top=e.getBoundingClientRect().top-from,far=Math.max(h,innerHeight-top);
+  const st0=s.st;if(st0&&e.scrollTop!==st0)e.scrollTop=st0;const sp=new Spring(from,{r:.36});sp.aim(far+30,v||0);const o={get y(){return o.go.at().x},end(){if(s.ghost!==o)return;s.ghost=null;o.go.stop();if(over)root.classList.remove('ap-over');for(const [x] of L){x.style.removeProperty('display');x.classList.remove('ap-bye');x.style.opacity=''}e.style.translate='';if(s.wrap)w.style.removeProperty('--ap-dim')}};
+  o.go=play(sp,slideParts(s,e,d,s.wrap&&w),()=>o.end(),1);s.ghost=o}
 const watchSheet=s=>{const w=host(s);if(!w)return;let was=vis(w);
   new MutationObserver(()=>{const is=vis(w);if(is===was)return;was=is;if(!A.on||calm()){return}
-    if(is){const e=s.el(),y0=s.ghost?s.ghost.y:null;s.ghost&&s.ghost.end();s.disp=getComputedStyle(w).display;s.go&&s.go.stop();s.go=null;setY(s,y0??e.offsetHeight+20);slide(s,0,0,{r:.4})}
-    else{hold2(s);const y=s.y,h=s.h;setY(s,0);s.h=h;if(!s.quiet)leave(s,y,s.v||0);s.quiet=false;s.v=0}}).observe(w,{attributes:true,attributeFilter:['hidden','style','class']})};
+    if(is){const e=s.el(),y0=s.ghost?s.ghost.y:null;s.ghost&&s.ghost.end();s.disp=getComputedStyle(w).display;{const d=s.dim&&s.dim();if(d)s.ddisp=getComputedStyle(d).display}s.go&&s.go.stop();s.go=null;setY(s,0);s.rest=e.getBoundingClientRect().top;setY(s,y0??Math.max(e.offsetHeight,innerHeight-s.rest)+20);slide(s,0,0,{r:.4})}
+    else{const y=s.go?s.go.stop().x:s.y;s.go=null;s.y=0;if(!s.quiet)leave(s,y,s.v||0);else setY(s,0);s.quiet=false;s.v=0}}).observe(w,{attributes:true,attributeFilter:['hidden','style','class']})};
 SH.forEach(watchSheet);A.sheet=s=>{s.y=0;SH.push(s);watchSheet(s)};   // (one that a later part of the page adds)
 let D=null,hush=0;addEventListener('click',x=>{if(now()<hush&&x.isTrusted){x.stopPropagation();x.preventDefault()}},true);const own='input,textarea,select,canvas,.case-stage,[contenteditable],.set-seg';
 const inScroll=(t,root)=>{for(let e=t;e&&e!==root.parentElement;e=e.parentElement){if(e.scrollHeight>e.clientHeight+2&&/(auto|scroll)/.test(getComputedStyle(e).overflowY)&&e.scrollTop>0)return true}return false};
