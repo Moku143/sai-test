@@ -1,0 +1,11 @@
+/* ===== v158 — what the UI skills found (src/v106.js) ===== */
+#sayLine{position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+/* a control is not text to be marked: a finger that rested on a button got the phone's marking and its menu */
+button,[role=button],[role=tab],[role=menuitem],.set-row,summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* the small words on a diary's page: 1.8 to 3 to 1 against the paper (on 크라프트 they could hardly be seen), 4.5 is asked. One ink for all of them, the page's own let down with its paper */
+.dy-pg:not(.dy-p-night):not(.dy-crt) :is(.dy-tp small,.dy-tp p,.dy-count,.dy-date,.dy-cont),.de-page:not(.dy-p-night):not(.dy-crt) .de-date{color:color-mix(in srgb,#2b231c 76%,var(--pc,#fbf6ec))!important}
+#modal .rw-qn,.rw-qsheet .rw-qn{font-size:12px;font-variant-numeric:tabular-nums}
+/* what a finger can hit is 44 high, also where the eye sees less */
+.set-seg button,.de-tool{position:relative}.set-seg button::after,.de-tool::after{content:'';position:absolute;inset:-3px 0}
+.dm-color::after{inset:-8px -4px}
+#close:focus-visible{outline:2px solid currentColor;outline-offset:2px}
