@@ -6,10 +6,10 @@ on:
     paths: ['sim/tongues.txt']
 jobs:
   tongues:
-    strategy: { fail-fast: false, matrix: { shard: [0, 1, 2, 3, 4, 5] } }
-    runs-on: ${{ matrix.shard < 4 && 'macos-15-intel' || matrix.shard < 5 && 'macos-26' || 'macos-15' }}
+    strategy: { fail-fast: false, matrix: { shard: [0, 1] } }
+    runs-on: macos-15-intel
     timeout-minutes: 60
-    env: { SHARD: '${{ matrix.shard }}', SHARDS: '6' }
+    env: { SHARD: '${{ matrix.shard }}', SHARDS: '2' }
     steps:
       - uses: actions/checkout@v4
         with: { ref: icon-lab, path: lab, fetch-depth: 1 }

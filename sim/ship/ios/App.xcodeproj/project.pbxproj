@@ -13,6 +13,7 @@
 		7A11D0E12F0000010013AC02 /* Icon-Orange.icon in Resources */ = {isa = PBXBuildFile; fileRef = 7A11D0E12F0000010013AC01 /* Icon-Orange.icon */; };
 		7A11D0E12F0000010014AC02 /* Icon-Green.icon in Resources */ = {isa = PBXBuildFile; fileRef = 7A11D0E12F0000010014AC01 /* Icon-Green.icon */; };
 		7A11D0E12F0000010015AC02 /* Icon-Blue.icon in Resources */ = {isa = PBXBuildFile; fileRef = 7A11D0E12F0000010015AC01 /* Icon-Blue.icon */; };
+		7A11D0E12F0000010016AC02 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7A11D0E12F0000010016AC01 /* PrivacyInfo.xcprivacy */; };
 		7A11D0E12F0000010016AC02 /* Icon-Navy.icon in Resources */ = {isa = PBXBuildFile; fileRef = 7A11D0E12F0000010016AC01 /* Icon-Navy.icon */; };
 		7A11D0E12F0000010017AC02 /* Icon-Purple.icon in Resources */ = {isa = PBXBuildFile; fileRef = 7A11D0E12F0000010017AC01 /* Icon-Purple.icon */; };
 		7A11D0E12F0000010018AC02 /* Icon-Pink.icon in Resources */ = {isa = PBXBuildFile; fileRef = 7A11D0E12F0000010018AC01 /* Icon-Pink.icon */; };
@@ -86,6 +87,7 @@
 		7A11D0E12F0000010013AC01 /* Icon-Orange.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "Icon-Orange.icon"; sourceTree = "<group>"; };
 		7A11D0E12F0000010014AC01 /* Icon-Green.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "Icon-Green.icon"; sourceTree = "<group>"; };
 		7A11D0E12F0000010015AC01 /* Icon-Blue.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "Icon-Blue.icon"; sourceTree = "<group>"; };
+		7A11D0E12F0000010016AC01 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "PrivacyInfo.xcprivacy"; sourceTree = "<group>"; };
 		7A11D0E12F0000010016AC01 /* Icon-Navy.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "Icon-Navy.icon"; sourceTree = "<group>"; };
 		7A11D0E12F0000010017AC01 /* Icon-Purple.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "Icon-Purple.icon"; sourceTree = "<group>"; };
 		7A11D0E12F0000010018AC01 /* Icon-Pink.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "Icon-Pink.icon"; sourceTree = "<group>"; };
@@ -155,6 +157,7 @@
 				7A11D0E12F0000010013AC01 /* Icon-Orange.icon */,
 				7A11D0E12F0000010014AC01 /* Icon-Green.icon */,
 				7A11D0E12F0000010015AC01 /* Icon-Blue.icon */,
+				7A11D0E12F0000010016AC01 /* PrivacyInfo.xcprivacy */,
 				7A11D0E12F0000010016AC01 /* Icon-Navy.icon */,
 				7A11D0E12F0000010017AC01 /* Icon-Purple.icon */,
 				7A11D0E12F0000010018AC01 /* Icon-Pink.icon */,
@@ -288,6 +291,7 @@
 				7A11D0E12F0000010013AC02 /* Icon-Orange.icon in Resources */,
 				7A11D0E12F0000010014AC02 /* Icon-Green.icon in Resources */,
 				7A11D0E12F0000010015AC02 /* Icon-Blue.icon in Resources */,
+				7A11D0E12F0000010016AC02 /* PrivacyInfo.xcprivacy in Resources */,
 				7A11D0E12F0000010016AC02 /* Icon-Navy.icon in Resources */,
 				7A11D0E12F0000010017AC02 /* Icon-Purple.icon in Resources */,
 				7A11D0E12F0000010018AC02 /* Icon-Pink.icon in Resources */,
