@@ -2683,6 +2683,7 @@ html body #dvWrite.ico{width:44px;padding:0!important;justify-content:center;gap
 @media (max-height:600px){.obp-start .obp-vis{min-height:64px;margin-top:52px}.obp-start .obp-text h2{font-size:24px!important;margin-top:0!important}.obp-start .obp-text p{font-size:14px;line-height:1.35}.st-list{gap:7px;margin-top:8px}.st-list b{font-size:14px;line-height:1.25}.st-list small{font-size:12px;line-height:1.3}.st-list .i,.st-list .i svg{width:20px;height:20px}.st-list li{gap:10px}.obp-start .obp-foot{gap:0;padding-top:0}.obp-start .st-law .ob-link{height:34px}}
 /* the page inside a book: its small heading and its number can be read */
 .inside-page .page-label{font-size:11px;color:#6b6555}.t3d-page small{color:#6b6555}html body #diaryMaker #dmTitle{min-height:44px}.page-number{color:#6f6858}
+[data-fit]{text-wrap:balance}
 
 .dv-days[hidden]{display:none}
 
@@ -11185,7 +11186,7 @@ const sheets={},sheet=(id,label)=>{let S=sheets[id];if(S)return S;const d=docume
   d.onclick=()=>S.shut();if(window.RWAP&&RWAP.sheet)RWAP.sheet({el:()=>s,dim:()=>d,shut:()=>S.shut()});return S};
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;const S=Object.values(sheets).reverse().find(S=>!S.s.hidden);if(S){e.stopImmediatePropagation();S.shut()}},true);
 // words that are longer in another language: the letters grow a little smaller before anything is cut (the translator has spoken by the next frame)
-const one=e=>{const min=+e.dataset.fit||12;e.style.fontSize='';e.style.whiteSpace='';const w=e.clientWidth,n=e.scrollWidth;if(w>20&&n>w){e.style.fontSize=Math.max(min,Math.floor(parseFloat(getComputedStyle(e).fontSize)*w/n*10)/10)+'px';if(e.scrollWidth>e.clientWidth+1)e.style.whiteSpace='normal'}};
+const one=e=>{const min=+e.dataset.fit||12,s=e.style;s.fontSize='';s.whiteSpace='';s.textOverflow='clip';/* (while words are cut with an ellipsis WebKit gives the width of what is left of them: on every iPhone the English dates stood there as “Dec 29, 2026 – Jan 27, 20…”) */const w=e.clientWidth;if(w>20){for(let k=0,n;k<5&&(n=e.scrollWidth)>w;k++){const f=parseFloat(getComputedStyle(e).fontSize),g=Math.max(min,Math.floor((f*w/n-k*.1)*10)/10);if(g>=f)break;s.fontSize=g+'px'}if(e.scrollWidth>w+1)s.whiteSpace='normal'}s.textOverflow=''};
 // (looked at again whenever its room changes: on a slow iPhone the sheet was not there yet when it was measured, and an English date stayed cut)
 const room=window.ResizeObserver?new ResizeObserver(L=>{for(const x of L)one(x.target)}):null,fit=(root,q,min=12)=>{for(const e of root.querySelectorAll(q)){e.dataset.fit=min;requestAnimationFrame(()=>{one(e);room?.observe(e)})}};
 const grid=(y,m,cell)=>{let h='';const f=new Date(y,m,1),n=new Date(y,m+1,0).getDate();for(let i=0;i<f.getDay();i++)h+='<span></span>';for(let i=1;i<=n;i++)h+=cell(iso(new Date(y,m,i)),i,(f.getDay()+i-1)%7,i===1,i===n);return h};
