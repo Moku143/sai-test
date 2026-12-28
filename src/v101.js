@@ -1,27 +1,38 @@
 
-// ===== v149 — 빈 책장, 2칸 한 단에서 시작해 아래 ＋로 늘림 =====
+// ===== v149·v151 — 빈 책장, 2칸씩 3단(6칸)에서 시작해 아래 ＋로 늘림 =====
 // 사용자: "그리고 책장에 책 다 지워주고 책장도 2칸부터 밑에 플러스 버튼 추가할 수 있도록해줘". The shelf came with 150 sample books in it
 // and went on for ever below them. Now it is empty and small: one row of two bays, standing on its plinth, with ＋ under it for one more
 // row. (The samples themselves are marked as gone where the books are made: src/build.py. Only the tests still ask for them.)
+// v151, 사용자: "칸 시작을 6칸으로 하자 2칸씩 3개 처음 시작 너무 빈다". One row left most of the screen to the bare wall. The case is now never
+// shorter than what fills an iPhone down to the bar: three rows of two, and as near to that as it goes with three or four in a row. ＋ would
+// have lain behind the bar then; it stands on the plinth, the last thing that can be seen, and the page needs no scrolling at the start.
 // How long the case is, is kept in bays ('rw-bays'), so that it holds as much when a row has two, three or four of them.
 (()=>{
 const KEY='rw-bays',end=document.createElement('div');end.className='shelf-end';
 let bays=0;try{bays=+localStorage.getItem(KEY)||0}catch(e){}
 const nb=()=>SAI_GRID,keep=n=>{bays=n;try{localStorage.setItem(KEY,String(n))}catch(e){}};
-const rows=()=>Math.max(1,Math.ceil(bays/nb()),Math.ceil(usedBays()/nb()));
+const least=()=>({2:3,3:4,4:5})[nb()]||3,rows=()=>Math.max(least(),Math.ceil(bays/nb()),Math.ceil(usedBays()/nb()));
 openBays=()=>rows()*nb();keepUsedBaysOpen=()=>{};
-const S={get rows(){return rows()},more,less,get canLess(){return rows()>1&&usedBays()<=(rows()-1)*nb()}};window.RWSHELF=S;
+const S={get rows(){return rows()},more,less,get canLess(){return rows()>least()&&usedBays()<=(rows()-1)*nb()}};window.RWSHELF=S;
 
 // ---------- what stands under the case ----------
-const PLUS='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',MINUS=PLUS.replace('M12 5v14M5','M5');
-end.innerHTML=`<button type="button" class="shelf-more" id="shelfMore">${PLUS}<span>칸 추가</span></button><button type="button" class="shelf-less" id="shelfLess" aria-label="맨 아래 단 빼기" hidden>${MINUS}</button>`;
-const foot=document.createElement('div'),crown=libraryEl.querySelector('.lib-crown');foot.className='shelf-foot';foot.append(libraryEl.querySelector('.lib-plinth'),end);libraryEl.append(foot);const more$=end.querySelector('#shelfMore'),less$=end.querySelector('#shelfLess');
+const PLUS='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',MINUS=PLUS.replace('M12 5v14M5','M5');
+const bar=document.createElement('div');bar.className='shelf-bar';
+bar.innerHTML=`<button type="button" class="shelf-more" id="shelfMore">${PLUS}<span>칸 추가</span></button><button type="button" class="shelf-less" id="shelfLess" aria-label="맨 아래 단 빼기" hidden>${MINUS}</button>`;
+const foot=document.createElement('div'),crown=libraryEl.querySelector('.lib-crown');foot.className='shelf-foot';const plinth=libraryEl.querySelector('.lib-plinth');foot.append(plinth,bar,end);libraryEl.append(foot);const more$=bar.querySelector('#shelfMore'),less$=bar.querySelector('#shelfLess');
+// The wall under the case (src/v101.css) is as high as it has to be for the plinth to end, with the page at its end, where it stands at the
+// very start: just above the bar. So ＋ is always at the same place under the thumb, however many rows are added. (On a small iPhone, where
+// three rows are more than the screen holds, the page goes that far too.) The style knows the notch and the screen; it is told the rows.
+const ground=()=>end.style.setProperty('--case-h',least()*lib.H+'px');
 // a place marked out for the first book, while there is none
 const first=document.createElement('button');first.type='button';first.className='first-book';first.innerHTML='<i></i><span>첫 책을<br>꽂아 보세요</span>';first.setAttribute('aria-label','첫 책 꽂기');
 first.addEventListener('pointerdown',e=>e.stopPropagation());first.onclick=()=>$('navAdd').click();
-function mark(){less$.hidden=!S.canLess;more$.setAttribute('aria-label',`한 단 더 놓기, ${nb()}칸`);
+function mark(){ground();less$.hidden=!S.canLess;more$.setAttribute('aria-label',`한 단 더 놓기, ${nb()}칸`);
   const none=!liveBooks().length,bay=rowsEl.querySelector('.shelf-bay');if(none&&bay){if(first.parentElement!==bay)bay.append(first)}else first.remove()}
-const _pd=placeDom;placeDom=function(){const r=_pd.apply(this,arguments);mark();if(rowsEl.firstChild)document.documentElement.classList.add('rw-up');return r};
+// The case, the two buttons at the top and the bar come up together, when there are rows. (v149: the plinth stood at the top of an empty screen;
+// v151: so did the two buttons, for a moment even under the clock, and the bar came last.) Should the rows ever fail to come, the buttons do.
+const up=()=>{const c=document.documentElement.classList;if(c.contains('rw-up'))return;c.add('rw-up');for(const t of [0,60,140])setTimeout(()=>{try{window.RWNAV&&RWNAV.sync()}catch(e){}},t)};setTimeout(up,7000);
+const _pd=placeDom;placeDom=function(){const r=_pd.apply(this,arguments);mark();if(rowsEl.firstChild)up();return r};
 const _sp=savePlaces;savePlaces=function(){const r=_sp.apply(this,arguments);mark();return r};             // (a book carried out of the last row leaves it empty)
 
 // One more row comes out from under the plinth, and goes back in behind it. All that is under the rows (the plinth, the wall, the
@@ -81,6 +92,12 @@ if(SHELF_NEW){const _is=initShelf;initShelf=function(){const r=_is.apply(this,ar
 // the little bookcase in 꾸미기 has the colour of its wood from the start, under the grain and for as long as the grain is not there. (On
 // the iPhone simulator its boards stood there like glass: WebKit leaves a plain colour out where an opaque picture will cover it, also
 // while that picture cannot be drawn yet. So the colour is a layer of its own under the picture: src/v101.css.)
-{const _p=paintCaseModel,css=c=>`rgb(${c.slice(0,3).map(v=>Math.round(255*Math.max(0,Math.min(1,v)))).join()})`;paintCaseModel=function(){
+const css=(c,k=1)=>`rgb(${c.slice(0,3).map(v=>Math.round(255*Math.max(0,Math.min(1,v*k)))).join()})`;
+{const _p=paintCaseModel;paintCaseModel=function(){
   try{const l=draftLook(),st=SHELF_STYLES[draft.style]||SHELF_STYLES.oak,r=$('case3d').style;r.setProperty('--frame-c',css(l.fb||baseColor(st,'base')));r.setProperty('--back-c',css(l.bc||baseColor(st,'back')))}catch(e){}return _p.apply(this,arguments)}}
+// v151: the same for the real one. A board or a row that comes back into sight has its picture unpacked again by the iPhone, and until then there
+// was nothing: with the light wall behind it, a white band stood over the case for two frames when the last row went back in (seen on the
+// iPhone simulator). The top board and the plinth have the colour of the wood under their picture, the rows that of the back behind them.
+{const _b=buildTiles;buildTiles=function(){const r=_b.apply(this,arguments);try{const l=currentLook(),st=SHELF_STYLES[shelfStyle]||SHELF_STYLES.oak,w=l.fb||baseColor(st,'base');rowsEl.style.backgroundColor=css(l.bc||baseColor(st,'back'),.9);
+  for(const [e,k] of [[crown,.93],[plinth,.64]]){const u=e.style.backgroundImage;if(/^url\(/.test(u)&&!u.includes('gradient')){const c=css(w,k);e.style.backgroundImage=`${u},linear-gradient(${c},${c})`}}}catch(e){}return r}}
 })();
