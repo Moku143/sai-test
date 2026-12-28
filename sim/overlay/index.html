@@ -2375,6 +2375,7 @@ html.ap body :is(.ap-ghost,.ap-bye,.ap-flight){pointer-events:none!important}htm
 .ap-flight{position:fixed;z-index:19;display:flex;align-items:center;justify-content:center;pointer-events:none;will-change:transform}
 .ap-flight .object{will-change:transform;transform-style:preserve-3d}.ap-flight.ap-lay{z-index:905}
 html.ap body .modal.ap-bye{animation:none!important;overflow:hidden!important}
+html.ap body :is(.grid-btn,.set-btn){transition:opacity .16s ease-out,scale .28s cubic-bezier(.2,.9,.25,1)}html.ap-over body :is(.grid-btn,.set-btn){opacity:0!important;transition:none!important}
 html.ap .modal.ap-fly .object{visibility:hidden!important}html.ap .modal.ap-fly .stage::after{opacity:.4}
 html.ap .flying{display:none!important}html.ap .book-slot.ap-out{opacity:0!important}
 html.ap body .modal.open{animation:none}/* (v154: it comes with the book, on the same clock: src/v98.js, flyVeil) */
@@ -10148,8 +10149,8 @@ function play(sp,parts,rest,eps=.4){const X=[];for(let i=0;i<150;i++){const c=sp
   const dur=(X.length-1)*1000/60,an=parts.map(([e,f,o])=>e.animate(X.map(f),{duration:dur,easing:'linear',fill:'both',...o}));let live=true,raf=0,last=null,wc=null;
   // v154: from rest, what is to move is drawn first, where it stands, and sets out in the frame after that. (The clock used to run from the press on. When the
   // first picture of a sheet or a book took its time, the movement was half over, or all of it, before anything was to be seen: a jump instead of a slide.)
-  if(Math.abs(sp.v0)<Math.abs(sp.to-sp.x0)*.2){wc=parts.map(([e,f])=>{const k=Object.keys(f(sp.x0)),w=e.style.willChange;e.style.willChange=[k.some(q=>q!=='opacity')&&'transform',k.includes('opacity')&&'opacity'].filter(Boolean).join(', ');return w});for(const a of an)a.pause();caught(()=>{if(live)an.forEach(a=>a.play())})}
-  const put=x=>parts.forEach(([e,f,o],i)=>{if(!o)Object.assign(e.style,f(x));if(wc)e.style.willChange=wc[i];an[i].cancel()}),at=()=>last||sp.at(sp.t0+Math.min(dur,+an[0].currentTime||0));
+  if(Math.abs(sp.v0)<Math.abs(sp.to-sp.x0)*.2){wc=parts.map(([e,f,o])=>{if(o)return null;const k=Object.keys(f(sp.x0)),w=e.style.willChange,c=[k.some(q=>/^(transform|translate|scale|rotate)$/.test(q))&&'transform',k.includes('opacity')&&'opacity'].filter(Boolean).join(', ');if(c)e.style.willChange=c;return w});for(const a of an)a.pause();caught(()=>{if(live)an.forEach(a=>a.play())})}
+  const put=x=>parts.forEach(([e,f,o],i)=>{if(!o)Object.assign(e.style,f(x));if(wc&&wc[i]!=null)e.style.willChange=wc[i];an[i].cancel()}),at=()=>last||sp.at(sp.t0+Math.min(dur,+an[0].currentTime||0));
   const watch=()=>{if(!live)return;if(an[0].playState==='finished'||(+an[0].currentTime||0)>=dur-.5){live=false;last={x:sp.to,v:0};put(sp.to);rest&&rest();return}raf=requestAnimationFrame(watch)};raf=requestAnimationFrame(watch);
   return {stop(){const c=at();if(live){live=false;last=c;cancelAnimationFrame(raf);put(c.x)}return c},at,get live(){return live}}}
 // where a flick comes to rest (Designing Fluid Interfaces), and how an end gives way
@@ -10295,7 +10296,7 @@ addEventListener('scroll',()=>{const f=F;if(!f||f.to!==1||!f.go)return;f.home=ho
   try{const seen=()=>{const r=btn.getBoundingClientRect();return r.width>0&&r.bottom>90&&r.top<innerHeight-120};if(!seen())btn.scrollIntoView({block:'center'});if(!seen())return c0();
     let f=F&&F.b===b?F:null;if(F&&!f)endFly(F,true);
     if(!f){f=makeFly(b,btn,0);F=f}
-    modal.classList.add('ap-bye','ap-fly');modal.style.setProperty('display','block','important');f.veil=modal;c0();f.home=homeOf(btn);goal(f);btn.classList.add('ap-out');aimFly(f,1,{r:.6,z:1})}
+    modal.classList.add('ap-bye','ap-fly');modal.style.setProperty('display','block','important');f.veil=modal;root.classList.add('ap-over');setTimeout(()=>root.classList.remove('ap-over'),320);c0();f.home=homeOf(btn);goal(f);btn.classList.add('ap-out');aimFly(f,1,{r:.6,z:1})}
   catch(e){console.warn('home',e);if(F)endFly(F,true);if(current)c0()}};
  closeBook=home;for(const i of ['close','return'])if($i(i))$i(i).onclick=home;
  const o0=openBook;openBook=function(b,btn){if(!A.on||calm())return o0.apply(this,arguments);A.halt3();btn=btn||bookButtons[b.id];const f0=F&&F.b===b?F:null;if(F&&!f0)endFly(F,true);if(f0)veilOff(f0);
@@ -10324,13 +10325,15 @@ const hold2=s=>{if(!s.go)return 0;const c=s.go.stop();s.go=null;setY(s,c.x);retu
 const host=s=>s.wrap?s.wrap():s.el();
 // leaving by a button: the page has already put it away; it stays to be seen until it is down, and can be called back on the way.
 // (v154: a copy of the whole sheet used to go down in its stead; making it, and laying it out, took longer than a frame, for 꾸미기 seven of them.)
-function leave(s,from,v){const e=s.el(),w=host(s);if(!e||!w)return;s.ghost&&s.ghost.end();const h=s.h||400,d=s.dim&&s.dim(),L=[[w,s.disp],...(d&&d!==w?[[d,s.ddisp]]:[])];
+function leave(s,from,v){const e=s.el(),w=host(s);if(!e||!w)return;s.ghost&&s.ghost.end();const over=s.rest!=null&&s.rest<84;if(over)root.classList.add('ap-over');   // (the buttons at the top are under it until it is down)
+  const h=s.h||400,d=s.dim&&s.dim(),L=[[w,s.disp],...(d&&d!==w?[[d,s.ddisp]]:[])];
   for(const [x,k] of L){x.classList.add('ap-bye');x.style.setProperty('display',k&&k!=='none'?k:'block','important')}
-  const st0=s.st;if(st0&&e.scrollTop!==st0)e.scrollTop=st0;const sp=new Spring(from,{r:.36});sp.aim(h+30,v||0);const o={get y(){return o.go.at().x},end(){if(s.ghost!==o)return;s.ghost=null;o.go.stop();for(const [x] of L){x.style.removeProperty('display');x.classList.remove('ap-bye');x.style.opacity=''}e.style.translate='';if(s.wrap)w.style.removeProperty('--ap-dim')}};
+  const top=e.getBoundingClientRect().top-from,far=Math.max(h,innerHeight-top);
+  const st0=s.st;if(st0&&e.scrollTop!==st0)e.scrollTop=st0;const sp=new Spring(from,{r:.36});sp.aim(far+30,v||0);const o={get y(){return o.go.at().x},end(){if(s.ghost!==o)return;s.ghost=null;o.go.stop();if(over)root.classList.remove('ap-over');for(const [x] of L){x.style.removeProperty('display');x.classList.remove('ap-bye');x.style.opacity=''}e.style.translate='';if(s.wrap)w.style.removeProperty('--ap-dim')}};
   o.go=play(sp,slideParts(s,e,d,s.wrap&&w),()=>o.end(),1);s.ghost=o}
 const watchSheet=s=>{const w=host(s);if(!w)return;let was=vis(w);
   new MutationObserver(()=>{const is=vis(w);if(is===was)return;was=is;if(!A.on||calm()){return}
-    if(is){const e=s.el(),y0=s.ghost?s.ghost.y:null;s.ghost&&s.ghost.end();s.disp=getComputedStyle(w).display;{const d=s.dim&&s.dim();if(d)s.ddisp=getComputedStyle(d).display}s.go&&s.go.stop();s.go=null;setY(s,y0??e.offsetHeight+20);slide(s,0,0,{r:.4})}
+    if(is){const e=s.el(),y0=s.ghost?s.ghost.y:null;s.ghost&&s.ghost.end();s.disp=getComputedStyle(w).display;{const d=s.dim&&s.dim();if(d)s.ddisp=getComputedStyle(d).display}s.go&&s.go.stop();s.go=null;setY(s,0);s.rest=e.getBoundingClientRect().top;setY(s,y0??Math.max(e.offsetHeight,innerHeight-s.rest)+20);slide(s,0,0,{r:.4})}
     else{const y=s.go?s.go.stop().x:s.y;s.go=null;s.y=0;if(!s.quiet)leave(s,y,s.v||0);else setY(s,0);s.quiet=false;s.v=0}}).observe(w,{attributes:true,attributeFilter:['hidden','style','class']})};
 SH.forEach(watchSheet);A.sheet=s=>{s.y=0;SH.push(s);watchSheet(s)};   // (one that a later part of the page adds)
 let D=null,hush=0;addEventListener('click',x=>{if(now()<hush&&x.isTrusted){x.stopPropagation();x.preventDefault()}},true);const own='input,textarea,select,canvas,.case-stage,[contenteditable],.set-seg';
