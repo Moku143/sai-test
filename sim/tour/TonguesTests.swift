@@ -36,9 +36,9 @@ final class TonguesTests: XCTestCase {
         let sample = try file("lock", "json")
         try await wait(view, "document.readyState==='complete'&&window.RWLOCK&&RWLOCK.pub()")
         try await Task.sleep(nanoseconds: 1_500_000_000)
-        _ = try? await js(view, "localStorage.setItem('sai-dkey',JSON.parse(\(quoted(sample))).sk);setTimeout(()=>location.reload(),60);return 1")
+        _ = try? await js(view, "window.__old=1;localStorage.setItem('sai-dkey',JSON.parse(\(quoted(sample))).sk);setTimeout(()=>location.reload(),60);return 1")
         try await Task.sleep(nanoseconds: 2_500_000_000)
-        try await wait(view, "window.RWLOCK&&RWLOCK.pub()")
+        try await wait(view, "!window.__old&&window.RWLOCK&&RWLOCK.pub()")
         let lock = try? await js(view, "const V=JSON.parse(\(quoted(sample))),say={app:!!SAI_APP,pub:RWLOCK.pub()===V.pub,lib:typeof window.RWC};try{say.old=(await RWLOCK.unseal(V.box,V.their,V.sh)).a==='옛 글'}catch(e){say.old=String(e)}try{const m=await RWLOCK.seal({b:'새 글'},V.pub,V.sh);say.own=(await RWLOCK.unseal(m,V.pub,V.sh)).b==='새 글'}catch(e){say.own=String(e)}try{await RWLOCK.unseal(V.box,V.their,{...V.sh,pair:'zz'});say.bad='opened'}catch(e){say.bad='refused'}return JSON.stringify(say)") as? String
         print("TOUR LOCK \(lock ?? "nothing")")
         for tongue in list {
@@ -46,9 +46,9 @@ final class TonguesTests: XCTestCase {
             try FileManager.default.createDirectory(at: place, withIntermediateDirectories: true)
             for part in ["first", "main"] {
                 let keep = part == "first" ? "" : "const s=localStorage;s.setItem('sai-consent',JSON.stringify({v:3,lang:'\(tongue)',at:new Date().toISOString()}));for(const k of ['sai-tutorial-v1','sai-tutorial-v2','sai-guide-spine','sai-guide-cover','sai-hint-v4'])s.setItem(k,'1');s.setItem('sai-shelf-saved',JSON.stringify([{style:'oak',base:true,tint:{},name:'오크'}]));s.setItem('rw-shelf149','1');"
-                _ = try? await js(view, "localStorage.clear();localStorage.setItem('sai-lang','\(tongue)');localStorage.setItem('rw-theme','light');\(keep)for(const d of await indexedDB.databases())indexedDB.deleteDatabase(d.name);setTimeout(()=>location.reload(),60);return 1")
+                _ = try? await js(view, "window.__old=1;localStorage.clear();localStorage.setItem('sai-lang','\(tongue)');localStorage.setItem('rw-theme','light');\(keep)for(const d of await indexedDB.databases())indexedDB.deleteDatabase(d.name);setTimeout(()=>location.reload(),60);return 1")
                 try await Task.sleep(nanoseconds: 2_500_000_000)
-                try await wait(view, part == "first" ? "document.querySelector('.obp-start .obp-go')" : "window.RWREADY===true&&document.querySelector('#navAdd')")
+                try await wait(view, part == "first" ? "!window.__old&&document.querySelector('.obp-start .obp-go')" : "!window.__old&&window.RWREADY===true&&document.querySelector('#navAdd')")
                 try await Task.sleep(nanoseconds: 1_200_000_000)
                 _ = try? await js(view, "(0,eval)(arguments0);return 1".replacingOccurrences(of: "arguments0", with: quoted(scen)))
                 _ = try? await js(view, "(0,eval)(\(quoted(tour)));return 1")

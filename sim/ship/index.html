@@ -8176,7 +8176,7 @@ const web=(()=>{const S=window.crypto&&crypto.subtle,EC={name:'ECDH',namedCurve:
   return async o=>{if(o.op==='key'){const k=o.sk?await pk(unb64(o.sk)):(await S.generateKey(EC,true,['deriveBits'])).privateKey,j=await S.exportKey('jwk',k),p=new Uint8Array(65);p[0]=4;p.set(un(j.x),1);p.set(un(j.y),33);return {sk:b64(un(j.d)),pub:b64(p)}}
     const k=await aes(o),iv=o.op==='seal'?crypto.getRandomValues(new Uint8Array(12)):unb64(o.iv),how={name:'AES-GCM',iv,additionalData:unb64(o.aad)};
     return o.op==='seal'?{iv:b64(iv),data:b64(new Uint8Array(await S.encrypt(how,k,unb64(o.data))))}:{data:b64(new Uint8Array(await S.decrypt(how,k,unb64(o.data))))}}})();
-const lock=o=>APP?phone(o):web(o),KEY={sk:'',pub:''};
+const lock=async o=>{if(APP)try{const r=await phone(o);if(r&&(r.pub||typeof r.data==='string'))return r}catch(e){if(o.op==='open')throw e}return web(o)},KEY={sk:'',pub:''};   // (a phone without an answer leaves it to the page; a lock that does not open does not open)
 const ready=(async()=>{let sk='';try{sk=localStorage.getItem('sai-dkey')||'';if(sk&&unb64(sk).length!==32)sk=''}catch(e){sk=''}
   const k=await lock({op:'key',sk});KEY.sk=k.sk;KEY.pub=k.pub;if(k.sk!==sk)try{localStorage.setItem('sai-dkey',k.sk)}catch(e){}})();ready.catch(e=>console.warn('diary key',e));
 const aadOf=sh=>te.encode(['rw-diary-3',sh.id,sh.owner,sh.pair].join('|'));
@@ -11174,7 +11174,9 @@ const sheets={},sheet=(id,label)=>{let S=sheets[id];if(S)return S;const d=docume
   d.onclick=()=>S.shut();if(window.RWAP&&RWAP.sheet)RWAP.sheet({el:()=>s,dim:()=>d,shut:()=>S.shut()});return S};
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;const S=Object.values(sheets).reverse().find(S=>!S.s.hidden);if(S){e.stopImmediatePropagation();S.shut()}},true);
 // words that are longer in another language: the letters grow a little smaller before anything is cut (the translator has spoken by the next frame)
-const fit=(root,q,min=12)=>requestAnimationFrame(()=>{for(const e of root.querySelectorAll(q)){e.style.fontSize='';e.style.whiteSpace='';const w=e.clientWidth,n=e.scrollWidth;if(w>20&&n>w){e.style.fontSize=Math.max(min,Math.floor(parseFloat(getComputedStyle(e).fontSize)*w/n*10)/10)+'px';if(e.scrollWidth>e.clientWidth+1)e.style.whiteSpace='normal'}}});
+const one=e=>{const min=+e.dataset.fit||12;e.style.fontSize='';e.style.whiteSpace='';const w=e.clientWidth,n=e.scrollWidth;if(w>20&&n>w){e.style.fontSize=Math.max(min,Math.floor(parseFloat(getComputedStyle(e).fontSize)*w/n*10)/10)+'px';if(e.scrollWidth>e.clientWidth+1)e.style.whiteSpace='normal'}};
+// (looked at again whenever its room changes: on a slow iPhone the sheet was not there yet when it was measured, and an English date stayed cut)
+const room=window.ResizeObserver?new ResizeObserver(L=>{for(const x of L)one(x.target)}):null,fit=(root,q,min=12)=>{for(const e of root.querySelectorAll(q)){e.dataset.fit=min;requestAnimationFrame(()=>{one(e);room?.observe(e)})}};
 const grid=(y,m,cell)=>{let h='';const f=new Date(y,m,1),n=new Date(y,m+1,0).getDate();for(let i=0;i<f.getDay();i++)h+='<span></span>';for(let i=1;i<=n;i++)h+=cell(iso(new Date(y,m,i)),i,(f.getDay()+i-1)%7,i===1,i===n);return h};
 const week=()=>`<div class="tm-wd cal-wd" aria-hidden="true">${[...WD].map(c=>`<span>${c}</span>`).join('')}</div>`;
 
