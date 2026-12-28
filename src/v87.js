@@ -71,6 +71,20 @@ const GROUND={};function ground(th){if(GROUND[th])return GROUND[th];let c=null;t
   if(!c)c=th==='light'?[245,245,246]:th==='dark'?[13,13,14]:[27,17,10];return GROUND[th]=hsl(c[0],c[1],c[2])}
 const NEUTRAL=[[128,128,128],[128,128,128],[128,128,128]];
 // two pages take a book's colours: the open book (#modal) and, since v132, the reading view a tapped book opens into
+const LIN=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4},LUM=c=>.2126*LIN(c[0])+.7152*LIN(c[1])+.0722*LIN(c[2]);
+const held=t=>{if(LUM(rgb(t[0],t[1],t[2]))<=.1)return t;let lo=0,hi=t[2];for(let i=0;i<12;i++){const m=(lo+hi)/2;if(LUM(rgb(t[0],t[1],m))>.1)hi=m;else lo=m}return [t[0],t[1],lo]};
+// v159: the quiet words (--rw-t3, --rw-t2) keep 4.6 to 1 at the brightest place of a dark page and the deepest of a pale one — they pass all of it when the
+// window is scrolled. The page is worked out here as the stylesheet paints it: the three stops, the colour below, the colour beside, the light. Where the theme's
+// own ink is enough it stays.
+const MORE=window.matchMedia&&matchMedia('(prefers-contrast:more)');
+const INK={light:[[20,20,21],[94,94,98]],dark:[[242,242,243],[163,163,168]],brown:[[246,236,217],[168,149,123]]};      // --rw-t1 and --rw-t3 of each theme (--rw-t2 is t1 at .7)
+function inks(el,v,th){for(const k of ['--rw-t3','--rw-t2'])el.style.removeProperty(k);const I=INK[th];if(!I||MORE&&MORE.matches)return;
+  const n=s=>String(s).match(/[\d.]+/g).map(Number),[T,M,B,g,m,c]=['top','mid','bot','glow','m','c'].map(k=>n(v['--bk-'+k])),lt=th==='light',d=el===modal?0:.19,G=[[c,.14,.5+d,.7,.27,.72],[m,.88,.31+d,.62,.3,.72],[g,.5,.31+d,.92,.34,.74]],mix=(p,q,k)=>[0,1,2].map(e=>p[e]+(q[e]-p[e])*k);
+  let L=lt?2:-1,at=null;for(let j=0;j<=16;j++)for(let i=0;i<=6;i++){const x=.04+.92*i/6,y=.07+.93*j/16;let q=y<.46?mix(T,M,y/.46):mix(M,B,(y-.46)/.54);
+    for(const [col,cx,cy,rx,ry,end] of G){const a=col[3]*Math.max(0,1-Math.hypot((x-cx)/rx,(y-cy)/ry)/end);if(a>0)q=mix(q,col,a)}const l=LUM(q);if(lt?l<L:l>L){L=l;at=q}}
+  const reads=c=>{const l=LUM(c);return (Math.max(l,L)+.05)/(Math.min(l,L)+.05)>=4.6},css=c=>c.map(Math.round).join();
+  let k=0;while(k<1&&!reads(mix(I[1],I[0],k)))k+=.05;if(k)el.style.setProperty('--rw-t3',`rgb(${css(mix(I[1],I[0],Math.min(1,k)))})`);
+  let a=.7;while(a<1&&!reads(mix(at,I[0],a)))a+=.03;if(a>.7)el.style.setProperty('--rw-t2',`rgba(${css(I[0])},${Math.min(1,a).toFixed(2)})`)}
 const LAST=new Map(),TURN=new Map();      // per page: the colours painted last, and which opening they belong to
 const bar=()=>{try{window.RWTHEME&&RWTHEME.bar()}catch(e){}};   // the clock and battery follow the page's top colour (src/v74.js)
 function paint(pal,now,el){el=el||modal;LAST.set(el,pal);pal=pal||NEUTRAL;const th=document.documentElement.dataset.theme||'brown',g=ground(th),lt=th==='light';
@@ -83,14 +97,16 @@ function paint(pal,now,el){el=el||modal;LAST.set(el,pal);pal=pal||NEUTRAL;const 
   const warm=h=>lt||h<=38||h>=78?h:h+(38-h)*.65*Math.min(1,(78-h)/18);
   const tone=(c,lo,hi,nh,ns)=>{let [h,,l]=hsl(c[0],c[1],c[2]);const ch=(Math.max(c[0],c[1],c[2])-Math.min(c[0],c[1],c[2]))/255;let s;
     if(ch<.07){h=nh;s=ns}else{s=Math.min(.5,ch*1.6)*(lt?1.05:1);h=warm(h)}return [h,s,lo+(hi-lo)*l]};
-  const gh=g[0],gs=Math.min(g[1],.5)*.45,A=lt?tone(pal[0],.80,.90,gh,gs):tone(pal[0],.23,.36,gh,gs),
-    M=lt?tone(pal[1],.84,.93,A[0],A[1]*.7):tone(pal[1],.20,.42,A[0],A[1]*.7),C=lt?tone(pal[2],.84,.93,A[0],A[1]*.7):tone(pal[2],.18,.40,A[0],A[1]*.7);
+  // v159: on the dark themes no colour comes out brighter to the eye than another. At one and the same lightness a yellow or a green is three to five
+  // times as bright as a blue: behind a lime cover the page stood so bright that 읽는 중 and 완독 could hardly be read (2.5 to 1).
+  const gh=g[0],gs=Math.min(g[1],.5)*.45,A=lt?tone(pal[0],.80,.90,gh,gs):held(tone(pal[0],.23,.36,gh,gs)),
+    M=lt?tone(pal[1],.84,.93,A[0],A[1]*.7):held(tone(pal[1],.20,.42,A[0],A[1]*.7)),C=lt?tone(pal[2],.84,.93,A[0],A[1]*.7):held(tone(pal[2],.18,.40,A[0],A[1]*.7));
   const m=rgb(M[0],M[1],M[2]),c=rgb(C[0],C[1],C[2]),gl=lt?[255,255,255]:rgb(A[0],A[1]*.9,.62);
   const v={'--bk-top':`rgb(${rgb(A[0],A[1],A[2])})`,'--bk-mid':`rgb(${rgb(A[0],A[1]*(lt?.7:.85),lt?.92:.15)})`,
     '--bk-bot':`rgb(${rgb(A[0],Math.min(A[1]*(lt?.5:.75),lt?.3:.38),lt?Math.max(.94,g[2]-.012):Math.min(.085,Math.max(.05,g[2])))})`,
     '--bk-glow':`rgba(${gl},${lt?.4:.18})`,'--bk-glow0':`rgba(${gl},0)`,
     '--bk-m':`rgba(${m},${lt?.6:.5})`,'--bk-m0':`rgba(${m},0)`,'--bk-c':`rgba(${c},${lt?.55:.45})`,'--bk-c0':`rgba(${c},0)`};
-  if(now)el.classList.add('rw-tint-now');for(const k in v)el.style.setProperty(k,v[k]);el.classList.add('rw-tint');
+  if(now)el.classList.add('rw-tint-now');for(const k in v)el.style.setProperty(k,v[k]);el.classList.add('rw-tint');inks(el,v,th);
   el.dataset.rwTop=A[2]>.6?'1':'0';          // a pale top or a deep one: the clock and battery go by this (src/v74.js)
   // The reading view also carries the finished background in its own style. On the phone (0.9.42) it stayed plain though
   // this function ran for it; whatever kept the stylesheet's rule from it there, its own style is not open to that.

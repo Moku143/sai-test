@@ -21,5 +21,7 @@ for(const e of B.children)meet(e);new MutationObserver(L=>{for(const m of L)for(
 // ---------- the passing line is told as well ----------
 // It appears and goes with its words, and VoiceOver only tells a line that was there before: so its words are put into one that always is.
 {const t=$i('toast');if(t){const s=document.createElement('div');s.id='sayLine';s.setAttribute('role','status');s.setAttribute('aria-live','polite');B.append(s);let last='';new MutationObserver(()=>{const on=getComputedStyle(t).display!=='none',w=on?t.textContent.trim():'';if(w!==last){last=w;s.textContent=w}}).observe(t,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden']})}}
+// ---------- the ring of the focus is for a keyboard (v159, src/v106.css) ----------
+{const H=document.documentElement;document.addEventListener('keydown',e=>{if(e.key==='Tab'||/^Arrow/.test(e.key))H.classList.add('rw-keys')},true);document.addEventListener('pointerdown',()=>H.classList.remove('rw-keys'),true)}
 window.RWHEAR={sync};
 })();

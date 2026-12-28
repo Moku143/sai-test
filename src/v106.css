@@ -8,4 +8,7 @@ button,[role=button],[role=tab],[role=menuitem],.set-row,summary{-webkit-user-se
 /* what a finger can hit is 44 high, also where the eye sees less */
 .set-seg button,.de-tool{position:relative}.set-seg button::after,.de-tool::after{content:'';position:absolute;inset:-3px 0}
 .dm-color::after{inset:-8px -4px}
-#close:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+/* v159: the ring of the focus is for a keyboard. The iPhone draws it as well when the page itself gives the focus: an amber frame stood round the spine of every
+   book that had just been put back (seen on the virtual iPhone), and one would have stood round ✕ in every opened book */
+html:not(.rw-keys) :focus-visible{outline:none!important}
+html.rw-keys #close:focus-visible{outline:2px solid currentColor;outline-offset:2px}
