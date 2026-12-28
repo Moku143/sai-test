@@ -71,7 +71,7 @@ if(typeof confirmSpine==='function'&&typeof bookSizeFrom==='function'){
     return nameSheet(cut)};
   if(typeof shelveShot==='function'){const _s=shelveShot;shelveShot=async function(cut,ok){const b=await _s.apply(this,arguments);
     if(b&&ok&&typeof ok==='object'&&(ok.auth||ok.mm)){if(ok.auth)b.auth=ok.auth;if(ok.mm){b.mm=ok.mm;b.est=1;b.aspect=ok.mm[1]/Math.max(1,ok.mm[2])}try{await store.put(userRecord(b))}catch(e){}}return b}}
-  window.RWKIND={KINDS,sizeFor}}
+  window.RWKIND={KINDS,sizeFor,ask:nameSheet}}
 const menu=$('rwMoreMenu');if(!menu)return;
 const ico=n=>{try{return typeof pi==='function'?pi(n):''}catch(e){return ''}};
 const mk=(id,icon,label,fn)=>{const b=document.createElement('button');b.type='button';b.id=id;b.innerHTML=`${ico(icon)}<span class="lb">${label}</span>`;b.onclick=e=>{e.stopPropagation();menu.hidden=true;fn()};return b};

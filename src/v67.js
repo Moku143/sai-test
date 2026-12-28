@@ -246,7 +246,7 @@ $('bcType').onclick=()=>{stopCam();const s=$('bcSheet');s.hidden=false;s.classNa
   s.innerHTML=`<i class="rw-grab"></i><div class="bc-head"><b>바코드 번호 입력</b><span>바코드 아래 13자리 숫자 (ISBN)</span></div>
   <input id="bcNum" class="bc-num" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="978…" aria-label="ISBN">
   <p class="bc-err" id="bcErr" hidden></p><button type="button" class="rw-primary" id="bcGo">${pi('magnifying-glass')}<span>찾기</span></button><button type="button" class="bc-sec" id="bcBack">카메라로 돌아가기</button>`;
-  const inp=$('bcNum');setTimeout(()=>inp.focus(),60);
+  const inp=$('bcNum');setTimeout(()=>inp.focus({preventScroll:true}),60);
   const go=()=>{const i=cleanIsbn(inp.value);if(!i){const er=$('bcErr');er.hidden=false;er.textContent='숫자를 다시 확인해 주세요 (978 또는 979로 시작하는 13자리)';return}showResult(i)};
   $('bcGo').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};$('bcBack').onclick=()=>{s.hidden=true;startCam()}};
 
@@ -311,7 +311,7 @@ function typeSheet(isbn){const s=$('bcSheet');BC.isbn='';BC.info=null;s.hidden=f
   s.innerHTML=`<i class="rw-grab"></i><div class="bc-head"><b>제목 쓰고 추가</b><span>쪽수를 쓰면 책 두께가 비슷해져요.</span></div>
   <input id="bcT" class="bc-in" maxlength="80" placeholder="제목" aria-label="제목"><input id="bcA" class="bc-in" maxlength="40" placeholder="지은이 (안 써도 돼요)" aria-label="지은이"><input id="bcP" class="bc-in" inputmode="numeric" maxlength="4" placeholder="쪽수 (안 써도 돼요)" aria-label="쪽수">
   <button type="button" class="rw-primary" id="bcNext"><span>다음</span></button><button type="button" class="bc-sec" id="bcBack">닫기</button>`;
-  const t=$('bcT');setTimeout(()=>t.focus(),60);$('bcBack').onclick=closeScanner;
+  const t=$('bcT');setTimeout(()=>t.focus({preventScroll:true}),60);$('bcBack').onclick=closeScanner;
   $('bcNext').onclick=()=>{const v=squash(t.value);if(!v){t.focus();return}sheetOf({isbn:isbn||null,title:v,auth:squash($('bcA').value),pub:'',mm:null,pages:+$('bcP').value.replace(/\D/g,'')||null,front:null,back:null,spine:null,own:true})}}
 async function shelve(info,L,F){const {sz,color,ink}=L;
   const height=Math.round(Math.max(120,Math.min(280,sz.h))),width=Math.round(Math.max(5,Math.min(90,sz.d)));
