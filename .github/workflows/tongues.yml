@@ -7,7 +7,7 @@ on:
 jobs:
   tongues:
     strategy: { fail-fast: false, matrix: { shard: [0, 1, 2, 3, 4, 5] } }
-    runs-on: ${{ matrix.shard < 2 && 'macos-26' || matrix.shard < 4 && 'macos-15' || 'macos-15-intel' }}
+    runs-on: ${{ matrix.shard < 4 && 'macos-15-intel' || matrix.shard < 5 && 'macos-26' || 'macos-15' }}
     timeout-minutes: 60
     env: { SHARD: '${{ matrix.shard }}', SHARDS: '6' }
     steps:

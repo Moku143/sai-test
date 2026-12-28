@@ -32,6 +32,13 @@ final class TonguesTests: XCTestCase {
         let list = try file("tongues", "txt").split(whereSeparator: \.isWhitespace).map(String.init)
         let view = try await view()
         let out = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("tour")
+        // what the old library locked is opened by CryptoKit, and what CryptoKit locks opens again (BookScan.seal, src/v70.js)
+        let sample = try file("lock", "json")
+        _ = try? await js(view, "localStorage.setItem('sai-dkey',JSON.parse(\(quoted(sample))).sk);setTimeout(()=>location.reload(),60);return 1")
+        try await Task.sleep(nanoseconds: 2_500_000_000)
+        try await wait(view, "window.RWLOCK&&RWLOCK.pub()")
+        let lock = try? await js(view, "try{const V=JSON.parse(\(quoted(sample))),o=await RWLOCK.unseal(V.box,V.their,V.sh),m=await RWLOCK.seal({b:'새 글'},V.pub,V.sh),k=await RWLOCK.unseal(m,V.pub,V.sh);let bad='opened';try{await RWLOCK.unseal(V.box,V.their,{...V.sh,pair:'zz'})}catch(e){bad='refused'}return JSON.stringify({app:!!SAI_APP,pub:RWLOCK.pub()===V.pub,old:o.a==='옛 글',own:k.b==='새 글',bad,lib:typeof window.RWC})}catch(e){return 'ERR '+e}") as? String
+        print("TOUR LOCK \(lock ?? "nothing")")
         for tongue in list {
             let place = out.appendingPathComponent(tongue)
             try FileManager.default.createDirectory(at: place, withIntermediateDirectories: true)

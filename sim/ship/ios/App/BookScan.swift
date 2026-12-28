@@ -3,6 +3,7 @@ import VisionKit
 import Vision
 import AVFoundation
 import WebKit
+import CryptoKit
 import Capacitor
 
 // The cover scanner: Apple's own document camera (VisionKit). It finds the rectangle, straightens it and hands back flat
@@ -26,7 +27,8 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
         CAPPluginMethod(name: "drop", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "shop", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "icon", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "tongue", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "tongue", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "seal", returnType: CAPPluginReturnPromise)
     ]
     private var glassNav: AnyObject?
     private var glassBits: AnyObject?
@@ -108,6 +110,35 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
         let name = call.getString("name") ?? ""
         UserDefaults.standard.set(Words.langs.contains(name) ? name : nil, forKey: "rw.lang")
         call.resolve(["name": Words.now])
+    }
+
+    // Pages two people exchange are locked to their two phones with the encryption of the system (src/v70.js): this phone's P-256 key and the other's
+    // make one key (ECDH, HKDF) for AES-GCM. The names of the diary and of the two are bound in (aad).
+    @objc func seal(_ call: CAPPluginCall) {
+        let op = call.getString("op") ?? ""
+        func bytes(_ name: String) -> Data { Data(base64Encoded: call.getString(name) ?? "") ?? Data() }
+        do {
+            let mine = bytes("sk")
+            if op == "key" {
+                let key = mine.count == 32 ? try P256.KeyAgreement.PrivateKey(rawRepresentation: mine) : P256.KeyAgreement.PrivateKey()
+                call.resolve(["sk": key.rawRepresentation.base64EncodedString(), "pub": key.publicKey.x963Representation.base64EncodedString()])
+                return
+            }
+            let shared = try P256.KeyAgreement.PrivateKey(rawRepresentation: mine)
+                .sharedSecretFromKeyAgreement(with: P256.KeyAgreement.PublicKey(x963Representation: bytes("their")))
+            let key = shared.hkdfDerivedSymmetricKey(using: SHA256.self, salt: bytes("salt"), sharedInfo: bytes("info"), outputByteCount: 32)
+            let data = bytes("data"), mark = bytes("aad")
+            if op == "seal" {
+                let box = try AES.GCM.seal(data, using: key, authenticating: mark)
+                call.resolve(["iv": Data(box.nonce).base64EncodedString(), "data": (box.ciphertext + box.tag).base64EncodedString()])
+            } else {
+                guard data.count >= 16 else { call.reject("short"); return }
+                let box = try AES.GCM.SealedBox(nonce: AES.GCM.Nonce(data: bytes("iv")), ciphertext: data.dropLast(16), tag: data.suffix(16))
+                call.resolve(["data": try AES.GCM.open(box, using: key, authenticating: mark).base64EncodedString()])
+            }
+        } catch {
+            call.reject("seal")
+        }
     }
 
     // The app's picture on the Home Screen: the same sign on another colour (AppIcon.icon and the Icon-*.icon beside it, src/v110.js).
