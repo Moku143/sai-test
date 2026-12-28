@@ -1,5 +1,6 @@
 #!/bin/bash
 # LAB: how long the page and the app stand still after each press, with a shelf like a real one: the released page beside the new one
+[ -f lab/sim/stills.txt ] && exec bash lab/sim/stills.sh   # (every screen, held still)
 [ -f lab/sim/poses.txt ] && exec bash lab/sim/pose.sh   # (only stills)
 [ -f lab/sim/leafpages ] && exec bash lab/sim/leaf.sh   # (only the cost of a leaf)
 ( sleep 1500; echo "WATCHDOG"; kill -9 $$ ) &
@@ -10,7 +11,7 @@ hear(){ for i in $(seq ${2:-100}); do sleep 1; grep -q "$1" $OUT/console.txt && 
 quit(){ echo "" > "$PUB/step.txt"; xcrun simctl terminate $U app.readwood.ios; sleep 2; }
 start; step pre "$PRE" 8; quit
 # the released page and the new one, one after the other on the same phone, each with the same books
-PP="v157"   # (side by side: PP="v155 v156")
+PP="v159"   # (side by side: PP="v155 v156")
 K=0; for P in $PP; do K=$((K+1)); cp lab/sim/pages/$P.html "$PUB/index.html"; start
   step books$K "(fetch('/scen.js').then(r=>r.text()).then(t=>{(0,eval)(t);return __scen({only:'none'})}).then(()=>console.log('BOOKS $K there')),1)" 1; hear "BOOKS $K there" 150; say "$K $P books there"; shot b$K
   xcrun simctl io $U recordVideo --codec h264 --force $OUT/v_${K}_$P.mp4 >/dev/null 2>&1 & VP=$!; sleep 2
