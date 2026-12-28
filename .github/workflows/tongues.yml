@@ -6,8 +6,8 @@ on:
     paths: ['sim/tongues.txt']
 jobs:
   tongues:
-    strategy: { fail-fast: false, matrix: { shard: [0, 1] } }
-    runs-on: macos-15-intel
+    strategy: { fail-fast: false, matrix: { shard: [0, 1], on: [macos-15-intel, macos-15] } }
+    runs-on: ${{ matrix.on }}
     timeout-minutes: 60
     env: { SHARD: '${{ matrix.shard }}', SHARDS: '2' }
     steps:
@@ -22,6 +22,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: tongues-${{ matrix.shard }}
+          name: tongues-${{ matrix.shard }}-${{ matrix.on }}
           path: out
           if-no-files-found: ignore
