@@ -50,3 +50,6 @@ html[data-theme=brown] body :is(#dvStyleSheet,#dvMenu,#dvMenu.dv-menu){backgroun
 html:is([data-theme=dark],[data-theme=brown]) body #dvStyleSheet .dv-fonts button:not(.on) span{color:color-mix(in srgb,var(--rw-t1) 86%,transparent)!important}
 /* a colour code is read from the left also there */
 html.rw-rtl .tint-hex{direction:ltr;unicode-bidi:isolate}
+/* what is chosen wears a ring of the theme's own letters: two were still the first prototype's cream, which white glass swallows */
+#dvStyleSheet .dv-paper.on i{outline-color:var(--rw-t1)}#dvStyleSheet .dv-paper.on span{font-weight:700}
+#diaryMaker .dm-color.on{box-shadow:0 0 0 2px var(--rw-ground),0 0 0 4px var(--rw-t1)}
