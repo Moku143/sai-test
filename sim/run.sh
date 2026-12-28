@@ -8,13 +8,13 @@ hear(){ for i in $(seq ${2:-100}); do sleep 1; grep -q "$1" $OUT/console.txt && 
 quit(){ echo "" > "$PUB/step.txt"; xcrun simctl terminate $U app.readwood.ios; sleep 2; }
 start; step pre "$PRE" 8; quit
 # the released page and the new one, one after the other on the same phone, each with the same books
-PP="v153 v154 v153 v154"; [ "$(uname -m)" = x86_64 ] && PP=v154   # (the Intel Macs are slow: only the new page there)
+PP="v154"   # (side by side: PP="v153 v154 v153 v154")
 K=0; for P in $PP; do K=$((K+1)); cp lab/sim/pages/$P.html "$PUB/index.html"; start
   step books$K "(fetch('/scen.js').then(r=>r.text()).then(t=>{(0,eval)(t);return __scen({only:'none'})}).then(()=>console.log('BOOKS $K there')),1)" 1; hear "BOOKS $K there" 150; say "$K $P books there"; shot b$K
   xcrun simctl io $U recordVideo --codec h264 --force $OUT/v_${K}_$P.mp4 >/dev/null 2>&1 & VP=$!; sleep 2
   step scen$K "(window.__rows=[],__scen({tag:'$K $P '}).then(()=>console.log('SCEN $K over')),1)" 1; hear "SCEN $K over" 160; kill -INT $VP; sleep 2; say "$K $P scenario over"; quit; done
 # where the time of the first opening goes
-[ "$(uname -m)" = x86_64 ] || { start; step books9 "(fetch('/scen.js').then(r=>r.text()).then(t=>{(0,eval)(t);return __scen({only:'open,style',xray:1,tag:'x '})}).then(()=>console.log('SCEN 9 over')),1)" 1; hear "SCEN 9 over" 120; quit; }
+[ -z "$XRAY" ] || { start; step books9 "(fetch('/scen.js').then(r=>r.text()).then(t=>{(0,eval)(t);return __scen({only:'open,style',xray:1,tag:'x '})}).then(()=>console.log('SCEN 9 over')),1)" 1; hear "SCEN 9 over" 120; quit; }
 grep -E "PERF|HITCH" $OUT/console.txt > $OUT/perf.txt
 # the start of the app, filmed
 xcrun simctl io $U recordVideo --codec h264 --force $OUT/v_start.mp4 >/dev/null 2>&1 & VP=$!; sleep 2; start; sleep 3; kill -INT $VP; sleep 2; quit

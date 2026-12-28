@@ -2377,7 +2377,7 @@ html.ap body :is(.ap-ghost,.ap-bye,.ap-flight){pointer-events:none!important}htm
 html.ap body .modal.ap-bye{animation:none!important;overflow:hidden!important}
 html.ap .modal.ap-fly .object{visibility:hidden!important}html.ap .modal.ap-fly .stage::after{opacity:.4}
 html.ap .flying{display:none!important}html.ap .book-slot.ap-out{opacity:0!important}
-html.ap body .modal.open{animation:fade .24s ease-out}
+html.ap body .modal.open{animation:none}/* (v154: it comes with the book, on the same clock: src/v98.js, flyVeil) */
 html.ap #dvStage{touch-action:none}
 /* the reader asked the phone for less */
 @media (prefers-reduced-motion:reduce){html.ap body :is(#addMenu,.bc-sheet,.set-card,.ss-card,#styleSheet,.rw-menu,.grid-pop,.dv-menu,.modal.open){animation:apFade .18s ease-out!important}html.ap body button:active{scale:1!important;opacity:.6}}
@@ -2495,6 +2495,8 @@ html body .ss-other{color:var(--rw-t1)!important}
 /* ===== v154 — moving without a hitch (src/v103.js) ===== */
 .sh-was{position:absolute;left:0;top:0;z-index:1;pointer-events:none}.sh-was i{position:absolute;display:block;background-size:100% 100%;background-repeat:no-repeat}
 .sh-move .lib-rows{z-index:auto}.sh-move .shelf-bay{z-index:2}.sh-move .shelf-bay::after{opacity:0}
+/* (below the plinth the wall, as far as the screen goes: a longer case has its new rows there already) */
+.sh-move .shelf-foot.sliding{box-shadow:0 120px 0 0 var(--sh-wall),0 240px 0 0 var(--sh-wall),0 360px 0 0 var(--sh-wall),0 480px 0 0 var(--sh-wall),0 640px 0 0 var(--sh-wall)}
 .sh-gap{position:absolute;z-index:0;overflow:hidden;pointer-events:none}.sh-gap i{position:absolute;left:0;right:0;bottom:0;display:block;background-position:0 100%;background-repeat:repeat-y}
 .sh-veil{position:fixed;inset:0;z-index:4;pointer-events:none}
 .case3d .cs{position:absolute;left:0;top:0;display:block;transform-origin:0 0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.case3d .cs .cf{backface-visibility:visible;-webkit-backface-visibility:visible}
@@ -8942,12 +8944,15 @@ function bitsState(){const items=[],els=[],now=performance.now(),next=new Map(),
   seen=next;return {items,els,wait}}
 
 function mark(v){native=v;if(v)root.classList.add('native-nav')}
+// v154: the phone draws its glass at once, the page a moment later. What is to go because something comes over it stays until that has been drawn. (The bar and the
+// buttons went first and left the shelf bare for a moment before the opened book was there.)
+let shows=false,had=0;const drawn=()=>new Promise(r=>{const A=window.RWAP;let done=false;const f=()=>{if(!done){done=true;r()}};setTimeout(f,260);A&&A.caught?A.caught(f):requestAnimationFrame(()=>requestAnimationFrame(f))});
 async function sync(){if(native===false)return;if(busy){again=true;return}busy=true;
-  try{const st=navState();if(st){const key=JSON.stringify(st);if(key!==lastNav){
+  try{let st=navState();if(st&&native&&shows&&!st.show){await drawn();st=navState()}if(st){const key=JSON.stringify(st);if(key!==lastNav){shows=st.show;
       if(native&&!sentIcons&&!icons){try{icons=await makeIcons()}catch(e){icons=null}}
       const msg=(!sentIcons&&icons)?{...st,icons}:st;const r=await call('BookScan','nav',msg);lastNav=key;if(msg.icons)sentIcons=true;if(native===null)mark(!!(r&&r.native))}}
-    if(native){const b=bitsState(),key=JSON.stringify(b.items);
-      if(key!==lastBits){const keep=new Set(b.els);for(const el of [...marked])if(!keep.has(el)){el.classList.remove('rw-ng');marked.delete(el)}   // what leaves is drawn by the page again at once
+    if(native){let b=bitsState();if(b.items.length<had){await drawn();b=bitsState()}const key=JSON.stringify(b.items);
+      if(key!==lastBits){had=b.items.length;const keep=new Set(b.els);for(const el of [...marked])if(!keep.has(el)){el.classList.remove('rw-ng');marked.delete(el)}   // what leaves is drawn by the page again at once
         const need={};for(const it of b.items)if(it.icon&&!sentPics.has(it.icon))need[it.icon]=pics.get(it.icon);
         const r=await call('BookScan','glass',{items:b.items,pics:need});lastBits=key;for(const k of Object.keys(need))sentPics.add(k);
         if(r&&r.native)for(const el of b.els){el.classList.add('rw-ng');marked.add(el)}}
@@ -10137,11 +10142,13 @@ function run(sp,draw,rest,eps=.4){let raf=0,live=true;const step=t=>{if(!live)re
 // the page is not asked for every frame. (Scaling a book by hand stopped the page for half a minute on the iPhone simulator:
 // WebKit draws the pictures anew at every new size.) It can be stopped anywhere; then it says where it was, and how fast.
 // parts: [element, x → styles, options]
+// (calls back when what was changed has been drawn: at the second frame, or, if that one was held up, at the first that comes in time again)
+const caught=(f,from=now(),last=0)=>requestAnimationFrame(()=>{const n=now();if(!last||n-last>42&&n-from<700)caught(f,from,n);else f()});A.caught=caught;
 function play(sp,parts,rest,eps=.4){const X=[];for(let i=0;i<150;i++){const c=sp.at(sp.t0+i*1000/60);X.push(c.x);if(i>2&&Math.abs(c.x-sp.to)<eps&&Math.abs(c.v)<eps*12)break}X.push(sp.to);
   const dur=(X.length-1)*1000/60,an=parts.map(([e,f,o])=>e.animate(X.map(f),{duration:dur,easing:'linear',fill:'both',...o}));let live=true,raf=0,last=null,wc=null;
   // v154: from rest, what is to move is drawn first, where it stands, and sets out in the frame after that. (The clock used to run from the press on. When the
   // first picture of a sheet or a book took its time, the movement was half over, or all of it, before anything was to be seen: a jump instead of a slide.)
-  if(Math.abs(sp.v0)<Math.abs(sp.to-sp.x0)*.2){wc=parts.map(([e,f])=>{const k=Object.keys(f(sp.x0)),w=e.style.willChange;e.style.willChange=[k.some(q=>q!=='opacity')&&'transform',k.includes('opacity')&&'opacity'].filter(Boolean).join(', ');return w});for(const a of an)a.pause();const off=n=>requestAnimationFrame(()=>{if(live)n?off(n-1):an.forEach(a=>a.play())});off(1)}
+  if(Math.abs(sp.v0)<Math.abs(sp.to-sp.x0)*.2){wc=parts.map(([e,f])=>{const k=Object.keys(f(sp.x0)),w=e.style.willChange;e.style.willChange=[k.some(q=>q!=='opacity')&&'transform',k.includes('opacity')&&'opacity'].filter(Boolean).join(', ');return w});for(const a of an)a.pause();caught(()=>{if(live)an.forEach(a=>a.play())})}
   const put=x=>parts.forEach(([e,f,o],i)=>{if(!o)Object.assign(e.style,f(x));if(wc)e.style.willChange=wc[i];an[i].cancel()}),at=()=>last||sp.at(sp.t0+Math.min(dur,+an[0].currentTime||0));
   const watch=()=>{if(!live)return;if(an[0].playState==='finished'||(+an[0].currentTime||0)>=dur-.5){live=false;last={x:sp.to,v:0};put(sp.to);rest&&rest();return}raf=requestAnimationFrame(watch)};raf=requestAnimationFrame(watch);
   return {stop(){const c=at();if(live){live=false;last=c;cancelAnimationFrame(raf);put(c.x)}return c},at,get live(){return live}}}
@@ -10294,7 +10301,7 @@ addEventListener('scroll',()=>{const f=F;if(!f||f.to!==1||!f.go)return;f.home=ho
  const o0=openBook;openBook=function(b,btn){if(!A.on||calm())return o0.apply(this,arguments);A.halt3();btn=btn||bookButtons[b.id];const f0=F&&F.b===b?F:null;if(F&&!f0)endFly(F,true);if(f0)veilOff(f0);
   const r=o0.apply(this,arguments);try{for(const x of document.querySelectorAll('.flying'))x.remove();modal.scrollTop=0;rx=-12;ry=-28;zoom=1;let f=f0;
     if(!f){f=makeFly(b,btn,1);F=f}
-    modal.classList.add('ap-fly');btn.classList.add('ap-out');aimFly(f,0,{r:.6,z:1})}catch(e){console.warn('out',e);if(F)endFly(F,false)}return r}}
+    f.veil=modal;modal.classList.add('ap-fly');btn.classList.add('ap-out');aimFly(f,0,{r:.6,z:1})}catch(e){console.warn('out',e);if(F)endFly(F,false)}return r}}
 
 // ================= sheets =================
 // A sheet rises from below and goes back below. It can be taken anywhere it does not itself scroll (or once it is at its
@@ -10632,7 +10639,7 @@ let MOVE=null;
    requestAnimationFrame(()=>setTimeout(()=>{again=true;try{b.click()}finally{again=false}},0))},true);
  // (The shelf does not fade itself: it would have to be painted twice, once by itself and once more when it has come. A plain sheet of the wall's colour over it
  //  gives way instead.) What comes is drawn first and then shown, as in src/v98.js (play).
- const from=(an,end)=>{an.pause();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(an.playState==='paused')an.play()}));an.onfinish=an.oncancel=end},ease='cubic-bezier(.22,.8,.24,1)';let veil=null;
+ const from=(an,end)=>{an.pause();A().caught(()=>{if(an.playState==='paused')an.play()});an.onfinish=an.oncancel=end},ease='cubic-bezier(.22,.8,.24,1)';let veil=null;
  for(const id in TABS){const p=TABS[id]();if(!p)continue;let was=p.hidden;new MutationObserver(()=>{if(p.hidden===was)return;was=p.hidden;const a=A();if(p===libraryEl&&was&&veil){veil.remove();veil=null}
    if(was||!a||!a.on||a.calm()||!root.classList.contains('rw-up'))return;
    if(p===libraryEl){const v=document.createElement('div');veil&&veil.remove();veil=v;v.className='sh-veil';v.setAttribute('aria-hidden','true');v.style.background=getComputedStyle(p).backgroundColor;document.body.append(v);from(v.animate([{opacity:.75},{opacity:0}],{duration:200,easing:ease,fill:'forwards'}),()=>{v.remove();if(veil===v)veil=null});return}
