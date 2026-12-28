@@ -2515,6 +2515,20 @@ html body .shelf-bar button{-webkit-backdrop-filter:none;backdrop-filter:none}
 /* v155: on a phone that draws its own glass the two buttons over dark wood look the same whoever draws them */
 html.native-nav.deep-wood[data-theme=light] body :is(.grid-btn,.set-btn,#_){color:#f2f2f3!important}
 html.native-nav.deep-wood[data-theme=light] body :is(.grid-btn,.set-btn,#_):not(.rw-ng){background:rgba(26,18,12,.46)!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.14)!important}
+/* ===== v157 — sheets that bend (src/v105.js) ===== */
+.dy-bend .dy-bs{position:absolute;top:0;height:100%;transform-style:preserve-3d}
+.dy-bend .dy-bs .dy-face{overflow:hidden}
+.dy-bend .dy-in{position:absolute;top:0;width:300px;height:428px}
+.dy-lit{position:absolute;left:-3px;top:-3px;width:calc(100% + 6px);height:calc(100% + 6px);max-width:none;opacity:0;pointer-events:none;will-change:opacity}   /* (past the strip's edges: its own soft edge would leave a light line there) */
+i.dy-lit{background:#1a0f06}
+/* what is held to be turned is not text to be marked (a finger that rested on a page for half a second got the phone's own marking instead of the page) */
+#dvStage,#stage,#dmStage,#caseStage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.dy-lift{will-change:transform}
+.dy-lift::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:4px;background:#1a0f06;opacity:calc(var(--li,0)*.5)}
+.dy-lift .dy-under{box-shadow:inset 0 0 0 .5px #0000001f}
+/* 사용자(캡처: 왼쪽 분홍, 오른쪽 크림색): "이거 색상도 바뀌도록 좌우 맞춰서" — the inside of the back cover, and a leaf's bare back, are of the diary's own paper */
+.dy-pg.dy-endpaper.dy-endpaper{box-shadow:inset -18px 0 22px -14px #5a432c55}
+:is(.dy-r,.dy-slot.dy-r) .dy-pg.dy-endpaper.dy-endpaper{box-shadow:inset 18px 0 22px -14px #5a432c55}
 </style></head><body><main id="library" class="library"><div class="lib-crown" aria-hidden="true"></div><div id="rows" class="lib-rows" aria-label="나의 책장"></div><div class="lib-plinth" aria-hidden="true"></div></main><section id="notesPanel" class="notes-panel" hidden><h2>내가 남긴 기록</h2><div id="notesList"></div></section><nav class="app-nav" aria-label="앱 메뉴"><button id="navShelf" class="active"><span>▤</span>책장</button><button id="navNotes"><span>▧</span>기록</button><button id="navAdd" class="nav-add" aria-label="책 추가: 책등 사진 찍기 또는 고르기"><span>＋</span>책 추가</button><button id="navStyle" aria-haspopup="dialog"><span>◐</span>꾸미기</button></nav><input type="file" accept="image/*" capture="environment" id="addPhoto" hidden><input type="file" accept=".saibook,.txt,application/json,text/plain" id="importCard" hidden><div class="add-menu" id="addMenu" role="menu" hidden><button id="addShoot" role="menuitem"><b>책등 찍기</b><span>카메라로 바로 찍어요. 사진은 이 앱 안에만 저장돼요.</span></button><button id="addCard" role="menuitem"><b>받은 책 열기</b><span>친구가 에어드롭으로 보낸 책 카드(.saibook)를 꽂아요.</span></button></div><div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askMsg"><div class="ask-card"><p id="askMsg"></p><input id="askInput" type="text" maxlength="40" hidden aria-label="이름"><div class="ask-btns"><button id="askNo">취소</button><button id="askYes">확인</button></div></div></div><div class="sheet" id="styleSheet" role="dialog" aria-label="책장 꾸미기" hidden><div class="sheet-head"><h3>책장 꾸미기</h3><button class="sheet-x" id="styleClose" aria-label="닫기">✕</button></div><div class="case-stage" id="caseStage" aria-label="책장 미리보기, 드래그해서 돌려보기"><div class="case3d" id="case3d"></div><span class="case-hint">드래그해서 돌려보기</span></div><div class="style-groups" id="styleGroups"></div><div class="strip"><button class="strip-arrow prev" id="stripPrev" aria-label="이전 디자인">‹</button><div class="style-list" id="styleList" role="listbox" aria-label="책장 디자인"></div><button class="strip-arrow next" id="stripNext" aria-label="다음 디자인">›</button></div><div class="tint"><div class="tint-top"><div class="seg" id="tintParts"><button data-part="ink">무늬색</button><button data-part="base">바탕색</button><button data-part="back">뒷판</button></div><span class="tint-chip" id="tintChip"></span><span class="tint-hex" id="tintHex"></span><button class="tint-reset" id="tintReset">원래 색</button></div><div class="inks" id="tintInks"></div></div><div class="saved"><div class="saved-head"><h4>내 디자인</h4><span class="saved-count" id="savedCount"></span></div><div class="strip saved-strip"><button class="strip-arrow prev" id="savedPrev" aria-label="이전 내 디자인">‹</button><div class="saved-list" id="savedList" aria-label="내 디자인"></div><button class="strip-arrow next" id="savedNext" aria-label="다음 내 디자인">›</button></div></div></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle"><button class="close" id="close" aria-label="책장으로 돌아가기">×</button><div class="viewer-wrap"><div class="stage" id="stage"><div class="object" id="object"><div class="inside-page" id="insidePage"><div class="page-label">읽고 나서</div><h3 id="pageTitle"></h3><p id="pageText"></p><span class="page-number">1</span></div><div class="face front" id="front"></div><div class="face back" id="back"></div><div class="face left" id="left"></div><div class="face right"></div><div class="face top"></div><div class="face bottom"></div></div><div class="hint">누른 채 움직이면 회전 · 짧게 누르면 펼치기<br>휠로 확대 · 방향키로 회전</div></div><div class="info"><span class="eyebrow" id="ordinal"></span><h2 id="bookTitle"></h2><span class="badge" id="photoBadge"></span><p id="description"></p><div class="controls"><button data-view="front">앞표지</button><button data-view="back">뒷표지</button><button data-view="spine">책등</button><button data-view="top">위쪽</button><button data-view="bottom">아래쪽</button><button data-view="reset">기본 각도</button></div><button class="open-btn" id="openToggle" aria-pressed="false">책 펼치기</button><div class="actions"><button id="auto">자동 회전</button><button id="return">책장에 꽂기</button></div><label class="range">확대<input id="zoom" type="range" min="65" max="135" value="100" aria-label="책 확대 비율"></label><label class="note-label" for="note">펼친 페이지에 내 메모 써보기</label><textarea class="page-note" id="note" placeholder="이 책에서 기억하고 싶은 이야기를 적어보세요."></textarea><label class="upload-label">＋ 이 책 앞표지 찍기<input type="file" accept="image/*" capture="environment" id="upload" hidden></label><p style="font-size:11px">사진이 없는 면은 책등과 같은 색으로 채워요.<br>찍은 사진은 이 앱 안에만 저장되고, 휴대폰 사진 앱에는 저장되지 않아요.</p><p class="gift-note" id="giftNote" hidden></p><div class="actions book-extra"><button id="sendBook">친구에게 보내기</button><button id="deleteBook" class="danger">책 지우기</button></div></div></div></div><div class="toast" id="toast"></div><script>/* planck.js 1.4.3 (MIT License, Copyright (c) Erin Catto, Ali Shakiba) - https://github.com/piqnt/planck.js */
 (function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?factory(exports):typeof define==="function"&&define.amd?define(["exports"],factory):(global=typeof globalThis!=="undefined"?globalThis:global||self,factory(global.planck={}))})(this,function(exports2){"use strict";
 /**
@@ -2558,8 +2572,8 @@ function transform(smooth=false){object.style.transition=smooth?'transform .65s 
 function openBook(b,btn){current=b;setOpened(false);$('pageTitle').textContent=b.title;$('note').value=b.note||'';$('pageText').textContent=b.note||'아직 기록한 이야기가 없어요.\n\n이 책에서 기억하고 싶은 순간을 나만의 페이지에 남겨보세요.';lastButton=btn;if(!btn)btn=bookButtons[b.id];btn.classList.add('selected');lastButton=btn;const ap=!!(window.RWAP&&RWAP.on&&!RWAP.calm()),rect=ap?null:btn.getBoundingClientRect(),fly=ap?null:btn.cloneNode(true);if(fly){fly.classList.remove('selected');fly.classList.add('flying');fly.style.left=rect.left+'px';fly.style.top=rect.top+'px';fly.style.width=rect.width+'px';fly.style.height=rect.height+'px';document.body.append(fly)}modal.classList.add('open');document.body.style.overflow='hidden';object.style.setProperty('--bc',b.color);object.style.setProperty('--bi',b.ink);$('bookTitle').textContent=b.title;$('ordinal').textContent='BOOK '+String(b.id+1).padStart(2,'0')+' / '+books.length;updatePhoto();$('left').replaceChildren();if(b.spine)$('left').append(imageHtml(RWU(b.spine,1)));else{const t=document.createElement('span');t.className='spine-title';t.textContent=b.title;$('left').append(t)}rx=-7;ry=82;zoom=1;$('zoom').value=100;transform();object.style.opacity=0;if(ap)setTimeout(()=>{if(current===b)$('close').focus({preventScroll:true})},950);else requestAnimationFrame(()=>{fly.style.transform=`translate(${innerWidth/2-rect.left-rect.width/2}px,${innerHeight/2-rect.top-rect.height/2}px) scale(1.2)`;fly.style.opacity=0;setTimeout(()=>{fly.remove();object.style.opacity=1;rx=-12;ry=-28;transform(true);$('close').focus()},380)})}
 function closeBook(){setOpened(false);auto=false;$('auto').textContent='자동 회전';cancelAnimationFrame(raf);modal.classList.remove('open');document.body.style.overflow='';if(lastButton){lastButton.classList.remove('selected');lastButton.focus({preventScroll:true})}current=null;drag=null}
 $('close').onclick=closeBook;$('return').onclick=closeBook;modal.addEventListener('click',e=>{if(e.target===modal)closeBook()});document.addEventListener('keydown',e=>{if(!current)return;if(e.key==='Escape')closeBook();if((e.key===' '||e.key==='Enter')&&document.activeElement===$('openToggle'))return;if(e.key===' '&&document.activeElement.tagName!=='TEXTAREA'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();toggleBook()}if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();ry+=e.key==='ArrowLeft'?-15:e.key==='ArrowRight'?15:0;rx+=e.key==='ArrowUp'?15:e.key==='ArrowDown'?-15:0;transform(true)}if(e.key==='Tab'){const items=[...modal.querySelectorAll('button,input:not([hidden]),.upload-label')].filter(x=>x.offsetParent!==null);if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===items.at(-1)){e.preventDefault();items[0].focus()}}});
-const stage=$('stage');stage.addEventListener('pointerdown',e=>{if(!current||e.button>0)return;drag={x:e.clientX,y:e.clientY,rx,ry,moved:false,onBook:object.contains(e.target)};stage.setPointerCapture(e.pointerId);auto=false;$('auto').textContent='자동 회전'});stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>7)drag.moved=true;if(drag.moved){ry=drag.ry+dx*.55;rx=drag.rx-dy*.55;transform()}});stage.addEventListener('pointerup',()=>{if(drag&&!drag.moved&&drag.onBook)toggleBook();drag=null});stage.addEventListener('pointercancel',()=>drag=null);stage.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.65,Math.min(1.35,zoom-e.deltaY*.001));$('zoom').value=zoom*100;transform()},{passive:false});$('zoom').oninput=e=>{zoom=Number(e.target.value)/100;transform()};
-const views={front:[0,0],back:[0,180],spine:[0,90],top:[-85,0],bottom:[85,0],reset:[-12,-28]};document.querySelectorAll('[data-view]').forEach(btn=>btn.onclick=()=>{auto=false;$('auto').textContent='자동 회전';[rx,ry]=views[btn.dataset.view];transform(true)});function tick(t){if(auto&&current){ry+=(t-lastTime)*.018;transform();lastTime=t;raf=requestAnimationFrame(tick)}}$('auto').onclick=()=>{auto=!auto;$('auto').textContent=auto?'회전 멈추기':'자동 회전';cancelAnimationFrame(raf);if(auto){lastTime=performance.now();raf=requestAnimationFrame(tick)}};$('upload').onchange=e=>{const f=e.target.files[0];if(!f||!current)return;if(!f.type.startsWith('image/'))return;const b=current;const reader=new FileReader();reader.onload=()=>{b.front=reader.result;if(b.user)store.put(userRecord(b));if(current===b)updatePhoto();$('toast').textContent='앞표지 사진을 적용했습니다';$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)};reader.readAsDataURL(f);e.target.value=''};
+const stage=$('stage');stage.addEventListener('pointerdown',e=>{if(!current||e.button>0)return;{const k=(parseFloat(getComputedStyle(object).scale)||1)*zoom;drag={x:e.clientX,y:e.clientY,rx,ry,moved:false,onBook:object.contains(e.target),hold:RWSPIN.begin(e.clientX,e.clientY,rx,ry,object.offsetWidth*k,object.offsetHeight*k)}}stage.setPointerCapture(e.pointerId);auto=false;$('auto').textContent='자동 회전'});stage.addEventListener('pointermove',e=>{if(!drag)return;const q=drag.hold.to(e.clientX,e.clientY);if(q){drag.moved=true;[rx,ry]=q;transform()}});stage.addEventListener('pointerup',()=>{if(drag&&!drag.moved&&drag.onBook)toggleBook();drag=null});stage.addEventListener('pointercancel',()=>drag=null);stage.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.65,Math.min(1.35,zoom-e.deltaY*.001));$('zoom').value=zoom*100;transform()},{passive:false});$('zoom').oninput=e=>{zoom=Number(e.target.value)/100;transform()};
+const views={front:[0,0],back:[0,180],spine:[0,90],top:[-85,0],bottom:[85,0],reset:[-12,-28]};document.querySelectorAll('[data-view]').forEach(btn=>btn.onclick=()=>{auto=false;$('auto').textContent='자동 회전';const to=views[btn.dataset.view];window.RWAP&&RWAP.halt3&&RWAP.halt3();rx=RWSPIN.near(rx,to[0]);ry=RWSPIN.near(ry,to[1]);transform(true)});function tick(t){if(auto&&current){ry+=(t-lastTime)*.018;transform();lastTime=t;raf=requestAnimationFrame(tick)}}$('auto').onclick=()=>{auto=!auto;$('auto').textContent=auto?'회전 멈추기':'자동 회전';cancelAnimationFrame(raf);if(auto){lastTime=performance.now();raf=requestAnimationFrame(tick)}};$('upload').onchange=e=>{const f=e.target.files[0];if(!f||!current)return;if(!f.type.startsWith('image/'))return;const b=current;const reader=new FileReader();reader.onload=()=>{b.front=reader.result;if(b.user)store.put(userRecord(b));if(current===b)updatePhoto();$('toast').textContent='앞표지 사진을 적용했습니다';$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)};reader.readAsDataURL(f);e.target.value=''};
 // Projective sampling avoids triangle seams and straightens photographed book edges.
 function extract(src,q,w,h){if(!src)return Promise.resolve(null);return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{try{const source=document.createElement('canvas');source.width=img.naturalWidth;source.height=img.naturalHeight;const sc=source.getContext('2d',{willReadFrequently:true});sc.drawImage(img,0,0);const pixels=sc.getImageData(0,0,source.width,source.height).data;const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');const output=ctx.createImageData(w,h),dst=output.data;
 const [p0,p1,p2,p3]=q,dx1=p1[0]-p2[0],dx2=p3[0]-p2[0],dx3=p0[0]-p1[0]+p2[0]-p3[0],dy1=p1[1]-p2[1],dy2=p3[1]-p2[1],dy3=p0[1]-p1[1]+p2[1]-p3[1],det=dx1*dy2-dx2*dy1;const g=Math.abs(det)>1e-8?(dx3*dy2-dx2*dy3)/det:0,hh=Math.abs(det)>1e-8?(dx1*dy3-dx3*dy1)/det:0,a=p1[0]-p0[0]+g*p1[0],b=p3[0]-p0[0]+hh*p3[0],c=p0[0],d=p1[1]-p0[1]+g*p1[1],e=p3[1]-p0[1]+hh*p3[1],f=p0[1];
@@ -3470,9 +3484,9 @@ function spinCaseModel(){
   $('case3d').style.transform=`scale(${innerHeight<740?.7:.86}) rotateX(${m.pitch}deg) rotateY(${m.yaw}deg)`;m.raf=requestAnimationFrame(spinCaseModel);
 }
 (()=>{const st=$('caseStage');
-  st.addEventListener('pointerdown',e=>{caseModel.drag={x:e.clientX,y:e.clientY,yaw:caseModel.yaw,pitch:caseModel.pitch};caseModel.auto=false;try{st.setPointerCapture(e.pointerId)}catch(err){}});
-  st.addEventListener('pointermove',e=>{const d=caseModel.drag;if(!d)return;caseModel.yaw=Math.max(-80,Math.min(80,d.yaw+(e.clientX-d.x)*.5));caseModel.pitch=Math.max(-35,Math.min(20,d.pitch-(e.clientY-d.y)*.3))});
-  const up=()=>{if(!caseModel.drag)return;caseModel.drag=null;clearTimeout(caseModel.resume);caseModel.resume=setTimeout(()=>{caseModel.auto=true;caseModel.t0=performance.now()-1000*Math.asin(Math.max(-1,Math.min(1,(caseModel.yaw+26)/15)))/.55},2600)};
+  st.addEventListener('pointerdown',e=>{{const m=caseModel,k=innerHeight<740?.7:.86;m.go&&m.go.stop();m.drag=RWSPIN.begin(e.clientX,e.clientY,m.pitch,m.yaw,CASE.W*k,CASE.H*k);m.auto=false}try{st.setPointerCapture(e.pointerId)}catch(err){}});
+  st.addEventListener('pointermove',e=>{const d=caseModel.drag;if(!d)return;const q=d.to(e.clientX,e.clientY);if(q)[caseModel.pitch,caseModel.yaw]=q});
+  const up=()=>{const m=caseModel,d=m.drag;if(!d)return;m.drag=null;m.go=RWSPIN.run(m.pitch,m.yaw,d.off(),(x,y)=>{if(m.drag)return false;m.pitch=x;m.yaw=y})};   // (it stays the way it was turned; it used to swing back by itself after 2.6 s)
   st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
 })();
 
@@ -3546,7 +3560,7 @@ function renderStyleSheet(){
   for(const b of $('tintParts').children)b.onclick=()=>{tintPart=b.dataset.part;renderTint()};
   $('tintReset').onclick=()=>{draft={...draft,tint:{ink:null,base:null,back:null}};renderTint();paintCaseModel()};
 })();
-function toggleStyleSheet(open){const s=$('styleSheet');open=open??s.hidden;s.hidden=!open;$('navStyle').classList.toggle('active',open);if(open){draft={style:shelfStyle,tint:{...shelfTint}};ensurePattern(SHELF_STYLES[draft.style].pat);renderStyleSheet();if(!caseModel.raf)caseModel.raf=requestAnimationFrame(spinCaseModel)}}
+function toggleStyleSheet(open){const s=$('styleSheet');open=open??s.hidden;s.hidden=!open;$('navStyle').classList.toggle('active',open);if(open){draft={style:shelfStyle,tint:{...shelfTint}};ensurePattern(SHELF_STYLES[draft.style].pat);renderStyleSheet();if(!caseModel.raf){caseModel.auto=true;caseModel.t0=performance.now();caseModel.raf=requestAnimationFrame(spinCaseModel)}}}
 $('navStyle').onclick=e=>{e.stopPropagation();toggleStyleSheet()};
 $('styleClose').onclick=()=>toggleStyleSheet(false);
 document.addEventListener('pointerdown',e=>{const s=$('styleSheet');if(!s.hidden&&!s.contains(e.target)&&!e.target.closest('#navStyle,#unlock,#ask'))toggleStyleSheet(false)});
@@ -3827,7 +3841,7 @@ const matImg={};const matTile=k=>matImg[k]||(matImg[k]=loadImage(DIARY_TEX[k]));
 const defFoil=bg=>dyLum(bg)<150?'gold':'blind';
 async function texturize(g,w,h,mat,strength=1){
   const t=document.createElement('canvas');t.width=w;t.height=h;const tg=t.getContext('2d',{willReadFrequently:true});
-  tg.fillStyle=tg.createPattern(await matTile(mat),'repeat');tg.fillRect(0,0,w,h);
+  const cloth=tg.createPattern(await matTile(mat),'repeat');if(!cloth)return;tg.fillStyle=cloth;tg.fillRect(0,0,w,h);
   const T=tg.getImageData(0,0,w,h).data,id=g.getImageData(0,0,w,h),d=id.data,k=(MATS[mat]?.k||1)*strength;
   for(let i=0;i<d.length;i+=4){const f=1+k*(T[i]/170-1);d[i]*=f;d[i+1]*=f;d[i+2]*=f}
   g.putImageData(id,0,0);
@@ -3951,7 +3965,7 @@ async function dmPreview(){
   for(const b of $('dmMat').children)b.classList.toggle('on',b.dataset.v===(face.mat||'buckram'));for(const b of $('dmFoil').children)b.classList.toggle('on',b.dataset.v===(face.foil||defFoil(face.bg)));
   $('dmShowTitle').checked=!!face.title;$('dmShowTitle').parentElement.hidden=DM.face==='back';$('dmClear').disabled=!face.img;
 }
-function dmTurn(){const to={front:[-12,-26],spine:[-8,62],back:[-12,-200]}[DM.face];DM.rx=to[0];DM.ry=to[1];$('dmBox').style.transform=`rotateX(${DM.rx}deg) rotateY(${DM.ry}deg)`}
+function dmTurn(){const to={front:[-12,-26],spine:[-8,62],back:[-12,-200]}[DM.face];DM.rx=RWSPIN.near(DM.rx,to[0]);DM.ry=RWSPIN.near(DM.ry,to[1]);$('dmBox').style.transform=`rotateX(${DM.rx}deg) rotateY(${DM.ry}deg)`}
 function openMaker(b){
   DM.b=b||null;DM.style=styleOf(b);DM.foilSet=!!b;DM.isNew=!b;DM.faces=b?JSON.parse(JSON.stringify(b.diary.faces)):newFaces();DM.face='front';
   const n=books.filter(x=>isDiary(x)&&!x.gone).length+1;DM.title=b?b.title:RWNEW(`일기장 ${n}`);$('dmTitle').value=DM.title;
@@ -3981,9 +3995,7 @@ $('dmDraw').onclick=async()=>{const face=DM.faces[DM.face],[w,h]=FACE_PX[DM.face
   const png=await drawPad({w,h,bg:face.bg,base:face.img});if(png){face.img=png;dmPreview()}};
 $('dmClose').onclick=()=>{$('diaryMaker').hidden=true};
 // drag the little diary around
-{let drag=null;const st=$('dmStage');st.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,rx:DM.rx,ry:DM.ry};st.setPointerCapture(e.pointerId)});
-  st.addEventListener('pointermove',e=>{if(!drag)return;DM.ry=drag.ry+(e.clientX-drag.x)*.5;DM.rx=Math.max(-40,Math.min(30,drag.rx-(e.clientY-drag.y)*.3));$('dmBox').style.transform=`rotateX(${DM.rx}deg) rotateY(${DM.ry}deg)`});
-  st.addEventListener('pointerup',()=>drag=null);st.addEventListener('pointercancel',()=>drag=null)}
+
 $('dmSave').onclick=async()=>{if(DM.busy)return;DM.busy=true;
   try{
     const title=(DM.title||'일기장').slice(0,24);
@@ -4055,7 +4067,7 @@ const unwritten=p=>!!pageKey(p)&&!!DV.typed&&!DV.keepWritten&&!reducedMotionOK()
 function pageHTML(p,blank){
   if(p.kind==='title'&&DV.b.diary.journal){const b=DV.b,n=b.diary.entries.length;return `<div class="dy-pg dy-titlepg${dyPgClass()}"><div class="dy-tp"><small>독후감</small><h2>${dyEsc(b.title)}</h2><p class="dy-count">${n?`${n}편, ${usedPages(b)}/${DY.MAXP}쪽`:'위의 쓰기 버튼으로 첫 글을 써 보세요'}</p></div></div>`}
   if(p.kind==='title'){const b=DV.b;return `<div class="dy-pg dy-titlepg${dyPgClass()}"><div class="dy-tp"><small>일기장</small><h2>${dyEsc(b.title)}</h2><p>${b.diary.received?`${dyEsc(b.diary.received.from||'친구')}에게서 받은 일기장`:`${dyDate(new Date(b.added).toISOString())} 시작`}</p><p class="dy-count">${b.diary.entries.length?`일기 ${b.diary.entries.length}편, ${usedPages(b)}/${DY.MAXP}쪽`:`${DY.MAXP}쪽 모두 비어 있어요`}</p></div></div>`}
-  if(p.kind==='endpaper')return '<div class="dy-pg dy-endpaper"></div>';
+  if(p.kind==='endpaper')return ('<div class="dy-pg dy-endpaper'+dyPgClass()+'"></div>');
   if(p.kind==='backcover')return `<div class="dy-closed" style="background-image:url(${RWU(DV.backc||DV.b.back||DV.board)})"></div>`;
   if(p.kind==='frontcover')return `<div class="dy-closed dy-frontc" style="background-image:url(${RWU(DV.cover||DV.b.front)})"></div>`;
   if(p.kind==='blank')return `<div class="dy-pg dy-blank${dyPgClass()}">${p.cta&&!DV.b.diary.received?'<button class="dy-cta" data-act="write">＋ 오늘 일기 쓰기</button>':''}</div>`;
@@ -4184,16 +4196,16 @@ function dvPrepare(dir){
   DV.turning=true;const book=$('dvBook');
   const leaf=document.createElement('div');leaf.className='dy-leaf '+(gc.two?(dir>0?'dy-r':'dy-l'):'dy-one');
   const frontPi=dir>0?cur[cur.length-1]:cur[0],backPi=same?(dir>0?nxt[0]:nxt[nxt.length-1]):null;
-  leaf.innerHTML=`<div class="dy-face dy-f">${pageHTML(DV.pages[frontPi])}<i class="dy-gloss"></i></div><div class="dy-face dy-b">${backPi!=null&&gc.two?pageHTML(DV.pages[backPi],true):'<div class="dy-pg dy-backpg"></div>'}<i class="dy-gloss"></i></div>`;
+  leaf.innerHTML=`<div class="dy-face dy-f">${pageHTML(DV.pages[frontPi])}<i class="dy-gloss"></i></div><div class="dy-face dy-b">${backPi!=null&&gc.two?pageHTML(DV.pages[backPi],true):('<div class="dy-pg dy-backpg'+dyPgClass()+'"></div>')}<i class="dy-gloss"></i></div>`;
   const closing=dir>0&&isClosedView(nxt),opening=dir<0&&isFrontView(nxt),fromFront=dir>0&&isFrontView(cur);
   if(closing){leaf.classList.add('dy-board');leaf.querySelector('.dy-face.dy-b').innerHTML=`<div class="dy-closed" style="background-image:url(${RWU(DV.backc||DV.b.back||DV.board)})"></div>`}
   // the front cover: closing back onto it, or lifting it off the first page
   if(opening){leaf.classList.add('dy-board');leaf.querySelector('.dy-face.dy-b').innerHTML=`<div class="dy-closed dy-frontc" style="background-image:url(${RWU(DV.cover||DV.b.front)})"></div>`}
-  if(fromFront){leaf.classList.add('dy-board');leaf.querySelector('.dy-face.dy-f').innerHTML=`<div class="dy-closed dy-frontc" style="background-image:url(${RWU(DV.cover||DV.b.front)})"></div>`;leaf.querySelector('.dy-face.dy-b').innerHTML='<div class="dy-pg dy-endpaper"></div>'}
+  if(fromFront){leaf.classList.add('dy-board');leaf.querySelector('.dy-face.dy-f').innerHTML=`<div class="dy-closed dy-frontc" style="background-image:url(${RWU(DV.cover||DV.b.front)})"></div>`;leaf.querySelector('.dy-face.dy-b').innerHTML=('<div class="dy-pg dy-endpaper'+dyPgClass()+'"></div>')}
   // underneath: what shows once the leaf has passed
   if(same&&gc.two){const keep=book.querySelector(dir>0?'.dy-slot.dy-l':'.dy-slot.dy-r');book.innerHTML='';
     const under=document.createElement('div');under.className='dy-slot '+(dir>0?'dy-r':'dy-l');{const up=DV.pages[dir>0?nxt[nxt.length-1]:nxt[0]];under.innerHTML=pageHTML(up,unwritten(up))}book.append(keep,under)}
-  else if(same){book.innerHTML=`<div class="dy-slot dy-one">${pageHTML(DV.pages[nxt[0]],unwritten(DV.pages[nxt[0]]))}</div>`;if(dir<0){leaf.innerHTML=`<div class="dy-face dy-f">${pageHTML(DV.pages[nxt[0]],true)}<i class="dy-gloss"></i></div><div class="dy-face dy-b"><div class="dy-pg dy-backpg"></div><i class="dy-gloss"></i></div>`;book.innerHTML=`<div class="dy-slot dy-one">${pageHTML(DV.pages[cur[0]])}</div>`}}
+  else if(same){book.innerHTML=`<div class="dy-slot dy-one">${pageHTML(DV.pages[nxt[0]],unwritten(DV.pages[nxt[0]]))}</div>`;if(dir<0){leaf.innerHTML=`<div class="dy-face dy-f">${pageHTML(DV.pages[nxt[0]],true)}<i class="dy-gloss"></i></div><div class="dy-face dy-b"><div class="dy-pg dy-backpg${dyPgClass()}"></div><i class="dy-gloss"></i></div>`;book.innerHTML=`<div class="dy-slot dy-one">${pageHTML(DV.pages[cur[0]])}</div>`}}
   if(!same){const sl=book.querySelector(gc.two?(dir>0?'.dy-slot.dy-r':'.dy-slot.dy-l'):'.dy-slot.dy-one');if(sl)sl.style.visibility='hidden'}
   const shade=document.createElement('div');shade.className='dy-shade';book.append(leaf,shade);
   const single=!gc.two,start=single&&dir<0?-180:0,end=single&&dir<0?0:(dir>0?-180:180);
@@ -4245,7 +4257,7 @@ async function openDiary(b,btn){
   if(reducedMotionOK())return;
   if(window.RWCV&&RWCV.enter(b))return;
   const cover=document.createElement('div');cover.className='dy-leaf dy-cover '+(g.two?'dy-r':'dy-one');
-  cover.innerHTML=`<div class="dy-face dy-f" style="background-image:url(${RWU(DV.cover||b.front)})"></div><div class="dy-face dy-b"><div class="dy-pg dy-endpaper"></div></div>`;
+  cover.innerHTML=`<div class="dy-face dy-f" style="background-image:url(${RWU(DV.cover||b.front)})"></div><div class="dy-face dy-b"><div class="dy-pg dy-endpaper${dyPgClass()}"></div></div>`;
   book.append(cover);DV.turning=true;const left=book.querySelector('.dy-slot.dy-l');if(left)left.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:1150,easing:'ease-out'});
   cover.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}],{duration:900,delay:250,easing:'cubic-bezier(.45,.05,.25,1)',fill:'forwards'}).onfinish=()=>{cover.remove();DV.turning=false;typeGo()};
 }
@@ -6893,7 +6905,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v156';
+const SAI_VER='v157';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -8607,14 +8619,12 @@ window.RWPAGE={parse,pageFor,hit,frags,near,spacing,lie,read,show:(lines,src)=>{
 // The reader: "일기장 만들기 화면에 일기장 3d돌리는거 뻑뻑하네". The little diary turned through a half-second ease on every
 // move of the finger, so it trailed behind and felt stiff. While it is held it now follows at once; let go with a flick and
 // it keeps turning and slows down. The eased turn stays for the 앞면 / 책등 / 뒷면 buttons.
-(()=>{const st=$('dmStage'),bx=$('dmBox');if(!st||!bx)return;let v=0,lastX=0,lastT=0,raf=0,down=false;
-  const rest=()=>{cancelAnimationFrame(raf);raf=0;bx.classList.remove('held')};
-  st.addEventListener('pointerdown',e=>{cancelAnimationFrame(raf);raf=0;down=true;v=0;lastX=e.clientX;lastT=performance.now();bx.classList.add('held')},true);
-  st.addEventListener('pointermove',e=>{if(!down)return;const t=performance.now(),dt=Math.max(1,t-lastT);v=.6*v+.4*((e.clientX-lastX)*.5/dt);lastX=e.clientX;lastT=t});
-  const up=()=>{if(!down)return;down=false;if(performance.now()-lastT>90)v=0;if(Math.abs(v)<.03){rest();return}
-    v=Math.max(-1.2,Math.min(1.2,v));let t0=performance.now();
-    const spin=t=>{const dt=Math.min(40,t-t0);t0=t;DM.ry+=v*dt;v*=Math.pow(.995,dt);bx.style.transform=`rotateX(${DM.rx}deg) rotateY(${DM.ry}deg)`;if(Math.abs(v)>.012)raf=requestAnimationFrame(spin);else rest()};
-    raf=requestAnimationFrame(spin)};
+// (v157: by the one rule for everything that is turned by hand, src/v105.js; any way round, not only between 40 degrees up and 30 down.)
+(()=>{const st=$('dmStage'),bx=$('dmBox');if(!st||!bx)return;let hold=null,go=null;
+  const put=()=>{bx.style.transform=`rotateX(${DM.rx}deg) rotateY(${DM.ry}deg)`},rest=()=>{go&&go.stop();go=null;bx.classList.remove('held')};
+  st.addEventListener('pointerdown',e=>{if(hold||(e.button||0)>0)return;rest();bx.classList.add('held');hold=RWSPIN.begin(e.clientX,e.clientY,DM.rx,DM.ry,bx.offsetWidth*(parseFloat(bx.style.scale)||1),bx.offsetHeight*(parseFloat(bx.style.scale)||1));hold.id=e.pointerId;try{st.setPointerCapture(e.pointerId)}catch(x){}});
+  st.addEventListener('pointermove',e=>{if(!hold||e.pointerId!==hold.id)return;const q=hold.to(e.clientX,e.clientY);if(q){[DM.rx,DM.ry]=q;put()}});
+  const up=e=>{if(!hold||e.pointerId!==hold.id)return;const v=hold.off();hold=null;go=RWSPIN.run(DM.rx,DM.ry,e.type==='pointercancel'?[0,0]:v,(x,y)=>{if(hold)return false;DM.rx=x;DM.ry=y;put()},()=>bx.classList.remove('held'))};
   st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
   for(const id of ['dmFaces','dmClose','dmSave']){const e=$(id);if(e)e.addEventListener('click',rest,true)}
 })();
@@ -9261,7 +9271,7 @@ const face=(f,html,inside)=>`<div class="dy-face ${f}${inside?'':html.includes('
 //  book: an element of its own, laid before the page. 'dy-hr' = the spine is at this face's right, 'dy-hl' = at its left.
 //  Without it the rim vanished as the leaf lifted.)
 const slot=(cls,p,blank)=>`<div class="dy-slot ${cls}">${pageHTML(p,blank)}</div>`;
-const END='<div class="dy-pg dy-endpaper"></div>';
+const END=()=>`<div class="dy-pg dy-endpaper${dyPgClass()}"></div>`;   // (v157: of the diary's own paper)
 function coverTurn(dir,to){
   const cur=DV.views[DV.vi],nxt=DV.views[to],opening=isClosedView(cur),sv=opening?nxt:cur,svi=opening?to:DV.vi,cv=opening?cur:nxt;
   const front=isFrontView(cv),g=viewGeom(sv),P=DV.pages,C=P[cv[0]],h=DY.PW*g.s/2;
@@ -9279,7 +9289,7 @@ function coverTurn(dir,to){
     else{half='dy-half-l';
       if(opening){under=slot('dy-l',L,unwritten(L));leaf.className='dy-leaf dy-l dy-board';leaf.innerHTML=face('dy-f',pageHTML(C))+face('dy-b',pageHTML(R,unwritten(R)),'dy-hl');end=180;x0=h}
       else{leaf.className='dy-leaf dy-r dy-board';leaf.innerHTML=face('dy-f',pageHTML(R),'dy-hl')+face('dy-b',pageHTML(C));end=-180;x1=h}}}
-  else{const O=P[sv[0]];leaf.className='dy-leaf '+(front?'dy-one':'dy-l')+' dy-board';leaf.innerHTML=face('dy-f',pageHTML(C))+face('dy-b',END);
+  else{const O=P[sv[0]];leaf.className='dy-leaf '+(front?'dy-one':'dy-l')+' dy-board';leaf.innerHTML=face('dy-f',pageHTML(C))+face('dy-b',END());
     const out=front?-180:180;                       // off its own side: the front cover to the left, the back cover to the right
     if(opening){under=slot('dy-one',O,unwritten(O));end=out;fade=p=>p<.5?1:Math.max(0,1-(p-.5)/.42)}
     else{start=out;fade=p=>p>.5?1:Math.max(0,(p-.08)/.42)}}
@@ -10181,9 +10191,13 @@ const tick=kind=>{try{const C=window.Capacitor;if(SAI_APP&&C&&C.nativePromise)C.
 Object.assign(A,{Spring,run,play,project,rubber,Trail,tick,calm});
 
 // ================= pages =================
-// A leaf is held where the finger took it: the point of the paper under the finger stays under it, seen in the same
-// perspective the page is drawn in. Let go, it goes on at the finger's speed and lands on the side its flick would reach.
-// It can be caught at any moment, pulled back, or passed by the next flick; nothing waits for it to land.
+// A leaf goes as far as the hand goes, and at the hand's own speed; let go, it goes on at that speed and comes down on the side
+// its flick would reach. It can be caught at any moment, pulled back, or passed by the next flick; nothing waits for it to land.
+// (v157, 사용자: "책 표지 잡고 넘길때 앞 표지 속도가 너무 빠른데 이 누르는 사람의 속도에 맞춰서 관성 맞춰줘 지금은 혼자 빠르다". Until then the point of the
+//  paper under the finger was kept under it. That sounds right and is not: a board lying flat has to swing up a long way before its edge comes
+//  any nearer to the hinge, and coming nearer to the eye it even grows outward first. After 5 px of the finger the front cover stood at 38 degrees,
+//  after 40 at 68. The angle now follows the way the finger has gone, evenly from the first pixel to the last; at both ends and
+//  half way over, the finger is on the very spot of the paper it took.)
 const st=$i('dvStage'),book=$i('dvBook'),back=$i('dvBack');if(!st||!book||!back||typeof dvPrepare!=='function')return;
 const P=2200;let T=null,go=null,sp=null,H=null,B=null;
 function place(T,p,L){                                  // screen x of a point of the leaf, L (page units) from its hinge
@@ -10191,22 +10205,31 @@ function place(T,p,L){                                  // screen x of a point o
   const z=L*Math.abs(Math.sin(a))+1.5+(T.cover?0:9*Math.sin(p*Math.PI)),x=hinge+(left?-1:1)*L*Math.cos(a);return (T.slide?T.slide(p):0)+s*x*P/(P-z)}
 const flatX=(T,p)=>-T.dir*p*T.w;
 const at=(T,p,L)=>T.flat?flatX(T,p):place(T,p,L);
-function solve(T,L,X){const N=60,x0=at(T,0,L),dn=at(T,1,L)<x0;let q=x0;for(let i=1;i<=N;i++){const x=at(T,i/N,L);if(dn?x<=X:x>=X){const k=(X-q)/((x-q)||1e-6);return Math.max(0,Math.min(1,(i-1+Math.max(0,Math.min(1,k)))/N))}q=x}return 1}
-const slope=(T,p,L)=>{const a=Math.max(0,p-.01),b=Math.min(1,p+.01);return (at(T,b,L)-at(T,a,L))/(b-a)};
+// how far the finger goes for the whole turn: as far as the spot it holds travels over the screen, but never less than two thirds of the screen
+const reach=(T,L)=>T.flat?T.w:Math.max(innerWidth*.66,Math.abs(at(T,1,L)-at(T,0,L)));
+// What a board or a sheet does once it is let go: it starts at the very speed the hand gave it, is carried on at about that speed (not slower than
+// it would sink by itself, not faster than the air lets a sheet go), and comes down softly. (A spring drew it over at up to 720 degrees a
+// second, however slowly it had been moved.) x 0…1 through the turn, v in turns a second.
+class Fall{constructor(x,to,v,go,o={}){this.x=x;this.v=v||0;this.to=to;this.go=go;this.ease=.16;this.soft=.1;this.t=now();Object.assign(this,o)}
+  at(t=now()){let d=Math.min(.6,Math.max(0,(t-this.t)/1000));if(t>this.t)this.t=t;
+    while(d>1e-5){const h=Math.min(.004,d),y=this.to-this.x,s=y<0?-1:1,cap=Math.abs(y)/this.soft+.04;d-=h;this.v+=(s*Math.min(this.go,cap)-this.v)*(1-Math.exp(-h/this.ease));if(this.v*s>cap)this.v=s*cap;
+      this.x+=this.v*h;if((this.to-this.x)*s<=0){this.x=this.to;this.v=0;break}}
+    return {x:this.x,v:this.v}}}
+A.Fall=Fall;
 function take(dir){const t=dvPrepare(dir);if(!t)return null;if(t.flat)t.w=book.getBoundingClientRect().width||300;T=t;return t}
 function land(yes){const t=T;if(!t)return;go&&go.stop();go=sp=null;T=null;DV.turning=false;back.style.opacity='';
   if(!yes){DV.keepWritten=true;dvRender(DV.vi);DV.keepWritten=false;return}
   dvShow(t.to);if(!t.same)book.animate([{opacity:.2,transform:`scale(${t.gn.s*.96})`},{opacity:1,transform:`scale(${t.gn.s})`}],{duration:240,easing:'ease-out'})}
-function settle(to,v,o){const t=T;if(!t)return;go&&go.stop();sp=new Spring(t.p,{z:1,r:.42,...o});sp.aim(to,v||0);let said=false;
+function settle(to,v,o){const t=T;if(!t)return;go&&go.stop();v=v||0;if(t.flat){sp=new Spring(t.p,{z:1,r:.42,...o});sp.aim(to,v)}else sp=new Fall(t.p,to,v,o&&o.go||(t.cover?Math.max(.72,Math.min(1.9,Math.abs(v))):Math.max(.85,Math.min(2.5,Math.abs(v)))));let said=false;
   if(to===1&&t.p<.97){try{pageSfx(!!t.flat)}catch(e){}}
   go=run(sp,x=>{if(T!==t)return false;dvSetP(t,Math.max(0,Math.min(1,x)));
     if(!said&&(to===1?x>.96:x<.04)){said=true;if(to===1)tick('page')}
-    if(to===1?x>=.9985:x<=.0015){land(to===1);return false}},()=>{if(T===t)land(to===1)},.0012)}
+    if(to===1?x>=.997:x<=.003){land(to===1);return false}},()=>{if(T===t)land(to===1)},.0012)}
 // the book gives way a little when there is no page left on that side
 const shift=x=>{const v=Math.abs(x)>.05?`${x.toFixed(2)}px 0`:'';book.style.translate=back.style.translate=v};
 function give(){const b=B;if(!b)return;B=null;const s=new Spring(b.x,{z:Math.abs(b.v||0)>250?.8:1,r:.36});s.aim(0,b.v||0);b.go=run(s,x=>{if(T||B&&B!==b)return false;shift(x)},()=>shift(0));idle=b.go}
 let idle=null;
-A.turn=dir=>{if(T)land(sp?sp.to===1:T.p>.5);const t=take(dir);if(t)settle(1,0,{r:.62});else if(!H){B={x:0,v:-dir*420};give()}};
+A.turn=dir=>{if(T)land(sp?sp.to===1:T.p>.5);const t=take(dir);if(t)settle(1,0,{r:.62,go:t.cover?1.4:1.8});else if(!H){B={x:0,v:-dir*420};give()}};
 {const _t=dvTurn;dvTurn=function(dir){if(!A.on||calm())return _t.apply(this,arguments);A.turn(dir)};$i('dvPrev').onclick=()=>dvTurn(-1);$i('dvNext').onclick=()=>dvTurn(1)}
 // From the hand onto the table: the 3D book lays itself flat where the closed book is going to lie, and opens there.
 let LAY=null;function lay(b,open){try{
@@ -10214,13 +10237,13 @@ let LAY=null;function lay(b,open){try{
   const el=document.createElement('div');el.className='ap-flight ap-lay';el.setAttribute('aria-hidden','true');Object.assign(el.style,{left:S.left+'px',top:S.top+'px',width:S.width+'px',height:S.height+'px',perspective:getComputedStyle($i('stage')).perspective});
   const obj=object.cloneNode(true);{const a=[...object.querySelectorAll('img')],c=[...obj.querySelectorAll('img')];a.forEach((im,i)=>{const t=c[i];if(!t)return;const m=document.createComment('');im.replaceWith(m);t.replaceWith(im);m.replaceWith(t)})}
   obj.classList.remove('opened');Object.assign(obj.style,{opacity:1,transition:'none',visibility:'visible',transform:'rotateX(0deg) rotateY(0deg)'});el.append(obj);document.body.append(el);
-  const f=obj.querySelector('#front'),r=f.getBoundingClientRect(),k=to.height/(r.height||1),w=to.width/(r.width||1),cx=S.left+S.width/2,cy=S.top+S.height/2,dx=to.left+to.width/2-cx-(r.left+r.width/2-cx)*w,dy=to.top+to.height/2-cy-(r.top+r.height/2-cy)*k,x0=rx,y0=ry,z0=zoom,y1=360*Math.round(ry/360);
+  const f=obj.querySelector('#front'),r=f.getBoundingClientRect(),k=to.height/(r.height||1),w=to.width/(r.width||1),cx=S.left+S.width/2,cy=S.top+S.height/2,dx=to.left+to.width/2-cx-(r.left+r.width/2-cx)*w,dy=to.top+to.height/2-cy-(r.top+r.height/2-cy)*k,x0=rx-360*Math.round(rx/360),y0=ry,z0=zoom,y1=360*Math.round(ry/360);
   const A1=q=>({transform:`translate(${(dx*q).toFixed(1)}px,${(dy*q).toFixed(1)}px) scale(${(1+(w-1)*q).toFixed(4)},${(1+(k-1)*q).toFixed(4)})`}),A2=q=>({transform:`rotateX(${(x0*(1-q)).toFixed(2)}deg) rotateY(${(y0+(y1-y0)*q).toFixed(2)}deg) scale(${(z0+(1-z0)*q).toFixed(4)})`});
   Object.assign(el.style,A1(0));Object.assign(obj.style,A2(0));st.style.opacity='0';modal.classList.add('ap-fly');const s=new Spring(0,{r:.46});s.aim(1,0);const me=LAY={end(go2){if(LAY!==me)return;LAY=null;run1.stop();st.style.opacity='';modal.classList.remove('ap-fly');if(!go2){el.remove();return}el.style.transition='opacity .12s linear';el.style.opacity='0';setTimeout(()=>el.remove(),130);open()}};
   const run1=play(s,[[el,A1],[obj,A2],[st,q=>({opacity:Math.max(0,Math.min(1,(q-.7)/.3)).toFixed(3)})]],()=>me.end(true),.006);return true}catch(e){console.warn('lay',e);document.querySelector('.ap-lay')?.remove();st.style.opacity='';modal.classList.remove('ap-fly');LAY=null;return false}}
 // entering: the cover opens by the same spring, and can be caught while it does
 if(window.RWCV){const e0=RWCV.enter;RWCV.enter=function(b){if(!A.on)return e0.apply(this,arguments);try{RWCV.dress(b)}catch(e){}
-  if(DV.mode==='one'||DV.views.length<3)return false;typeFinish();T=null;DV.vi=0;dvRender(0);const open=()=>{if(DV.b!==b||DV.vi!==0||T||H)return;if(take(1))settle(1,0,{r:.95})};if(!lay(b,open))setTimeout(open,140);return true}}
+  if(DV.mode==='one'||DV.views.length<3)return false;typeFinish();T=null;DV.vi=0;dvRender(0);const open=()=>{if(DV.b!==b||DV.vi!==0||T||H)return;if(take(1))settle(1,0,{r:.95,go:1.25})};if(!lay(b,open))setTimeout(open,140);return true}}
 {const c0=closeDiary;closeDiary=function(){LAY&&LAY.end(false);go&&go.stop();go=sp=T=H=null;if(A.on){shift(0);DV.turning=false}return c0.apply(this,arguments)}}
 $i('dvClose').onclick=()=>closeDiary();
 
@@ -10228,27 +10251,26 @@ const free=e=>!A.on||calm()||H||(e.button||0)>0;
 st.addEventListener('pointerdown',e=>{if(free(e))return;if(LAY)LAY.end(true);const t=now();H={id:e.pointerId,x:e.clientX,y:e.clientY,t,tr:new Trail(),tgt:e.target};H.tr.add(e.clientX,e.clientY,t);
   if(idle){idle.stop();idle=null;const m=/^(-?[\d.]+)px/.exec(book.style.translate||'');if(!T&&m)B={x:+m[1],from:+m[1]}}
   if(T&&go){const c=go.stop();go=null;H.was=sp.to;H.caught=true;H.pc=T.p}});
-function hold(e){                                       // the leaf from now on follows the finger, without a jump
+function hold(e){                                       // the leaf from now on goes with the finger, from where both are, without a jump
   const r=book.getBoundingClientRect(),mid=r.left+r.width/2-(T.slide?T.slide(T.p):0);let L=1;
   if(!T.flat){const W=T.cover?DY.PW+10:DY.PW,s=T.gc.s,two=T.gc.two,left=T.leaf.classList.contains('dy-l'),hinge=two?0:(left?1:-1)*DY.PW/2*s;L=Math.max(W*.6,Math.min(W,Math.abs((H.caught?e.clientX:H.x)-mid-hinge)/s))}
-  H.L=L;H.off=e.clientX-at(T,T.p,L);H.drag=true;try{st.setPointerCapture(e.pointerId)}catch(err){}}
+  H.D=reach(T,L);H.p0=T.p;H.hx=e.clientX;H.drag=true;try{st.setPointerCapture(e.pointerId)}catch(err){}}
 st.addEventListener('pointermove',e=>{if(!H||e.pointerId!==H.id)return;const t=now();H.tr.add(e.clientX,e.clientY,t);const dx=e.clientX-H.x,dy=e.clientY-H.y;
   if(!H.drag&&!H.band&&!H.none){if(Math.hypot(dx,dy)<(H.caught?4:8))return;if(!H.caught&&Math.abs(dy)>Math.abs(dx)*1.15){H.none=true;return}
     const dir=dx<0?1:-1;
     if(T){                                              // a caught page: onward past the middle means the next page is wanted
-      const on=Math.sign(at(T,1,1)-at(T,0,1))===Math.sign(dx);if(on&&H.pc>.5&&H.was===1){land(true);if(!take(dir))H.band=true}
+      const on=T.dir===dir;if(on&&H.pc>.5&&H.was===1){land(true);if(!take(dir))H.band=true}
       else if(!on&&H.pc<.5&&H.was===0){land(false);if(!take(dir))H.band=true}}
     else if(!take(dir))H.band=true;
     if(H.band){H.x0=e.clientX;B=B||{x:0,from:0};H.dir=dir}else{H.x=H.caught?H.x:H.x;hold(e)}}
-  if(H.drag&&T){e.preventDefault();const p=solve(T,H.L,e.clientX-H.off);dvSetP(T,p);
+  if(H.drag&&T){e.preventDefault();let p=H.p0+(H.hx-e.clientX)*T.dir/H.D;if(p>1){p=H.p0=1;H.hx=e.clientX}const over=-p*H.D;dvSetP(T,Math.max(0,p));
     // pulled back past flat and on: the other way is meant
-    const X=e.clientX-H.off,x0=at(T,0,H.L),over=(X-x0)*Math.sign(x0-at(T,1,H.L));if(p<=0&&over>14){const d=-T.dir;land(false);if(take(d))hold(e);else{H.drag=false;H.band=true;H.x0=e.clientX;H.dir=d;B={x:0,from:0}}}}
+    if(over>(H.caught?90:24)){const d=-T.dir;land(false);if(take(d))hold(e);else{H.drag=false;H.band=true;H.x0=e.clientX;H.dir=d;B={x:0,from:0}}}}
   if(H.band){e.preventDefault();const o=e.clientX-H.x0,back1=Math.sign(o)===H.dir&&Math.abs(o)>10;
     if(back1){const d=o<0?1:-1;H.band=false;shift(0);B=null;if(take(d))hold(e);else{H.band=true;H.x0=e.clientX;H.dir=d;B={x:0,from:0}}}
     else shift(B.x=(B.from||0)+rubber(o,st.clientWidth))}});
 function up(e,cancel){if(!H||e.pointerId!==H.id)return;const h=H,t=now(),[vx]=cancel?[0]:h.tr.speed(t);H=null;
-  if(h.drag&&T){const X=at(T,T.p,h.L),a=at(T,0,h.L),b=at(T,1,h.L),end=X+project(vx),yes=!cancel&&Math.abs(end-b)<Math.abs(end-a);
-    const m=slope(T,T.p,h.L),v=Math.abs(m)<20?0:Math.max(-14,Math.min(14,vx/m));settle(yes?1:0,v,{r:Math.abs(vx)>900?.34:.42,z:Math.abs(vx)>300?.86:1});return}
+  if(h.drag&&T){const v=Math.max(-9,Math.min(9,-vx*T.dir/h.D));settle(!cancel&&T.p+v*.4>.5?1:0,v,{r:Math.abs(vx)>900?.34:.42,z:Math.abs(vx)>300?.86:1});return}
   if(h.band){if(B)B.v=vx*.25;give();return}
   if(T&&!go){                                           // held a moment and let go without moving: it goes on; a quick tap at the side asks for one more
     const r=st.getBoundingClientRect(),side=e.clientX>r.left+r.width*.6?1:e.clientX<r.left+r.width*.4?-1:0;if(!cancel&&side&&t-h.t<260&&h.was===1&&side===T.dir){A.turn(side);return}settle(h.was,0);return}
@@ -10258,19 +10280,13 @@ function up(e,cancel){if(!H||e.pointerId!==H.id)return;const h=H,t=now(),[vx]=ca
   const pg=e.target.closest('[data-entry]');if(pg&&!DV.b.diary.received){openEditor(DV.b.diary.entries.find(x=>x.id===pg.dataset.entry));return}
   const r=st.getBoundingClientRect();if(e.clientX>r.left+r.width*.6)dvTurn(1);else if(e.clientX<r.left+r.width*.4)dvTurn(-1)}
 st.addEventListener('pointerup',e=>up(e,false));st.addEventListener('pointercancel',e=>up(e,true));
-A.page={get T(){return T},get sp(){return sp},get H(){return H},solve,at,land};
+A.page={get T(){return T},get sp(){return sp},get H(){return H},at,land,reach};
 
 // ================= the 3D book =================
-// Let go, it turns on by its own weight and comes to rest (it used to stop dead); tipped too far up or down it gives way
-// and comes back to where a book can be looked at.
-{let tr=null,g1=null,g2=null;const s3=$i('stage'),halt=()=>{g1&&g1.stop();g2&&g2.stop();g1=g2=null};A.halt3=halt;
-  const put=()=>{object.style.transition='none';transform()};
-  s3.addEventListener('pointerdown',e=>{if(!A.on)return;halt();tr=new Trail();tr.add(e.clientX,e.clientY,now())});
-  s3.addEventListener('pointermove',e=>{if(tr)tr.add(e.clientX,e.clientY,now())});
-  const off=()=>{const t=tr;tr=null;if(!t||!A.on||!current||calm())return;const [vx,vy]=t.speed(now()),a=new Spring(ry,{r:.85}),b=new Spring(rx,{r:.5});
-    if(Math.abs(vx)<40&&rx>-46&&rx<38)return;a.aim(ry+project(vx*.55,.9965),vx*.55);b.aim(Math.max(-34,Math.min(22,rx-project(vy*.55,.992))),-vy*.55);
-    const c=current;g1=run(a,x=>{if(current!==c||drag)return false;ry=x;put()},null,.05);g2=run(b,x=>{if(current!==c||drag)return false;rx=x;put()},null,.05)};
-  s3.addEventListener('pointerup',off);s3.addEventListener('pointercancel',()=>{tr=null})}
+// Let go, it turns on at the finger's speed and runs down, wherever that takes it. (v157; it used to be brought back upright, and turned half as far as the finger went.)
+{let h=null,go=null;const s3=$i('stage'),halt=()=>{go&&go.stop();go=null};A.halt3=halt;const put=()=>{object.style.transition='none';transform()};
+  s3.addEventListener('pointerdown',()=>{halt();h=drag&&drag.hold});
+  s3.addEventListener('pointerup',()=>{const k=h,c=current;h=null;if(!k||!k.moved||!c||!A.on)return;go=RWSPIN.run(rx,ry,k.off(),(x,y)=>{if(current!==c||drag)return false;rx=x;ry=y;put()})});s3.addEventListener('pointercancel',()=>{h=null})}
 
 // A book leaves its place on the shelf and goes back to it the same way. The journey is one number, 1 at home on the
 // shelf and 0 in the hand, on a spring: closing a book that is still on its way out turns it round where it is.
@@ -10299,7 +10315,7 @@ function makeFly(b,btn,at0){const S=$i('stage').getBoundingClientRect(),el=docum
   // the pictures already drawn go on the journey; their copies, which have yet to be decoded, wait on the stage
   {const a=[...object.querySelectorAll('img')],c=[...obj.querySelectorAll('img')];a.forEach((im,i)=>{const t=c[i];if(!t)return;const m=document.createComment('');im.replaceWith(m);t.replaceWith(im);m.replaceWith(t)})}
   obj.classList.remove('opened');obj.style.opacity=1;obj.style.transition='none';obj.style.visibility='visible';el.append(obj);document.body.append(el);
-  const f={b,btn,el,obj,rx,ry,zoom,ry1:90+360*Math.round((ry-90)/360),dx:0,dy:0,k:1,home:homeOf(btn)};
+  rx-=360*Math.round(rx/360);const f={b,btn,el,obj,rx,ry,zoom,ry1:90+360*Math.round((ry-90)/360),dx:0,dy:0,k:1,home:homeOf(btn)};
   // where the spine is drawn when it faces us, so that it lands on the book's own place at its own size
   obj.style.transform='rotateX(0deg) rotateY(90deg)';const sp=obj.querySelector('.left')||obj.querySelector('#left'),r=sp?sp.getBoundingClientRect():S;f.k=f.home.h/(r.height||S.height*.7);
   f.cx=S.left+S.width/2;f.cy=S.top+S.height/2;f.ox=(r.left+r.width/2-f.cx)*f.k;f.oy=(r.top+r.height/2-f.cy)*f.k;goal(f);f.sp=new Spring(at0,{r:.46});Object.assign(el.style,flyEl(f)(at0));Object.assign(obj.style,flyObj(f)(at0));
@@ -10712,7 +10728,7 @@ S.near=(L,ms)=>Promise.race([Promise.all(L.filter(u=>u&&!plain(u)).map(u=>pic(RW
 
 // ---------- the little bookcase of 꾸미기 ----------
 // It was made of 210 faces, and every one is a layer of its own for the phone: 0.7 s to set them up when the sheet opened (iPhone simulator), and all of them
-// to be sorted by depth for every picture while it turns. It cannot be turned further than 80 degrees, so no back is ever seen, nor what stands against
+// to be sorted by depth for every picture while it turns. Of the back only one board is ever seen, and nothing of what stands against
 // something else; and faces that lie in one plane (the front of the case, the spines of a bay) are one layer with flat pieces on it. That leaves about 80.
 if(typeof buildCaseModel==='function')buildCaseModel=function(){const R=$i('case3d');if(!R||R.childElementCount)return;const {W,H,D,t}=CASE,B=caseBoxes(),L=[];
   const look=(f,cls,w,h,sh,color)=>{f.className='cf '+cls;f.style.width=w+'px';f.style.height=h+'px';f.style.setProperty('--sh',sh>0?`rgba(10,5,2,${sh})`:`rgba(255,250,240,${-sh})`);if(color)f.style.backgroundColor=color;return f};
@@ -10726,7 +10742,10 @@ if(typeof buildCaseModel==='function')buildCaseModel=function(){const R=$i('case
   const bays=new Map();books.forEach((b,i)=>{const p=books[i-1],n=books[i+1],by=(q,gap)=>q&&Math.abs(q.y+q.h-b.y-b.h)<.01&&gap<1.2&&q.h>=b.h-.3;   // (a neighbour that hides this side)
     const k=Math.round(b.y+b.h)+(b.x<W/2?'l':'r');(bays.get(k)||bays.set(k,[]).get(k)).push(b);side.top(b);if(!by(n,n?n.x-b.x-b.w:9))side.right(b);if(p&&p.x<b.x&&Math.abs(p.y+p.h-b.y-b.h)<.01&&(p.x<W/2)===(b.x<W/2)&&!by(p,b.x-p.x-p.w))side.left(b)});
   for(const P of bays.values()){const x=P[0].x,y=Math.min(...P.map(b=>b.y)),e=P[P.length-1];sheet(P,x,y,e.x+e.w-x,e.y+e.h-y,P[0].z+P[0].d)}
-  sheet(wood,0,0,W,H,D);R.append(...L)};
+  sheet(wood,0,0,W,H,D);
+  // (v157: and it can be turned all the way round now: the back of it, one board over all)
+  {const f=look(document.createElement('i'),'frame',W,H,.34);f.style.marginLeft=-W/2+'px';f.style.marginTop=-H/2+'px';f.style.transform=`rotateY(180deg) translateZ(${D/2}px)`;L.push(f)}
+  R.append(...L)};
 
 // ---------- small covers for 달력 and 기록 (they unpacked every cover at its full size) ----------
 const TH=new Map(),thKey=(b,id='front')=>b.id+':'+id+':'+b[id].length;
@@ -10784,6 +10803,83 @@ const I=window.RWIDLE;if(!I)return;
  newFaces=function(){const f=next||_nf();next=null;setTimeout(ahead,3000);return f};ahead()}
 // the letters shown in Aa: the first look at them unpacked the fonts, 0.26 s
 for(const f of ['NanumHandGrandpa','Galmuri11'])I.add('font'+f,()=>document.fonts.load(`20px ${f}`,'가나다 Aa'));
+})();
+
+// ===== v157 — by hand: sheets that bend, and things that turn all the way round =====
+// 사용자(아이폰 0.9.66): "책 표지 잡고 넘길때 앞 표지 속도가 너무 빠른데 이 누르는 사람의 속도에 맞춰서 관성 맞춰줘 지금은 혼자 빠르다 책도 좀 넘기는 느낌 추가해주고
+//   책 3d모델링도 360도가 아니라 180도 돌아가네 360도 사용자가 돌리고 싶은 만큼 잡고 돌리는 속도 다 맞춰줘 전체적으로"
+//   and, with a picture of an open diary, pink on the left and cream on the right: "이거 색상도 바뀌도록 좌우 맞춰서".
+// How far a leaf goes with the finger, and what it does when it is let go: src/v98.js (reach, Fall). Here: what the paper itself does, and the turning of
+// the 3D book, the new diary and the little bookcase.
+(()=>{
+const $i=i=>document.getElementById(i),now=()=>performance.now(),A=window.RWAP;if(!A)return;
+const calm=()=>!A.on||A.calm(),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),R=Math.PI/180;
+
+// ================= a sheet of paper =================
+// A leaf was one stiff plate. A sheet is lifted by its outer edge: that edge leads and the part at the spine follows; let go, it falls and the edge trails
+// behind, held up by the air. So the leaf is made of narrow strips, each a little further round than the one before it, and darker the more it turns away
+// from the light. A cover stays a board.
+const N=7,LAP=2;
+if(typeof dvPrepare==='function'&&typeof dvSetP==='function'&&$i('dvBook')){
+const book=$i('dvBook');
+const paper=()=>`<div class="dy-pg dy-under${dyPgClass()}"></div>`;
+// the shade of a strip: a plain film as dark as its lighter edge, and over it one that darkens evenly towards its darker edge (two films that darken towards each
+// other left the middle of every strip lighter). The second is a picture of a line, drawn out by the phone: as a gradient it would be one more surface to paint
+// for every strip before the page can move.
+const film=(()=>{let u='';return ()=>{if(!u){const c=document.createElement('canvas');c.width=64;c.height=8;const g=c.getContext('2d'),l=g.createLinearGradient(0,0,64,0);l.addColorStop(0,'rgba(26,15,6,0)');l.addColorStop(1,'rgba(26,15,6,1)');g.fillStyle=l;g.fillRect(0,0,64,8);u=c.toDataURL('image/png')}
+  const a=document.createElement('i'),b=document.createElement('img');a.className=b.className='dy-lit';b.alt='';b.decoding='sync';b.src=u;return [a,b]}})();
+function bend(T){const W=DY.PW,w=W/N,leaf=T.leaf,left=leaf.classList.contains('dy-l'),src=[T.fF,T.fB].map(f=>f&&f.querySelector('.dy-pg,.dy-closed'));if(!src[0]||!src[1])return;
+  for(const im of leaf.querySelectorAll('img')){const s=im.getAttribute('src')||'';if(s.length>1500)im.src=RWU(s)}   // (seven copies of a page share its pictures)
+  const S=[];for(let i=0;i<N;i++){const e=document.createElement('div');e.className='dy-bs';e.style.width=w+'px';e.style.left=(left?W-w:0)+'px';e.style.transformOrigin=(left?'100%':'0')+' 50%';
+    const from=[left?W-(i+1)*w:i*w,left?i*w:W-(i+1)*w],F=src.map((pg,k)=>{const f=document.createElement('div');f.className='dy-face '+(k?'dy-b':'dy-f');f.style[left?'left':'right']=-LAP+'px';   // (it runs on a little under the next one, or the page behind would shine through the seams)
+      const n=document.createElement('div'),lit=film();n.className='dy-in';n.style.left=((k===1)!==left?LAP:0)-from[k]+'px';n.append(i===N-1?pg:pg.cloneNode(true));f.append(n,...lit);e.append(f);return {f,lit}});S.push({e,f:F[0],b:F[1],vis:null})}
+  leaf.classList.add('dy-bend');leaf.replaceChildren(...S.map(s=>s.e));T.bend={S,left,w,x:0,v:0,t:now(),p:T.p,vp:0}}
+// where each strip stands. m: degrees from flat, counted from the side the leaf lies on at the start of its own turn
+function draw(T){const B=T.bend,p=T.p,s=Math.sin(p*Math.PI),dir=T.end>T.start?1:-1,sg=B.left?1:-1,m0=Math.abs(T.start),b=B.x*s*(m0?-1:1);
+  T.leaf.style.transform=`translateZ(${(1.5+s*9).toFixed(1)}px)`;T.shade.style.opacity=(.34*s).toFixed(3);
+  const base=T.start+(T.end-T.start)*p,m=Math.abs(base),turn=i=>clamp(m+b*((i+.5)/N-.5),0,180),X0=B.left?DY.PW:0,mid=T.gc.two?DY.PW:DY.PW/2,off=B.left?0:(T.gc.two?DY.PW:0);let x=0,z=0;
+  for(let i=0;i<N;i++){const q=B.S[i],a=sg*turn(i),r=a*R,c=Math.cos(r),n=Math.sin(r);
+    q.e.style.transform=`translate3d(${x.toFixed(2)}px,0,${z.toFixed(2)}px) rotateY(${a.toFixed(2)}deg)`;
+    const hx=off+X0+x+sg*-1*B.w*c/2,front=n*(mid-hx)+c*(2200-z)>0;                  // which of its two faces looks at us
+    if(front!==q.vis){q.vis=front;q.f.f.style.visibility=front?'':'hidden';q.b.f.style.visibility=front?'hidden':''}
+    // its shade runs evenly from the seam before it to the seam after it, so no strip is to be seen
+    const side=front?q.f:q.b,at=j=>{const g=sg*(j<=0?turn(0):j>=N?turn(N-1):(turn(j-1)+turn(j))/2)*R;return clamp((.9-(front?1:-1)*(Math.sin(g)*-.42+Math.cos(g)*.9))*.36,0,.4)},s0=at(i),s1=at(i+1),l=front===!B.left?s0:s1,o=front===!B.left?s1:s0;
+    const lo=Math.min(l,o),hi=Math.max(l,o);side.lit[0].style.opacity=lo.toFixed(3);side.lit[1].style.opacity=((hi-lo)/(1-lo)).toFixed(3);side.lit[1].style.transform=l>o?'scaleX(-1)':'none';
+    x+=-sg*B.w*c;z+=sg*B.w*n}
+}
+// the bend follows the hand and the air with a little give, so the sheet moves on for a moment when the hand stops
+function live(T){const B=T.bend,t=now(),d=Math.min(.05,(t-B.t)/1000);if(d<=0)return;B.t=t;const vp=(T.p-B.p)/d;B.p=T.p;B.vp+=(vp-B.vp)*Math.min(1,d*18);
+  const h=A.page&&A.page.H&&A.page.H.drag,to=h?46+clamp(B.vp*16,-30,30):-clamp(B.vp*30,-52,52);
+  for(let k=0;k<4;k++){const e=d/4;B.v+=((to-B.x)*210-B.v*15)*e;B.x+=B.v*e}}
+// ---------- the sheets under a cover come up a little with it and sink back ----------
+function follow(T,opening){const left=T.leaf.classList.contains('dy-l'),own=book.querySelector(T.gc.two?(left?'.dy-slot.dy-l':'.dy-slot.dy-r'):'.dy-slot.dy-one');if(!own||T.cover&&!opening||!T.cover&&!T.gc.two&&T.dir<0)return;
+  const mk=()=>{const e=document.createElement('div');e.className=own.className;e.innerHTML=paper();return e},L=T.cover?[mk(),mk(),mk()]:[mk()];own.before(...L);
+  // [the sheet, how closely it clings to what lifts it, how far it comes up, from where on it sinks back]
+  T.fol=T.cover?[[L[1],.5,9,.2,.72],[L[2],.68,19,.26,.84],[own,.84,31,.32,.95]]:[[own,.5,8,.24,.86]];T.fs=left?1:-1;for(const f of T.fol){f[0].classList.add('dy-lift');f[0].style.transformOrigin=(left?'100%':'0')+' 50%'}}
+const smooth=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+function lift(T){T.fol.forEach(([e,k,max,a,b],i)=>{const m=Math.min(180*T.p*k,max*(1-smooth(a,b,T.p)));e.style.transform=`translateZ(${(.3*(i+1)).toFixed(1)}px) rotateY(${(T.fs*m).toFixed(2)}deg)`;e.style.setProperty('--li',(m/90).toFixed(3))})}
+{const _prep=dvPrepare;dvPrepare=function(dir){const shut=DV.b&&DV.views[DV.vi]&&isClosedView(DV.views[DV.vi]),T=_prep.apply(this,arguments);if(!T||T.flat||calm())return T;
+  try{if(T.cover||T.same)follow(T,shut);if(!T.cover){bend(T);if(T.bend){const run=()=>{if(!T.leaf.isConnected)return;live(T);draw(T);requestAnimationFrame(run)};requestAnimationFrame(run)}}dvSetP(T,T.p)}catch(e){console.warn('sheet',e);try{window.RWERR&&RWERR('sheet',e)}catch(x){}}
+  return T}}
+{const _set=dvSetP;dvSetP=function(T,p){if(T&&T.fol){T.p=p;lift(T)}if(T&&T.bend){T.p=p;draw(T);return}return _set.apply(this,arguments)}}
+}
+
+// ================= turning a thing by hand =================
+// The edge that is taken goes with the finger: from one side of the thing to the other is half a turn, so a stroke over the screen is a whole one. Any way
+// round, any number of times. Let go, it turns on at the finger's speed and runs down.
+const each=w=>clamp(180/Math.max(1,w),.62,1.2),RUN=.42;
+const SP=window.RWSPIN={each,
+  // begin(x, y, rx, ry, w, h): a hold; hold.to(x, y) → [rx, ry]; hold.off() → [speed of rx, speed of ry] in degrees a second
+  // A stroke that sets out sideways turns it sideways, and one up or down tips it: what a hand strays from that by, up to 34 px, does nothing (after a few strokes
+  // the book stood askew). A slanting stroke turns it both ways.
+  begin(x,y,rx,ry,w,h){const tr=new A.Trail(),kx=each(w)*(Math.cos(rx*R)<0?-1:1),ky=each(h),past=(d,o)=>d>o?d-o:d<-o?d+o:0;let x0=x,y0=y,on=false,ox=0,oy=0,px=0,py=0;tr.add(x,y,now());   // (kx: upside down, the far side is the near one)
+    return {get moved(){return on},to(x,y){tr.add(x,y,now());if(!on){const a=Math.abs(x-x0),b=Math.abs(y-y0);if(Math.hypot(a,b)<6)return null;on=true;if(a>b*1.3)oy=34;else if(b>a*1.3)ox=34;x0=x;y0=y}px=past(x-x0,ox);py=past(y-y0,oy);return [rx-py*ky,ry+px*kx]},
+      off(){const [vx,vy]=on?tr.speed(now()):[0,0];return [py?clamp(-vy*ky,-1400,1400):0,px?clamp(vx*kx,-2200,2200):0]}}},
+  // runs on from (rx, ry) at that speed; set(rx, ry) → false stops it
+  run(rx,ry,[vx,vy],set,end){let raf=0,live=true;const t0=now(),step=()=>{if(!live)return;const t=(now()-t0)/1000,e=Math.exp(-t/RUN),d=RUN*(1-e);if(set(rx+vx*d,ry+vy*d)===false){live=false;return}
+      if(Math.hypot(vx,vy)*e<4){live=false;end&&end();return}raf=requestAnimationFrame(step)};
+    if(Math.hypot(vx,vy)<24||A.calm()){end&&end();return {stop(){}}}raf=requestAnimationFrame(step);return {stop(){live=false;cancelAnimationFrame(raf)}}},
+  near:(v,to)=>to+360*Math.round((v-to)/360)};   // the view `to`, by the shortest way from v
 })();
 
 // ===== v148 — 처음 설명의 책은 저작권이 끝난 고전으로 =====
