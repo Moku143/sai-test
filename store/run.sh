@@ -1,3 +1,3 @@
 #!/bin/bash
-# 1798473482
-node store/info.mjs
+# 1798473733
+node store/iap.mjs
