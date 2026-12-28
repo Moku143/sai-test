@@ -1,0 +1,20 @@
+# The App Store page of 책일기, prepared through Apple's API with this repository's own key. Side branch only; nothing is submitted for review.
+name: store
+on:
+  push:
+    branches: [store]
+    paths: ['store/run.sh']
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: store, fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: bash store/run.sh
