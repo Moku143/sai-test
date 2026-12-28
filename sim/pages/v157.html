@@ -2517,7 +2517,8 @@ html.native-nav.deep-wood[data-theme=light] body :is(.grid-btn,.set-btn,#_){colo
 html.native-nav.deep-wood[data-theme=light] body :is(.grid-btn,.set-btn,#_):not(.rw-ng){background:rgba(26,18,12,.46)!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.14)!important}
 /* ===== v157 — sheets that bend (src/v105.js) ===== */
 .dy-bs{position:absolute;top:0;height:100%;transform-style:preserve-3d}
-.dy-bs .dy-face{overflow:hidden}
+.dy-bs .dy-face{overflow:hidden;opacity:.999}   /* (.999: the iPhone then makes one picture of a strip and its shade. Without it the strips, the pages and the shades were sorted by depth one by one, and where
+   a strip runs on under the next its shade came to lie on that one: a dark line at every seam of a page that is turned back) */
 .dy-bs .dy-in{position:absolute;top:0;width:300px;height:428px}
 .dy-lit{position:absolute;left:-3px;top:-3px;width:calc(100% + 6px);height:calc(100% + 6px);max-width:none;opacity:0;pointer-events:none;will-change:opacity}   /* (past the strip's edges: its own soft edge would leave a light line there) */
 i.dy-lit{background:#1a0f06}
@@ -10837,8 +10838,8 @@ function bend(T){const W=DY.PW,w=W/N,leaf=T.leaf,left=leaf.classList.contains('d
   // (until then the stiff leaf has the same light on it as the strips will have; its own gleam would go out at that moment)
   const own=[T.fF,T.fB].map(f=>{for(const g of f.querySelectorAll('.dy-gloss'))g.remove();const l=document.createElement('i');l.className='dy-lit dy-film';f.append(l);return l});
   const S=[],one=()=>{const i=S.length,e=document.createElement('div');e.className='dy-bs';e.style.width=w+'px';e.style.left=(left?W-w:0)+'px';e.style.transformOrigin=(left?'100%':'0')+' 50%';e.style.transform=`translate3d(${((left?-1:1)*i*w).toFixed(2)}px,0,-.6px)`;
-    const from=[left?W-(i+1)*w:i*w,left?i*w:W-(i+1)*w],F=src.map((pg,k)=>{const f=document.createElement('div');f.className='dy-face '+(k?'dy-b':'dy-f');f.style[left?'left':'right']=-LAP+'px';if(k)f.style.visibility='hidden';   // (it runs on a little under the next one, or the page behind would shine through the seams)
-      const n=document.createElement('div'),lit=film();n.className='dy-in';n.style.left=((k===1)!==left?LAP:0)-from[k]+'px';const g=pg.cloneNode(true);if(i)g.style.boxShadow='none';n.append(g);f.append(n,...lit);e.append(f);return {f,lit}});   // (the shadow at the seam reaches 26 px: only the strip there has to draw it)
+    const from=[left?W-(i+1)*w:i*w,left?i*w:W-(i+1)*w],lap=i<N-1?LAP:0,F=src.map((pg,k)=>{const f=document.createElement('div'),at=(k===1)!==left?lap:0;f.className='dy-face '+(k?'dy-b':'dy-f');f.style[left?'left':'right']=-lap+'px';if(k)f.style.visibility='hidden';   // (it runs on a little under the next one, or the page behind would shine through the seams)
+      const n=document.createElement('div'),lit=film();n.className='dy-in';n.style.left=at-from[k]+'px';const g=pg.cloneNode(true);if(i)g.style.boxShadow='none';n.append(g);f.append(n,...lit);e.append(f);return {f,lit}});   // (the shadow at the seam reaches 26 px: only the strip there has to draw it)
     leaf.append(e);S.push({e,f:F[0],b:F[1],vis:null})};
   T.bend={S,left,w,x:0,v:0,t:now(),p:T.p,vp:0,on:false,wait:1,
     see(){const a=(T.start+(T.end-T.start)*T.p)*R,f=Math.cos(a)>0,h=f?'':'hidden';for(const q of S)q.e.style.visibility=h;own[f?0:1].style.opacity=dusk((left?1:-1)*Math.abs(a),f).toFixed(3);T.shade.style.opacity=(.34*Math.sin(T.p*Math.PI)).toFixed(3)},   // (from behind, not every iOS hides their backs: they would show mirrored letters)
