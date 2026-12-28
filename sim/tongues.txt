@@ -1,1 +1,1 @@
-ko zh-Hans ru el ar pl th
+ko zh-Hans ja el ar de

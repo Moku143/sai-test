@@ -15,7 +15,14 @@ final class TonguesTests: XCTestCase {
         throw XCTSkip("no page")
     }
 
-    func js(_ view: WKWebView, _ code: String) async throws -> Any? { try await view.callAsyncJavaScript(code, arguments: [:], in: nil, contentWorld: .page) }
+    // (the plain Objective-C call: the Swift one of the iOS 26 SDK sits in a library that iOS 18 has not)
+    func js(_ view: WKWebView, _ code: String) async throws -> Any? {
+        try await withCheckedThrowingContinuation { (go: CheckedContinuation<Any?, Error>) in
+            view.__callAsyncJavaScript(code, arguments: [:], inFrame: nil, in: .page) { said, wrong in
+                if let wrong { go.resume(throwing: wrong) } else { go.resume(returning: said) }
+            }
+        }
+    }
 
     func wait(_ view: WKWebView, _ test: String, _ seconds: Int = 60) async throws {
         for _ in 0..<(seconds * 2) {
