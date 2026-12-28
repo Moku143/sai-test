@@ -1,8 +1,8 @@
 // the two passes: made once, then name, description, price (Korea is the base, Apple works out the rest) and countries
 import {api,theApp} from './asc.mjs';import fs from 'node:fs';
 const D=JSON.parse(fs.readFileSync('store/data.json','utf8')),app=await theApp(),id=app.id;
-const NOTE1='One 100-day diary. The first diary (up to 30 days) is free. To see the purchase: tap the + button, choose the diary, set the dates to 100 days, tap Make. The pass is used up when the diary is made; an unused pass is kept in the Keychain of the device. The app has no account and no server.';
-const NOTE2='Any number of diaries, each up to 365 days. Bought once, not a subscription. To see the purchase: tap the + button, choose the diary, set the dates to one year, tap Make. Restore is in Settings and under the price list. The app has no account and no server.';
+const NOTE1='One 100-day diary. The first diary (up to 30 days) is free. To see the purchase: tap +, "Make a diary", tap the dates, choose 100 days, tap Create. The pass is used up when the diary is made; an unused pass is kept in the Keychain of the device. The app has no account and no server.';
+const NOTE2='Any number of diaries, each up to 365 days. Bought once, not a subscription. To see the purchase: tap +, "Make a diary", tap the dates, choose 1 year, tap Create. "Restore purchases" is on the same sheet and in Settings. The app has no account and no server.';
 const P=[{pid:'app.readwood.ios.diary100',type:'CONSUMABLE',name:'100일 일기장 이용권',won:3300,k:0,note:NOTE1},{pid:'app.readwood.ios.unlimited',type:'NON_CONSUMABLE',name:'무제한 이용권',won:9900,k:1,note:NOTE2}];
 const all=async p=>{let out=[],n=p;while(n){const r=await api('GET',n,null,true);out=out.concat(r.j?.data||[]);n=r.j?.links?.next}return out};
 const have=await all(`/v1/apps/${id}/inAppPurchasesV2?limit=200`),T=(await all('/v1/territories?limit=200')).map(x=>x.id);console.log('there now:',have.map(x=>x.attributes.productId+' '+x.attributes.state).join(', ')||'none','· countries',T.length);
