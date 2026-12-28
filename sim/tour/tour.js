@@ -5,6 +5,7 @@ const AUDIT=()=>{const W=innerWidth,H=innerHeight,out=new Set(),ko=document.docu
   const R=document.createRange();R.selectNodeContents(n);const r=R.getBoundingClientRect();if(r.width<1||r.height<1)continue;const cy=(r.top+r.bottom)/2,cx=(r.left+r.right)/2;if(cy<0||cy>H)continue;
   let shown=false;for(const x of [cx,r.left+3,r.right-3]){const h=document.elementFromPoint(Math.min(W-1,Math.max(1,x)),cy);if(h&&(e.contains(h)||h.contains(e)||h.closest('button')&&h.closest('button')===e.closest('button'))){shown=true;break}}
   const pe=getComputedStyle(e).pointerEvents==='none';if(!shown&&!pe)continue;
+  {let q=e,f=1;while(q&&q!==document.documentElement){const T=getComputedStyle(q).transform;if(T&&T!=='none'){const m=new DOMMatrixReadOnly(T);if(m.m11*m.m22-m.m12*m.m21<0)f=-f}q=q.parentElement}if(f<0)out.add(`mirrored\t${name(e)}\t${t.slice(0,40)}`)}
   const user=!ko&&HAN.test(t);
   let a=e,clip=null;while(a&&a!==document.body){const s=getComputedStyle(a);if(s.overflowX!=='visible'){clip=a;break}a=a.parentElement}
   const sc=clip&&/auto|scroll/.test(getComputedStyle(clip).overflowX)&&clip.scrollWidth>clip.clientWidth+1;const cr=clip?clip.getBoundingClientRect():{left:0,right:W};
