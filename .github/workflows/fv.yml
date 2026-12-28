@@ -1,4 +1,4 @@
-# LAB (side branch only): which form of the two fonts an iPhone opens (Safari on the virtual iPhone)
+# LAB (side branch only): which form of the two fonts an app's web view opens on the virtual iPhone
 name: fv
 on:
   push:
@@ -6,20 +6,22 @@ on:
     paths: ['sim/fv/**']
 jobs:
   fv:
-    strategy: { fail-fast: false, matrix: { os: [macos-15, macos-26, macos-15-intel] } }
+    strategy: { fail-fast: false, matrix: { os: [macos-15-intel, macos-15, macos-26] } }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+    timeout-minutes: 28
     steps:
       - uses: actions/checkout@v4
         with: { ref: icon-lab, fetch-depth: 1 }
       - run: |
           set +e; X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); sudo xcode-select -s "$X"; mkdir -p out
           (nohup python3 sim/fv/serve.py "$PWD/out/report.txt" >/dev/null 2>&1 &)
-          xcrun swiftc -O sim/fv/host.swift -o out/host && (out/host sim/fv | tee out/host.txt); mv out/report.txt out/report-host.txt; rm -f out/host
           RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;r=[x for x in json.load(sys.stdin)['runtimes'] if x.get('isAvailable') and x['platform']=='iOS'];r.sort(key=lambda x:[int(v) for v in x['version'].split('.')]);print('all',[x['version'] for x in r],file=sys.stderr);print(r[-1]['identifier'])" 2>out/runtimes.txt); echo "$RT" | tee -a out/runtimes.txt
-          U=$(xcrun simctl create fv com.apple.CoreSimulator.SimDeviceType.iPhone-16 "$RT"); xcrun simctl boot $U; xcrun simctl bootstatus $U -b >/dev/null 2>&1
-          for i in $(seq 40); do [ -s out/report.txt ] && break; xcrun simctl openurl $U "http://127.0.0.1:8765/app.html?$i"; for k in 1 2 3 4; do sleep 5; [ -s out/report.txt ] && break; done; done; sleep 3
-          xcrun simctl io $U screenshot --type=jpeg out/shot.jpg; cat out/report*.txt
+          U=$(xcrun simctl create fv com.apple.CoreSimulator.SimDeviceType.iPhone-16 "$RT"); xcrun simctl boot $U
+          mkdir -p Mini.app; xcrun -sdk iphonesimulator swiftc -parse-as-library -target $(uname -m)-apple-ios17.0-simulator sim/fv/mini.swift -o Mini.app/Mini 2>&1 | tail -5
+          printf '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict><key>CFBundleIdentifier</key><string>lab.mini</string><key>CFBundleExecutable</key><string>Mini</string><key>CFBundleName</key><string>Mini</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>1</string><key>CFBundleVersion</key><string>1</string><key>UILaunchScreen</key><dict/><key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict><key>MinimumOSVersion</key><string>17.0</string><key>UIDeviceFamily</key><array><integer>1</integer></array></dict></plist>' > Mini.app/Info.plist; codesign -s - --force Mini.app; ls -la Mini.app
+          xcrun simctl bootstatus $U -b >/dev/null 2>&1; for i in 1 2 3 4 5; do xcrun simctl install $U Mini.app && break; sleep 10; done; xcrun simctl launch $U lab.mini
+          for i in $(seq 90); do sleep 5; [ "$(wc -l < out/report.txt 2>/dev/null || echo 0)" -ge 2 ] && break; [ $((i%20)) = 0 ] && xcrun simctl launch --terminate-running-process $U lab.mini; done
+          xcrun simctl io $U screenshot --type=jpeg out/shot.jpg; cat out/report.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'fv-${{ matrix.os }}', path: out, if-no-files-found: ignore }
