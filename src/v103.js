@@ -66,8 +66,8 @@ let MOVE=null;
 // (The mark under the tab began to move only when the page behind it had been put together.) A press by hand lights the tab and shows it to the
 // phone's glass first; what the tab does follows after the next frame. A page fades in and settles, as the phone's own tabs do.
 {const nav=document.querySelector('.app-nav'),TABS={navShelf:()=>libraryEl,navCal:()=>$i('calPanel'),navNotes:()=>$i('notesPanel')};let again=false;
- nav.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!e.isTrusted||again||!TABS[b.id]||!A()||!A().on)return;const p=TABS[b.id]();if(!p||!p.hidden)return;
-   e.stopImmediatePropagation();e.preventDefault();for(const id in TABS){const t=$i(id);t&&t.classList.toggle('active',id===b.id)}try{window.RWNAV&&RWNAV.sync()}catch(x){}
+ nav.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!(e.isTrusted||window.RWLAB)||again||!TABS[b.id]||!A()||!A().on)return;const p=TABS[b.id]();if(!p||!p.hidden)return;
+   e.stopImmediatePropagation();e.preventDefault();for(const id in TABS){const t=$i(id);t&&t.classList.toggle('active',id===b.id)}try{if(window.RWNAV){RWNAV.give&&RWNAV.give();RWNAV.sync()}}catch(x){}
    requestAnimationFrame(()=>setTimeout(()=>{again=true;try{b.click()}finally{again=false}},0))},true);
  // (The shelf does not fade itself: it would have to be painted twice, once by itself and once more when it has come. A plain sheet of the wall's colour over it
  //  gives way instead.) What comes is drawn first and then moves, as in src/v98.js (play). v155: so it must be there to be seen from the first moment on: beginning at
@@ -146,7 +146,7 @@ window.RWSMALL={get:(b,id='front')=>!b||plain(b[id])?null:url(thKey(b,id)),async
 let fitted=false;function fit(){if(fitted)return;fitted=true;
   const once=(e,shape,f)=>{if(!e||getComputedStyle(e).display!=='none')return;const s=e.style,d=s.getPropertyValue('display'),p=s.getPropertyPriority('display'),v=s.visibility;s.setProperty('display',shape,'important');s.visibility='hidden';let back=null;try{back=f&&f();e.offsetHeight}finally{back&&back();s.removeProperty('display');if(d)s.setProperty('display',d,p);s.visibility=v}};
   I.add('fit1',()=>once(modal,'block',()=>{const t=$i('bookTitle'),was=t.textContent;t.textContent='책일기 Aa1';return ()=>{t.textContent=was}}));
-  I.add('fit2',()=>once($i('styleSheet'),'block'));I.add('fit3',()=>once($i('settings'),'grid'));I.add('fit4',()=>once($i('addMenu'),'block'))}
+  I.add('fit2',()=>once($i('styleSheet'),'block'));I.add('fit3',()=>once($i('settings'),'grid'));I.add('fit4',()=>once($i('addMenu'),'block'));I.add('fit5',()=>once($i('diaryMaker'),'flex'))}   // (v156: 일기장 만들기 as well)
 
 // ---------- what is made ready, and in which order: what can be pressed on this screen first ----------
 function prepare(){if(!window.RWREADY||!woodGL&&woodGL!==false)return;const H=innerHeight,seen=b=>{const e=bookButtons[b.id];if(!e||!e.isConnected)return false;const r=e.getBoundingClientRect();return r.bottom>0&&r.top<H};

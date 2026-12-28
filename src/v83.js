@@ -12,12 +12,15 @@ const theme=()=>root.dataset.theme||'brown';
 // v154: a page or a sheet on its way out takes no touch any more, but it is still there to be seen: the glass over what lies under it waits until it is gone.
 // (The round buttons of the shelf stood on the sheet that was still going down.)
 const LEAVE='.ap-bye,.ap-ghost',leaving=not=>[...document.querySelectorAll(LEAVE)].filter(e=>e.id!==not).map(e=>({r:e.getBoundingClientRect(),o:+getComputedStyle(e).opacity})).filter(q=>q.o>.35&&q.r.width>40&&q.r.height>40);
+// v156: the page of an opened book comes up softly. While it can hardly be seen yet, it takes nothing away: the bar and the buttons go when it has come up half way.
+// (They went at the first moment, and the foot of the shelf stood bare while the book was on its way.)
+let softly=false,shelfBits=null;const faint=e=>{if(!e.closest('#modal,#diaryView'))return false;for(let o=1;e&&e!==document.body;e=e.parentElement){o*=+getComputedStyle(e).opacity;if(o<.45)return true}return false};
 const under=(L,x,y)=>L.some(({r})=>x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom);
 function navState(){const tabs=TABS.map(id=>document.getElementById(id)).filter(Boolean),add=document.getElementById('navAdd');if(tabs.length<2||!add)return null;
   const n=nav.getBoundingClientRect(),a=add.getBoundingClientRect(),bar={left:n.left,top:n.top,width:Math.max(0,a.left-10-n.left),height:n.height};
   const top=document.elementFromPoint(bar.left+bar.width/2,bar.top+bar.height/2);
   // (v155: 꾸미기 comes to rest above the bar and goes by behind it on its way. The bar used to go and come back each time.)
-  const on=!!top&&(nav.contains(top)||shows&&!!top.closest('#styleSheet'));
+  const on=!!top&&(nav.contains(top)||shows&&(!!top.closest('#styleSheet')||(softly=faint(top))));
   const show=!window.RWHOLD&&on&&!under(leaving('styleSheet'),bar.left+bar.width/2,bar.top+bar.height/2)&&n.width>60&&getComputedStyle(nav).display!=='none'&&getComputedStyle(nav).visibility!=='hidden';
   // the style sheet lights 꾸미기 as well as the page under it: the page's own tab is the one that counts
   let active=tabs.findIndex(t=>t.classList.contains('active')&&t.id!=='navStyle');if(active<0)active=tabs.findIndex(t=>t.classList.contains('active'));
@@ -47,10 +50,15 @@ let seen=new Map(),uid=0;const marked=new Set(),names=new WeakMap(),nameOf=el=>n
 const textNode=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);for(let n=w.nextNode();n;n=w.nextNode())if(n.nodeValue.trim()&&!n.parentElement.closest('svg'))return n;return null};
 const rgba=c=>{const m=String(c).match(/[\d.]+/g)||[];return m.length>=3?[+m[0],+m[1],+m[2],m.length>3?+m[3]:1]:[128,128,128,1]};
 function bitsState(){const items=[],els=[],now=performance.now(),next=new Map(),L=leaving();let wait=L.length>0;if(window.RWHOLD)return {items,els,wait:false};
-  for(const el of document.querySelectorAll(BITS)){const r=el.getBoundingClientRect();if(r.width<30||r.height<30||r.height>76||r.width>170)continue;
+  // v156: the glass of the shelf's two buttons waits until the shelf has come to rest (src/v103.js: the veil; src/v101.js: the start); the page draws them alike meanwhile.
+  // (Put over a page that was still changing, it took its tone from what had been there before: light first, then dark.)
+  const late=!!document.querySelector('.sh-veil')||now<(window.RWLATE||0);
+  // (the page takes the two away the moment a book is opened; their glass stays until that book's page can be seen)
+  {const M=document.getElementById('modal');if(shelfBits&&M&&M.classList.contains('open')&&!M.classList.contains('ap-bye')&&faint(M)){return {items:shelfBits.items,els:shelfBits.els,wait:true}}}
+  for(const el of document.querySelectorAll(BITS)){if(late&&el.matches('.grid-btn,.set-btn')){wait=true;continue}const r=el.getBoundingClientRect();if(r.width<30||r.height<30||r.height>76||r.width>170)continue;
     const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')continue;const own=parseFloat(cs.opacity);if(!(own>.25))continue;
     if((parseFloat(cs.borderTopLeftRadius)||0)<Math.min(r.width,r.height)/2-1.5)continue;
-    const top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!top||!el.contains(top))continue;if(L.length&&under(L,r.left+r.width/2,r.top+r.height/2))continue;
+    const top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!top)continue;if(!el.contains(top)){if(!(marked.has(el)&&faint(top)))continue;wait=true}if(L.length&&under(L,r.left+r.width/2,r.top+r.height/2))continue;
     let a=1;for(let p=el.parentElement;p&&p!==document.body&&a>=.98;p=p.parentElement)a*=parseFloat(getComputedStyle(p).opacity);if(a<.98){wait=true;continue}
     const m=seen.get(el)||{id:nameOf(el)},k=[r1(r.left),r1(r.top),r1(r.width),r1(r.height)].join();if(m.k!==k){m.k=k;m.t=now}next.set(el,m);
     if(now-m.t<50){wait=true;continue}                                  // still moving, or only just there
@@ -70,20 +78,23 @@ function mark(v){native=v;if(v)root.classList.add('native-nav')}
 // buttons went first and left the shelf bare for a moment before the opened book was there.)
 let shows=false,had=0;const drawn=()=>new Promise(r=>{let done=false;const f=()=>{if(!done){done=true;r()}};setTimeout(f,260);requestAnimationFrame(()=>setTimeout(f,0))});   // (v155: right after the frame that covers it has been handed over)
 async function sync(){if(native===false)return;if(busy){again=true;return}busy=true;
-  try{let st=navState();if(st&&native&&shows&&!st.show){await drawn();st=navState()}if(st){const key=JSON.stringify(st);if(key!==lastNav){shows=st.show;
+  try{softly=false;let st=navState();if(st&&native&&shows&&!st.show){await drawn();st=navState()}if(st){const key=JSON.stringify(st);if(key!==lastNav){shows=st.show;
       if(native&&!sentIcons&&!icons){try{icons=await makeIcons()}catch(e){icons=null}}
       const msg=(!sentIcons&&icons)?{...st,icons}:st;const r=await call('BookScan','nav',msg);lastNav=key;if(msg.icons)sentIcons=true;if(native===null)mark(!!(r&&r.native))}}
     if(native){let b=bitsState();if(b.items.length<had){await drawn();b=bitsState()}const key=JSON.stringify(b.items);
-      if(key!==lastBits){had=b.items.length;const keep=new Set(b.els);for(const el of [...marked])if(!keep.has(el)){el.classList.remove('rw-ng');marked.delete(el)}   // what leaves is drawn by the page again at once
+      if(key!==lastBits){had=b.items.length;shelfBits=b.els.length&&b.els.every(e=>e.matches('.grid-btn,.set-btn'))?{items:b.items,els:b.els}:null;const keep=new Set(b.els);for(const el of [...marked])if(!keep.has(el)){el.classList.remove('rw-ng');marked.delete(el)}   // what leaves is drawn by the page again at once
         const need={};for(const it of b.items)if(it.icon&&!sentPics.has(it.icon))need[it.icon]=pics.get(it.icon);
         const r=await call('BookScan','glass',{items:b.items,pics:need});lastBits=key;for(const k of Object.keys(need))sentPics.add(k);
         if(r&&r.native)for(const el of b.els){el.classList.add('rw-ng');marked.add(el)}}
-      if(b.wait)setTimeout(sync,70)}}
+      if(b.wait||softly)setTimeout(sync,b.wait&&!softly?70:40)}}
   catch(e){if(native===null)native=false}finally{busy=false;if(again){again=false;sync()}}}
 // asked at once, before the bar is laid out: on a phone with real glass the page's own bar is never seen, not even at the start
 (async()=>{try{const r=await call('BookScan','nav',{show:false,theme:theme(),active:-1,bar:{x:0,y:0,w:0,h:0},add:{x:0,y:0,w:0,h:0},tabs:[]});if(native===null)mark(!!(r&&r.native))}catch(e){if(native===null)native=false}})();
 let queued=false;function soon(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;sync()})}
-window.RWNAV={tap:i=>{const el=i===4?document.getElementById('navAdd'):document.getElementById(TABS[i]);if(el){try{el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}catch(e){}el.click()}setTimeout(sync,0);setTimeout(sync,120)},sync,state:navState,bits:bitsState};
+window.RWNAV={tap:i=>{const el=i===4?document.getElementById('navAdd'):document.getElementById(TABS[i]);if(el){try{el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}catch(e){}el.click()}setTimeout(sync,0);setTimeout(sync,120)},sync,state:navState,bits:bitsState,
+  // v156: on the way to another page the two are given back to the page, so that they leave with the shelf. (Their glass stood on the calendar for a moment.)
+  give(){if(!native)return;const G=[...marked].filter(e=>e.matches('.grid-btn,.set-btn'));if(!G.length)return;window.RWLATE=performance.now()+400;for(const el of G){el.classList.remove('rw-ng');marked.delete(el)}
+    had=0;lastBits='[]';shelfBits=null;call('BookScan','glass',{items:[],pics:{}}).catch(()=>{})}};
 setInterval(sync,220);for(const ev of ['click','pointerup','resize','orientationchange'])addEventListener(ev,()=>{setTimeout(sync,0);setTimeout(sync,90);setTimeout(sync,260)},true);
 addEventListener('scroll',soon,true);
 // the moment something is put over a control (a sheet shown, a book opened) its glass goes, without waiting for the next look

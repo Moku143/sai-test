@@ -30,7 +30,7 @@ window.ntStatus=function(b,el){try{window.RWREAD&&window.RWREAD.rd(b)}catch(e){}
   el.textContent=txt;el.classList.add('st');
   if(s!=='todo')queueMicrotask(()=>{const card=el.closest('.nt-card');if(card)card.setAttribute('aria-label',(b.title||'')+(s==='done'?', 다 읽음 ':', 읽는 중 ')+txt+', 책장에서 찾기')})};
 window.ntCover=function(b){const el=document.createElement('span');el.className='nt-cover';
-  const im=document.createElement('img');im.alt='';im.decoding='async';const o=own(b);if(o){im.src=(o===b.front&&window.RWSMALL&&RWSMALL.get(b))||o;el.append(im)}else{el.classList.add('drawn');el.style.backgroundColor=b.color||'#6d3b2a';el.style.color=b.ink||'#f4ecdc';const t=document.createElement('b');t.setAttribute('aria-hidden','true');t.textContent=b.title||'';el.append(t)}
+  const im=document.createElement('img');im.alt='';im.decoding='async';const o=own(b);if(o){const s=o===b.front&&window.RWSMALL&&RWSMALL.get(b);if(s)im.decoding='sync';/* (v156: it is small; put off, the cards stood empty for a moment at every return) */im.src=s||o;el.append(im)}else{el.classList.add('drawn');el.style.backgroundColor=b.color||'#6d3b2a';el.style.color=b.ink||'#f4ecdc';const t=document.createElement('b');t.setAttribute('aria-hidden','true');t.textContent=b.title||'';el.append(t)}
   const diary=!!(b.diary&&!b.diary.journal);
   if(b.goods&&!diary&&window.RWLIVE&&RWLIVE.from(b.goods)&&navigator.onLine!==false)store(String(b.goods)).then(u=>{if(!u)return;const t=new Image();t.onload=()=>{im.src=u;el.replaceChildren(im);el.classList.remove('drawn');el.style.backgroundColor='';el.classList.add('y24');el.dataset.src=RWLIVE.name(b.goods);credit()};t.src=u});
   return el}

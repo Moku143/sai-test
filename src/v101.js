@@ -33,7 +33,7 @@ function mark(){ground();less$.hidden=!S.canLess;more$.setAttribute('aria-label'
 // v151: so did the two buttons, for a moment even under the clock, and the bar came last.) Should the rows ever fail to come, the buttons do.
 const up=()=>{const c=document.documentElement.classList;if(c.contains('rw-up'))return;c.add('rw-up');setTimeout(()=>c.add('rw-was'),700);
   // v154: the phone's own glass (the bar, the buttons) comes when the case has been drawn; it was there a quarter of a second before the case on a slow phone
-  let there=false;window.RWHOLD=true;const show=()=>{if(there)return;there=true;window.RWHOLD=false;for(const t of [0,60,140])setTimeout(()=>{try{window.RWNAV&&RWNAV.sync()}catch(e){}},t)};setTimeout(show,450);if(window.RWAP&&RWAP.caught)RWAP.caught(show);else show()};setTimeout(up,7000);
+  let there=false;window.RWHOLD=true;const show=()=>{if(there)return;there=true;window.RWHOLD=false;window.RWLATE=performance.now()+340;for(const t of [0,60,140])setTimeout(()=>{try{window.RWNAV&&RWNAV.sync()}catch(e){}},t)};setTimeout(show,450);if(window.RWAP&&RWAP.caught)RWAP.caught(show);else show()};setTimeout(up,7000);
 // v152: and with their wood. (On the iPhone simulator the case stood there for a moment in plain colours: its pictures were made, but not unpacked.)
 let rising=false;const rise=()=>{if(rising)return;rising=true;const n=Math.ceil(innerHeight/lib.H),U=lib.tiles?[lib.tiles.crown,lib.tiles.plinth,...Array.from({length:Math.min(n,rowsEl.children.length)},(_,i)=>rowTile(i))]:[];
   const one=u=>new Promise(r=>{if(!u)return r();const i=new Image();i.onload=()=>i.decode?i.decode().then(r,r):r();i.onerror=r;i.src=RWU(u)});
