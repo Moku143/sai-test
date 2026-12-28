@@ -10119,8 +10119,11 @@ function run(sp,draw,rest,eps=.4){let raf=0,live=true;const step=t=>{if(!live)re
 // WebKit draws the pictures anew at every new size.) It can be stopped anywhere; then it says where it was, and how fast.
 // parts: [element, x → styles, options]
 function play(sp,parts,rest,eps=.4){const X=[];for(let i=0;i<150;i++){const c=sp.at(sp.t0+i*1000/60);X.push(c.x);if(i>2&&Math.abs(c.x-sp.to)<eps&&Math.abs(c.v)<eps*12)break}X.push(sp.to);
-  const dur=(X.length-1)*1000/60,an=parts.map(([e,f,o])=>e.animate(X.map(f),{duration:dur,easing:'linear',fill:'both',...o}));let live=true,raf=0,last=null;
-  const put=x=>parts.forEach(([e,f,o],i)=>{if(!o)Object.assign(e.style,f(x));an[i].cancel()}),at=()=>last||sp.at(sp.t0+Math.min(dur,+an[0].currentTime||0));
+  const dur=(X.length-1)*1000/60,an=parts.map(([e,f,o])=>e.animate(X.map(f),{duration:dur,easing:'linear',fill:'both',...o}));let live=true,raf=0,last=null,wc=null;
+  // v154: from rest, what is to move is drawn first, where it stands, and sets out in the frame after that. (The clock used to run from the press on. When the
+  // first picture of a sheet or a book took its time, the movement was half over, or all of it, before anything was to be seen: a jump instead of a slide.)
+  if(Math.abs(sp.v0)<Math.abs(sp.to-sp.x0)*.2){wc=parts.map(([e,f])=>{const k=Object.keys(f(sp.x0)),w=e.style.willChange;e.style.willChange=[k.some(q=>q!=='opacity')&&'transform',k.includes('opacity')&&'opacity'].filter(Boolean).join(', ');return w});for(const a of an)a.pause();const off=n=>requestAnimationFrame(()=>{if(live)n?off(n-1):an.forEach(a=>a.play())});off(1)}
+  const put=x=>parts.forEach(([e,f,o],i)=>{if(!o)Object.assign(e.style,f(x));if(wc)e.style.willChange=wc[i];an[i].cancel()}),at=()=>last||sp.at(sp.t0+Math.min(dur,+an[0].currentTime||0));
   const watch=()=>{if(!live)return;if(an[0].playState==='finished'||(+an[0].currentTime||0)>=dur-.5){live=false;last={x:sp.to,v:0};put(sp.to);rest&&rest();return}raf=requestAnimationFrame(watch)};raf=requestAnimationFrame(watch);
   return {stop(){const c=at();if(live){live=false;last=c;cancelAnimationFrame(raf);put(c.x)}return c},at,get live(){return live}}}
 // where a flick comes to rest (Designing Fluid Interfaces), and how an end gives way
@@ -10608,6 +10611,7 @@ let MOVE=null;
    requestAnimationFrame(()=>setTimeout(()=>{again=true;try{b.click()}finally{again=false}},0))},true);
  for(const id in TABS){const p=TABS[id]();if(!p)continue;let was=p.hidden;new MutationObserver(()=>{if(p.hidden===was)return;was=p.hidden;const a=A();if(was||!a||!a.on||a.calm()||!root.classList.contains('rw-up'))return;
    const an=p.animate(p===libraryEl?[{opacity:.25},{opacity:1}]:[{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:p===libraryEl?200:260,easing:'cubic-bezier(.22,.8,.24,1)'});
+   an.pause();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(an.playState==='paused')an.play()}));   // (drawn first, then shown: as in src/v98.js, play)
    if(p!==libraryEl){const g=getComputedStyle(p).backgroundColor;root.style.background=g;an.onfinish=an.oncancel=()=>{if(root.style.backgroundColor===g)root.style.background=''}}}).observe(p,{attributes:true,attributeFilter:['hidden']})}}
 
 // ---------- the sound: made beforehand; the first touch only wakes it, once what was touched has moved ----------
