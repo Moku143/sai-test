@@ -2542,7 +2542,21 @@ button,[role=button],[role=tab],[role=menuitem],.set-row,summary{-webkit-user-se
 /* what a finger can hit is 44 high, also where the eye sees less */
 .set-seg button,.de-tool{position:relative}.set-seg button::after,.de-tool::after{content:'';position:absolute;inset:-3px 0}
 .dm-color::after{inset:-8px -4px}
-#close:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+/* v159: the ring of the focus is for a keyboard. The iPhone draws it as well when the page itself gives the focus: an amber frame stood round the spine of every
+   book that had just been put back (seen on the virtual iPhone), and one would have stood round ✕ in every opened book */
+html:not(.rw-keys) :focus-visible{outline:none!important}
+html.rw-keys #close:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* ===== v160 — the windows that take words go up with the keyboard (src/v107.js) ===== */
+html body :is(#bcSheet.bc-sheet,.bc-sheet.rw-qsheet,#sendSheet .ss-card,#ask .ask-card){transition:transform var(--kb-s,.25s) cubic-bezier(.38,.7,.125,1)}
+/* its lower margin (made for the bar at the foot of the screen) goes behind the keyboard, all but 12 px */
+html.rw-kb body :is(#bcSheet.bc-sheet,.bc-sheet.rw-qsheet,#sendSheet .ss-card){--tuck:calc(env(safe-area-inset-bottom,0px) + 8px);transform:translateY(calc(var(--tuck) - var(--kb-lift)));
+  max-height:calc(var(--kb-see) - env(safe-area-inset-top,0px) - 8px + var(--tuck));overflow-y:auto;overscroll-behavior:contain}
+html.rw-kb body .bc-sheet.rw-qsheet>*{flex-shrink:0}
+html.rw-kb body .bc-sheet.rw-qsheet .rw-qhint{display:none}
+html.rw-kb body .bc-sheet.rw-qsheet .rw-qt{flex-shrink:1;min-height:84px}
+/* a question with a line to fill in (제목 바꾸기) stands in the middle of what is left */
+html.rw-kb body #ask .ask-card{transform:translateY(calc((env(safe-area-inset-top,0px) - var(--kb-lift))/2))}
 </style></head><body><main id="library" class="library"><div class="lib-crown" aria-hidden="true"></div><div id="rows" class="lib-rows" aria-label="나의 책장"></div><div class="lib-plinth" aria-hidden="true"></div></main><section id="notesPanel" class="notes-panel" hidden><h2>내가 남긴 기록</h2><div id="notesList"></div></section><nav class="app-nav" aria-label="앱 메뉴"><button id="navShelf" class="active"><span>▤</span>책장</button><button id="navNotes"><span>▧</span>기록</button><button id="navAdd" class="nav-add" aria-label="책 추가: 책등 사진 찍기 또는 고르기"><span>＋</span>책 추가</button><button id="navStyle" aria-haspopup="dialog"><span>◐</span>꾸미기</button></nav><input type="file" accept="image/*" capture="environment" id="addPhoto" hidden><input type="file" accept=".saibook,.txt,application/json,text/plain" id="importCard" hidden><div class="add-menu" id="addMenu" role="menu" hidden><button id="addShoot" role="menuitem"><b>책등 찍기</b><span>카메라로 바로 찍어요. 사진은 이 앱 안에만 저장돼요.</span></button><button id="addCard" role="menuitem"><b>받은 책 열기</b><span>친구가 에어드롭으로 보낸 책 카드(.saibook)를 꽂아요.</span></button></div><div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askMsg"><div class="ask-card"><p id="askMsg"></p><input id="askInput" type="text" maxlength="40" hidden aria-label="이름"><div class="ask-btns"><button id="askNo">취소</button><button id="askYes">확인</button></div></div></div><div class="sheet" id="styleSheet" role="dialog" aria-label="책장 꾸미기" hidden><div class="sheet-head"><h3>책장 꾸미기</h3><button class="sheet-x" id="styleClose" aria-label="닫기">✕</button></div><div class="case-stage" id="caseStage" aria-label="책장 미리보기, 드래그해서 돌려보기"><div class="case3d" id="case3d"></div><span class="case-hint">드래그해서 돌려보기</span></div><div class="style-groups" id="styleGroups"></div><div class="strip"><button class="strip-arrow prev" id="stripPrev" aria-label="이전 디자인">‹</button><div class="style-list" id="styleList" role="listbox" aria-label="책장 디자인"></div><button class="strip-arrow next" id="stripNext" aria-label="다음 디자인">›</button></div><div class="tint"><div class="tint-top"><div class="seg" id="tintParts"><button data-part="ink">무늬색</button><button data-part="base">바탕색</button><button data-part="back">뒷판</button></div><span class="tint-chip" id="tintChip"></span><span class="tint-hex" id="tintHex"></span><button class="tint-reset" id="tintReset">원래 색</button></div><div class="inks" id="tintInks"></div></div><div class="saved"><div class="saved-head"><h4>내 디자인</h4><span class="saved-count" id="savedCount"></span></div><div class="strip saved-strip"><button class="strip-arrow prev" id="savedPrev" aria-label="이전 내 디자인">‹</button><div class="saved-list" id="savedList" aria-label="내 디자인"></div><button class="strip-arrow next" id="savedNext" aria-label="다음 내 디자인">›</button></div></div></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle"><button class="close" id="close" aria-label="책장으로 돌아가기">×</button><div class="viewer-wrap"><div class="stage" id="stage"><div class="object" id="object"><div class="inside-page" id="insidePage"><div class="page-label">읽고 나서</div><h3 id="pageTitle"></h3><p id="pageText"></p><span class="page-number">1</span></div><div class="face front" id="front"></div><div class="face back" id="back"></div><div class="face left" id="left"></div><div class="face right"></div><div class="face top"></div><div class="face bottom"></div></div><div class="hint">누른 채 움직이면 회전 · 짧게 누르면 펼치기<br>휠로 확대 · 방향키로 회전</div></div><div class="info"><span class="eyebrow" id="ordinal"></span><h2 id="bookTitle"></h2><span class="badge" id="photoBadge"></span><p id="description"></p><div class="controls"><button data-view="front">앞표지</button><button data-view="back">뒷표지</button><button data-view="spine">책등</button><button data-view="top">위쪽</button><button data-view="bottom">아래쪽</button><button data-view="reset">기본 각도</button></div><button class="open-btn" id="openToggle" aria-pressed="false">책 펼치기</button><div class="actions"><button id="auto">자동 회전</button><button id="return">책장에 꽂기</button></div><label class="range">확대<input id="zoom" type="range" min="65" max="135" value="100" aria-label="책 확대 비율"></label><label class="note-label" for="note">펼친 페이지에 내 메모 써보기</label><textarea class="page-note" id="note" placeholder="이 책에서 기억하고 싶은 이야기를 적어보세요."></textarea><label class="upload-label">＋ 이 책 앞표지 찍기<input type="file" accept="image/*" capture="environment" id="upload" hidden></label><p style="font-size:11px">사진이 없는 면은 책등과 같은 색으로 채워요.<br>찍은 사진은 이 앱 안에만 저장되고, 휴대폰 사진 앱에는 저장되지 않아요.</p><p class="gift-note" id="giftNote" hidden></p><div class="actions book-extra"><button id="sendBook">친구에게 보내기</button><button id="deleteBook" class="danger">책 지우기</button></div></div></div></div><div class="toast" id="toast"></div><script>/* planck.js 1.4.3 (MIT License, Copyright (c) Erin Catto, Ali Shakiba) - https://github.com/piqnt/planck.js */
 (function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?factory(exports):typeof define==="function"&&define.amd?define(["exports"],factory):(global=typeof globalThis!=="undefined"?globalThis:global||self,factory(global.planck={}))})(this,function(exports2){"use strict";
 /**
@@ -3657,7 +3671,7 @@ function firstDesign(){
 // ---- In-page dialogs (the viewer of a published page ignores alert/confirm/prompt) ----
 function askDialog(msg,{ok='확인',cancel='취소',input=null,danger=false}={}){
   return new Promise(res=>{const box=$('ask'),inp=$('askInput');$('askMsg').textContent=msg;inp.hidden=input===null;inp.value=input??'';
-    $('askYes').textContent=ok;$('askNo').textContent=cancel;$('askYes').classList.toggle('danger',danger);box.hidden=false;(input!==null?inp:$('askYes')).focus();
+    $('askYes').textContent=ok;$('askNo').textContent=cancel;$('askYes').classList.toggle('danger',danger);box.hidden=false;(input!==null?inp:$('askYes')).focus({preventScroll:true});
     const done=v=>{box.hidden=true;$('askYes').onclick=$('askNo').onclick=null;box.onkeydown=null;res(v)};
     $('askYes').onclick=()=>done(input!==null?inp.value:true);$('askNo').onclick=()=>done(input!==null?null:false);
     box.onkeydown=e=>{if(e.key==='Escape')done(input!==null?null:false);if(e.key==='Enter'&&input!==null)done(inp.value)}})}
@@ -6919,7 +6933,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v158';
+const SAI_VER='v160';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -7654,7 +7668,7 @@ $('bcType').onclick=()=>{stopCam();const s=$('bcSheet');s.hidden=false;s.classNa
   s.innerHTML=`<i class="rw-grab"></i><div class="bc-head"><b>바코드 번호 입력</b><span>바코드 아래 13자리 숫자 (ISBN)</span></div>
   <input id="bcNum" class="bc-num" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="978…" aria-label="ISBN">
   <p class="bc-err" id="bcErr" hidden></p><button type="button" class="rw-primary" id="bcGo">${pi('magnifying-glass')}<span>찾기</span></button><button type="button" class="bc-sec" id="bcBack">카메라로 돌아가기</button>`;
-  const inp=$('bcNum');setTimeout(()=>inp.focus(),60);
+  const inp=$('bcNum');setTimeout(()=>inp.focus({preventScroll:true}),60);
   const go=()=>{const i=cleanIsbn(inp.value);if(!i){const er=$('bcErr');er.hidden=false;er.textContent='숫자를 다시 확인해 주세요 (978 또는 979로 시작하는 13자리)';return}showResult(i)};
   $('bcGo').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};$('bcBack').onclick=()=>{s.hidden=true;startCam()}};
 
@@ -7719,7 +7733,7 @@ function typeSheet(isbn){const s=$('bcSheet');BC.isbn='';BC.info=null;s.hidden=f
   s.innerHTML=`<i class="rw-grab"></i><div class="bc-head"><b>제목 쓰고 추가</b><span>쪽수를 쓰면 책 두께가 비슷해져요.</span></div>
   <input id="bcT" class="bc-in" maxlength="80" placeholder="제목" aria-label="제목"><input id="bcA" class="bc-in" maxlength="40" placeholder="지은이 (안 써도 돼요)" aria-label="지은이"><input id="bcP" class="bc-in" inputmode="numeric" maxlength="4" placeholder="쪽수 (안 써도 돼요)" aria-label="쪽수">
   <button type="button" class="rw-primary" id="bcNext"><span>다음</span></button><button type="button" class="bc-sec" id="bcBack">닫기</button>`;
-  const t=$('bcT');setTimeout(()=>t.focus(),60);$('bcBack').onclick=closeScanner;
+  const t=$('bcT');setTimeout(()=>t.focus({preventScroll:true}),60);$('bcBack').onclick=closeScanner;
   $('bcNext').onclick=()=>{const v=squash(t.value);if(!v){t.focus();return}sheetOf({isbn:isbn||null,title:v,auth:squash($('bcA').value),pub:'',mm:null,pages:+$('bcP').value.replace(/\D/g,'')||null,front:null,back:null,spine:null,own:true})}}
 async function shelve(info,L,F){const {sz,color,ink}=L;
   const height=Math.round(Math.max(120,Math.min(280,sz.h))),width=Math.round(Math.max(5,Math.min(90,sz.d)));
@@ -7916,7 +7930,7 @@ function quoteSheet(b,i){const q=i>=0?b.quotes[i]:{t:'',p:''};qs.hidden=qdim.hid
   <button type="button" class="rw-primary rw-qsave">${pi('check')}<span>저장</span></button>
   ${i>=0?'<button type="button" class="bc-sec rw-qdel">이 문장 지우기</button>':'<button type="button" class="bc-sec rw-qcancel">취소</button>'}`;
   qs.querySelector('.bc-head span').textContent=b.title||'';
-  const t=qs.querySelector('.rw-qt'),p=qs.querySelector('.rw-qp'),n=qs.querySelector('.rw-qn');t.value=q.t||'';p.value=q.p||'';const cnt=()=>n.textContent=`${t.value.length} / 400`;cnt();t.oninput=cnt;setTimeout(()=>t.focus(),80);
+  const t=qs.querySelector('.rw-qt'),p=qs.querySelector('.rw-qp'),n=qs.querySelector('.rw-qn');t.value=q.t||'';p.value=q.p||'';const cnt=()=>n.textContent=`${t.value.length} / 400`;cnt();t.oninput=cnt;setTimeout(()=>t.focus({preventScroll:true}),80);
   const close=()=>{qs.hidden=qdim.hidden=true};
   // words typed but not saved are not lost to a tap beside the sheet
   const leave=async()=>{const v=t.value.trim();if(v&&v!==(q.t||'').trim()&&!await askDialog('저장하지 않은 문장이 있어요. 닫으면 사라져요.',{ok:'닫기',cancel:'계속 쓰기',danger:true}))return;close()};qdim.onclick=leave;
@@ -9152,6 +9166,20 @@ const GROUND={};function ground(th){if(GROUND[th])return GROUND[th];let c=null;t
   if(!c)c=th==='light'?[245,245,246]:th==='dark'?[13,13,14]:[27,17,10];return GROUND[th]=hsl(c[0],c[1],c[2])}
 const NEUTRAL=[[128,128,128],[128,128,128],[128,128,128]];
 // two pages take a book's colours: the open book (#modal) and, since v132, the reading view a tapped book opens into
+const LIN=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4},LUM=c=>.2126*LIN(c[0])+.7152*LIN(c[1])+.0722*LIN(c[2]);
+const held=t=>{if(LUM(rgb(t[0],t[1],t[2]))<=.1)return t;let lo=0,hi=t[2];for(let i=0;i<12;i++){const m=(lo+hi)/2;if(LUM(rgb(t[0],t[1],m))>.1)hi=m;else lo=m}return [t[0],t[1],lo]};
+// v159: the quiet words (--rw-t3, --rw-t2) keep 4.6 to 1 at the brightest place of a dark page and the deepest of a pale one — they pass all of it when the
+// window is scrolled. The page is worked out here as the stylesheet paints it: the three stops, the colour below, the colour beside, the light. Where the theme's
+// own ink is enough it stays.
+const MORE=window.matchMedia&&matchMedia('(prefers-contrast:more)');
+const INK={light:[[20,20,21],[94,94,98]],dark:[[242,242,243],[163,163,168]],brown:[[246,236,217],[168,149,123]]};      // --rw-t1 and --rw-t3 of each theme (--rw-t2 is t1 at .7)
+function inks(el,v,th){for(const k of ['--rw-t3','--rw-t2'])el.style.removeProperty(k);const I=INK[th];if(!I||MORE&&MORE.matches)return;
+  const n=s=>String(s).match(/[\d.]+/g).map(Number),[T,M,B,g,m,c]=['top','mid','bot','glow','m','c'].map(k=>n(v['--bk-'+k])),lt=th==='light',d=el===modal?0:.19,G=[[c,.14,.5+d,.7,.27,.72],[m,.88,.31+d,.62,.3,.72],[g,.5,.31+d,.92,.34,.74]],mix=(p,q,k)=>[0,1,2].map(e=>p[e]+(q[e]-p[e])*k);
+  let L=lt?2:-1,at=null;for(let j=0;j<=16;j++)for(let i=0;i<=6;i++){const x=.04+.92*i/6,y=.07+.93*j/16;let q=y<.46?mix(T,M,y/.46):mix(M,B,(y-.46)/.54);
+    for(const [col,cx,cy,rx,ry,end] of G){const a=col[3]*Math.max(0,1-Math.hypot((x-cx)/rx,(y-cy)/ry)/end);if(a>0)q=mix(q,col,a)}const l=LUM(q);if(lt?l<L:l>L){L=l;at=q}}
+  const reads=c=>{const l=LUM(c);return (Math.max(l,L)+.05)/(Math.min(l,L)+.05)>=4.6},css=c=>c.map(Math.round).join();
+  let k=0;while(k<1&&!reads(mix(I[1],I[0],k)))k+=.05;if(k)el.style.setProperty('--rw-t3',`rgb(${css(mix(I[1],I[0],Math.min(1,k)))})`);
+  let a=.7;while(a<1&&!reads(mix(at,I[0],a)))a+=.03;if(a>.7)el.style.setProperty('--rw-t2',`rgba(${css(I[0])},${Math.min(1,a).toFixed(2)})`)}
 const LAST=new Map(),TURN=new Map();      // per page: the colours painted last, and which opening they belong to
 const bar=()=>{try{window.RWTHEME&&RWTHEME.bar()}catch(e){}};   // the clock and battery follow the page's top colour (src/v74.js)
 function paint(pal,now,el){el=el||modal;LAST.set(el,pal);pal=pal||NEUTRAL;const th=document.documentElement.dataset.theme||'brown',g=ground(th),lt=th==='light';
@@ -9164,14 +9192,16 @@ function paint(pal,now,el){el=el||modal;LAST.set(el,pal);pal=pal||NEUTRAL;const 
   const warm=h=>lt||h<=38||h>=78?h:h+(38-h)*.65*Math.min(1,(78-h)/18);
   const tone=(c,lo,hi,nh,ns)=>{let [h,,l]=hsl(c[0],c[1],c[2]);const ch=(Math.max(c[0],c[1],c[2])-Math.min(c[0],c[1],c[2]))/255;let s;
     if(ch<.07){h=nh;s=ns}else{s=Math.min(.5,ch*1.6)*(lt?1.05:1);h=warm(h)}return [h,s,lo+(hi-lo)*l]};
-  const gh=g[0],gs=Math.min(g[1],.5)*.45,A=lt?tone(pal[0],.80,.90,gh,gs):tone(pal[0],.23,.36,gh,gs),
-    M=lt?tone(pal[1],.84,.93,A[0],A[1]*.7):tone(pal[1],.20,.42,A[0],A[1]*.7),C=lt?tone(pal[2],.84,.93,A[0],A[1]*.7):tone(pal[2],.18,.40,A[0],A[1]*.7);
+  // v159: on the dark themes no colour comes out brighter to the eye than another. At one and the same lightness a yellow or a green is three to five
+  // times as bright as a blue: behind a lime cover the page stood so bright that 읽는 중 and 완독 could hardly be read (2.5 to 1).
+  const gh=g[0],gs=Math.min(g[1],.5)*.45,A=lt?tone(pal[0],.80,.90,gh,gs):held(tone(pal[0],.23,.36,gh,gs)),
+    M=lt?tone(pal[1],.84,.93,A[0],A[1]*.7):held(tone(pal[1],.20,.42,A[0],A[1]*.7)),C=lt?tone(pal[2],.84,.93,A[0],A[1]*.7):held(tone(pal[2],.18,.40,A[0],A[1]*.7));
   const m=rgb(M[0],M[1],M[2]),c=rgb(C[0],C[1],C[2]),gl=lt?[255,255,255]:rgb(A[0],A[1]*.9,.62);
   const v={'--bk-top':`rgb(${rgb(A[0],A[1],A[2])})`,'--bk-mid':`rgb(${rgb(A[0],A[1]*(lt?.7:.85),lt?.92:.15)})`,
     '--bk-bot':`rgb(${rgb(A[0],Math.min(A[1]*(lt?.5:.75),lt?.3:.38),lt?Math.max(.94,g[2]-.012):Math.min(.085,Math.max(.05,g[2])))})`,
     '--bk-glow':`rgba(${gl},${lt?.4:.18})`,'--bk-glow0':`rgba(${gl},0)`,
     '--bk-m':`rgba(${m},${lt?.6:.5})`,'--bk-m0':`rgba(${m},0)`,'--bk-c':`rgba(${c},${lt?.55:.45})`,'--bk-c0':`rgba(${c},0)`};
-  if(now)el.classList.add('rw-tint-now');for(const k in v)el.style.setProperty(k,v[k]);el.classList.add('rw-tint');
+  if(now)el.classList.add('rw-tint-now');for(const k in v)el.style.setProperty(k,v[k]);el.classList.add('rw-tint');inks(el,v,th);
   el.dataset.rwTop=A[2]>.6?'1':'0';          // a pale top or a deep one: the clock and battery go by this (src/v74.js)
   // The reading view also carries the finished background in its own style. On the phone (0.9.42) it stayed plain though
   // this function ran for it; whatever kept the stylesheet's rule from it there, its own style is not open to that.
@@ -10933,7 +10963,29 @@ for(const e of B.children)meet(e);new MutationObserver(L=>{for(const m of L)for(
 // ---------- the passing line is told as well ----------
 // It appears and goes with its words, and VoiceOver only tells a line that was there before: so its words are put into one that always is.
 {const t=$i('toast');if(t){const s=document.createElement('div');s.id='sayLine';s.setAttribute('role','status');s.setAttribute('aria-live','polite');B.append(s);let last='';new MutationObserver(()=>{const on=getComputedStyle(t).display!=='none',w=on?t.textContent.trim():'';if(w!==last){last=w;s.textContent=w}}).observe(t,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden']})}}
+// ---------- the ring of the focus is for a keyboard (v159, src/v106.css) ----------
+{const H=document.documentElement;document.addEventListener('keydown',e=>{if(e.key==='Tab'||/^Arrow/.test(e.key))H.classList.add('rw-keys')},true);document.addEventListener('pointerdown',()=>H.classList.remove('rw-keys'),true)}
 window.RWHEAR={sync};
+})();
+
+// ===== v160 — the keyboard, and the windows that take words =====
+// The keyboard used to be left to the phone, which pushes the whole page up until the field can be seen. "문장 추가" is higher than the room above the keyboard:
+// its head went off the top of the screen and a button lay over the clock. And where a field got its focus while its sheet was still rising ("제목 쓰고 추가"),
+// the keyboard came up over the fields. (Both seen on the virtual iPhone, 28 Dec. No screenshot of the user's shows them.)
+// Now the sheet itself goes up with the keyboard, and it is never higher than the room that is left. The app says how high the keyboard will be before it comes
+// (KeyRoom in BookScan.swift → RWKB); a page without the app sees it from its visual viewport, a moment later.
+(()=>{
+const H=document.documentElement,vv=window.visualViewport;if(!vv)return;const now=()=>performance.now();
+let said=null,until=0,held=false,late=null,timer=0;
+// kb: how much of the page the keyboard covers; pan: how far the phone has pushed the page up by itself
+function put(kb,s){const up=kb>120,pan=Math.max(0,Math.round(vv.offsetTop)),st=H.style;if(s)st.setProperty('--kb-s',s.toFixed(3)+'s');
+  st.setProperty('--kb-lift',(up?Math.max(0,kb-pan):0)+'px');st.setProperty('--kb-see',(H.clientHeight-(up?kb:0))+'px');H.classList.toggle('rw-kb',up)}
+function see(){clearTimeout(timer);if(said!==null&&now()<until){put(said);timer=setTimeout(see,until-now()+20);return}said=null;if(vv.scale>1.05)return;put(Math.max(0,H.clientHeight-Math.round(vv.height)))}
+vv.addEventListener('resize',see);vv.addEventListener('scroll',see);
+// A sheet that is being pulled down lets go of its field, so the keyboard leaves: it must not run ahead of the finger. The page follows when the finger is up.
+const tell=(h,s)=>{if(!h&&held&&H.classList.contains('rw-kb')){late=[h,s];return}late=null;said=h;until=now()+s*1000+350;put(h,s);clearTimeout(timer);timer=setTimeout(see,s*1000+380)};
+window.RWKB=(h,s)=>tell(Math.max(0,+h||0),s>0?Math.min(1,+s):.25);
+addEventListener('pointerdown',()=>{held=true},true);for(const t of ['pointerup','pointercancel'])addEventListener(t,()=>{held=false;if(late){const l=late;late=null;setTimeout(()=>tell(...l),0)}},true);
 })();
 
 // ===== v148 — 처음 설명의 책은 저작권이 끝난 고전으로 =====

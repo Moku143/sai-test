@@ -944,6 +944,7 @@ final class GlassBits: NSObject {
 class MainViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(BookScanPlugin())
+        KeyRoom.shared.watch(webView)
         // LAB ONLY: a script handed in by the simulator run
         if let js = ProcessInfo.processInfo.environment["RWJS"], !js.isEmpty {
             webView?.configuration.userContentController.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -989,5 +990,30 @@ final class HitchMeter: NSObject {
         let now = CACurrentMediaTime()
         if last > 0, now - last > 0.034 { print("HITCH \(Int((now - last) * 1000)) ms at \(Int((now - begun) * 1000))") }
         last = now
+    }
+}
+
+/// The keyboard tells the page how much of it it is going to cover, before it comes and before it goes: the sheets that take words
+/// move with it (src/v107.js).
+final class KeyRoom: NSObject {
+    static let shared = KeyRoom()
+    private weak var web: WKWebView?
+
+    func watch(_ view: WKWebView?) {
+        web = view
+        let bell = NotificationCenter.default
+        bell.removeObserver(self)
+        bell.addObserver(self, selector: #selector(moves(_:)), name: UIResponder.keyboardWillChangeFrameNotification, object: nil)
+        bell.addObserver(self, selector: #selector(moves(_:)), name: UIResponder.keyboardWillHideNotification, object: nil)
+    }
+
+    @objc private func moves(_ note: Notification) {
+        guard let web = web, let screen = web.window?.screen,
+              let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue else { return }
+        let box = web.convert(end, from: screen.coordinateSpace)
+        let leaves = note.name == UIResponder.keyboardWillHideNotification
+        let covered = leaves ? 0 : max(0, web.bounds.maxY - box.minY)
+        let time = (note.userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] as? NSNumber)?.doubleValue ?? 0.25
+        web.evaluateJavaScript("window.RWKB&&window.RWKB(\(Int(covered.rounded())),\(time))", completionHandler: nil)
     }
 }

@@ -1,5 +1,6 @@
 #!/bin/bash
 # LAB: how long the page and the app stand still after each press, with a shelf like a real one: the released page beside the new one
+[ -f lab/sim/keys.txt ] && exec bash lab/sim/keys.sh   # (the keyboard)
 [ -f lab/sim/stills.txt ] && exec bash lab/sim/stills.sh   # (every screen, held still)
 [ -f lab/sim/poses.txt ] && exec bash lab/sim/pose.sh   # (only stills)
 [ -f lab/sim/leafpages ] && exec bash lab/sim/leaf.sh   # (only the cost of a leaf)
