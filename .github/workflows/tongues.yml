@@ -6,7 +6,7 @@ on:
     paths: ['sim/tongues.txt']
 jobs:
   tongues:
-    strategy: { fail-fast: false, matrix: { include: [ { shard: 0, on: macos-15-intel }, { shard: 1, on: macos-26 }, { shard: 1, on: macos-15 } ] } }
+    strategy: { fail-fast: false, matrix: { include: [ { shard: 1, on: macos-26 }, { shard: 0, on: macos-15-intel } ] } }
     runs-on: ${{ matrix.on }}
     timeout-minutes: 60
     env: { SHARD: '${{ matrix.shard }}', SHARDS: '2' }

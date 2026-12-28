@@ -11188,10 +11188,10 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;const S=Object.values(
 // words that are longer in another language: the letters grow a little smaller before anything is cut (the translator has spoken by the next frame)
 // How wide the words are is asked of a copy beside them that nothing holds back: of words that are cut with an ellipsis the iPhone gives the width of what is
 // left of them, so the English dates of the maker were never made smaller there ("Dec 28, 2026 – Jan 26, 20…").
-const one=e=>{const min=+e.dataset.fit||12,s=e.style;s.fontSize='';s.whiteSpace='';const w=e.clientWidth;if(w<21||!e.parentElement)return;
+const one=e=>{const min=+e.dataset.fit||12,s=e.style;s.fontSize='';s.whiteSpace='';const w=e.clientWidth-1.5;/* (both are said in whole points: a third of one too many was enough for the ellipsis) */if(w<20||!e.parentElement)return;
   const g=e.cloneNode(true);g.removeAttribute('data-fit');g.setAttribute('aria-hidden','true');Object.assign(g.style,{position:'absolute',left:'0',top:'0',visibility:'hidden',width:'max-content',minWidth:'0',maxWidth:'none',flex:'none',overflow:'visible',textOverflow:'clip',whiteSpace:'nowrap'});e.after(g);
   const f=parseFloat(getComputedStyle(e).fontSize);let z=f;for(let k=0,n;k<6&&z>min&&(n=g.offsetWidth)>w;k++){z=Math.max(min,Math.floor((z*w/n-(k?.1:0))*10)/10);g.style.fontSize=z+'px'}
-  const two=g.offsetWidth>w+1;g.remove();if(z<f)s.fontSize=z+'px';if(two)s.whiteSpace='normal'};
+  const two=g.offsetWidth>w+.5;g.remove();if(z<f)s.fontSize=z+'px';if(two)s.whiteSpace='normal'};
 // (looked at again whenever its room changes: on a slow iPhone the sheet was not there yet when it was measured, and an English date stayed cut)
 const room=window.ResizeObserver?new ResizeObserver(L=>{for(const x of L)one(x.target)}):null,fit=(root,q,min=12)=>{for(const e of root.querySelectorAll(q)){e.dataset.fit=min;requestAnimationFrame(()=>{one(e);room?.observe(e)})}};
 const grid=(y,m,cell)=>{let h='';const f=new Date(y,m,1),n=new Date(y,m+1,0).getDate();for(let i=0;i<f.getDay();i++)h+='<span></span>';for(let i=1;i<=n;i++)h+=cell(iso(new Date(y,m,i)),i,(f.getDay()+i-1)%7,i===1,i===n);return h};
