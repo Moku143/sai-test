@@ -8953,7 +8953,7 @@ function bitsState(){const items=[],els=[],now=performance.now(),next=new Map(),
 function mark(v){native=v;if(v)root.classList.add('native-nav')}
 // v154: the phone draws its glass at once, the page a moment later. What is to go because something comes over it stays until that has been drawn. (The bar and the
 // buttons went first and left the shelf bare for a moment before the opened book was there.)
-let shows=false,had=0;const drawn=()=>new Promise(r=>{const A=window.RWAP;let done=false;const f=()=>{if(!done){done=true;r()}};setTimeout(f,260);A&&A.caught?A.caught(f):requestAnimationFrame(()=>requestAnimationFrame(f))});
+let shows=false,had=0;const drawn=()=>new Promise(r=>{let done=false;const f=()=>{if(!done){done=true;r()}};setTimeout(f,260);requestAnimationFrame(()=>setTimeout(f,0))});   // (v155: right after the frame that covers it has been handed over)
 async function sync(){if(native===false)return;if(busy){again=true;return}busy=true;
   try{let st=navState();if(st&&native&&shows&&!st.show){await drawn();st=navState()}if(st){const key=JSON.stringify(st);if(key!==lastNav){shows=st.show;
       if(native&&!sentIcons&&!icons){try{icons=await makeIcons()}catch(e){icons=null}}
@@ -10655,12 +10655,13 @@ let MOVE=null;
    e.stopImmediatePropagation();e.preventDefault();for(const id in TABS){const t=$i(id);t&&t.classList.toggle('active',id===b.id)}try{window.RWNAV&&RWNAV.sync()}catch(x){}
    requestAnimationFrame(()=>setTimeout(()=>{again=true;try{b.click()}finally{again=false}},0))},true);
  // (The shelf does not fade itself: it would have to be painted twice, once by itself and once more when it has come. A plain sheet of the wall's colour over it
- //  gives way instead.) What comes is drawn first and then shown, as in src/v98.js (play).
+ //  gives way instead.) What comes is drawn first and then moves, as in src/v98.js (play). v155: so it must be there to be seen from the first moment on: beginning at
+ //  nothing (v154) meant an empty page between two pages, for as long as the first drawing took.
  const from=(an,end)=>{an.pause();A().caught(()=>{if(an.playState==='paused')an.play()});an.onfinish=an.oncancel=end},ease='cubic-bezier(.22,.8,.24,1)';let veil=null;
  for(const id in TABS){const p=TABS[id]();if(!p)continue;let was=p.hidden;new MutationObserver(()=>{if(p.hidden===was)return;was=p.hidden;const a=A();if(p===libraryEl&&was&&veil){veil.remove();veil=null}
    if(was||!a||!a.on||a.calm()||!root.classList.contains('rw-up'))return;
-   if(p===libraryEl){const v=document.createElement('div');veil&&veil.remove();veil=v;v.className='sh-veil';v.setAttribute('aria-hidden','true');v.style.background=getComputedStyle(p).backgroundColor;document.body.append(v);from(v.animate([{opacity:.75},{opacity:0}],{duration:200,easing:ease,fill:'forwards'}),()=>{v.remove();if(veil===v)veil=null});return}
-   const g=getComputedStyle(p).backgroundColor;root.style.background=g;from(p.animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:260,easing:ease}),()=>{if(root.style.backgroundColor===g)root.style.background=''})}).observe(p,{attributes:true,attributeFilter:['hidden']})}}
+   if(p===libraryEl){const v=document.createElement('div');veil&&veil.remove();veil=v;v.className='sh-veil';v.setAttribute('aria-hidden','true');v.style.background=getComputedStyle(p).backgroundColor;document.body.append(v);from(v.animate([{opacity:.35},{opacity:0}],{duration:170,easing:ease,fill:'forwards'}),()=>{v.remove();if(veil===v)veil=null});return}
+   const g=getComputedStyle(p).backgroundColor;root.style.background=g;from(p.animate([{opacity:.6,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:220,easing:ease}),()=>{if(root.style.backgroundColor===g)root.style.background=''})}).observe(p,{attributes:true,attributeFilter:['hidden']})}}
 
 // ---------- the sound: made beforehand; the first touch only wakes it, once what was touched has moved ----------
 {let room=null;const AB=window.AudioBuffer,AC=window.AudioContext||window.webkitAudioContext;

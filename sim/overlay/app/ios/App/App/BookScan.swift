@@ -927,7 +927,7 @@ final class GlassBits: NSObject {
             if let leaving = views[id] {
                 let now = leaving.contentView.traitCollection.userInterfaceStyle
                 if let dark = looks[id], now != .unspecified { settled[id] = (dark: dark, style: now) }
-                UIView.animate(withDuration: 0.12, delay: 0, options: [.curveEaseIn], animations: {
+                UIView.animate(withDuration: 0.1, delay: 0, options: [.curveEaseIn], animations: {
                     leaving.effect = nil
                     leaving.contentView.alpha = 0
                 }, completion: { _ in leaving.removeFromSuperview() })
