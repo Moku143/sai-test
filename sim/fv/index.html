@@ -4,3 +4,4 @@ let k=0;for(const f of L){const n='T'+(k++),t=/woff2$/.test(f)?'woff2':/woff$/.t
  const c=document.createElement('canvas').getContext('2d');c.font=`100px ${n},monospace`;r.w=[c.measureText('가나다').width,c.measureText('Aa').width].map(x=>Math.round(x));c.font='100px monospace';r.m=[c.measureText('가나다').width,c.measureText('Aa').width].map(x=>Math.round(x));out.push(r);const p=document.createElement('p');p.innerHTML=`${f} ${r.ok||r.err} <b style="font-family:${n},monospace">가나다 첫눈이 왔 Aa</b>`;o.append(p)}
 await fetch('/report',{method:'POST',body:JSON.stringify({ua:navigator.userAgent,out})})})().catch(e=>fetch('/report',{method:'POST',body:'ERR '+e}))
 </script>
+ 

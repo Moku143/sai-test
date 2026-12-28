@@ -3,7 +3,7 @@
 ( sleep 2900; echo "WATCHDOG"; kill -9 $$ ) &
 . lab/sim/lib.sh
 X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); sudo xcode-select -s "$X"; xcodebuild -version | tee -a $OUT/info.txt
-RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;r=[x for x in json.load(sys.stdin)['runtimes'] if x.get('isAvailable') and x['platform']=='iOS'];r.sort(key=lambda x:[int(v) for v in x['version'].split('.')]);print('all',[x['version'] for x in r],file=sys.stderr);old='$SHARD'=='0';print(r[0 if old else -1]['identifier'])" 2> >(tee -a $OUT/info.txt))
+RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;r=[x for x in json.load(sys.stdin)['runtimes'] if x.get('isAvailable') and x['platform']=='iOS'];r.sort(key=lambda x:[int(v) for v in x['version'].split('.')]);print('all',[x['version'] for x in r],file=sys.stderr);old='$SHARD'=='0';print(r[0 if old else -1]['identifier'])" 2>>$OUT/info.txt)
 echo "runtime $RT" | tee -a $OUT/info.txt
 U=$(xcrun simctl create rw com.apple.CoreSimulator.SimDeviceType.iPhone-16 "$RT") || exit 1; xcrun simctl boot $U &
 rm -rf proj/app/ios/App; mkdir -p proj/app/ios; cp -R lab/sim/ship/ios proj/app/ios/App; cp lab/sim/ship/index.html proj/index.html
