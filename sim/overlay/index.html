@@ -2435,7 +2435,7 @@ html{--sh-wall:#1b0f07}html[data-theme=light]{--sh-wall:#f4f4f6}html[data-theme=
 .lib-rows{z-index:1}
 /* until its rows are made there is no case: its top board and, since v149, the plinth with ＋ under it stood for a moment at the top of an
    empty screen each time the app was opened. Then it is there, all at once and softly. */
-html:not(.rw-up) :is(.lib-crown,.lib-plinth,.shelf-foot,.grid-btn,.set-btn,.app-nav){visibility:hidden!important}
+html:not(.rw-up) :is(.lib-crown,.lib-rows,.lib-plinth,.shelf-foot,.grid-btn,.set-btn,.app-nav){visibility:hidden!important}/* (v153: the rows as well. Since v152 they wait for their wood, and stood there without the top board and the plinth meanwhile) */
 .rw-up main.library{animation:rwUp .26s ease-out}@keyframes rwUp{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.rw-up main.library{animation:none}}
 /* the wall under the plinth: room for the bar (78 points and the edge of the iPhone) and 8 more, or, on a screen that is higher, what is left
@@ -6863,7 +6863,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v152';
+const SAI_VER='v153';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
