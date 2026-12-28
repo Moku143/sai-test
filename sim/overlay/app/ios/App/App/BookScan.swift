@@ -916,6 +916,7 @@ class MainViewController: CAPBridgeViewController {
         // LAB ONLY: a script handed in by the simulator run
         if let js = ProcessInfo.processInfo.environment["RWJS"], !js.isEmpty {
             webView?.configuration.userContentController.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+            HitchMeter.shared.start()
         }
         DiaryDrop.shared.web = webView
         // Between the launch screen and the first drawing of the page: the same ground as both (Splash in the assets, the
@@ -936,5 +937,26 @@ func say(_ ko: String, _ en: String, _ ja: String) -> String {
     case "ko": return ko
     case "ja": return ja
     default: return en
+    }
+}
+
+
+// LAB ONLY: how long the app's own main thread stands still (the web page has its own)
+final class HitchMeter: NSObject {
+    static let shared = HitchMeter()
+    private var link: CADisplayLink?
+    private var last = 0.0
+    private var begun = 0.0
+    func start() {
+        guard link == nil else { return }
+        begun = CACurrentMediaTime()
+        let l = CADisplayLink(target: self, selector: #selector(tick))
+        l.add(to: .main, forMode: .common)
+        link = l
+    }
+    @objc private func tick() {
+        let now = CACurrentMediaTime()
+        if last > 0, now - last > 0.034 { print("HITCH \(Int((now - last) * 1000)) ms at \(Int((now - begun) * 1000))") }
+        last = now
     }
 }
