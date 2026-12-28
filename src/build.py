@@ -12,7 +12,7 @@ def rep(a,b,n=None):
     s=s.replace(a,b)
 i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v154'",1)
+rep("const SAI_VER='v89'","const SAI_VER='v155'",1)
 # v145: a turning leaf rose along its own face, so near upright it stood 8 pt off the spine and past upright its near edge went under the page.
 # It rises straight up from the book now, and a cover, which is hinged on the spine, does not rise at all (src/v90.js)
 rep("T.leaf.style.transform=`rotateY(${a.toFixed(2)}deg) translateZ(${(lift*16).toFixed(1)}px)`;","T.leaf.style.transform=`translateZ(${(1.5+(T.cover?0:lift*9)).toFixed(1)}px) rotateY(${a.toFixed(2)}deg)`;",1)
@@ -273,4 +273,7 @@ rep("""`<img alt="" src="${src}">`;th.dataset.f=f;""","""`<img alt="" src="${f!=
 # a diary comes with its own cover, not with the brown one that stands in until the picture is there
 rep("DV.cover=(window.RWDV&&await RWDV.cover(b))||(J&&!b.front?await composeFace('front',{...f,title:true},b.title):b.front);","DV.cover=(window.RWDV&&await RWDV.cover(b))||(J&&!b.front?await composeFace('front',{...f,title:true},b.title):b.front);if(window.RWWOOD)await RWWOOD.near([DV.cover,DV.board],200);",1)
 rep(".dy-closed{position:absolute;inset:0;background:#6d3b2a center/cover no-repeat;",".dy-closed{position:absolute;inset:0;background:var(--spc,#6d3b2a) center/cover no-repeat;",1)
+# v155: dates written the same way are compared as they are; asking for the language's own order costs 30 ms the first time
+rep(".sort((x,y)=>x.at.localeCompare(y.at)||x.id.localeCompare(y.id))",".sort((x,y)=>x.at<y.at?-1:x.at>y.at?1:x.id<y.id?-1:x.id>y.id?1:0)",1)
+rep(".sort((x,y)=>(y.last?.at||'').localeCompare(x.last?.at||''))",".sort((x,y)=>{const a=y.last?.at||'',b=x.last?.at||'';return a<b?-1:a>b?1:0})",2)
 open(out,'w',encoding='utf-8').write(s);print('ok',len(s))

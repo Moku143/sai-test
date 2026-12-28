@@ -36,6 +36,10 @@ S.foresee=foresee;
 // is it dark behind the buttons on the shelf? (between the wood of the case and its back)
 S.deep=()=>{try{const l=currentLook(),st=SHELF_STYLES[shelfStyle]||SHELF_STYLES.oak,lum=c=>c?.2126*c[0]+.7152*c[1]+.0722*c[2]:.3;return (lum(l.fb||baseColor(st,'base'))+lum(l.bc||baseColor(st,'back')))/2<.42}catch(e){return false}};
 
+// (v155) Until the phone's glass has taken them over, and in between, the page draws these two buttons itself: over dark wood as dark as the phone's glass is there,
+// or they changed colour each time they changed hands, at the start and at every return to the shelf.
+S.mark=()=>root.classList.toggle('deep-wood',S.deep());{const _bt=buildTiles;buildTiles=function(){const r=_bt.apply(this,arguments);S.mark();return r}}
+
 // ---------- 2·3·4칸: every bay goes from where it was to where it will be ----------
 // A bay holds the same books whatever the number of columns, only smaller or larger; so it can travel whole, and the eye sees where a book went.
 // The wood of before stays under them for a moment and gives way to the new.
@@ -66,12 +70,13 @@ let MOVE=null;
    e.stopImmediatePropagation();e.preventDefault();for(const id in TABS){const t=$i(id);t&&t.classList.toggle('active',id===b.id)}try{window.RWNAV&&RWNAV.sync()}catch(x){}
    requestAnimationFrame(()=>setTimeout(()=>{again=true;try{b.click()}finally{again=false}},0))},true);
  // (The shelf does not fade itself: it would have to be painted twice, once by itself and once more when it has come. A plain sheet of the wall's colour over it
- //  gives way instead.) What comes is drawn first and then shown, as in src/v98.js (play).
+ //  gives way instead.) What comes is drawn first and then moves, as in src/v98.js (play). v155: so it must be there to be seen from the first moment on: beginning at
+ //  nothing (v154) meant an empty page between two pages, for as long as the first drawing took.
  const from=(an,end)=>{an.pause();A().caught(()=>{if(an.playState==='paused')an.play()});an.onfinish=an.oncancel=end},ease='cubic-bezier(.22,.8,.24,1)';let veil=null;
  for(const id in TABS){const p=TABS[id]();if(!p)continue;let was=p.hidden;new MutationObserver(()=>{if(p.hidden===was)return;was=p.hidden;const a=A();if(p===libraryEl&&was&&veil){veil.remove();veil=null}
    if(was||!a||!a.on||a.calm()||!root.classList.contains('rw-up'))return;
-   if(p===libraryEl){const v=document.createElement('div');veil&&veil.remove();veil=v;v.className='sh-veil';v.setAttribute('aria-hidden','true');v.style.background=getComputedStyle(p).backgroundColor;document.body.append(v);from(v.animate([{opacity:.75},{opacity:0}],{duration:200,easing:ease,fill:'forwards'}),()=>{v.remove();if(veil===v)veil=null});return}
-   const g=getComputedStyle(p).backgroundColor;root.style.background=g;from(p.animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:260,easing:ease}),()=>{if(root.style.backgroundColor===g)root.style.background=''})}).observe(p,{attributes:true,attributeFilter:['hidden']})}}
+   if(p===libraryEl){const v=document.createElement('div');veil&&veil.remove();veil=v;v.className='sh-veil';v.setAttribute('aria-hidden','true');v.style.background=getComputedStyle(p).backgroundColor;document.body.append(v);from(v.animate([{opacity:.35},{opacity:0}],{duration:170,easing:ease,fill:'forwards'}),()=>{v.remove();if(veil===v)veil=null});return}
+   const g=getComputedStyle(p).backgroundColor;root.style.background=g;from(p.animate([{opacity:.6,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:220,easing:ease}),()=>{if(root.style.backgroundColor===g)root.style.background=''})}).observe(p,{attributes:true,attributeFilter:['hidden']})}}
 
 // ---------- the sound: made beforehand; the first touch only wakes it, once what was touched has moved ----------
 {let room=null;const AB=window.AudioBuffer,AC=window.AudioContext||window.webkitAudioContext;
@@ -146,8 +151,10 @@ let fitted=false;function fit(){if(fitted)return;fitted=true;
 // ---------- what is made ready, and in which order: what can be pressed on this screen first ----------
 function prepare(){if(!window.RWREADY||!woodGL&&woodGL!==false)return;const H=innerHeight,seen=b=>{const e=bookButtons[b.id];if(!e||!e.isConnected)return false;const r=e.getBoundingClientRect();return r.bottom>0&&r.top<H};
   const all=liveBooks().filter(b=>!plain(b.front)),A1=all.filter(seen),B1=all.filter(b=>!A1.includes(b)),want=(b,i)=>{try{const t=window.RWTINT;if(t&&!t.saved()[t.keyOf(b)]&&!(window.RWLIVE&&RWLIVE.is(b)))I.add('tint'+b.id,()=>t.of(b))}catch(e){}if(!asIs(b,'front'))I.add('tone'+b.id+'f',()=>ready(b,'front'));if(!asIs(b,'back'))I.add('tone'+b.id+'b',()=>ready(b,'back'));if(i<9)I.add('face'+b.id,()=>{S.shown(b,'back');hold(b.id,[S.shown(b,'front'),S.shown(b,'spine')])})},
-    diary=b=>I.add('face'+b.id,async()=>{const f=b.diary&&b.diary.faces&&b.diary.faces.front;if(f)RWU(await composeFace('back',{...f,img:null,title:false},''));for(const id of ['front','back'])if(!plain(b[id]))RWU(b[id]);if(window.RWCV&&RWCV.band&&!plain(b.spine))RWCV.band(b.spine);try{await dyFontsReady(styleOf(b))}catch(e){}});
-  I.drop('tone');I.drop('small');I.drop('face');I.drop('tint');I.add('sheet',()=>{if($i('styleSheet').hidden&&!$i('styleList').childElementCount)try{renderStyleSheet()}catch(e){}});fit();foresee();
+    diary=b=>I.add('face'+b.id,async()=>{const f=b.diary&&b.diary.faces&&b.diary.faces.front;if(f)RWU(await composeFace('back',{...f,img:null,title:false},''));for(const id of ['front','back'])if(!plain(b[id]))RWU(b[id]);if(window.RWCV&&RWCV.band&&!plain(b.spine))RWCV.band(b.spine);try{await dyFontsReady(styleOf(b))}catch(e){}
+      // (v155: and its entries are laid out on their pages, a few at a time; that was done for all of them when it was opened)
+      const E=(b.diary&&b.diary.entries||[]).slice(-120);for(let i=0;i<E.length;i+=8)I.add('pages'+b.id+'.'+i,()=>{const was=LS;useStyle(styleOf(b));try{for(const e of E.slice(i,i+8))layoutEntry(e)}finally{useStyle(was)}})});
+  I.drop('tone');I.drop('small');I.drop('face');I.drop('pages');I.drop('tint');I.add('sheet',()=>{if($i('styleSheet').hidden&&!$i('styleList').childElementCount)try{renderStyleSheet()}catch(e){}});fit();foresee();
   for(const b of liveBooks().filter(b=>b.diary&&seen(b)).slice(0,6))diary(b);A1.slice(0,8).forEach(want);for(const b of A1.slice(0,40)){if(!TH.has(thKey(b)))I.add('small'+b.id,()=>window.RWSMALL.make(b));if(!plain(b.back)&&!TH.has(thKey(b,'back')))I.add('small'+b.id+'b',()=>window.RWSMALL.make(b,'back'))}A1.slice(8,24).forEach((b,i)=>want(b,i+8));
   for(const b of [...A1.slice(40),...B1].slice(0,220))if(!TH.has(thKey(b)))I.add('small'+b.id,()=>window.RWSMALL.make(b))}
 S.prepare=prepare;let pt=0;const later=ms=>{clearTimeout(pt);pt=setTimeout(prepare,ms)};

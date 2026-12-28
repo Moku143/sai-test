@@ -11,12 +11,14 @@ const r1=v=>Math.round(v*10)/10,box=r=>({x:r1(r.left),y:r1(r.top),w:r1(r.width),
 const theme=()=>root.dataset.theme||'brown';
 // v154: a page or a sheet on its way out takes no touch any more, but it is still there to be seen: the glass over what lies under it waits until it is gone.
 // (The round buttons of the shelf stood on the sheet that was still going down.)
-const LEAVE='.ap-bye,.ap-ghost',leaving=()=>[...document.querySelectorAll(LEAVE)].map(e=>({r:e.getBoundingClientRect(),o:+getComputedStyle(e).opacity})).filter(q=>q.o>.35&&q.r.width>40&&q.r.height>40);
+const LEAVE='.ap-bye,.ap-ghost',leaving=not=>[...document.querySelectorAll(LEAVE)].filter(e=>e.id!==not).map(e=>({r:e.getBoundingClientRect(),o:+getComputedStyle(e).opacity})).filter(q=>q.o>.35&&q.r.width>40&&q.r.height>40);
 const under=(L,x,y)=>L.some(({r})=>x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom);
 function navState(){const tabs=TABS.map(id=>document.getElementById(id)).filter(Boolean),add=document.getElementById('navAdd');if(tabs.length<2||!add)return null;
   const n=nav.getBoundingClientRect(),a=add.getBoundingClientRect(),bar={left:n.left,top:n.top,width:Math.max(0,a.left-10-n.left),height:n.height};
   const top=document.elementFromPoint(bar.left+bar.width/2,bar.top+bar.height/2);
-  const show=!window.RWHOLD&&!!top&&nav.contains(top)&&!under(leaving(),bar.left+bar.width/2,bar.top+bar.height/2)&&n.width>60&&getComputedStyle(nav).display!=='none'&&getComputedStyle(nav).visibility!=='hidden';
+  // (v155: 꾸미기 comes to rest above the bar and goes by behind it on its way. The bar used to go and come back each time.)
+  const on=!!top&&(nav.contains(top)||shows&&!!top.closest('#styleSheet'));
+  const show=!window.RWHOLD&&on&&!under(leaving('styleSheet'),bar.left+bar.width/2,bar.top+bar.height/2)&&n.width>60&&getComputedStyle(nav).display!=='none'&&getComputedStyle(nav).visibility!=='hidden';
   // the style sheet lights 꾸미기 as well as the page under it: the page's own tab is the one that counts
   let active=tabs.findIndex(t=>t.classList.contains('active')&&t.id!=='navStyle');if(active<0)active=tabs.findIndex(t=>t.classList.contains('active'));
   if(tabs.some(t=>t.id==='navStyle'&&t.classList.contains('active')))active=tabs.findIndex(t=>t.id==='navStyle');
@@ -66,7 +68,7 @@ function bitsState(){const items=[],els=[],now=performance.now(),next=new Map(),
 function mark(v){native=v;if(v)root.classList.add('native-nav')}
 // v154: the phone draws its glass at once, the page a moment later. What is to go because something comes over it stays until that has been drawn. (The bar and the
 // buttons went first and left the shelf bare for a moment before the opened book was there.)
-let shows=false,had=0;const drawn=()=>new Promise(r=>{const A=window.RWAP;let done=false;const f=()=>{if(!done){done=true;r()}};setTimeout(f,260);A&&A.caught?A.caught(f):requestAnimationFrame(()=>requestAnimationFrame(f))});
+let shows=false,had=0;const drawn=()=>new Promise(r=>{let done=false;const f=()=>{if(!done){done=true;r()}};setTimeout(f,260);requestAnimationFrame(()=>setTimeout(f,0))});   // (v155: right after the frame that covers it has been handed over)
 async function sync(){if(native===false)return;if(busy){again=true;return}busy=true;
   try{let st=navState();if(st&&native&&shows&&!st.show){await drawn();st=navState()}if(st){const key=JSON.stringify(st);if(key!==lastNav){shows=st.show;
       if(native&&!sentIcons&&!icons){try{icons=await makeIcons()}catch(e){icons=null}}

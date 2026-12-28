@@ -2,9 +2,10 @@
 /* ===== v121 — when the native glass bar is up, the page's own bar is not drawn (it still holds its place, its state and the finger) ===== */
 html.native-nav .app-nav{opacity:0!important}
 /* v123 — the same for a round button or pill the phone is drawing as glass: nothing of it is painted, all of it still works */
-html.native-nav .rw-ng{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+html.native-nav body :is(.rw-ng,#_){background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   -webkit-text-fill-color:transparent!important;text-shadow:none!important}
 html.native-nav .rw-ng>*,html.native-nav .rw-ng::before,html.native-nav .rw-ng::after{opacity:0!important}
+/* (v155: with an id in the list, as the rules of v74 have one: under the phone's glass the page still blurred what lay behind the two buttons of the shelf) */
 
 /* ===== v123–v124 — every sheet, card and menu that comes up over a page is glass too.
    v124 (사용자, 아이폰 캡처: "유리라기보단 좀 탁하다"): the white wash was too thick (.74) — it read as frosted plastic. Now the wash is thin and
