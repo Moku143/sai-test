@@ -144,7 +144,8 @@ A.page={get T(){return T},get sp(){return sp},get H(){return H},solve,at,land};
 // A book leaves its place on the shelf and goes back to it the same way. The journey is one number, 1 at home on the
 // shelf and 0 in the hand, on a spring: closing a book that is still on its way out turns it round where it is.
 let F=null;const homeOf=btn=>{const r=btn.getBoundingClientRect(),m=getComputedStyle(btn).transform.match(/matrix\(([^)]+)\)/),v=m?m[1].split(',').map(Number):[1,0];
-  return {x:r.left+r.width/2,y:r.top+r.height/2,a:Math.atan2(v[1],v[0]),h:btn.offsetHeight||r.height,w:btn.offsetWidth||r.width}};
+  const z=typeof ZM==='object'&&ZM.z||1;   // (v153, 사용자: "책 클릭했다 나가면 저렇게 작아지네". On a shelf brought close with two fingers the book went home at the size it has without that.)
+  return {x:r.left+r.width/2,y:r.top+r.height/2,a:Math.atan2(v[1],v[0]),h:btn.offsetHeight*z||r.height,w:btn.offsetWidth*z||r.width}};
 // while the finger is still on a book its pictures are made ready, so that it does not set out with a blank cover
 const warm=new Map();document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.book-slot');if(!t)return;const b=books.find(b=>bookButtons[b.id]===t);if(!b||warm.has(b))return;
   warm.set(b,[b.front,b.spine].filter(s=>typeof s==='string'&&/^data:image/.test(s)).map(s=>{const im=new Image();im.src=s;im.decode&&im.decode().catch(()=>{});return im}));if(warm.size>4)warm.delete(warm.keys().next().value)},true);
