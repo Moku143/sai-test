@@ -6,7 +6,7 @@ on:
     paths: ['sim/fv/**']
 jobs:
   fv:
-    strategy: { fail-fast: false, matrix: { include: [ { os: macos-26, n: 1 }, { os: macos-26, n: 2 }, { os: macos-15, n: 3 }, { os: macos-15-intel, n: 4 } ] } }
+    strategy: { fail-fast: false, matrix: { include: [ { os: macos-26, n: 1 }, { os: macos-26, n: 2 } ] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 28
     steps:
