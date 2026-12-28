@@ -1,0 +1,11 @@
+{
+  "identifier" : "7C1E0A51",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    { "displayPrice" : "3300", "familyShareable" : false, "internalID" : "6A1F0001", "localizations" : [ { "description" : "100일 일기장 1권", "displayName" : "100일 일기장", "locale" : "ko" } ], "productID" : "app.readwood.ios.diary100", "referenceName" : "diary100", "type" : "Consumable" },
+    { "displayPrice" : "9900", "familyShareable" : false, "internalID" : "6A1F0002", "localizations" : [ { "description" : "권수 제한 없음", "displayName" : "무제한 일기장", "locale" : "ko" } ], "productID" : "app.readwood.ios.unlimited", "referenceName" : "unlimited", "type" : "NonConsumable" }
+  ],
+  "settings" : { "_applicationInternalID" : "6827413486", "_developerTeamID" : "9865Z67LR4", "_failTransactionsEnabled" : false, "_locale" : "ko", "_storefront" : "KOR", "_storeKitErrors" : [] },
+  "subscriptionGroups" : [],
+  "version" : { "major" : 3, "minor" : 0 }
+}

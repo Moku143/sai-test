@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "책일기";
+"CFBundleName" = "책일기";
+"NSCameraUsageDescription" = "The camera is used to add the spines and covers of your books to your shelf, to read a barcode, and to read a page when you collect a sentence from it. Photos stay on this device.";
+"NSLocalNetworkUsageDescription" = "The local network is used only to pass a diary straight to an iPhone beside you, or to receive one. It does not go through any server.";
+"NSPhotoLibraryUsageDescription" = "Your photo library is opened when you add a book from a photo you already took. Photos stay on this device.";
+"책일기 일기장" = "책일기 diary";
