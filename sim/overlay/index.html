@@ -5623,8 +5623,8 @@ const samOK=()=>(location.protocol!=='file:'||window.SAM_CFG)&&!window.claude?.u
 function samLoad(){if(SAM.load)return SAM.load;
   return SAM.load=(async()=>{const U=Object.assign({},SAM_URLS,window.SAM_CFG||{});
     if(!window.ort)await new Promise((res,rej)=>{const s=document.createElement('script');s.src=U.ort;s.onload=res;s.onerror=()=>rej(new Error('ort script'));document.head.append(s)});
-    ort.env.wasm.wasmPaths=U.wasm;ort.env.wasm.numThreads=1;const o={executionProviders:['wasm'],graphOptimizationLevel:'all'};
-    SAM.enc=await ort.InferenceSession.create(U.enc,o);SAM.dec=await ort.InferenceSession.create(U.dec,o);return true})()
+    RWORT.set(U);const o={executionProviders:['wasm'],graphOptimizationLevel:'all'};
+    SAM.enc=await RWORT.make(U.enc,o);SAM.dec=await RWORT.make(U.dec,o);return true})()
     .catch(e=>{SAM.load=null;SAM.fail++;console.warn('sam load',e);throw e})}
 // the image, resized to the model's 1024 square (top-left, zero padded), normalised the way SAM expects
 async function samEmbed(canvas){const T=1024,w=canvas.width,h=canvas.height,r=T/Math.max(w,h),a=Math.round(w*r),c=Math.round(h*r);
@@ -5957,8 +5957,8 @@ const SNET={sess:null,load:null,fail:0,W:192,H:384};
 function snetLoad(){if(SNET.load)return SNET.load;
   return SNET.load=(async()=>{const U=Object.assign({},SAM_URLS,window.SAM_CFG||{});
     if(!window.ort)await new Promise((res,rej)=>{const s=document.createElement('script');s.src=U.ort;s.onload=res;s.onerror=()=>rej(new Error('ort script'));document.head.append(s)});
-    ort.env.wasm.wasmPaths=U.wasm;ort.env.wasm.numThreads=1;
-    SNET.sess=await ort.InferenceSession.create(U.spine||'./models/spine.onnx',{executionProviders:['wasm'],graphOptimizationLevel:'all'});return true})()
+    RWORT.set(U);
+    SNET.sess=await RWORT.make(U.spine||'./models/spine.onnx',{executionProviders:['wasm'],graphOptimizationLevel:'all'});return true})()
     .catch(e=>{SNET.load=null;SNET.fail++;console.warn('spine net load',e);throw e})}
 async function snetMask(crop){const W=SNET.W,H=SNET.H,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(crop,0,0,W,H);
   const d=g.getImageData(0,0,W,H).data,x=new Float32Array(3*W*H);for(let i=0,n=W*H;i<n;i++){x[i]=d[i*4]/255;x[n+i]=d[i*4+1]/255;x[2*n+i]=d[i*4+2]/255}
@@ -6271,8 +6271,8 @@ const GNET={sess:null,load:null,fail:0,W:192,H:256};
 function gnetLoad(){if(GNET.load)return GNET.load;
   return GNET.load=(async()=>{const U=Object.assign({},SAM_URLS,window.SAM_CFG||{});
     if(!window.ort)await new Promise((res,rej)=>{const s=document.createElement('script');s.src=U.ort;s.onload=res;s.onerror=()=>rej(new Error('ort script'));document.head.append(s)});
-    ort.env.wasm.wasmPaths=U.wasm;ort.env.wasm.numThreads=1;
-    GNET.sess=await ort.InferenceSession.create(U.glare||'./models/glare.onnx',{executionProviders:['wasm'],graphOptimizationLevel:'all'});return true})()
+    RWORT.set(U);
+    GNET.sess=await RWORT.make(U.glare||'./models/glare.onnx',{executionProviders:['wasm'],graphOptimizationLevel:'all'});return true})()
     .catch(e=>{GNET.load=null;GNET.fail++;console.warn('glare net load',e);throw e})}
 const gnetOK=()=>window.RW_LIGHTNET===true&&(location.protocol!=='file:'||window.SAM_CFG)&&!window.claude?.use&&GNET.fail<2;
 // the light on one 192×256 view of a canvas region: three planes, 0..255
@@ -6361,8 +6361,8 @@ const CNET={sess:null,load:null,fail:0,W:192,H:256};
 function cnetLoad(){if(CNET.load)return CNET.load;
   return CNET.load=(async()=>{const U=Object.assign({},SAM_URLS,window.SAM_CFG||{});
     if(!window.ort)await new Promise((res,rej)=>{const s=document.createElement('script');s.src=U.ort;s.onload=res;s.onerror=()=>rej(new Error('ort script'));document.head.append(s)});
-    ort.env.wasm.wasmPaths=U.wasm;ort.env.wasm.numThreads=1;
-    CNET.sess=await ort.InferenceSession.create(U.cover||'./models/cover.onnx',{executionProviders:['wasm'],graphOptimizationLevel:'all'});return true})()
+    RWORT.set(U);
+    CNET.sess=await RWORT.make(U.cover||'./models/cover.onnx',{executionProviders:['wasm'],graphOptimizationLevel:'all'});return true})()
     .catch(e=>{CNET.load=null;CNET.fail++;console.warn('cover net load',e);throw e})}
 const cnetOK=()=>!!window.CNET_ON&&(location.protocol!=='file:'||window.SAM_CFG)&&!window.claude?.use&&CNET.fail<2; // off until the cover net is reliable in clutter
 async function cnetMask(crop){const W=CNET.W,H=CNET.H,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(crop,0,0,W,H);
@@ -6504,9 +6504,9 @@ async function fetchModelBytes(url,ver){const key=url+(url.includes('?')?'&':'?'
 function ynetLoad(){if(YNET.load)return YNET.load;
   return YNET.load=(async()=>{const U=Object.assign({},SAM_URLS,window.SAM_CFG||{});
     if(!window.ort)await new Promise((res,rej)=>{const s=document.createElement('script');s.src=U.ort;s.onload=res;s.onerror=()=>rej(new Error('ort script'));document.head.append(s)});
-    ort.env.wasm.wasmPaths=U.wasm;ort.env.wasm.numThreads=1;
+    RWORT.set(U);
     const bytes=await fetchModelBytes(U.yolo||'./models/book.onnx',YNET.ver);
-    YNET.sess=await ort.InferenceSession.create(bytes,{executionProviders:['wasm'],graphOptimizationLevel:'all'});YNET.dyn=true;return true})()
+    YNET.sess=await RWORT.make(bytes,{executionProviders:['wasm'],graphOptimizationLevel:'all'});YNET.dyn=true;return true})()
     .catch(e=>{YNET.load=null;YNET.fail++;console.warn('book net load',e);throw e})}
 const ynetOK=()=>(location.protocol!=='file:'||window.SAM_CFG)&&!window.claude?.use&&YNET.fail<2&&!window.YNET_OFF;
 // letterbox the source (canvas/video) into H×W, grey borders, area-averaged like the training pipeline's resize
@@ -6893,7 +6893,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v155';
+const SAI_VER='v156';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -8319,7 +8319,7 @@ window.ntStatus=function(b,el){try{window.RWREAD&&window.RWREAD.rd(b)}catch(e){}
   el.textContent=txt;el.classList.add('st');
   if(s!=='todo')queueMicrotask(()=>{const card=el.closest('.nt-card');if(card)card.setAttribute('aria-label',(b.title||'')+(s==='done'?', 다 읽음 ':', 읽는 중 ')+txt+', 책장에서 찾기')})};
 window.ntCover=function(b){const el=document.createElement('span');el.className='nt-cover';
-  const im=document.createElement('img');im.alt='';im.decoding='async';const o=own(b);if(o){im.src=(o===b.front&&window.RWSMALL&&RWSMALL.get(b))||o;el.append(im)}else{el.classList.add('drawn');el.style.backgroundColor=b.color||'#6d3b2a';el.style.color=b.ink||'#f4ecdc';const t=document.createElement('b');t.setAttribute('aria-hidden','true');t.textContent=b.title||'';el.append(t)}
+  const im=document.createElement('img');im.alt='';im.decoding='async';const o=own(b);if(o){const s=o===b.front&&window.RWSMALL&&RWSMALL.get(b);if(s)im.decoding='sync';/* (v156: it is small; put off, the cards stood empty for a moment at every return) */im.src=s||o;el.append(im)}else{el.classList.add('drawn');el.style.backgroundColor=b.color||'#6d3b2a';el.style.color=b.ink||'#f4ecdc';const t=document.createElement('b');t.setAttribute('aria-hidden','true');t.textContent=b.title||'';el.append(t)}
   const diary=!!(b.diary&&!b.diary.journal);
   if(b.goods&&!diary&&window.RWLIVE&&RWLIVE.from(b.goods)&&navigator.onLine!==false)store(String(b.goods)).then(u=>{if(!u)return;const t=new Image();t.onload=()=>{im.src=u;el.replaceChildren(im);el.classList.remove('drawn');el.style.backgroundColor='';el.classList.add('y24');el.dataset.src=RWLIVE.name(b.goods);credit()};t.src=u});
   return el}
@@ -8932,7 +8932,10 @@ let seen=new Map(),uid=0;const marked=new Set(),names=new WeakMap(),nameOf=el=>n
 const textNode=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);for(let n=w.nextNode();n;n=w.nextNode())if(n.nodeValue.trim()&&!n.parentElement.closest('svg'))return n;return null};
 const rgba=c=>{const m=String(c).match(/[\d.]+/g)||[];return m.length>=3?[+m[0],+m[1],+m[2],m.length>3?+m[3]:1]:[128,128,128,1]};
 function bitsState(){const items=[],els=[],now=performance.now(),next=new Map(),L=leaving();let wait=L.length>0;if(window.RWHOLD)return {items,els,wait:false};
-  for(const el of document.querySelectorAll(BITS)){const r=el.getBoundingClientRect();if(r.width<30||r.height<30||r.height>76||r.width>170)continue;
+  // v156: the glass of the shelf's two buttons waits until the shelf has come to rest (src/v103.js: the veil; src/v101.js: the start); the page draws them alike meanwhile.
+  // (Put over a page that was still changing, it took its tone from what had been there before: light first, then dark.)
+  const late=!!document.querySelector('.sh-veil')||now<(window.RWLATE||0);
+  for(const el of document.querySelectorAll(BITS)){if(late&&el.matches('.grid-btn,.set-btn')){wait=true;continue}const r=el.getBoundingClientRect();if(r.width<30||r.height<30||r.height>76||r.width>170)continue;
     const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')continue;const own=parseFloat(cs.opacity);if(!(own>.25))continue;
     if((parseFloat(cs.borderTopLeftRadius)||0)<Math.min(r.width,r.height)/2-1.5)continue;
     const top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!top||!el.contains(top))continue;if(L.length&&under(L,r.left+r.width/2,r.top+r.height/2))continue;
@@ -8968,7 +8971,10 @@ async function sync(){if(native===false)return;if(busy){again=true;return}busy=t
 // asked at once, before the bar is laid out: on a phone with real glass the page's own bar is never seen, not even at the start
 (async()=>{try{const r=await call('BookScan','nav',{show:false,theme:theme(),active:-1,bar:{x:0,y:0,w:0,h:0},add:{x:0,y:0,w:0,h:0},tabs:[]});if(native===null)mark(!!(r&&r.native))}catch(e){if(native===null)native=false}})();
 let queued=false;function soon(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;sync()})}
-window.RWNAV={tap:i=>{const el=i===4?document.getElementById('navAdd'):document.getElementById(TABS[i]);if(el){try{el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}catch(e){}el.click()}setTimeout(sync,0);setTimeout(sync,120)},sync,state:navState,bits:bitsState};
+window.RWNAV={tap:i=>{const el=i===4?document.getElementById('navAdd'):document.getElementById(TABS[i]);if(el){try{el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}catch(e){}el.click()}setTimeout(sync,0);setTimeout(sync,120)},sync,state:navState,bits:bitsState,
+  // v156: on the way to another page the two are given back to the page, so that they leave with the shelf. (Their glass stood on the calendar for a moment.)
+  give(){if(!native)return;const G=[...marked].filter(e=>e.matches('.grid-btn,.set-btn'));if(!G.length)return;window.RWLATE=performance.now()+400;for(const el of G){el.classList.remove('rw-ng');marked.delete(el)}
+    had=0;lastBits='[]';call('BookScan','glass',{items:[],pics:{}}).catch(()=>{})}};
 setInterval(sync,220);for(const ev of ['click','pointerup','resize','orientationchange'])addEventListener(ev,()=>{setTimeout(sync,0);setTimeout(sync,90);setTimeout(sync,260)},true);
 addEventListener('scroll',soon,true);
 // the moment something is put over a control (a sheet shown, a book opened) its glass goes, without waiting for the next look
@@ -10431,7 +10437,7 @@ function mark(){ground();less$.hidden=!S.canLess;more$.setAttribute('aria-label'
 // v151: so did the two buttons, for a moment even under the clock, and the bar came last.) Should the rows ever fail to come, the buttons do.
 const up=()=>{const c=document.documentElement.classList;if(c.contains('rw-up'))return;c.add('rw-up');setTimeout(()=>c.add('rw-was'),700);
   // v154: the phone's own glass (the bar, the buttons) comes when the case has been drawn; it was there a quarter of a second before the case on a slow phone
-  let there=false;window.RWHOLD=true;const show=()=>{if(there)return;there=true;window.RWHOLD=false;for(const t of [0,60,140])setTimeout(()=>{try{window.RWNAV&&RWNAV.sync()}catch(e){}},t)};setTimeout(show,450);if(window.RWAP&&RWAP.caught)RWAP.caught(show);else show()};setTimeout(up,7000);
+  let there=false;window.RWHOLD=true;const show=()=>{if(there)return;there=true;window.RWHOLD=false;window.RWLATE=performance.now()+340;for(const t of [0,60,140])setTimeout(()=>{try{window.RWNAV&&RWNAV.sync()}catch(e){}},t)};setTimeout(show,450);if(window.RWAP&&RWAP.caught)RWAP.caught(show);else show()};setTimeout(up,7000);
 // v152: and with their wood. (On the iPhone simulator the case stood there for a moment in plain colours: its pictures were made, but not unpacked.)
 let rising=false;const rise=()=>{if(rising)return;rising=true;const n=Math.ceil(innerHeight/lib.H),U=lib.tiles?[lib.tiles.crown,lib.tiles.plinth,...Array.from({length:Math.min(n,rowsEl.children.length)},(_,i)=>rowTile(i))]:[];
   const one=u=>new Promise(r=>{if(!u)return r();const i=new Image();i.onload=()=>i.decode?i.decode().then(r,r):r();i.onerror=r;i.src=RWU(u)});
@@ -10651,8 +10657,8 @@ let MOVE=null;
 // (The mark under the tab began to move only when the page behind it had been put together.) A press by hand lights the tab and shows it to the
 // phone's glass first; what the tab does follows after the next frame. A page fades in and settles, as the phone's own tabs do.
 {const nav=document.querySelector('.app-nav'),TABS={navShelf:()=>libraryEl,navCal:()=>$i('calPanel'),navNotes:()=>$i('notesPanel')};let again=false;
- nav.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!e.isTrusted||again||!TABS[b.id]||!A()||!A().on)return;const p=TABS[b.id]();if(!p||!p.hidden)return;
-   e.stopImmediatePropagation();e.preventDefault();for(const id in TABS){const t=$i(id);t&&t.classList.toggle('active',id===b.id)}try{window.RWNAV&&RWNAV.sync()}catch(x){}
+ nav.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!(e.isTrusted||window.RWLAB)||again||!TABS[b.id]||!A()||!A().on)return;const p=TABS[b.id]();if(!p||!p.hidden)return;
+   e.stopImmediatePropagation();e.preventDefault();for(const id in TABS){const t=$i(id);t&&t.classList.toggle('active',id===b.id)}try{if(window.RWNAV){RWNAV.give&&RWNAV.give();RWNAV.sync()}}catch(x){}
    requestAnimationFrame(()=>setTimeout(()=>{again=true;try{b.click()}finally{again=false}},0))},true);
  // (The shelf does not fade itself: it would have to be painted twice, once by itself and once more when it has come. A plain sheet of the wall's colour over it
  //  gives way instead.) What comes is drawn first and then moves, as in src/v98.js (play). v155: so it must be there to be seen from the first moment on: beginning at
@@ -10731,7 +10737,7 @@ window.RWSMALL={get:(b,id='front')=>!b||plain(b[id])?null:url(thKey(b,id)),async
 let fitted=false;function fit(){if(fitted)return;fitted=true;
   const once=(e,shape,f)=>{if(!e||getComputedStyle(e).display!=='none')return;const s=e.style,d=s.getPropertyValue('display'),p=s.getPropertyPriority('display'),v=s.visibility;s.setProperty('display',shape,'important');s.visibility='hidden';let back=null;try{back=f&&f();e.offsetHeight}finally{back&&back();s.removeProperty('display');if(d)s.setProperty('display',d,p);s.visibility=v}};
   I.add('fit1',()=>once(modal,'block',()=>{const t=$i('bookTitle'),was=t.textContent;t.textContent='책일기 Aa1';return ()=>{t.textContent=was}}));
-  I.add('fit2',()=>once($i('styleSheet'),'block'));I.add('fit3',()=>once($i('settings'),'grid'));I.add('fit4',()=>once($i('addMenu'),'block'))}
+  I.add('fit2',()=>once($i('styleSheet'),'block'));I.add('fit3',()=>once($i('settings'),'grid'));I.add('fit4',()=>once($i('addMenu'),'block'));I.add('fit5',()=>once($i('diaryMaker'),'flex'))}   // (v156: 일기장 만들기 as well)
 
 // ---------- what is made ready, and in which order: what can be pressed on this screen first ----------
 function prepare(){if(!window.RWREADY||!woodGL&&woodGL!==false)return;const H=innerHeight,seen=b=>{const e=bookButtons[b.id];if(!e||!e.isConnected)return false;const r=e.getBoundingClientRect();return r.bottom>0&&r.top<H};
@@ -10746,6 +10752,33 @@ S.prepare=prepare;let pt=0;const later=ms=>{clearTimeout(pt);pt=setTimeout(prepa
 {const w=setInterval(()=>{if(window.RWREADY){clearInterval(w);later(1600)}},300)}
 {const _pn=placeNew;placeNew=async function(){const r=await _pn.apply(this,arguments);later(2500);return r}}
 {const _al=applyLook;applyLook=function(){const r=_al.apply(this,arguments);later(2500);return r}}
+})();
+
+// ===== v156 — the rest of the buttons, and the camera =====
+// v154 looked at the buttons of the shelf. The ones that had not been measured, on the same slowed computer: the camera stood still for 2.2 s as it opened and 1.9 s
+// after the shutter. Both are the model that looks for the book in the photograph: it was made ready, and worked, in the page's own thread, where
+// everything that moves and every press has to wait for it.
+(()=>{
+// ---------- the model works in a thread of its own ----------
+// (onnxruntime brings this along: env.wasm.proxy.) Should the thread not come up, the page does the work itself, as before.
+const R=window.RWORT={off:false,set(U){R.U=U;const w=ort.env.wasm;w.wasmPaths=U.wasm;w.numThreads=1;w.proxy=!R.off&&typeof Worker==='function'},
+  async make(src,o){if(!ort.env.wasm.proxy)return ort.InferenceSession.create(src,o);
+    const keep=src instanceof Uint8Array?src.slice():src;let t=0;                                          // (the thread takes the bytes with it)
+    try{return await Promise.race([ort.InferenceSession.create(src,o),new Promise((r,j)=>{t=setTimeout(()=>j(new Error('no answer')),20000)})])}
+    catch(e){R.off=true;window.RWERR&&RWERR('model thread',e);
+      await new Promise((res,rej)=>{const s=document.createElement('script');s.src=R.U.ort;s.onload=res;s.onerror=()=>rej(new Error('ort script'));document.head.append(s)});R.set(R.U);return ort.InferenceSession.create(keep,o)}
+    finally{clearTimeout(t)}}};
+
+// ---------- 일기장 만들기, Aa: what they show first is made beforehand ----------
+const I=window.RWIDLE;if(!I)return;
+// a cover without a photograph, painted once, is kept (the maker paints three each time something is changed, most of them as before)
+{const _cf=composeFace,M=new Map();composeFace=function(which,f,title){if(!f||f.img)return _cf.apply(this,arguments);const k=which+'|'+(title||'')+'|'+JSON.stringify(f);let p=M.get(k);if(p){M.delete(k);M.set(k,p);return p}
+  p=Promise.resolve(_cf.apply(this,arguments));M.set(k,p);p.catch(()=>M.delete(k));if(M.size>18)M.delete(M.keys().next().value);return p}}
+// the next new diary's cloth is chosen now, and its cover is ready when 일기장 만들기 is pressed
+{const _nf=newFaces;let next=null;const ahead=()=>I.add('maker',async()=>{next=next||_nf();const f=next,t=RWNEW(`일기장 ${books.filter(x=>isDiary(x)&&!x.gone).length+1}`);for(const k of ['front','spine','back']){RWU(await composeFace(k,f[k],t));await new Promise(r=>setTimeout(r,20))}});
+ newFaces=function(){const f=next||_nf();next=null;setTimeout(ahead,3000);return f};ahead()}
+// the letters shown in Aa: the first look at them unpacked the fonts, 0.26 s
+for(const f of ['NanumHandGrandpa','Galmuri11'])I.add('font'+f,()=>document.fonts.load(`20px ${f}`,'가나다 Aa'));
 })();
 
 // ===== v148 — 처음 설명의 책은 저작권이 끝난 고전으로 =====
