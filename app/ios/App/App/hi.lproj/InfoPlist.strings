@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "बुक डायरी";
+"CFBundleName" = "बुक डायरी";
+"NSCameraUsageDescription" = "किताबों की फ़ोटो लेने, बारकोड स्कैन करने और पेज से वाक्य कॉपी करने के लिए। फ़ोटो इसी डिवाइस पर रहती हैं।";
+"NSLocalNetworkUsageDescription" = "सिर्फ़ पास के iPhone के साथ बिना सर्वर सीधे डायरी भेजने या पाने के लिए।";
+"NSPhotoLibraryUsageDescription" = "पहले से ली गई फ़ोटो चुनने के लिए। वे इसी डिवाइस पर रहती हैं।";
+"책일기 일기장" = "डायरी";

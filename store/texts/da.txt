@@ -1,0 +1,51 @@
+name: Bogdagbog: Reol og noter
+sub: Læsenoter og dagbog
+key: læsning,bøger,bibliotek,stregkode,isbn,citater,par,kalender,365,læse,sætninger,journal,læseliste
+promo: En dagbog med dine egne datoer. Vælg op til 365 dage, og skriv en side om dagen. Den første er gratis i op til 30 dage.
+c1: Din bogreol/på telefonen
+c2: En dagbog,/en side om dagen
+c3: Scan den./Rigtig størrelse på reolen.
+c4: Tryk på en dato,/og siden åbner
+c5: Markér/dine yndlingssætninger
+c6: Læsenoter/i hver bog
+c7: Omslag og reol/på din måde
+c8: Én dagbog/til to
+iap1n: Dagbog på 100 dage
+iap1d: Én dagbog på op til 100 dage
+iap2n: Ubegrænsede dagbøger
+iap2d: Så mange du vil, op til 365 dage hver
+cam: Bruges til at fotografere bøger, scanne stregkoder og kopiere sætninger fra en side. Fotos bliver på denne enhed.
+photos: Bruges til at vælge fotos, du allerede har taget. De bliver på denne enhed.
+net: Bruges kun til at sende eller modtage en dagbog direkte med en iPhone i nærheden, uden server.
+doc: Dagbog
+shot: Fotografer denne side
+none: Der blev ikke taget et foto. Prøv igen
+near: Direkte til en iPhone i nærheden
+desc:
+Stil dine bøger på reolen, og skriv en side om dagen.
+
+REOL
+• Scan stregkoden, og bogen står der i rigtig størrelse.
+• Fotografer omslaget, og ryggen får samme farve.
+• Tag en bog ud, drej den, og åbn den.
+• Over 30 mønstre og farver til reolen.
+
+LÆSENOTER
+• Skriv noter i hver bog efter dato.
+• Fotografer en side, og gem de sætninger, du markerer.
+• Se i kalenderen, hvad du læste hver måned.
+
+DAGBOG
+• Vælg datoerne, op til 365 dage. En side til hver dag.
+• Tryk på en dato for at åbne siden.
+• Vælg omslag, papir og skrift. Tilføj fotos og tegninger.
+• Udveksl en dagbog med AirDrop. Den er låst: kun to personer kan åbne den.
+
+PRIVATLIV
+• Alt bliver på din enhed. Ingen konto, ingen reklamer, ingen server.
+
+DAGBOGSPAS
+• Første dagbog: gratis i op til 30 dage
+• 100 dage: én dagbog
+• Ubegrænset: så mange dagbøger du vil, hver op til 365 dage
+Engangskøb. Intet abonnement.

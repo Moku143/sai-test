@@ -1,0 +1,51 @@
+name: Jurnal de cărți: raft și note
+sub: Note de lectură și jurnal
+key: citit,carte,bibliotecă,cod de bare,isbn,citate,cuplu,agendă,365,cititor,fraze,evidență,listă
+promo: Un jurnal cu datele tale. Alege până la 365 de zile și scrie o pagină pe zi. Primul este gratuit până la 30 de zile.
+c1: Biblioteca ta,/în telefon
+c2: Un jurnal,/o pagină pe zi
+c3: Scanează./Mărime reală pe raft.
+c4: Atinge o dată/și deschide pagina
+c5: Subliniază/frazele preferate
+c6: Note de lectură/în fiecare carte
+c7: Coperte și raft/pe gustul tău
+c8: Un jurnal/pentru doi
+iap1n: Jurnal de 100 de zile
+iap1d: Un jurnal de până la 100 de zile
+iap2n: Jurnale nelimitate
+iap2d: Oricâte, fiecare până la 365 de zile
+cam: Folosită pentru a fotografia cărți, a scana coduri de bare și a copia fraze din pagini. Fotografiile rămân pe acest dispozitiv.
+photos: Folosite pentru a alege fotografii deja făcute. Rămân pe acest dispozitiv.
+net: Folosită doar pentru a trimite sau primi un jurnal direct cu un iPhone din apropiere, fără server.
+doc: Jurnal
+shot: Fotografiază pagina
+none: Fotografia nu a fost făcută. Încearcă din nou
+near: Direct la un iPhone din apropiere
+desc:
+Pune-ți cărțile pe raft și scrie o pagină pe zi.
+
+RAFT
+• Scanează codul de bare și cartea apare la mărimea reală.
+• Fotografiază coperta și cotorul îi ia culoarea.
+• Scoate o carte, rotește-o și deschide-o.
+• Peste 30 de modele și culori pentru raft.
+
+NOTE DE LECTURĂ
+• Scrie note în fiecare carte, după dată.
+• Fotografiază o pagină și salvează frazele subliniate.
+• Vezi în calendar ce ai citit în fiecare lună.
+
+JURNAL
+• Alege datele, până la 365 de zile. O pagină pentru fiecare zi.
+• Atinge o dată pentru a-i deschide pagina.
+• Alege coperta, hârtia și fontul. Adaugă fotografii și desene.
+• Faceți schimb de jurnal prin AirDrop. Este blocat: doar două persoane îl pot deschide.
+
+CONFIDENȚIALITATE
+• Totul rămâne pe dispozitivul tău. Fără cont, fără reclame, fără server.
+
+PACHET PENTRU JURNALE
+• Primul jurnal: gratuit până la 30 de zile
+• 100 de zile: un jurnal
+• Nelimitat: oricâte jurnale, fiecare până la 365 de zile
+Achiziții unice. Fără abonament.

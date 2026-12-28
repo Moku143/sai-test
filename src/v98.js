@@ -107,7 +107,7 @@ let LAY=null;function lay(b,open){try{
   const run1=play(s,[[el,A1],[obj,A2],[st,q=>({opacity:Math.max(0,Math.min(1,(q-.7)/.3)).toFixed(3)})]],()=>me.end(true),.006);return true}catch(e){console.warn('lay',e);document.querySelector('.ap-lay')?.remove();st.style.opacity='';modal.classList.remove('ap-fly');LAY=null;return false}}
 // entering: the cover opens by the same spring, and can be caught while it does
 if(window.RWCV){const e0=RWCV.enter;RWCV.enter=function(b){if(!A.on)return e0.apply(this,arguments);try{RWCV.dress(b)}catch(e){}
-  if(DV.mode==='one'||DV.views.length<3)return false;typeFinish();T=null;DV.vi=0;dvRender(0);const open=()=>{if(DV.b!==b||DV.vi!==0||T||H)return;if(take(1))settle(1,0,{r:.95,go:1.25})};if(!lay(b,open))setTimeout(open,140);return true}}
+  if(DV.mode==='one'||DV.views.length<3)return false;typeFinish();T=null;const v0=DV.vi;DV.vi=0;dvRender(0);const open=()=>{if(DV.b!==b||DV.vi!==0||T||H)return;DV.leap=v0>1?v0:null;let ok;try{ok=take(1)}finally{DV.leap=null}if(ok)settle(1,0,{r:.95,go:1.25})};if(!lay(b,open))setTimeout(open,140);return true}}
 {const c0=closeDiary;closeDiary=function(){LAY&&LAY.end(false);go&&go.stop();go=sp=T=H=null;if(A.on){shift(0);DV.turning=false}return c0.apply(this,arguments)}}
 $i('dvClose').onclick=()=>closeDiary();
 

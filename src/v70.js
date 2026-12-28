@@ -5,22 +5,32 @@
 // key both phones derive (ECDH → HKDF); the header (diary id, owner, pair) is bound in, so nobody else can open or
 // re-address it. A received diary can only go back to the person who made it. Screens can still be photographed.
 (()=>{
-const C=window.RWC;if(!C||typeof importDiary!=='function')return;
+if(typeof importDiary!=='function')return;
 const te=new TextEncoder(),td=new TextDecoder();
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 const unb64=s=>{const r=atob(s),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u};
-const KEY=(()=>{let sk=null;try{const v=localStorage.getItem('sai-dkey');if(v)sk=unb64(v)}catch(e){}
-  if(!sk||sk.length!==32){sk=C.p256.utils.randomSecretKey();try{localStorage.setItem('sai-dkey',b64(sk))}catch(e){}}
-  return {sk,pub:b64(C.p256.getPublicKey(sk,false))}})();
+// v161: the arithmetic is the system's own (CryptoKit in the app, BookScan.swift; WebCrypto in a browser). The library that was carried in the page is
+// gone: an app that only uses the encryption of the system has nothing to declare. Keys and files made before open as they did.
+const APP=typeof SAI_APP!=='undefined'&&SAI_APP&&!!window.Capacitor&&!!window.Capacitor.nativePromise,phone=o=>window.Capacitor.nativePromise('BookScan','seal',o);
+const web=(()=>{const S=window.crypto&&crypto.subtle,EC={name:'ECDH',namedCurve:'P-256'},un=s=>unb64(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4));
+  const pk=sk=>{const h=[48,65,2,1,0,48,19,6,7,42,134,72,206,61,2,1,6,8,42,134,72,206,61,3,1,7,4,39,48,37,2,1,1,4,32],u=new Uint8Array(67);u.set(h);u.set(sk,35);return S.importKey('pkcs8',u,EC,true,['deriveBits'])};
+  const aes=async o=>{const bits=await S.deriveBits({name:'ECDH',public:await S.importKey('raw',unb64(o.their),EC,false,[])},await pk(unb64(o.sk)),256),k=await S.importKey('raw',bits,'HKDF',false,['deriveKey']);
+    return S.deriveKey({name:'HKDF',hash:'SHA-256',salt:unb64(o.salt),info:unb64(o.info)},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])};
+  return async o=>{if(o.op==='key'){const k=o.sk?await pk(unb64(o.sk)):(await S.generateKey(EC,true,['deriveBits'])).privateKey,j=await S.exportKey('jwk',k),p=new Uint8Array(65);p[0]=4;p.set(un(j.x),1);p.set(un(j.y),33);return {sk:b64(un(j.d)),pub:b64(p)}}
+    const k=await aes(o),iv=o.op==='seal'?crypto.getRandomValues(new Uint8Array(12)):unb64(o.iv),how={name:'AES-GCM',iv,additionalData:unb64(o.aad)};
+    return o.op==='seal'?{iv:b64(iv),data:b64(new Uint8Array(await S.encrypt(how,k,unb64(o.data))))}:{data:b64(new Uint8Array(await S.decrypt(how,k,unb64(o.data))))}}})();
+const lock=async o=>{if(APP)try{const r=await phone(o);if(r&&(r.pub||typeof r.data==='string'))return r}catch(e){if(o.op==='open')throw e}return web(o)},KEY={sk:'',pub:''};   // (a phone without an answer leaves it to the page; a lock that does not open does not open)
+const ready=(async()=>{let sk='';try{sk=localStorage.getItem('sai-dkey')||'';if(sk&&unb64(sk).length!==32)sk=''}catch(e){sk=''}
+  const k=await lock({op:'key',sk});KEY.sk=k.sk;KEY.pub=k.pub;if(k.sk!==sk)try{localStorage.setItem('sai-dkey',k.sk)}catch(e){}})();ready.catch(e=>console.warn('diary key',e));
 const aadOf=sh=>te.encode(['rw-diary-3',sh.id,sh.owner,sh.pair].join('|'));
-const pairKey=(theirPub,sh)=>C.hkdf(C.sha256,C.p256.getSharedSecret(KEY.sk,unb64(theirPub)).slice(1),te.encode('readwood-diary/'+sh.id),te.encode('pair-v3'),32);
-function seal(obj,theirPub,sh){const iv=C.randomBytes(12);return {iv:b64(iv),ct:b64(C.gcm(pairKey(theirPub,sh),iv,aadOf(sh)).encrypt(te.encode(JSON.stringify(obj))))}}
-function unseal(box,theirPub,sh){return JSON.parse(td.decode(C.gcm(pairKey(theirPub,sh),unb64(String(box.iv)),aadOf(sh)).decrypt(unb64(String(box.ct)))))}
+const pair=(theirPub,sh)=>({sk:KEY.sk,their:theirPub,salt:b64(te.encode('readwood-diary/'+sh.id)),info:b64(te.encode('pair-v3')),aad:b64(aadOf(sh))});
+async function seal(obj,theirPub,sh){await ready;const r=await lock({op:'seal',...pair(theirPub,sh),data:b64(te.encode(JSON.stringify(obj)))});return {iv:r.iv,ct:r.data}}
+async function unseal(box,theirPub,sh){await ready;return JSON.parse(td.decode(unb64((await lock({op:'open',...pair(theirPub,sh),iv:String(box.iv),data:String(box.ct)})).data)))}
 
 const byOf=(b,e)=>e.by||b.diary.share?.owner||ME;
-// photo stickers on a page go only when "찍은 사진도 함께 보내기" is on. An entry with none says so ([]), so a sticker taken off is taken off
+// photo stickers on a page go only when "사진 포함" is on. An entry with none says so ([]), so a sticker taken off is taken off
 // on the other phone too; with the switch off the file says nothing about stickers and the other phone keeps what it had.
-const outEntries=(b,list,withPhotos)=>list.map(e=>({id:e.id,at:e.at,text:e.text,drawing:e.drawing||null,by:byOf(b,e),byName:e.byName||'',edited:e.edited||0,stickers:e.stickers&&e.stickers.length?(withPhotos?e.stickers:undefined):[]}));
+const outEntries=(b,list,withPhotos)=>list.map(e=>({id:e.id,at:e.at,...(e.day?{day:e.day}:{}),text:e.text,drawing:e.drawing||null,by:byOf(b,e),byName:e.byName||'',edited:e.edited||0,stickers:e.stickers&&e.stickers.length?(withPhotos?e.stickers:undefined):[]}));
 const diaries=()=>liveBooks().filter(b=>isDiary(b)&&b.diary.share);
 async function facesFor(b,withPhotos){let faces={front:b.front,spine:b.spine,back:b.back};
   if(!withPhotos&&b.diary.faces&&Object.values(b.diary.faces).some(f=>f?.img)){const F=b.diary.faces;
@@ -32,12 +42,12 @@ async function shareFile(card,title,plain){
   const files=[new File([json],name+'.saidiary',{type:'application/json'}),new File([json],name+'.saidiary.txt',{type:'text/plain'})];
   for(const f of files){try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title});return true}}catch(e){if(e.name==='AbortError')return false}}
   const a=document.createElement('a');a.href=URL.createObjectURL(files[0]);a.download=files[0].name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  showToast('일기장을 파일로 저장했어요. 이 파일을 상대에게 보내 주세요',2600);return true}
+  showToast('일기장을 파일로 저장했습니다',2600);return true}
 
 // ---- sending: 'back' (a received diary, to its maker), 'pair' (my diary, to the one I exchange with), 'new'/'other' (my pages only)
-const _sendOld=sendDiary;
+const _sendOld=sendDiary,termOf=b=>b.diary.term?{term:{from:b.diary.term.from,to:b.diary.term.to}}:{},termIn=P=>{const t=window.RWDATED&&RWDATED.cleanTerm(P.term);return t?{term:t}:{}};   // (v161: a diary with a first and a last day keeps them: src/v108.js)
 async function send3(b,mode,withPhotos){
-  const d=b.diary,name=myName();
+  const d=b.diary,name=myName();await ready;
   if(!d.share)d.share={id:dyUid()+dyUid(),owner:ME,ownerName:name,ownerKey:KEY.pub,pair:null,pairName:'',pairKey:null};
   const s=d.share;if(s.owner===ME){s.ownerName=name||s.ownerName;s.ownerKey=KEY.pub}else if(s.pair===ME){s.pairName=name||s.pairName;s.pairKey=KEY.pub}
   await saveBook(b);
@@ -45,15 +55,15 @@ async function send3(b,mode,withPhotos){
   if(d.received){
     if(!s.ownerKey||s.pair!==ME)return _sendOld(b,false); // a diary that came before locks: the old way
     const sh={id:s.id,owner:s.owner,ownerName:s.ownerName,pair:ME,pairName:s.pairName};
-    card={...head,share:sh,lock:seal({title:b.title,entries:outEntries(b,d.entries,withPhotos)},s.ownerKey,sh)};
+    card={...head,share:sh,lock:await seal({title:b.title,entries:outEntries(b,d.entries,withPhotos)},s.ownerKey,sh)};
   }else if(mode==='pair'&&s.pair){
     if(!s.pairKey)return _sendOld(b,withPhotos);
     const sh={id:s.id,owner:ME,ownerName:s.ownerName,pair:s.pair,pairName:s.pairName};
-    card={...head,share:sh,lock:seal({title:b.title,style:styleOf(b),color:b.color,faces:await facesFor(b,withPhotos),entries:outEntries(b,d.entries,withPhotos)},s.pairKey,sh)};
+    card={...head,share:sh,lock:await seal({title:b.title,style:styleOf(b),color:b.color,...termOf(b),faces:await facesFor(b,withPhotos),entries:outEntries(b,d.entries,withPhotos)},s.pairKey,sh)};
   }else{
     const mine=d.entries.filter(e=>byOf(b,e)===ME),sh={id:s.id,owner:ME,ownerName:s.ownerName,pair:null,pairName:''};
-    card={...head,share:sh,title:b.title,style:styleOf(b),color:b.color,faces:await facesFor(b,withPhotos),entries:outEntries(b,mine,withPhotos)};
-    if(mine.length<d.entries.length)note=`내가 쓴 ${mine.length}편만 담아 보냈어요`;
+    card={...head,share:sh,title:b.title,style:styleOf(b),color:b.color,...termOf(b),faces:await facesFor(b,withPhotos),entries:outEntries(b,mine,withPhotos)};
+    if(mine.length<d.entries.length)note=`내가 쓴 ${mine.length}편을 보냈습니다`;
   }
   if(await shareFile(card,b.title)&&note)showToast(note,2400)}
 sendDiary=(b,withPhotos)=>send3(b,b.diary.received?'back':b.diary.share?.pair?'pair':'new',withPhotos);
@@ -65,10 +75,10 @@ openSendSheet=function(b){
   const d=b.diary,s=d.share,rc=!!d.received,mine=d.entries.filter(e=>byOf(b,e)===ME).length;
   $('ssName').value=myName();$('ssPhotos').checked=false;$('ssPhotos').closest('.ss-tog').hidden=rc&&!d.entries.some(e=>byOf(b,e)===ME&&e.stickers&&e.stickers.length); // a received diary has no cover of mine to send, but my pages may carry photos
   const pn=s?.pairName||'친구',on=s?.ownerName||'보낸 분';let who,go,lock,other=null;
-  if(rc){who=`${on}님에게 받은 일기장이에요. ${on}님에게만 다시 보낼 수 있어요.`;go=[`${on}님에게 보내기`,'back'];lock='잠가서 보내요. 두 사람의 폰에서만 열려요.'}
-  else if(s?.pair){who=`${pn}님과 주고받는 일기장이에요.`;go=[`${pn}님에게 보내기`,'pair'];other=[`다른 사람에게 보내기 · 내 글 ${mine}편만`,'other'];
-    lock=`${pn}님에게는 잠가서 보내요. 두 사람의 폰에서만 열려요. 다른 사람에게는 ${pn}님 글은 빼고 내 글만 가요.`}
-  else{who='내가 쓴 일기장이라 누구에게나 보낼 수 있어요.';go=['보내기','new'];lock='처음 답장한 사람과 주고받는 일기장이 돼요. 그 뒤로 오가는 글은 잠겨서 두 사람의 폰에서만 열려요.'}
+  if(rc){who=`${on}님에게 받은 일기장입니다. ${on}님에게만 보낼 수 있습니다.`;go=[`${on}님에게 보내기`,'back'];lock='잠가서 보냅니다. 두 사람의 기기에서만 열립니다.'}
+  else if(s?.pair){who=`${pn}님과 주고받는 일기장입니다.`;go=[`${pn}님에게 보내기`,'pair'];other=[`다른 사람에게 보내기 (내 글 ${mine}편)`,'other'];
+    lock=`${pn}님에게는 잠가서 보냅니다. 다른 사람에게는 ${pn}님의 글을 빼고 보냅니다.`}
+  else{who='누구에게나 보낼 수 있습니다.';go=['보내기','new'];lock='처음 답장한 사람과 주고받는 일기장이 됩니다. 이후의 글은 두 사람의 기기에서만 열립니다.'}
   $('ssWho').textContent=who;$('ssLock').innerHTML=(PH.lock||'')+'<span></span>';$('ssLock').lastChild.textContent=lock;
   $('ssGo').textContent=go[0];$('ssOther').hidden=!other;if(other)$('ssOther').textContent=other[0];
   $('sendSheet').hidden=false;$('ssNo').onclick=()=>$('sendSheet').hidden=true;
@@ -92,24 +102,25 @@ async function shelve(rec){
 function spot(b){bookButtons[b.id]?.scrollIntoView({block:'center',behavior:'smooth'})}
 const _importOld=importDiary;
 importDiary=async function(file){
-  let c;try{c=JSON.parse(await file.text())}catch(e){showToast('일기장 파일을 열지 못했어요',2200);return}
+  let c;try{c=JSON.parse(await file.text())}catch(e){showToast('일기장 파일을 열지 못했습니다',2200);return}
   if(!c||c.sai!=='diary'||c.v!==3)return _importOld(file);
   try{
+    await ready;
     const sh=c.share&&typeof c.share.id==='string'?{id:c.share.id.slice(0,80),owner:S40(c.share.owner),ownerName:N20(c.share.ownerName),pair:c.share.pair?S40(c.share.pair):null,pairName:N20(c.share.pairName)}:null;
     const from={id:S40(c.from?.id),name:N20(c.from?.name),key:typeof c.from?.key==='string'&&c.from.key.length<120?c.from.key:''};
     if(!sh||!sh.owner||!from.id||!from.key)throw new Error('header');
     let P;
     if(c.lock){
       const meOwner=sh.owner===ME,mePair=sh.pair===ME;
-      if(!meOwner&&!mePair){showToast(`이 일기장은 ${sh.ownerName||'만든 분'}님과 ${sh.pairName||'받은 분'}님 둘만 열 수 있어요`,3000);return}
-      if(from.id!==(meOwner?sh.pair:sh.owner)){showToast('이 일기장은 두 사람 사이에서만 오갈 수 있어요',2800);return}
+      if(!meOwner&&!mePair){showToast(`${sh.ownerName||'만든 분'}님과 ${sh.pairName||'받은 분'}님만 열 수 있는 일기장입니다`,3000);return}
+      if(from.id!==(meOwner?sh.pair:sh.owner)){showToast('두 사람만 주고받을 수 있는 일기장입니다',2800);return}
       const ex=findPair(sh.id,sh.owner,sh.pair),known=ex&&(meOwner?ex.diary.share.pairKey:ex.diary.share.ownerKey);
-      if(known&&known!==from.key){showToast('다른 기기에서 보낸 일기장이라 열 수 없어요',2800);return}
-      try{P=unseal(c.lock,from.key,sh)}catch(e){showToast('잠긴 일기장을 열지 못했어요',2600);return}
+      if(known&&known!==from.key){showToast('다른 기기에서 보낸 일기장은 열 수 없습니다',2800);return}
+      try{P=await unseal(c.lock,from.key,sh)}catch(e){showToast('잠긴 일기장을 열지 못했습니다',2600);return}
     }else{
       if(from.id!==sh.owner||sh.pair)throw new Error('open file must come from its owner');
-      if(sh.owner===ME){showToast('내가 보낸 일기장이에요',2000);return}
-      P={title:c.title,style:c.style,color:c.color,faces:c.faces,entries:c.entries};
+      if(sh.owner===ME){showToast('내가 보낸 일기장입니다',2000);return}
+      P={title:c.title,style:c.style,color:c.color,faces:c.faces,term:c.term,entries:c.entries};
     }
     const pairId=sh.owner===ME?from.id:ME,allowed=new Set([sh.owner,pairId]);
     const incoming=v38Entries(P.entries).map(e=>({...e,by:e.by||sh.owner})).filter(e=>allowed.has(e.by)&&(c.lock||e.by===sh.owner));
@@ -119,31 +130,31 @@ importDiary=async function(file){
       let ex=findPair(sh.id,ME,from.id),fresh=false;
       if(!ex){const open=findOpen(sh.id);if(open){ex=open;fresh=true;Object.assign(ex.diary.share,{pair:from.id,pairName:from.name||sh.pairName,pairKey:from.key})}}
       if(ex){const {added,changed}=merge(ex,incoming,from.id);await saveBook(ex);spot(ex);
-        showToast(fresh?`${from.name||'친구'}님이 '${ex.title}'에 답장했어요. 이제 둘이서만 주고받아요`:added||changed?`'${ex.title}'에 새 일기 ${added}편${changed?`, 고친 일기 ${changed}편`:''}이 왔어요`:`'${ex.title}'은(는) 이미 최신이에요`,2800);return}
+        showToast(fresh?`${from.name||'친구'}님이 '${ex.title}'에 답장했습니다`:added||changed?`'${ex.title}': 새 일기 ${added}편${changed?`, 수정 ${changed}편`:''}`:`'${ex.title}': 새 일기 없음`,2800);return}
       // someone new answered the pages I sent around: their exchange gets its own diary
       const orig=diaries().find(b=>b.diary.share.id===sh.id&&b.diary.share.owner===ME);
       const color=orig?.color||(/^#[0-9a-f]{6}$/i.test(P.color||'')?P.color:'#6d3b2a'),plain={bg:color,img:null,title:true};
       const rec={uid:dyUid(),title:orig?.title||title,color,ink:dyInk(color),width:DY.W,height:DY.H,spine:orig?.spine||null,front:orig?.front||null,back:orig?.back||null,added:Date.now(),note:'',
-        diary:{faces:orig?JSON.parse(JSON.stringify(orig.diary.faces)):{front:{...plain},spine:{...plain},back:{...plain,title:false}},entries:incoming,
+        diary:{faces:orig?JSON.parse(JSON.stringify(orig.diary.faces)):{front:{...plain},spine:{...plain},back:{...plain,title:false}},entries:incoming,...(orig?termOf(orig):{}),
           share:{id:sh.id,owner:ME,ownerName:myName(),ownerKey:KEY.pub,pair:from.id,pairName:from.name||sh.pairName,pairKey:from.key},received:null,style:orig?{...styleOf(orig)}:{font:FONTS[P.style?.font]?P.style.font:'maru',paper:PAPER[P.style?.paper]?P.style.paper:'cream'}}};
-      if(await shelve(rec))showToast(`${from.name||'친구'}님과 주고받는 '${rec.title}' 일기장을 새로 꽂았어요`,2800);return}
+      if(await shelve(rec))showToast(`${from.name||'친구'}님과 주고받는 '${rec.title}' 일기장을 꽂았습니다`,2800);return}
 
     // a diary someone else made
     const ex=findPair(sh.id,sh.owner,ME);
-    if(ex){const es=ex.diary.share;if(es.ownerKey&&es.ownerKey!==from.key){showToast('다른 기기에서 보낸 일기장이라 열 수 없어요',2800);return}if(!es.ownerKey)es.ownerKey=from.key;if(from.name)es.ownerName=from.name;
-      if(P.faces&&c.lock){const f=P.faces;for(const k of ['front','spine','back'])if(okImg(f[k]))ex[k]=f[k]}
+    if(ex){const es=ex.diary.share;if(es.ownerKey&&es.ownerKey!==from.key){showToast('다른 기기에서 보낸 일기장은 열 수 없습니다',2800);return}if(!es.ownerKey)es.ownerKey=from.key;if(from.name)es.ownerName=from.name;
+      Object.assign(ex.diary,termIn(P));if(P.faces&&c.lock){const f=P.faces;for(const k of ['front','spine','back'])if(okImg(f[k]))ex[k]=f[k]}
       const {added,changed}=merge(ex,incoming,from.id);await saveBook(ex);spot(ex);
-      showToast(added||changed?`'${ex.title}'에 새 일기 ${added}편${changed?`, 고친 일기 ${changed}편`:''}이 왔어요`:`'${ex.title}'은(는) 이미 최신이에요`,2600);return}
+      showToast(added||changed?`'${ex.title}': 새 일기 ${added}편${changed?`, 수정 ${changed}편`:''}`:`'${ex.title}': 새 일기 없음`,2600);return}
     const color=/^#[0-9a-f]{6}$/i.test(P.color||'')?P.color:'#6d3b2a',f=P.faces||{},plain={bg:color,img:null,title:true};
     const rec={uid:dyUid(),title,color,ink:dyInk(color),width:DY.W,height:DY.H,spine:okImg(f.spine)?f.spine:null,front:okImg(f.front)?f.front:null,back:okImg(f.back)?f.back:null,added:Date.now(),note:'',
-      diary:{faces:{front:{...plain},spine:{...plain},back:{...plain,title:false}},entries:incoming,
+      diary:{faces:{front:{...plain},spine:{...plain},back:{...plain,title:false}},entries:incoming,...termIn(P),
         share:{id:sh.id,owner:sh.owner,ownerName:from.name||sh.ownerName,ownerKey:from.key,pair:ME,pairName:myName(),pairKey:KEY.pub},
         received:{at:c.sentAt||null,received:new Date().toISOString(),from:from.name||sh.ownerName||''},style:{font:FONTS[P.style?.font]?P.style.font:'maru',paper:PAPER[P.style?.paper]?P.style.paper:'cream'}}};
-    if(await shelve(rec))showToast(`'${rec.title}' 일기장을 받았어요. ${rec.diary.received.from||'보낸 분'}님과 둘이서만 주고받을 수 있어요`,2800)}
-  catch(e){console.error(e);showToast('일기장 파일을 열지 못했어요',2200)}};
+    if(await shelve(rec))showToast(`'${rec.title}' 일기장을 받았습니다`,2800)}
+  catch(e){console.error(e);showToast('일기장 파일을 열지 못했습니다',2200)}};
 
 // a page belongs to the person who wrote it: only they can change it
-const _openEditor=openEditor;openEditor=function(e){if(e&&DV.b&&byOf(DV.b,e)!==ME){showToast(`${e.byName||'상대'}님이 쓴 글은 고칠 수 없어요`,2000);return}return _openEditor(e)};
+const _openEditor=openEditor;openEditor=function(e){if(e&&DV.b&&byOf(DV.b,e)!==ME){showToast(`${e.byName||'상대'}님의 글은 수정할 수 없습니다`,2000);return}return _openEditor(e)};
 
 // first-run promise and the rules, in every language
 try{const T={ko:['내 일기장은 자유롭게, 주고받은 글은 둘만','내가 쓴 일기장은 누구에게나 보낼 수 있습니다. 다른 사람과 주고받은 글은 잠가서 보내며, 두 사람의 기기에서만 열립니다. 받은 일기장은 보낸 사람에게만 다시 보낼 수 있습니다.'],

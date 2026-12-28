@@ -1,0 +1,710 @@
+#1
+Prestatge
+Calendari
+Notes
+Estil
+Afegeix un llibre
+Configuració
+Tanca
+Cancel·la
+D’acord
+Desa
+#2
+Desat
+Fet
+Elimina
+Elimina
+Següent
+Més
+Mostra
+Tot
+Menú de l’app
+El meu prestatge
+#3
+Les meves notes
+2
+3
+4
+Compartiments per fila: {1}
+Compartiments per fila: {1}
+Compartiments per fila
+L’ordre dels llibres es manté
+Toca per treure’l, mantén premut per moure’l
+{1}, llom
+#4
+Al principi
+Al final
+No hi ha cap compartiment lliure.
+Llibre nou
+Llibre nou {1}
+Llibre afegit
+Llibre eliminat
+Fotografia un llibre
+Escaneja un codi de barres
+S’afegeix a mida real
+#5
+Escriu un títol
+Sense codi de barres
+Fotografia també el llom
+Ajusta les cantonades a mà
+Crea un diari
+Tria la coberta i les dates
+Obre un diari rebut
+Fitxer de diari rebut (.saidiary)
+Amb les teves fotos i dibuixos
+Llom, davant i després darrere
+#6
+Codi de barres
+Apunta al codi de barres
+Llegeix el codi de la pantalla
+Escriu el número
+Des d’una foto
+Escriu el títol
+Flaix
+Llibre trobat
+S’està cercant
+No s’ha pogut iniciar el lector de codis
+#7
+Fes servir el codi del llibre que comença per 978 o 979
+No es pot obrir la càmera. Escriu el número o tria una foto.
+No s’ha pogut llegir el codi de barres
+Acosta’t més o escriu el número.
+Torna-ho a provar
+No hi ha cap codi de barres a la foto
+No s’ha pogut llegir la foto
+Escriu el número del codi de barres
+Els 13 dígits de sota el codi de barres (ISBN)
+Torna a la càmera
+#8
+Escriu els 13 dígits que comencen per 978 o 979
+No s’han pogut carregar les dades del llibre
+No s’ha trobat el llibre
+Comprova la connexió a internet
+No és a YES24. Codi {1}
+No consta enlloc. Codi {1}
+Coberta de {1}
+YES24
+{1} {1|pàgina|pàgines}
+{1} pàgines, mida estimada
+#9
+Mida estimada
+{1} {1|pàgina|pàgines}, {2} × {3} × {4} mm
+La coberta no encaixa amb la forma del llibre. Torna-la a fotografiar
+Ja és al teu prestatge
+El llom té el color de la coberta
+Fotografia la coberta perquè el llom hi encaixi
+Posa’l al prestatge
+S’està afegint
+Fotografia la coberta
+Repeteix la foto de la coberta
+#10
+Fotografia la coberta
+Davant i després darrere. El darrere és opcional.
+Afegeix sense coberta
+Un altre llibre
+Repeteix
+de {1}
+de {1}, {2}
+No s’ha fotografiat la coberta. Vols tornar-ho a provar?
+No s’ha pogut afegir: {1}
+El nombre de pàgines dona el gruix.
+#11
+Títol
+Sense títol
+Autor
+Autor (opcional)
+Pàgines
+Pàgines (opcional)
+Càmera
+Fes la foto
+Llom
+Davant
+#12
+Darrere
+{1} {2}/{3}
+Coberta
+Contracoberta
+Contracoberta
+Llom
+Coberta
+Fotografia tot el llom, dret
+Fotografia tota la coberta
+Fotografia tota la contracoberta
+#13
+Si hi ha reflexos, canvia l’angle
+Toca X per saltar-t’ho
+Un moment
+S’està cercant el llibre
+Trobat
+Toca la marca o el llibre correcte.
+Toca la marca o mou els punts.
+Arrossega els punts a les cantonades o repeteix la foto.
+El llibre surt tallat. Fotografia’l sencer.
+Hi ha reflexos. Canvia l’angle i repeteix la foto.
+#14
+La foto és fosca. Repeteix-la amb més llum.
+S’ha triat un altre llibre. Si és correcte, toca la marca.
+Trobat de nou. Si és correcte, toca la marca.
+No s’ha trobat. Mou els punts.
+S’està redreçant la foto
+No s’ha pogut processar la foto. Repeteix-la
+No s’ha pogut llegir la foto. Vols repetir-la?
+No s’ha pogut llegir la foto. En vols triar una altra?
+La pots fer més tard des del llibre
+Fes servir aquesta
+#15
+Desfés
+Desat
+No s’ha pogut desar
+Mateixa mida que «{1}»
+Dades del llibre
+Tot és opcional i es pot canviar més tard.
+Títol (o «Llibre nou {1}»)
+Mida
+Com a la foto
+Segons la proporció
+#16
+Butxaca
+Còmic
+Novel·la
+Estàndard
+Gran
+Revista
+{1} mm d’alt, uns {2} mm de gruix
+Com a la foto
+Tanca el llibre
+Obre el llibre
+#17
+Torna al prestatge
+Preferit
+Estat de lectura
+Per llegir
+Llegint
+Llegit
+Inici
+Final
+Començat el
+Afegit el
+#18
+Llegit en {1} {1|dia|dies}
+Dia {1}
+Llegit. Marcat el {1}
+Notes de lectura
+Escriu notes de lectura
+Obre les notes
+Frases desades
+Encara no hi ha frases
+Frase
+Afegeix una frase
+#19
+Escriu una frase
+{1} {1|frase|frases}
+Elimina aquesta frase
+Vols eliminar aquesta frase?
+Una frase que t’ha quedat
+pàgina
+La frase no s’ha desat. Si tanques, es perdrà.
+Continua escrivint
+Fotos
+Les cares sense foto tenen el color del llom.
+#20
+Toca per repetir la foto
+Sense foto ({1}), toca per fer-ne una
+La coberta l’ha dibuixada l’app. Toca per fer una foto.
+El llom s’ha fet amb el títol i el color de la coberta. Toca per canviar-lo.
+La coberta és de YES24 i el llom s’ha fet amb el títol. Toca per fer la teva foto.
+Foto de YES24. Toca per fer la teva.
+Coberta de {1}. Toca per fer la teva foto.
+Dades del llibre: {1}
+Coberta: {1}
+Un dit gira, dos dits amplien
+#21
+Editorial
+Format
+Canvia el títol
+Canvia el nom
+Títol del llibre
+S’obre cap a
+Esquerra
+Dreta
+Dreta (manga)
+Ara s’obre cap a la dreta
+#22
+Ara s’obre cap a l’esquerra
+Gira el llom
+Elimina el llibre
+Només es poden enviar diaris
+Escriu
+Auto
+Dues
+Una
+Pàgina anterior
+Pàgina següent
+#23
+Paper i lletra
+Paper
+Lletra
+Maru Buri
+Manuscrita
+Amb serifa
+Píxel
+Crema
+Blanc
+Rosa
+#24
+Menta
+Blau cel
+Lavanda
+Nit
+Pantalla verda
+Pantalla ambre
+Decora la coberta
+Envia per AirDrop
+Envia aquest diari
+Elimina el diari
+#25
+Desactiva el so d’escriptura
+Activa el so d’escriptura
+So d’escriptura activat
+So d’escriptura desactivat
+{1} {1|entrada|entrades}, {2}/{3} {3|pàgina|pàgines}
+{1}, continuació
+Encara no hi ha res escrit
+Des del {1}
+Un diari de {1}
+Escriu una entrada
+#26
+Escriu l’entrada d’avui
+Text
+Canvia la data
+Avui
+Afegeix un dibuix
+Edita el dibuix
+Elimina el dibuix
+Vols eliminar el dibuix?
+El meu dibuix
+Dibuixa
+#27
+Elimina l’entrada
+Vols eliminar aquesta entrada?
+El text no s’ha desat. Si tanques, es perdrà.
+El dibuix no s’ha desat. Si tanques, es perdrà.
+La coberta no s’ha desat. Si tanques, es perdrà.
+Continua dibuixant
+Continua decorant
+{1} pàgines com a màxim, en sobren {2}
+Ocupa {1} pàgines, en queden {2}
+Pàgines restants: {1}
+#28
+Aquest diari és ple. Crea’n un de nou
+{1} pàgines com a màxim
+Fi
+Mitjà
+Gruixut
+Goma
+Esborra-ho tot
+Color {1}
+Un altre color
+Afegeix una foto
+#29
+Fes una foto
+Treu
+Mida
+Mida de la foto
+Inclinació
+Inclinació de la foto
+Sense marc
+Marc blanc
+Cercle
+Foto instantània
+#30
+Un dit mou, dos dits canvien la mida i giren
+Foto a la pàgina
+{1} fotos com a màxim
+No s’ha pogut obrir la foto
+{1}×
+Diari
+Diari nou
+Diari {1}
+Decora el diari
+Nom del diari
+#31
+Crea
+Davant
+Darrere
+Buida
+Material
+Pell
+Lli
+Tela
+Kraft
+Retolació
+#32
+Or
+Plata
+En relleu
+Imprès
+Mostra el nom
+Etiqueta de paper
+Estampat
+Cap
+Acoloreix l’estampat
+Color base
+#33
+Color base {1}
+Coberta {1}
+Vols eliminar la foto o el dibuix d’aquesta cara?
+Fes servir només fotos i dibuixos teus. No es permeten cobertes de llibres.
+Diari afegit
+Diari eliminat
+Envia
+El teu nom
+p. ex., Júlia
+Inclou les fotos
+#34
+Desactivat: només s’envien el text i els dibuixos. No enviïs fotos de cobertes de llibres ni obres d’altres persones.
+S’envia directament per AirDrop. No es desa res en cap servidor.
+El pots enviar a qualsevol persona.
+Passa a ser compartit amb la primera persona que respongui. A partir d’aleshores només el poden obrir els vostres dos dispositius.
+Envia a {1}
+Un diari compartit amb {1}.
+S’envia bloquejat. Només el poden obrir els vostres dos dispositius.
+Bloquejat per a {1}. Els altres el reben sense les entrades de {2}.
+Envia a algú altre (entrades meves: {1})
+Rebut de {1}. Només es pot enviar a {2}.
+#35
+Entrades enviades: {1}
+Diari desat com a fitxer
+No s’ha pogut obrir el fitxer del diari
+Ha arribat un diari. Tanca aquesta pantalla per posar-lo al prestatge
+«{1}»: {2} {2|entrada nova|entrades noves}
+«{1}»: {2} noves, {3} actualitzades
+«{1}»: res de nou
+{1} ha respost a «{2}»
+S’ha afegit «{2}», el diari compartit amb {1}
+Només {1} i {2} poden obrir aquest diari
+#36
+Aquest diari només pot anar entre les seves dues persones
+No es pot obrir un diari enviat des d’un altre dispositiu
+No s’ha pogut obrir el diari bloquejat
+Aquest diari l’has enviat tu
+Les entrades de {1} no es poden editar
+l’altra persona
+Amic
+qui l’envia
+qui l’ha fet
+qui el rep
+#37
+Obre un diari rebut
+Decora el prestatge
+Arrossega per girar
+Estils de prestatge
+Estil anterior
+Estil següent
+Els meus estils
+El meu estil {1}
+Anterior dels meus estils
+Següent dels meus estils
+#38
+Fusta i pedra
+Animal
+Teixit
+Veta de fusta
+Arrel
+Espiga
+Rotang
+Suro
+Nacre
+Marbre
+#39
+Terratzo
+Escacs
+Lleopard
+Zebra
+Vaca
+Tigre
+Girafa
+Dàlmata
+Pitó
+Cocodril
+#40
+Quadret vichy
+Tartan
+Pota de gall
+Camuflatge
+Caixmir
+Pics
+Flors
+Texà
+Pana
+Vellut
+#41
+Estampat
+Fons
+Restableix
+Per defecte
+Buit
+Roure
+Noguera
+Auró
+Vols eliminar l’estil {1}?
+Nom de l’estil
+#42
+Posa nom a l’estil
+No hi ha prou espai
+No hi cap res més.
+No hi ha estils desats
+{1}
+Tria un prestatge
+El pots canviar quan vulguis a Estil.
+Comença
+S’ha aplicat el prestatge {1}
+Idioma
+#43
+Aparença
+Clar
+Fosc
+Fusta
+Compartiments per fila
+Efectes de so
+Música de fons
+Com funciona
+Condicions, privacitat, llicències
+Tot es desa només en aquest dispositiu
+#44
+Si elimines l’app, s’eliminen els llibres, les fotos i els diaris. Un diari es pot conservar com a fitxer.
+Mes anterior
+Mes següent
+Cap llibre aquest mes
+Cap llibre aquest dia
+Afegits: {1}
+Llegits: {1}
+Llegits: {1}, afegits: {2}
+Llegits: {1} · Afegits: {2}
+{1}
+#45
+Cerca per títol
+Cerca a les notes
+{1} {1|llibre|llibres}, {2} {2|diari|diaris}
+Encara no hi ha res
+No s’ha trobat res
+{1} {1|entrada|entrades}
+{1} {1|entrada|entrades}, {2}/{3} {3|pàgina|pàgines}
+Troba {1} al prestatge
+{1}, troba’l al prestatge
+{1}, llegit, troba’l al prestatge
+#46
+{1}, llegint, troba’l al prestatge
+Tria frases de la pàgina
+Tria frases
+Desa la frase
+Esborra totes les marques
+La pàgina
+Color del retolador
+Llimona neó
+Llima
+Rosa
+#47
+Mandarina
+Lila
+Passa el dit per les paraules. Un toc tria tota la frase.
+{1} caràcters com a màxim
+No s’ha trobat text. Repeteix la foto amb més llum.
+S’està llegint el text
+No s’ha pogut obrir la foto. Repeteix-la.
+No s’ha pogut llegir el text. Repeteix la foto.
+Frase copiada. Comprova que no hi hagi errors
+Fotografia una pàgina i marca
+#48
+Copia una frase d’una pàgina
+La foto no es desa.
+Els teus llibres al prestatge
+Escaneja el codi de barres i el llibre apareix a mida real.
+Amb la seva coberta
+Fotografia la coberta i el llom n’agafa el color.
+Notes i diaris
+Notes als llibres, una pàgina al dia al diari.
+On tu vulguis
+Mantén premut un llibre per moure’l. Amplia amb dos dits.
+#49
+Després de llegir
+Una frase que avui m’ha quedat
+Salta
+Inici
+Fins a {1} pàgines
+S’ha afegit el diari «{1}»
+(Dibuix)
+Color propi
+Vols eliminar «{1}»? També s’eliminen les fotos i les notes.
+Vols eliminar «{1}»? També s’elimina tot el que hi ha escrit.
+#50
+Desat com a {1}
+Ja està desat com a {1}
+S’ha aplicat {1}
+Llibre
+Més tard
+Títol (opcional)
+Només les seves dues persones poden obrir aquest diari
+S’ha rebut «{1}»
+Ajusta les cantonades
+Ajusta les cantonades
+#51
+Arrossega els punts a les cantonades. Amplia amb dos dits.
+Si no és correcte, dibuixa un marc al voltant del llibre.
+Automàtic
+llibres
+No s’ha trobat el llibre. Arrossega els punts a les cantonades.
+Arrossega les cantonades al llibre
+Les fotos es queden en aquesta app.
+Nom
+Zoom
+Treu {1}
+#52
+Dalt
+Baix
+{1}, {2} {2|llibre|llibres}
+{1}, llegint {2}, troba’l al prestatge
+{1}, llegit {2}, troba’l al prestatge
+Fes servir {1} al prestatge
+{1}
+{1}, coberta
+{1}, contracoberta
+Afegeix una fila
+#53
+Treu la fila de baix
+Afegeix una fila de {1} compartiments
+Afegeix el
+primer llibre
+Afegeix el primer llibre
+S’ha afegit una fila
+Envia com a fitxer
+Per a missatges o correu. El fitxer s’obre amb 책일기.
+Va directament a un iPhone proper. També necessita l’última versió de 책일기. No es desa res en cap servidor.
+No s’ha obert a l’altre dispositiu
+#54
+Instal·la l’última versió de 책일기 a l’altre iPhone i torna’l a enviar.
+Envia’l per AirDrop, Missatges o Mail. No es desa res en cap servidor.
+S’està preparant
+Un moment, si us plau.
+S’enviarà quan l’altra persona ho accepti
+Mantén els dos iPhone a prop i aquesta pantalla oberta.
+Torna a enviar
+Aquesta vegada va per Safari. S’enviarà quan l’altra persona toqui Obre.
+S’està enviant
+Enviat
+#55
+La xarxa local està desactivada
+Activa la xarxa local per a 책일기 a Configuració. Cal per trobar l’iPhone del costat.
+Obre Configuració
+S’ha perdut la connexió
+Acosta els dos iPhone i torna’l a enviar.
+S’està rebent un diari
+S’està cercant l’altre iPhone. Mantén-los a prop.
+S’està rebent «{1}»
+De {1}
+No s’ha trobat l’altre iPhone
+#56
+Mantén els dos iPhone a prop i 책일기 oberta al que envia.
+Torna a cercar
+«{1}»
+Serà al prestatge quan acabin les primeres pantalles.
+Dates
+Fins a {1} dies
+{1} dies
+1 any
+Final
+Tria {1} dies
+#57
+Avui
+{1} / {2}
+{1}, escrit
+Allarga
+Canvia les dates
+Els dies amb entrades no es poden deixar fora
+No hi caben tots els dies amb entrades
+Passi de diaris
+Primer diari
+Gratis
+#58
+Un diari
+El tens
+Il·limitat
+Tants diaris com vulguis, fins a 365 dies cadascun
+Diaris de 100 dies: {1}
+Fins a 365 dies, una pàgina al dia
+100 dies: {1}
+Primer diari gratis
+Pagament en curs
+No es pot connectar amb l’App Store
+#59
+Paga {1}
+Pagament únic, sense renovació
+Restaura les compres
+Condicions d’ús
+S’estan comprovant les compres
+No hi ha res per restaurar
+Comprat
+Pendent d’aprovació
+El pagament no s’ha completat
+S’ha restaurat el passi il·limitat
+#60
+책일기
+Posa els llibres al prestatge i escriu cada dia
+Accepta-ho tot i comença
+Només es desa en aquest dispositiu
+Si elimines l’app, s’eliminen les teves dades.
+Les fotos dels llibres només les veus tu
+Fotografia només els teus llibres. Les fotos no surten de l’app.
+El diari compartit queda entre dues persones
+S’envia bloquejat i només s’obre als vostres dos dispositius.
+Política de privacitat
+#61
+Icona de l’app
+Turquesa
+Negre
+Blanc
+Vermell
+Taronja
+Verd
+Blau
+Blau marí
+Lila
+#62
+Marró
+Torna a escanejar
+No es recullen dades personals. Les fotos dels llibres, les notes, els diaris i la configuració es desen només en aquest dispositiu.
+Per cercar un llibre només s’envia el número del codi de barres a YES24, openBD o Open Library. Les cobertes es carreguen d’allà cada vegada que es mostren.
+Els diaris s’envien xifrats, directament entre els dos dispositius, sense servidor. Només si l’enllaç no s’obre es fa servir una pàgina web que obre l’app (GitHub Pages); el diari no s’envia mai a aquesta pàgina.
+Els pagaments els gestiona Apple. L’app només comprova si hi ha una compra i no rep cap dada de pagament.
+La càmera, les fotos i la xarxa local només es fan servir per a les funcions que les necessiten.
+Si elimines l’app, s’elimina tot. No hi ha còpia de seguretat ni sincronització.
+책일기 és una app per portar el registre dels teus llibres i escriure diaris.
+Les fotos dels llibres són còpies per a ús personal. Fotografia només llibres teus, no comparteixis obres d’altres persones i no en facis ús comercial.
+#63
+Un diari escrit per tu es pot enviar a qualsevol persona. Les entrades intercanviades només s’obren als vostres dos dispositius, i un diari rebut només es pot tornar a qui l’ha enviat.
+El primer diari és gratuït fins a 30 dies. Un passi de 100 dies val per a un diari. Amb el passi il·limitat pots crear tants diaris com vulguis, fins a 365 dies cadascun.
+Els passis són compres úniques i no es renoven. Els reemborsaments es demanen a Apple, segons les seves normes.
+Les dades del dispositiu no es poden recuperar. Conserva els diaris importants com a fitxers.
+Cerca
+En ús
+Cian
+Magenta
+Groc
+Negre
+#64
+Previsualització del prestatge, arrossega per girar
+Codi obert i tipus de lletra
+Condicions i privadesa
+Dades del llibre:
+No s’ha pogut afegir:
+, llegit
+, llegint
+Obre el diari {1}
+Idioma canviat
+Capgira
+#65
+C Cian
+M Magenta
+Y Groc
+K Negre
+책일기 {1}

@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "Dnevnik knjig";
+"CFBundleName" = "Dnevnik knjig";
+"NSCameraUsageDescription" = "Za fotografiranje knjig, branje črtnih kod in kopiranje povedi s strani. Fotografije ostanejo v tej napravi.";
+"NSLocalNetworkUsageDescription" = "Samo za neposredno pošiljanje ali prejemanje dnevnika z bližnjim iPhonom, brez strežnika.";
+"NSPhotoLibraryUsageDescription" = "Za izbiro že posnetih fotografij. Ostanejo v tej napravi.";
+"책일기 일기장" = "Dnevnik";

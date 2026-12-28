@@ -1,0 +1,45 @@
+ko‖책일기
+en‖Book Diary
+ja‖本の日記
+zh-Hans‖书日记
+zh-Hant‖書日記
+es‖Diario Libros
+fr‖Carnet Livres
+de‖Buchtagebuch
+it‖Diario Libri
+pt-BR‖Diário Livros
+pt-PT‖Diário Livros
+nl‖Boekdagboek
+ru‖Дневник книг
+uk‖Щоденник книг
+pl‖Book Diary
+cs‖Knižní deník
+sk‖Knižný denník
+hu‖Könyvnapló
+ro‖Jurnal Cărți
+hr‖Dnevnik knjiga
+sl‖Dnevnik knjig
+el‖Book Diary
+tr‖Kitap Günlüğü
+da‖Bogdagbog
+sv‖Bokdagbok
+nb‖Bokdagbok
+fi‖Lukupäiväkirja
+ca‖Diari Llibres
+ar‖يوميات الكتب
+he‖יומן ספרים
+ur‖کتابی ڈائری
+hi‖बुक डायरी
+bn‖বই ডায়েরি
+gu‖બુક ડાયરી
+kn‖ಬುಕ್ ಡೈರಿ
+ml‖ബുക്ക് ഡയറി
+mr‖बुक डायरी
+or‖ବୁକ୍ ଡାଏରୀ
+pa‖ਬੁੱਕ ਡਾਇਰੀ
+ta‖புக் டைரி
+te‖బుక్ డైరీ
+th‖ไดอารี่หนังสือ
+vi‖Nhật ký sách
+id‖Diari Buku
+ms‖Diari Buku

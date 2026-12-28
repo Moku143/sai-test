@@ -1,0 +1,51 @@
+name: Diari Buku: Rak & Catatan Baca
+sub: Nota bacaan dan diari harian
+key: membaca,perpustakaan,kod bar,isbn,petikan,ayat,pasangan,365,novel,koleksi,pembaca,catatan
+promo: Diari dengan tarikh pilihan anda. Pilih sehingga 365 hari dan tulis satu halaman sehari. Diari pertama percuma sehingga 30 hari.
+c1: Rak buku anda/di telefon
+c2: Diari,/satu halaman sehari
+c3: Imbas kod bar./Saiz sebenar di rak.
+c4: Ketik tarikh,/halamannya terbuka
+c5: Serlahkan/ayat kegemaran
+c6: Nota bacaan/dalam setiap buku
+c7: Kulit dan rak/ikut cita rasa
+c8: Satu diari/untuk berdua
+iap1n: Diari 100 hari
+iap1d: Satu diari sehingga 100 hari
+iap2n: Diari tanpa had
+iap2d: Seberapa banyak, setiap satu 365 hari
+cam: Digunakan untuk mengambil gambar buku, mengimbas kod bar dan menyalin ayat daripada halaman. Foto kekal pada peranti ini.
+photos: Digunakan untuk memilih foto yang telah diambil. Foto kekal pada peranti ini.
+net: Hanya digunakan untuk menghantar atau menerima diari terus dengan iPhone berdekatan, tanpa pelayan.
+doc: Diari
+shot: Ambil gambar halaman ini
+none: Foto tidak diambil. Cuba lagi
+near: Terus ke iPhone berdekatan
+desc:
+Susun buku di rak dan tulis satu halaman sehari.
+
+RAK
+• Imbas kod bar, buku muncul dalam saiz sebenar.
+• Ambil gambar kulit, tulang buku mengikut warnanya.
+• Ambil buku, pusingkan dan buka.
+• Lebih 30 corak dan warna rak.
+
+NOTA BACAAN
+• Tulis nota dalam setiap buku mengikut tarikh.
+• Ambil gambar halaman dan simpan ayat yang diserlahkan.
+• Lihat dalam kalendar apa yang dibaca setiap bulan.
+
+DIARI
+• Pilih tarikh, sehingga 365 hari. Satu halaman untuk setiap hari.
+• Ketik tarikh untuk membuka halamannya.
+• Pilih kulit, kertas dan fon. Tambah foto dan lukisan.
+• Bertukar diari melalui AirDrop. Diari berkunci: hanya dua orang boleh membukanya.
+
+PRIVASI
+• Semuanya kekal pada peranti anda. Tiada akaun, tiada iklan, tiada pelayan.
+
+PAS DIARI
+• Diari pertama: percuma sehingga 30 hari
+• 100 hari: satu diari
+• Tanpa had: seberapa banyak diari, setiap satu sehingga 365 hari
+Bayar sekali. Tiada langganan.

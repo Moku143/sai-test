@@ -1,0 +1,51 @@
+name: Dnevnik knjiga: polica
+sub: Bilješke o čitanju i dnevnik
+key: čitanje,knjige,knjižnica,crtični kod,isbn,citati,par,rokovnik,365,čitatelj,rečenice,lektira,popis
+promo: Dnevnik s vlastitim datumima. Odaberite do 365 dana i pišite stranicu na dan. Prvi je besplatan do 30 dana.
+c1: Vaša polica/u telefonu
+c2: Dnevnik,/stranica na dan
+c3: Skenirajte./Stvarna veličina na polici.
+c4: Dodirnite datum/i otvorite stranicu
+c5: Označite/omiljene rečenice
+c6: Bilješke/u svakoj knjizi
+c7: Korice i polica/po vašem ukusu
+c8: Jedan dnevnik/za dvoje
+iap1n: Dnevnik za 100 dana
+iap1d: Jedan dnevnik do 100 dana
+iap2n: Neograničeni dnevnici
+iap2d: Koliko god želite, svaki do 365 dana
+cam: Služi za fotografiranje knjiga, skeniranje crtičnih kodova i kopiranje rečenica sa stranica. Fotografije ostaju na ovom uređaju.
+photos: Služi za odabir već snimljenih fotografija. Ostaju na ovom uređaju.
+net: Služi samo za izravno slanje ili primanje dnevnika s iPhoneom u blizini, bez poslužitelja.
+doc: Dnevnik
+shot: Fotografiraj stranicu
+none: Fotografija nije snimljena. Pokušajte ponovno
+near: Izravno na iPhone u blizini
+desc:
+Složite knjige na policu i pišite stranicu na dan.
+
+POLICA
+• Skenirajte crtični kod i knjiga se pojavi u stvarnoj veličini.
+• Fotografirajte korice i hrbat preuzima njihovu boju.
+• Izvadite knjigu, okrenite je i otvorite.
+• Više od 30 uzoraka i boja za policu.
+
+BILJEŠKE O ČITANJU
+• Pišite bilješke uz svaku knjigu, po datumu.
+• Fotografirajte stranicu i spremite označene rečenice.
+• U kalendaru vidite što ste čitali svaki mjesec.
+
+DNEVNIK
+• Odaberite datume, do 365 dana. Stranica za svaki dan.
+• Dodirnite datum da otvorite njegovu stranicu.
+• Odaberite korice, papir i font. Dodajte fotografije i crteže.
+• Razmjenjujte dnevnik AirDropom. Zaključan je: otvaraju ga samo dvije osobe.
+
+PRIVATNOST
+• Sve ostaje na vašem uređaju. Bez računa, bez oglasa, bez poslužitelja.
+
+PAKET ZA DNEVNIKE
+• Prvi dnevnik: besplatno do 30 dana
+• 100 dana: jedan dnevnik
+• Neograničeno: koliko god dnevnika, svaki do 365 dana
+Jednokratne kupnje. Bez pretplate.

@@ -7,7 +7,7 @@ const svg=k=>PH[k]||'';
 // ---------- 책 추가: one big button, then a plain list ----------
 {const m=$('addMenu'),gs=m?m.querySelectorAll('.rw-group'):[];
   const say=(id,b,s)=>{const t=$(id)?.querySelector('.rw-rt');if(t)t.innerHTML=`<b>${b}</b>${s?`<small>${s}</small>`:''}`};
-  say('addBarcode','바코드로 추가','책 뒤 바코드를 비추면 실제 크기로 꽂혀요');say('addTyped','제목 쓰고 추가','바코드 없는 책');say('addShoot','책등까지 직접 찍기');say('addDiary','일기장 만들기');say('addDiaryOpen','받은 일기장 열기');
+  say('addBarcode','바코드로 추가','실제 책 크기로 추가');say('addTyped','제목 쓰고 추가','바코드 없는 책');say('addShoot','책등까지 직접 찍기');say('addDiary','일기장 만들기');say('addDiaryOpen','받은 일기장 열기');
   if(gs.length>1){if($('addBarcode'))gs[0].before($('addBarcode'));if($('addDiary'))gs[1].prepend($('addDiary'))}}
 
 // ---------- the open book ----------
@@ -38,7 +38,7 @@ for(const [id,k] of [['stripPrev','r-caret-left'],['stripNext','r-caret-right'],
 // ---------- 설정: icons from the one set, no notes that repeat the row ----------
 {const st=$('settings');if(st){const tidy=()=>{const c=st.querySelector('.set-card');if(!c||c.dataset.v72)return;c.dataset.v72='1';
     const x=c.querySelector('.set-x');if(x)x.innerHTML=svg('x');
-    for(const v of c.querySelectorAll('.set-val')){const keep=v.closest('#setLang');v.innerHTML=(keep?`<span></span>`:'')+svg('r-caret-right');if(keep)v.firstChild.textContent=keep.dataset.name||(keep.dataset.name=(()=>{let l='ko';try{l=localStorage.getItem('sai-lang')||'ko'}catch(e){}return (OB_LANGS.find(([k])=>k===l)||OB_LANGS[0])[1]})())}
+    for(const v of c.querySelectorAll('.set-val')){const keep=v.closest('#setLang');v.innerHTML=(keep||v.closest('#setPlan')?`<span></span>`:'')+svg('r-caret-right');if(keep)v.firstChild.textContent=keep.dataset.name||(keep.dataset.name=(()=>{let l='ko';try{l=localStorage.getItem('sai-lang')||'ko'}catch(e){}return (OB_LANGS.find(([k])=>k===l)||OB_LANGS[0])[1]})())}
     };
   new MutationObserver(()=>{tidy();{const x=st.querySelector('.set-x');if(x&&!x.querySelector('svg'))x.innerHTML=svg('x')}const v=st.querySelectorAll('.set-row:not([data-t]) .set-val');for(const e of v){e.closest('.set-row').dataset.t='1';if(!e.querySelector('svg')){e.innerHTML=svg('r-caret-right')}}
     for(const s of st.querySelectorAll('.set-sub:not([data-t])')){s.dataset.t='1';if(/45MB/.test(s.textContent))s.textContent='처음 한 번 45MB를 내려받아요'}}).observe(st,{childList:true,subtree:true})}}
@@ -52,16 +52,16 @@ $('deText')?.setAttribute('aria-label','일기 본문');
 const sure=(msg,ok,cancel)=>askDialog(msg,{ok,cancel,danger:true});
 // leaving the writing page with words or a drawing that are not saved
 const unsaved=()=>!!DE.e&&($('deText').value.trimEnd()!==(DE.e.text||'').trimEnd()||(DE.drawing||null)!==(DE.e.drawing||null));
-$('deCancel').onclick=async()=>{if(unsaved()&&!await sure('저장하지 않은 글이 있어요. 닫으면 사라져요.','닫기','계속 쓰기'))return;$('diaryEdit').hidden=true};
-$('deDrawDel').onclick=async()=>{if(!await sure('그림을 뺄까요?','빼기','취소'))return;DE.drawing=null;deDrawShow()};
+$('deCancel').onclick=async()=>{if(unsaved()&&!await sure('저장하지 않은 글이 있습니다. 닫으면 삭제됩니다.','닫기','계속 쓰기'))return;$('diaryEdit').hidden=true};
+$('deDrawDel').onclick=async()=>{if(!await sure('그림을 삭제할까요?','삭제','취소'))return;DE.drawing=null;deDrawShow()};
 // the drawing pad: closing asks, and "wipe" can be undone
 {const wipe0=()=>{DP.wiped=null},_d=drawPad;drawPad=function(o){wipe0();return _d(o)};
   $('dpWipe').onclick=()=>{if(!DP.strokes.length&&!DP.base)return;DP.wiped={s:DP.strokes,b:DP.base};DP.strokes=[];DP.base=null;dpPaint()};
   $('dpUndo').onclick=()=>{if(!DP.strokes.length&&DP.wiped){DP.strokes=DP.wiped.s;DP.base=DP.wiped.b;DP.wiped=null}else DP.strokes.pop();dpPaint()};
-  $('dpCancel').onclick=async()=>{if((DP.strokes.length||DP.wiped)&&!await sure('저장하지 않은 그림이 있어요. 닫으면 사라져요.','닫기','계속 그리기'))return;dpFinish(false)}}
+  $('dpCancel').onclick=async()=>{if((DP.strokes.length||DP.wiped)&&!await sure('저장하지 않은 그림이 있습니다. 닫으면 삭제됩니다.','닫기','계속 그리기'))return;dpFinish(false)}}
 // the diary's cover: only a photo or a drawing is worth a question, a colour is not
 {const pics=()=>['front','spine','back'].map(k=>DM.faces?.[k]?.img||null),_o=openMaker;openMaker=function(b){const r=_o(b);DM.was=pics();return r};
-  $('dmClose').onclick=async()=>{const n=pics();if(n.some((x,i)=>x&&x!==DM.was?.[i])&&!await sure('저장하지 않은 표지가 있어요. 닫으면 사라져요.','닫기','계속 꾸미기'))return;$('diaryMaker').hidden=true};
-  $('dmClear').onclick=async()=>{const f=DM.faces[DM.face];if(f.img&&!await sure('이 면의 사진이나 그림을 지울까요?','지우기','취소'))return;f.img=null;dmPreview()}}
+  $('dmClose').onclick=async()=>{const n=pics();if(n.some((x,i)=>x&&x!==DM.was?.[i])&&!await sure('저장하지 않은 표지가 있습니다. 닫으면 삭제됩니다.','닫기','계속 꾸미기'))return;$('diaryMaker').hidden=true};
+  $('dmClear').onclick=async()=>{const f=DM.faces[DM.face];if(f.img&&!await sure('이 면의 사진이나 그림을 삭제할까요?','삭제','취소'))return;f.img=null;dmPreview()}}
 
 })();

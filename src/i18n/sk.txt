@@ -1,0 +1,710 @@
+#1
+Polica
+Kalendár
+Poznámky
+Štýl
+Pridať knihu
+Nastavenia
+Zavrieť
+Zrušiť
+OK
+Uložiť
+#2
+Uložené
+Hotovo
+Vymazať
+Vymazať
+Ďalej
+Viac
+Zobraziť
+Všetko
+Ponuka aplikácie
+Moja polica
+#3
+Moje poznámky
+2
+3
+4
+Priehradok v rade: {1}
+Priehradok v rade: {1}
+Priehradok v rade
+Poradie kníh zostáva
+Ťuknutím vyberiete, podržaním presuniete
+{1}, chrbát
+#4
+Na začiatok
+Na koniec
+Žiadna voľná priehradka.
+Nová kniha
+Nová kniha {1}
+Kniha pridaná
+Kniha vymazaná
+Odfotiť knihu
+Skenovať čiarový kód
+Pridá sa v skutočnej veľkosti
+#5
+Napísať názov
+Bez čiarového kódu
+Odfotiť aj chrbát
+Nastaviť rohy ručne
+Vytvoriť denník
+Vyberte obálku a dátumy
+Otvoriť prijatý denník
+Súbor prijatého denníka (.saidiary)
+S vlastnými fotkami a kresbami
+Chrbát, predná, potom zadná strana
+#6
+Čiarový kód
+Namierte na čiarový kód
+Prečítať kód z obrazovky
+Zadať číslo
+Z fotky
+Napísať názov
+Blesk
+Nájdená kniha
+Hľadanie
+Čítačku kódov sa nepodarilo spustiť
+#7
+Použite kód knihy, ktorý sa začína na 978 alebo 979
+Fotoaparát sa nedá otvoriť. Zadajte číslo alebo vyberte fotku.
+Kód sa nepodarilo prečítať
+Priblížte sa alebo zadajte číslo.
+Skúsiť znova
+Na fotke nie je čiarový kód
+Fotku sa nepodarilo prečítať
+Zadajte číslo čiarového kódu
+13 číslic pod čiarovým kódom (ISBN)
+Späť k fotoaparátu
+#8
+Zadajte 13 číslic, ktoré sa začínajú na 978 alebo 979
+Údaje o knihe sa nepodarilo načítať
+Kniha sa nenašla
+Skontrolujte pripojenie na internet
+Nie je na YES24. Kód {1}
+Kniha nie je nikde evidovaná. Kód {1}
+Obálka: {1}
+YES24
+Strán: {1}
+Strán: {1}, veľkosť odhadnutá
+#9
+Veľkosť odhadnutá
+Strán: {1}, {2} × {3} × {4} mm
+Obálka nezodpovedá tvaru knihy. Odfoťte ju znova
+Už je vo vašej polici
+Chrbát má farbu obálky
+Odfoťte obálku a chrbát sa prispôsobí
+Dať do police
+Pridávanie
+Odfotiť obálku
+Odfotiť obálku znova
+#10
+Odfotiť obálku
+Predná, potom zadná strana. Zadná je nepovinná.
+Pridať bez obálky
+Iná kniha
+Znova
+{1}
+{1}, {2}
+Obálka nebola odfotená. Skúsiť znova?
+Nedá sa pridať: {1}
+Počet strán určuje hrúbku.
+#11
+Názov
+Bez názvu
+Autor
+Autor (nepovinné)
+Strany
+Strany (nepovinné)
+Fotoaparát
+Odfotiť
+Chrbát
+Predná strana
+#12
+Zadná strana
+{1} {2}/{3}
+Predná strana
+Zadná strana
+Zadná strana
+Chrbát
+Obálka
+Odfoťte celý chrbát zvisle
+Odfoťte celú prednú stranu
+Odfoťte celú zadnú stranu
+#13
+Ak sa leskne, zmeňte uhol
+Ťuknutím na X preskočíte
+Okamih
+Hľadanie knihy
+Nájdené
+Ťuknite na fajku alebo na správnu knihu.
+Ťuknite na fajku alebo posuňte body.
+Potiahnite body do rohov alebo odfoťte znova.
+Kniha presahuje záber. Odfoťte ju celú.
+Je vidieť odlesk. Zmeňte uhol a odfoťte znova.
+#14
+Fotka je tmavá. Odfoťte ju pri lepšom svetle.
+Vybraná iná kniha. Ak sedí, ťuknite na fajku.
+Znova nájdené. Ak sedí, ťuknite na fajku.
+Nenašlo sa. Posuňte body.
+Vyrovnávanie fotky
+Fotku sa nepodarilo spracovať. Odfoťte ju znova
+Fotku sa nepodarilo prečítať. Odfotiť znova?
+Fotku sa nepodarilo prečítať. Vybrať inú?
+Môžete ju odfotiť neskôr pri knihe
+Použiť
+#15
+Vrátiť
+Uložené
+Nepodarilo sa uložiť
+Rovnaká veľkosť ako „{1}“
+Údaje o knihe
+Všetko je nepovinné a dá sa neskôr zmeniť.
+Názov (alebo „Nová kniha {1}“)
+Veľkosť
+Podľa fotky
+Podľa pomeru strán
+#16
+Vrecková
+Komiks
+Román
+Bežná
+Veľká
+Časopis
+Výška {1} mm, hrúbka asi {2} mm
+Podľa fotky
+Zavrieť knihu
+Otvoriť knihu
+#17
+Späť k polici
+Obľúbená
+Stav čítania
+Na prečítanie
+Čítam
+Prečítané
+Začiatok
+Koniec
+Začaté
+Pridané
+#18
+Dní čítania: {1}
+Deň {1}
+Prečítané. Vyznačené: {1}
+Poznámky z čítania
+Napísať poznámku
+Otvoriť poznámky
+Uložené vety
+Zatiaľ žiadne vety
+Veta
+Pridať vetu
+#19
+Napísať vetu
+Viet: {1}
+Vymazať túto vetu
+Vymazať túto vetu?
+Veta, ktorá vo vás zostala
+strana
+Veta nie je uložená. Zavretím sa stratí.
+Písať ďalej
+Fotky
+Strany bez fotky majú farbu chrbta.
+#20
+Ťuknutím odfotíte znova
+Žiadna fotka ({1}), ťuknutím odfotíte
+Obálku nakreslila aplikácia. Ťuknutím ju odfotíte.
+Chrbát vznikol z názvu a farby obálky. Ťuknutím ho zmeníte.
+Obálka je z YES24, chrbát vznikol z názvu. Ťuknutím odfotíte vlastnú.
+Fotka z YES24. Ťuknutím odfotíte vlastnú.
+Obálka: {1}. Ťuknutím odfotíte vlastnú.
+Údaje o knihe: {1}
+Obálka: {1}
+Jeden prst otáča, dva približujú
+#21
+Vydavateľ
+Formát
+Zmeniť názov
+Premenovať
+Názov knihy
+Otvára sa
+Doľava
+Doprava
+Doprava (manga)
+Teraz sa otvára doprava
+#22
+Teraz sa otvára doľava
+Otočiť chrbát
+Vymazať knihu
+Posielať sa dajú len denníky
+Písať
+Auto
+Dve
+Jedna
+Predchádzajúca strana
+Ďalšia strana
+#23
+Papier a písmo
+Papier
+Písmo
+Maru Buri
+Rukopis
+Pätkové
+Pixel
+Krémový
+Biely
+Ružový
+#24
+Mätový
+Nebeský
+Levanduľový
+Noc
+Zelená obrazovka
+Jantárová obrazovka
+Ozdobiť obálku
+Poslať cez AirDrop
+Poslať tento denník
+Vymazať denník
+#25
+Vypnúť zvuk písania
+Zapnúť zvuk písania
+Zvuk písania zapnutý
+Zvuk písania vypnutý
+Záznamov: {1}, strán: {2}/{3}
+{1}, pokračovanie
+Zatiaľ nič napísané
+Od {1}
+Denník od: {1}
+Napísať záznam
+#26
+Napísať dnešný záznam
+Text
+Zmeniť dátum
+Dnes
+Pridať kresbu
+Upraviť kresbu
+Vymazať kresbu
+Vymazať kresbu?
+Moja kresba
+Kresliť
+#27
+Vymazať záznam
+Vymazať tento záznam?
+Text nie je uložený. Zavretím sa stratí.
+Kresba nie je uložená. Zavretím sa stratí.
+Obálka nie je uložená. Zavretím sa stratí.
+Kresliť ďalej
+Zdobiť ďalej
+Najviac {1} strán, o {2} viac
+Zaberie strán: {1}, zostáva: {2}
+Zostáva strán: {1}
+#28
+Denník je plný. Vytvorte nový
+Najviac {1} strán
+Tenká
+Stredná
+Hrubá
+Guma
+Vymazať všetko
+Farba {1}
+Iná farba
+Pridať fotku
+#29
+Odfotiť
+Odobrať
+Veľkosť
+Veľkosť fotky
+Sklon
+Sklon fotky
+Bez okraja
+Biely okraj
+Kruh
+Instantná fotka
+#30
+Jeden prst posúva, dva menia veľkosť a otočenie
+Fotka na stránke
+Najviac fotiek: {1}
+Fotku sa nepodarilo otvoriť
+{1}×
+Denník
+Nový denník
+Denník {1}
+Ozdobiť denník
+Názov denníka
+#31
+Vytvoriť
+Predná
+Zadná
+Vyčistiť
+Materiál
+Koža
+Ľan
+Plátno
+Kraft
+Razba
+#32
+Zlatá
+Strieborná
+Slepá
+Tlač
+Zobraziť názov
+Papierový štítok
+Vzor
+Žiadny
+Zafarbiť vzor
+Základná farba
+#33
+Základná farba {1}
+Obálka {1}
+Vymazať fotku alebo kresbu na tejto strane?
+Používajte len vlastné fotky a kresby. Obálky kníh nie sú povolené.
+Denník pridaný
+Denník vymazaný
+Poslať
+Vaše meno
+napr. Jana
+Zahrnúť fotky
+#34
+Vypnuté: pošle sa len text a kresby. Neposielajte fotky obálok kníh ani cudzích diel.
+Posiela sa priamo cez AirDrop. Nič sa neukladá na server.
+Môžete ho poslať komukoľvek.
+Stane sa spoločným s prvým, kto odpovie. Potom ho otvoria len vaše dve zariadenia.
+Poslať: {1}
+Spoločný denník: {1}.
+Posiela sa zamknutý. Otvoria ho len vaše dve zariadenia.
+Zamknutý pre: {1}. Ostatní ho dostanú bez záznamov od: {2}.
+Poslať niekomu inému (moje záznamy: {1})
+Prijaté od: {1}. Dá sa poslať len: {2}.
+#35
+Odoslaných záznamov: {1}
+Denník uložený ako súbor
+Súbor denníka sa nepodarilo otvoriť
+Prišiel denník. Zavrite túto obrazovku a dá sa do police
+„{1}“: nových záznamov: {2}
+„{1}“: nových: {2}, zmenených: {3}
+„{1}“: nič nové
+{1} odpovedá v „{2}“
+Pridaný „{2}“, spoločný denník: {1}
+Tento denník môžu otvoriť len {1} a {2}
+#36
+Tento denník putuje len medzi dvoma ľuďmi
+Denník z iného zariadenia sa nedá otvoriť
+Zamknutý denník sa nepodarilo otvoriť
+Tento denník ste poslali vy
+Záznamy od {1} sa nedajú upraviť
+druhá osoba
+Priateľ
+odosielateľ
+autor
+príjemca
+#37
+Otvoriť prijatý denník
+Ozdobiť policu
+Potiahnutím otočíte
+Štýly police
+Predchádzajúci štýl
+Ďalší štýl
+Moje štýly
+Môj štýl {1}
+Predchádzajúci z mojich štýlov
+Ďalší z mojich štýlov
+#38
+Drevo a kameň
+Zvieracie
+Látka
+Kresba dreva
+Koreňovka
+Rybia kosť
+Ratan
+Korok
+Perleť
+Mramor
+#39
+Terazzo
+Šachovnica
+Leopard
+Zebra
+Krava
+Tiger
+Žirafa
+Dalmatín
+Pytón
+Krokodíl
+#40
+Vichy
+Tartan
+Kohútia stopa
+Maskáč
+Paisley
+Bodky
+Kvety
+Denim
+Menčester
+Zamat
+#41
+Vzor
+Zadná stena
+Obnoviť
+Predvolené
+Prázdne
+Dub
+Orech
+Javor
+Vymazať štýl {1}?
+Názov štýlu
+#42
+Pomenujte tento štýl
+Nedostatok miesta
+Viac sa nezmestí.
+Žiadne uložené štýly
+{1}
+Vyberte policu
+Kedykoľvek to zmeníte v časti Štýl.
+Začať
+Použitá polica: {1}
+Jazyk
+#43
+Vzhľad
+Svetlý
+Tmavý
+Drevo
+Priehradok v rade
+Zvukové efekty
+Hudba na pozadí
+Ako používať
+Podmienky, súkromie, licencie
+Všetko je uložené len v tomto zariadení
+#44
+Vymazaním aplikácie vymažete knihy, fotky aj denníky. Denník sa dá uložiť ako súbor.
+Predchádzajúci mesiac
+Ďalší mesiac
+Tento mesiac žiadne knihy
+Tento deň žiadne knihy
+Pridané: {1}
+Prečítané: {1}
+Prečítané: {1}, pridané: {2}
+Prečítané: {1} · Pridané: {2}
+{1}
+#45
+Hľadať podľa názvu
+Hľadať v poznámkach
+Kníh: {1}, denníkov: {2}
+Zatiaľ tu nič nie je
+Nič sa nenašlo
+Záznamov: {1}
+Záznamov: {1}, strán: {2}/{3}
+Nájsť „{1}“ v polici
+{1}, nájsť v polici
+{1}, prečítané, nájsť v polici
+#46
+{1}, čítam, nájsť v polici
+Vybrať vety zo stránky
+Vybrať vety
+Uložiť vetu
+Vymazať všetky označenia
+Stránka
+Farba zvýrazňovača
+Neónová citrónová
+Limetková
+Ružová
+#47
+Mandarínková
+Orgovánová
+Prejdite prstom po slovách. Jedno ťuknutie vyberie celú vetu.
+Najviac znakov: {1}
+Text sa nenašiel. Odfoťte ho pri lepšom svetle.
+Čítanie textu
+Fotku sa nepodarilo otvoriť. Odfoťte ju znova.
+Text sa nepodarilo prečítať. Odfoťte ho znova.
+Veta skopírovaná. Skontrolujte chyby
+Odfoťte stránku a zvýraznite
+#48
+Skopírovať vetu zo stránky
+Fotka sa neukladá.
+Vaše knihy v polici
+Naskenujte kód a kniha sa objaví v skutočnej veľkosti.
+S vlastnou obálkou
+Odfoťte obálku a chrbát prevezme jej farbu.
+Poznámky a denníky
+Poznámky v knihách, v denníku stránka denne.
+Kde chcete
+Podržaním knihu presuniete. Dvoma prstami priblížite.
+#49
+Po prečítaní
+Veta, ktorá vo mne dnes zostala
+Preskočiť
+Začiatok
+Najviac {1} strán
+Pridaný denník „{1}“
+(Kresba)
+Vlastná farba
+Vymazať „{1}“? Vymažú sa aj fotky a poznámky.
+Vymazať „{1}“? Vymaže sa aj všetko, čo je v ňom napísané.
+#50
+Uložené ako {1}
+Už uložené ako {1}
+Použité: {1}
+Kniha
+Neskôr
+Názov (nepovinné)
+Tento denník môžu otvoriť len dvaja ľudia
+Prijaté „{1}“
+Nastaviť rohy
+Nastavte rohy
+#51
+Potiahnite body do rohov. Dvoma prstami priblížite.
+Ak to nesedí, nakreslite okolo knihy rámik.
+Automaticky
+kníh
+Kniha sa nenašla. Potiahnite body do rohov.
+Potiahnite rohy ku knihe
+Fotky zostávajú v tejto aplikácii.
+Názov
+Priblíženie
+Vybrať „{1}“
+#52
+Hore
+Dole
+{1}, kníh: {2}
+{1}, čítam {2}, nájsť v polici
+{1}, prečítané {2}, nájsť v polici
+Použiť na polici: {1}
+{1}
+{1}, predná strana
+{1}, zadná strana
+Pridať rad
+#53
+Odobrať spodný rad
+Pridať rad, priehradok: {1}
+Pridajte
+prvú knihu
+Pridať prvú knihu
+Rad pridaný
+Poslať ako súbor
+Pre správy alebo poštu. Súbor sa otvorí v 책일기.
+Ide priamo do iPhonu v blízkosti. Aj ten potrebuje najnovšiu verziu 책일기. Nič sa neukladá na server.
+Na druhom zariadení sa neotvoril
+#54
+Nainštalujte na druhý iPhone najnovšiu verziu 책일기 a pošlite znova.
+Pošlite cez AirDrop, Správy alebo Mail. Nič sa neukladá na server.
+Príprava
+Okamih, prosím.
+Odošle sa, keď druhá osoba prijme
+Majte oba iPhony blízko a túto obrazovku otvorenú.
+Poslať znova
+Tentoraz cez Safari. Odošle sa, keď druhá osoba ťukne na Otvoriť.
+Odosielanie
+Odoslané
+#55
+Lokálna sieť je vypnutá
+Zapnite v Nastaveniach lokálnu sieť pre 책일기. Je potrebná na nájdenie iPhonu v blízkosti.
+Otvoriť Nastavenia
+Spojenie sa prerušilo
+Priblížte oba iPhony a pošlite znova.
+Prijímanie denníka
+Hľadanie druhého iPhonu. Majte ich blízko.
+Prijímanie „{1}“
+Od: {1}
+Druhý iPhone sa nenašiel
+#56
+Majte oba iPhony blízko a 책일기 otvorenú na tom, ktorý odosiela.
+Hľadať znova
+„{1}“
+Bude v polici po prvých obrazovkách.
+Dátumy
+Až {1} dní
+{1} dní
+1 rok
+Koniec
+Vybrať dní: {1}
+#57
+Dnes
+{1} / {2}
+{1}, zapísané
+Predĺžiť
+Zmeniť dátumy
+Dni so záznamom sa nedajú vynechať
+Všetky dni so záznamom sa nezmestia
+Denníkový balík
+Prvý denník
+Zadarmo
+#58
+Jeden denník
+Máte
+Bez obmedzenia
+Ľubovoľný počet denníkov, každý až 365 dní
+Denníky na 100 dní: {1}
+Až 365 dní, stránka denne
+100 dní: {1}
+Prvý denník zadarmo
+Prebieha platba
+App Store nie je dostupný
+#59
+Zaplatiť {1}
+Jednorazová platba, bez obnovovania
+Obnoviť nákupy
+Podmienky používania
+Kontrola nákupov
+Nie je čo obnoviť
+Zakúpené
+Čaká na schválenie
+Platba sa nepodarila
+Neobmedzený balík obnovený
+#60
+책일기
+Dajte knihy do police a píšte každý deň
+Súhlasím a začať
+Uložené len v tomto zariadení
+Vymazaním aplikácie vymažete aj záznamy.
+Fotky kníh vidíte len vy
+Foťte len vlastné knihy. Fotky neopustia aplikáciu.
+Spoločný denník je len pre dvoch
+Posiela sa zamknutý, otvoria ho len vaše dve zariadenia.
+Zásady ochrany súkromia
+#61
+Ikona aplikácie
+Tyrkysová
+Čierna
+Biela
+Červená
+Oranžová
+Zelená
+Modrá
+Tmavomodrá
+Fialová
+#62
+Hnedá
+Skenovať znova
+Nezhromažďujú sa žiadne osobné údaje. Fotky kníh, poznámky, denníky a nastavenia sú uložené len v tomto zariadení.
+Na vyhľadanie knihy sa do YES24, openBD alebo Open Library posiela len číslo čiarového kódu. Obálky sa odtiaľ načítavajú pri každom zobrazení.
+Denníky sa posielajú zašifrované, priamo medzi dvoma zariadeniami, bez servera. Len keď sa odkaz neotvorí, použije sa webová stránka, ktorá otvorí aplikáciu (GitHub Pages); denník sa na ňu nikdy neposiela.
+Platby spracúva Apple. Aplikácia len overí, či bol nákup vykonaný, a nedostáva platobné údaje.
+Fotoaparát, fotky a lokálna sieť sa používajú len na funkcie, ktoré ich potrebujú.
+Vymazaním aplikácie vymažete všetky záznamy. Zálohovanie ani synchronizácia nie sú k dispozícii.
+책일기 je aplikácia na evidenciu vlastných kníh a písanie denníkov.
+Fotky kníh sú kópie na vlastné použitie. Foťte len knihy, ktoré vlastníte, nezdieľajte cudzie diela a nepoužívajte ich komerčne.
+#63
+Denník, ktorý ste napísali, môžete poslať komukoľvek. Vymenené záznamy sa otvoria len na vašich dvoch zariadeniach a prijatý denník sa dá vrátiť len odosielateľovi.
+Prvý denník je zadarmo do 30 dní. Balík na 100 dní platí pre jeden denník. Neobmedzený balík umožňuje ľubovoľný počet denníkov, každý až 365 dní.
+Balíky sú jednorazové nákupy a neobnovujú sa. O vrátenie peňazí sa žiada v Apple podľa jeho pravidiel.
+Záznamy uložené v zariadení sa nedajú obnoviť. Dôležité denníky si uložte ako súbory.
+Hľadať
+Aktívne
+Azúrová
+Purpurová
+Žltá
+Čierna
+#64
+Ukážka police, otočíte ťahaním
+Open source a písma
+Podmienky a súkromie
+Údaje o knihe:
+Nepodarilo sa pridať:
+, prečítané
+, čítam
+Otvoriť denník {1}
+Jazyk zmenený
+Otočiť hore nohami
+#65
+C Azúrová
+M Purpurová
+Y Žltá
+K Čierna
+책일기 {1}

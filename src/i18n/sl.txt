@@ -1,0 +1,710 @@
+#1
+Polica
+Koledar
+Zapiski
+Slog
+Dodaj knjigo
+Nastavitve
+Zapri
+Prekliči
+V redu
+Shrani
+#2
+Shranjeno
+Končano
+Izbriši
+Izbriši
+Naprej
+Več
+Pokaži
+Vse
+Meni aplikacije
+Moja polica
+#3
+Moji zapiski
+2
+3
+4
+Predalov v vrsti: {1}
+Predalov v vrsti: {1}
+Predalov v vrsti
+Vrstni red knjig ostane
+Tapnite, da vzamete, pridržite, da premaknete
+{1}, hrbet
+#4
+Na začetek
+Na konec
+Ni praznega predala.
+Nova knjiga
+Nova knjiga {1}
+Knjiga dodana
+Knjiga izbrisana
+Fotografiraj knjigo
+Optično preberi črtno kodo
+Doda se v pravi velikosti
+#5
+Vpiši naslov
+Brez črtne kode
+Fotografiraj tudi hrbet
+Ročno nastavi kote
+Ustvari dnevnik
+Izberite platnice in datume
+Odpri prejeti dnevnik
+Datoteka prejetega dnevnika (.saidiary)
+Z vašimi fotografijami in risbami
+Hrbet, sprednja, nato zadnja stran
+#6
+Črtna koda
+Usmerite na črtno kodo
+Preberi kodo z zaslona
+Vpiši številko
+S fotografije
+Vpiši naslov
+Bliskavica
+Najdena knjiga
+Iskanje
+Bralnika kod ni bilo mogoče zagnati
+#7
+Uporabite kodo knjige, ki se začne z 978 ali 979
+Kamere ni mogoče odpreti. Vpišite številko ali izberite fotografijo.
+Kode ni bilo mogoče prebrati
+Približajte se ali vpišite številko.
+Poskusi znova
+Na fotografiji ni črtne kode
+Fotografije ni bilo mogoče prebrati
+Vpišite številko črtne kode
+13 števk pod črtno kodo (ISBN)
+Nazaj na kamero
+#8
+Vpišite 13 števk, ki se začnejo z 978 ali 979
+Podatkov o knjigi ni bilo mogoče naložiti
+Knjige ni mogoče najti
+Preverite internetno povezavo
+Ni na YES24. Koda {1}
+Knjiga ni nikjer zavedena. Koda {1}
+Platnica: {1}
+YES24
+Strani: {1}
+Strani: {1}, ocenjena velikost
+#9
+Ocenjena velikost
+Strani: {1}, {2} × {3} × {4} mm
+Platnica se ne ujema z obliko knjige. Fotografirajte znova
+Je že na vaši polici
+Hrbet ima barvo platnice
+Fotografirajte platnico in hrbet se bo ujemal
+Postavi na polico
+Dodajanje
+Fotografiraj platnico
+Znova fotografiraj platnico
+#10
+Fotografiraj platnico
+Sprednja, nato zadnja stran. Zadnja ni obvezna.
+Dodaj brez platnice
+Druga knjiga
+Ponovi
+{1}
+{1}, {2}
+Platnica ni bila fotografirana. Poskusim znova?
+Ni bilo mogoče dodati: {1}
+Število strani določa debelino.
+#11
+Naslov
+Brez naslova
+Avtor
+Avtor (neobvezno)
+Strani
+Strani (neobvezno)
+Kamera
+Fotografiraj
+Hrbet
+Sprednja stran
+#12
+Zadnja stran
+{1} {2}/{3}
+Sprednja platnica
+Zadnja platnica
+Zadnja platnica
+Hrbet
+Platnica
+Fotografirajte cel hrbet, pokončno
+Fotografirajte celo sprednjo stran
+Fotografirajte celo zadnjo stran
+#13
+Če se blešči, spremenite kot
+Tapnite X, da preskočite
+Trenutek
+Iskanje knjige
+Najdeno
+Tapnite kljukico ali pravo knjigo.
+Tapnite kljukico ali premaknite točke.
+Povlecite točke v kote ali fotografirajte znova.
+Knjiga sega iz kadra. Fotografirajte jo v celoti.
+Viden je odsev. Spremenite kot in fotografirajte znova.
+#14
+Fotografija je temna. Fotografirajte pri boljši svetlobi.
+Izbrana je druga knjiga. Če je prava, tapnite kljukico.
+Znova najdeno. Če je prav, tapnite kljukico.
+Ni najdeno. Premaknite točke.
+Ravnanje fotografije
+Fotografije ni bilo mogoče obdelati. Fotografirajte znova
+Fotografije ni bilo mogoče prebrati. Znova?
+Fotografije ni bilo mogoče prebrati. Izberem drugo?
+Fotografirate jo lahko pozneje pri knjigi
+Uporabi
+#15
+Razveljavi
+Shranjeno
+Shranjevanje ni uspelo
+Enaka velikost kot »{1}«
+Podatki o knjigi
+Vse je neobvezno in se lahko pozneje spremeni.
+Naslov (ali »Nova knjiga {1}«)
+Velikost
+Kot na fotografiji
+Po razmerju
+#16
+Žepna
+Strip
+Roman
+Običajna
+Velika
+Revija
+Višina {1} mm, debelina približno {2} mm
+Kot na fotografiji
+Zapri knjigo
+Odpri knjigo
+#17
+Nazaj na polico
+Priljubljena
+Stanje branja
+Za branje
+Berem
+Prebrano
+Začetek
+Konec
+Začeto
+Dodano
+#18
+Dni branja: {1}
+{1}. dan
+Prebrano. Označeno: {1}
+Bralni zapiski
+Napiši zapisek
+Odpri zapiske
+Shranjene povedi
+Ni še povedi
+Poved
+Dodaj poved
+#19
+Vpiši poved
+Povedi: {1}
+Izbriši to poved
+Izbrišem to poved?
+Poved, ki je ostala z vami
+stran
+Poved ni shranjena. Če zaprete, bo izgubljena.
+Piši naprej
+Fotografije
+Strani brez fotografije imajo barvo hrbta.
+#20
+Tapnite za novo fotografijo
+Ni fotografije ({1}), tapnite, da jo posnamete
+Platnico je narisala aplikacija. Tapnite, da jo fotografirate.
+Hrbet je narejen iz naslova in barve platnice. Tapnite za spremembo.
+Platnica je z YES24, hrbet je narejen iz naslova. Tapnite za svojo fotografijo.
+Fotografija z YES24. Tapnite za svojo.
+Platnica: {1}. Tapnite za svojo fotografijo.
+Podatki o knjigi: {1}
+Platnica: {1}
+En prst obrača, dva povečujeta
+#21
+Založnik
+Oblika
+Spremeni naslov
+Preimenuj
+Naslov knjige
+Odpira se
+V levo
+V desno
+V desno (manga)
+Zdaj se odpira v desno
+#22
+Zdaj se odpira v levo
+Obrni hrbet
+Izbriši knjigo
+Pošiljati je mogoče samo dnevnike
+Piši
+Samodejno
+Dve
+Ena
+Prejšnja stran
+Naslednja stran
+#23
+Papir in pisava
+Papir
+Pisava
+Maru Buri
+Rokopis
+Serifna
+Pikčasta
+Krem
+Bel
+Rožnat
+#24
+Metin
+Nebeško moder
+Sivka
+Noč
+Zelen zaslon
+Jantarni zaslon
+Okrasi platnice
+Pošlji z AirDropom
+Pošlji ta dnevnik
+Izbriši dnevnik
+#25
+Izklopi zvok tipkanja
+Vklopi zvok tipkanja
+Zvok tipkanja je vklopljen
+Zvok tipkanja je izklopljen
+Vnosov: {1}, strani: {2}/{3}
+{1}, nadaljevanje
+Še nič ni napisano
+Od {1}
+Dnevnik od: {1}
+Napiši vnos
+#26
+Napiši današnji vnos
+Besedilo
+Spremeni datum
+Danes
+Dodaj risbo
+Uredi risbo
+Izbriši risbo
+Izbrišem risbo?
+Moja risba
+Riši
+#27
+Izbriši vnos
+Izbrišem ta vnos?
+Besedilo ni shranjeno. Če zaprete, bo izgubljeno.
+Risba ni shranjena. Če zaprete, bo izgubljena.
+Platnice niso shranjene. Če zaprete, bodo izgubljene.
+Riši naprej
+Krasi naprej
+Največ {1} strani, {2} preveč
+Zavzame strani: {1}, ostane: {2}
+Preostalih strani: {1}
+#28
+Dnevnik je poln. Ustvarite novega
+Največ {1} strani
+Tanko
+Srednje
+Debelo
+Radirka
+Počisti vse
+Barva {1}
+Druga barva
+Dodaj fotografijo
+#29
+Posnemi fotografijo
+Odstrani
+Velikost
+Velikost fotografije
+Nagib
+Nagib fotografije
+Brez roba
+Bel rob
+Krog
+Takojšnja fotografija
+#30
+En prst premika, dva spreminjata velikost in kot
+Fotografija na strani
+Največ fotografij: {1}
+Fotografije ni bilo mogoče odpreti
+{1}×
+Dnevnik
+Nov dnevnik
+Dnevnik {1}
+Okrasi dnevnik
+Ime dnevnika
+#31
+Ustvari
+Spredaj
+Zadaj
+Počisti
+Material
+Usnje
+Lan
+Platno
+Kraft
+Napis
+#32
+Zlat
+Srebrn
+Vtisnjen
+Tiskan
+Pokaži ime
+Papirnata nalepka
+Vzorec
+Brez
+Obarvaj vzorec
+Osnovna barva
+#33
+Osnovna barva {1}
+Platnice {1}
+Izbrišem fotografijo ali risbo na tej strani?
+Uporabljajte samo svoje fotografije in risbe. Platnice knjig niso dovoljene.
+Dnevnik dodan
+Dnevnik izbrisan
+Pošlji
+Vaše ime
+npr. Ana
+Vključi fotografije
+#34
+Izklopljeno: pošljejo se samo besedilo in risbe. Ne pošiljajte fotografij platnic ali tujih del.
+Pošlje se neposredno z AirDropom. Nič se ne shrani na strežnik.
+Pošljete ga lahko komur koli.
+Postane skupni dnevnik s prvo osebo, ki odgovori. Nato ga lahko odpreta samo vajini napravi.
+Pošlji: {1}
+Skupni dnevnik: {1}.
+Pošlje se zaklenjen. Odpreta ga samo vajini napravi.
+Zaklenjen za: {1}. Drugi ga dobijo brez vnosov osebe {2}.
+Pošlji nekomu drugemu (moji vnosi: {1})
+Prejeto od: {1}. Pošlje se lahko samo: {2}.
+#35
+Poslanih vnosov: {1}
+Dnevnik shranjen kot datoteka
+Datoteke dnevnika ni bilo mogoče odpreti
+Prispel je dnevnik. Zaprite ta zaslon, da ga postavite na polico
+»{1}«: novih vnosov: {2}
+»{1}«: novih: {2}, spremenjenih: {3}
+»{1}«: nič novega
+{1} odgovarja v »{2}«
+Dodano »{2}«, skupni dnevnik: {1}
+Ta dnevnik lahko odpreta samo {1} in {2}
+#36
+Ta dnevnik potuje samo med dvema osebama
+Dnevnika z druge naprave ni mogoče odpreti
+Zaklenjenega dnevnika ni bilo mogoče odpreti
+Ta dnevnik ste poslali vi
+Vnosov osebe {1} ni mogoče urejati
+druga oseba
+Prijatelj
+pošiljatelj
+avtor
+prejemnik
+#37
+Odpri prejeti dnevnik
+Okrasi polico
+Povlecite za obračanje
+Slogi police
+Prejšnji slog
+Naslednji slog
+Moji slogi
+Moj slog {1}
+Prejšnji od mojih slogov
+Naslednji od mojih slogov
+#38
+Les in kamen
+Živalski
+Tkanina
+Lesne letnice
+Korenina
+Ribja kost
+Ratan
+Pluta
+Biserovina
+Marmor
+#39
+Teraco
+Šahovnica
+Leopard
+Zebra
+Krava
+Tiger
+Žirafa
+Dalmatinec
+Piton
+Krokodil
+#40
+Vichy
+Tartan
+Pepita
+Maskirni
+Paisley
+Pike
+Cvetlični
+Džins
+Rebrasti žamet
+Žamet
+#41
+Vzorec
+Ozadje
+Ponastavi
+Privzeto
+Prazno
+Hrast
+Oreh
+Javor
+Izbrišem slog {1}?
+Ime sloga
+#42
+Poimenujte ta slog
+Premalo prostora
+Ni več prostora.
+Ni shranjenih slogov
+{1}
+Izberite polico
+Kadar koli jo lahko spremenite v razdelku Slog.
+Začni
+Uporabljena polica: {1}
+Jezik
+#43
+Videz
+Svetlo
+Temno
+Les
+Predalov v vrsti
+Zvočni učinki
+Glasba v ozadju
+Navodila
+Pogoji, zasebnost, licence
+Vse je shranjeno samo v tej napravi
+#44
+Z izbrisom aplikacije se izbrišejo knjige, fotografije in dnevniki. Dnevnik lahko shranite kot datoteko.
+Prejšnji mesec
+Naslednji mesec
+Ta mesec ni knjig
+Na ta dan ni knjig
+Dodano: {1}
+Prebrano: {1}
+Prebrano: {1}, dodano: {2}
+Prebrano: {1} · Dodano: {2}
+{1}
+#45
+Išči po naslovu
+Išči po zapiskih
+Knjig: {1}, dnevnikov: {2}
+Tu še ni ničesar
+Ni zadetkov
+Vnosov: {1}
+Vnosov: {1}, strani: {2}/{3}
+Poišči »{1}« na polici
+{1}, poišči na polici
+{1}, prebrano, poišči na polici
+#46
+{1}, berem, poišči na polici
+Izberi povedi s strani
+Izberi povedi
+Shrani poved
+Počisti vse oznake
+Stran
+Barva označevalca
+Neonska limona
+Limeta
+Rožnata
+#47
+Mandarina
+Lila
+S prstom potegnite čez besede. En tap izbere celo poved.
+Največ znakov: {1}
+Besedila ni bilo mogoče najti. Fotografirajte pri boljši svetlobi.
+Branje besedila
+Fotografije ni bilo mogoče odpreti. Fotografirajte znova.
+Besedila ni bilo mogoče prebrati. Fotografirajte znova.
+Poved kopirana. Preverite napake
+Fotografirajte stran in označite
+#48
+Kopiraj poved s strani
+Fotografija se ne shrani.
+Vaše knjige na polici
+Optično preberite kodo in knjiga se pojavi v pravi velikosti.
+S svojo platnico
+Fotografirajte platnico in hrbet prevzame njeno barvo.
+Zapiski in dnevniki
+Zapiski v knjigah, v dnevniku stran na dan.
+Kjer želite
+Pridržite knjigo, da jo premaknete. Povečajte z dvema prstoma.
+#49
+Po branju
+Poved, ki je danes ostala z mano
+Preskoči
+Začetek
+Največ {1} strani
+Dodan dnevnik »{1}«
+(Risba)
+Lastna barva
+Izbrišem »{1}«? Izbrišejo se tudi fotografije in zapiski.
+Izbrišem »{1}«? Izbriše se tudi vse, kar je v njem napisano.
+#50
+Shranjeno kot {1}
+Že shranjeno kot {1}
+Uporabljeno: {1}
+Knjiga
+Pozneje
+Naslov (neobvezno)
+Ta dnevnik lahko odpreta samo dve osebi
+Prejeto »{1}«
+Nastavi kote
+Nastavite kote
+#51
+Povlecite točke v kote. Povečajte z dvema prstoma.
+Če ni prav, narišite okvir okoli knjige.
+Samodejno
+knjig
+Knjige ni bilo mogoče najti. Povlecite točke v kote.
+Povlecite kote h knjigi
+Fotografije ostanejo v tej aplikaciji.
+Ime
+Povečava
+Vzemi »{1}«
+#52
+Zgoraj
+Spodaj
+{1}, knjig: {2}
+{1}, berem {2}, poišči na polici
+{1}, prebrano {2}, poišči na polici
+Uporabi na polici: {1}
+{1}
+{1}, sprednja platnica
+{1}, zadnja platnica
+Dodaj vrsto
+#53
+Odstrani spodnjo vrsto
+Dodaj vrsto s predali: {1}
+Dodajte
+prvo knjigo
+Dodaj prvo knjigo
+Vrsta je dodana
+Pošlji kot datoteko
+Za sporočila ali pošto. Datoteka se odpre v 책일기.
+Gre neposredno v bližnji iPhone. Tudi ta potrebuje najnovejšo različico 책일기. Nič se ne shrani na strežnik.
+V drugi napravi se ni odprlo
+#54
+V drugi iPhone namestite najnovejšo različico 책일기 in pošljite znova.
+Pošljite z AirDropom, Sporočili ali Pošto. Nič se ne shrani na strežnik.
+Priprava
+Trenutek, prosim.
+Pošlje se, ko druga oseba sprejme
+Imejte oba iPhona blizu in ta zaslon odprt.
+Pošlji znova
+Tokrat gre prek Safarija. Pošlje se, ko druga oseba tapne Odpri.
+Pošiljanje
+Poslano
+#55
+Lokalno omrežje je izklopljeno
+V Nastavitvah vklopite lokalno omrežje za 책일기. Potrebno je za iskanje iPhona v bližini.
+Odpri Nastavitve
+Povezava je bila prekinjena
+Približajte oba iPhona in pošljite znova.
+Prejemanje dnevnika
+Iskanje drugega iPhona. Imejte ju blizu.
+Prejemanje »{1}«
+Od: {1}
+Drugega iPhona ni bilo mogoče najti
+#56
+Imejte oba iPhona blizu in 책일기 odprto v tistem, ki pošilja.
+Išči znova
+»{1}«
+Na polici bo po prvih zaslonih.
+Datumi
+Do {1} dni
+{1} dni
+1 leto
+Konec
+Izberi dni: {1}
+#57
+Danes
+{1} / {2}
+{1}, zapisano
+Podaljšaj
+Spremeni datume
+Dni z vnosi ni mogoče izpustiti
+Vsi dnevi z vnosi ne gredo noter
+Paket za dnevnike
+Prvi dnevnik
+Brezplačno
+#58
+En dnevnik
+Imate
+Neomejeno
+Poljubno število dnevnikov, vsak do 365 dni
+Dnevniki za 100 dni: {1}
+Do 365 dni, stran na dan
+100 dni: {1}
+Prvi dnevnik brezplačno
+Plačilo poteka
+App Store ni na voljo
+#59
+Plačaj {1}
+Enkratno plačilo, brez podaljševanja
+Obnovi nakupe
+Pogoji uporabe
+Preverjanje nakupov
+Ni ničesar za obnoviti
+Kupljeno
+Čaka na odobritev
+Plačilo ni uspelo
+Neomejeni paket obnovljen
+#60
+책일기
+Postavite knjige na polico in pišite vsak dan
+Strinjam se in začnem
+Shranjeno samo v tej napravi
+Z izbrisom aplikacije se izbrišejo zapisi.
+Fotografije knjig vidite samo vi
+Fotografirajte samo svoje knjige. Fotografije ne zapustijo aplikacije.
+Skupni dnevnik je samo za dva
+Pošlje se zaklenjen, odpre se samo v vajinih dveh napravah.
+Pravilnik o zasebnosti
+#61
+Ikona aplikacije
+Turkizna
+Črna
+Bela
+Rdeča
+Oranžna
+Zelena
+Modra
+Temno modra
+Vijolična
+#62
+Rjava
+Optično preberi znova
+Osebni podatki se ne zbirajo. Fotografije knjig, zapiski, dnevniki in nastavitve so shranjeni samo v tej napravi.
+Za iskanje knjige se v YES24, openBD ali Open Library pošlje samo številka črtne kode. Platnice se od tam naložijo ob vsakem prikazu.
+Dnevniki se pošiljajo šifrirani, neposredno med napravama, brez strežnika. Samo če se povezava ne odpre, se uporabi spletna stran, ki odpre aplikacijo (GitHub Pages); dnevnik se na to stran nikoli ne pošlje.
+Plačila obdeluje Apple. Aplikacija preveri samo, ali nakup obstaja, in ne prejme podatkov o plačilu.
+Kamera, fotografije in lokalno omrežje se uporabljajo samo za funkcije, ki jih potrebujejo.
+Z izbrisom aplikacije se izbrišejo vsi zapisi. Varnostne kopije in sinhronizacije ni.
+책일기 je aplikacija za evidenco svojih knjig in pisanje dnevnikov.
+Fotografije knjig so kopije za osebno uporabo. Fotografirajte samo knjige, ki so vaše, ne delite tujih del in jih ne uporabljajte v komercialne namene.
+#63
+Dnevnik, ki ste ga napisali sami, lahko pošljete komur koli. Izmenjani vnosi se odprejo samo v vajinih dveh napravah, prejeti dnevnik pa se lahko vrne samo pošiljatelju.
+Prvi dnevnik je brezplačen do 30 dni. Paket za 100 dni velja za en dnevnik. Neomejeni paket omogoča poljubno število dnevnikov, vsak do 365 dni.
+Paketi so enkratni nakupi in se ne podaljšujejo. Za vračilo zaprosite pri Applu po njegovih pravilih.
+Zapisov v napravi ni mogoče obnoviti. Pomembne dnevnike shranite kot datoteke.
+Išči
+V uporabi
+Cian
+Magenta
+Rumena
+Črna
+#64
+Predogled police, povlecite za vrtenje
+Odprta koda in pisave
+Pogoji in zasebnost
+Podatki o knjigi:
+Ni bilo mogoče dodati:
+, prebrano
+, berem
+Odpri dnevnik {1}
+Jezik je spremenjen
+Obrni na glavo
+#65
+C Cian
+M Magenta
+Y Rumena
+K Črna
+책일기 {1}

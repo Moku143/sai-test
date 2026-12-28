@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "Nhật ký sách";
+"CFBundleName" = "Nhật ký sách";
+"NSCameraUsageDescription" = "Dùng để chụp sách, quét mã vạch và chép câu từ trang sách. Ảnh chỉ ở trên thiết bị này.";
+"NSLocalNetworkUsageDescription" = "Chỉ dùng để gửi hoặc nhận nhật ký trực tiếp với iPhone ở gần, không qua máy chủ.";
+"NSPhotoLibraryUsageDescription" = "Dùng để chọn ảnh bạn đã chụp. Ảnh chỉ ở trên thiết bị này.";
+"책일기 일기장" = "Nhật ký";

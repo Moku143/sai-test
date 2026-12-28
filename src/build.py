@@ -3,16 +3,19 @@ import sys,re
 import os
 src=os.path.dirname(os.path.abspath(__file__))+'/'
 s=open(src+'../v89.html',encoding='utf-8').read()
-css=open(src+'v67.css',encoding='utf-8').read()+open(src+'v69.css',encoding='utf-8').read()+open(src+'v70.css',encoding='utf-8').read()+open(src+'v71.css',encoding='utf-8').read()+'\n/*v72*/\n'+open(src+'v72.css',encoding='utf-8').read()+open(src+'v73.css',encoding='utf-8').read()+open(src+'v74.css',encoding='utf-8').read()+open(src+'v75.css',encoding='utf-8').read()+open(src+'v76.css',encoding='utf-8').read()+open(src+'v77.css',encoding='utf-8').read()+open(src+'v80.css',encoding='utf-8').read()+open(src+'v81.css',encoding='utf-8').read()+open(src+'v82.css',encoding='utf-8').read()+open(src+'v83.css',encoding='utf-8').read()+open(src+'v85.css',encoding='utf-8').read()+open(src+'v87.css',encoding='utf-8').read()+open(src+'v88.css',encoding='utf-8').read()+open(src+'v90.css',encoding='utf-8').read()+open(src+'v93.css',encoding='utf-8').read()+open(src+'v98.css',encoding='utf-8').read()+open(src+'v99.css',encoding='utf-8').read()+open(src+'v100.css',encoding='utf-8').read()+open(src+'v101.css',encoding='utf-8').read()+open(src+'v102.css',encoding='utf-8').read()+'\n/*v103*/\n'+open(src+'v103.css',encoding='utf-8').read()+open(src+'v105.css',encoding='utf-8').read()+open(src+'v106.css',encoding='utf-8').read()+open(src+'v107.css',encoding='utf-8').read()
-js=open(src+'v67_ph.js',encoding='utf-8').read()+open(src+'v67.js',encoding='utf-8').read()+open(src+'v68.js',encoding='utf-8').read()+open(src+'v69_ph.js',encoding='utf-8').read()+open(src+'v69.js',encoding='utf-8').read()+open(src+'v70_rwc.js',encoding='utf-8').read()+open(src+'v70_ph.js',encoding='utf-8').read()+open(src+'v70.js',encoding='utf-8').read()+open(src+'v71.js',encoding='utf-8').read()+open(src+'v72.js',encoding='utf-8').read()+open(src+'v74.js',encoding='utf-8').read()+open(src+'v75.js',encoding='utf-8').read()+open(src+'v76.js',encoding='utf-8').read()+open(src+'v78.js',encoding='utf-8').read()+open(src+'v79.js',encoding='utf-8').read()+open(src+'v80.js',encoding='utf-8').read()+open(src+'v81.js',encoding='utf-8').read()+open(src+'v82.js',encoding='utf-8').read()+open(src+'v83.js',encoding='utf-8').read()+open(src+'v84.js',encoding='utf-8').read()+open(src+'v85.js',encoding='utf-8').read()+open(src+'v87.js',encoding='utf-8').read()+open(src+'v88.js',encoding='utf-8').read()+open(src+'v90.js',encoding='utf-8').read()+open(src+'v91.js',encoding='utf-8').read()+open(src+'v92.js',encoding='utf-8').read()+open(src+'v93.js',encoding='utf-8').read()+open(src+'v94.js',encoding='utf-8').read()+open(src+'v95.js',encoding='utf-8').read()+open(src+'v96.js',encoding='utf-8').read()+open(src+'v97.js',encoding='utf-8').read()+open(src+'v98.js',encoding='utf-8').read()+open(src+'v101.js',encoding='utf-8').read()+open(src+'v102.js',encoding='utf-8').read()+open(src+'v103_th.js',encoding='utf-8').read()+open(src+'v103.js',encoding='utf-8').read()+open(src+'v104.js',encoding='utf-8').read()+open(src+'v105.js',encoding='utf-8').read()+open(src+'v106.js',encoding='utf-8').read()+open(src+'v107.js',encoding='utf-8').read()+open(src+'v100.js',encoding='utf-8').read()+open(src+'v99.js',encoding='utf-8').read().replace('/*WORDS*/[]',__import__('words').words(src)).replace('/*SAMPLES*/[]',__import__('words').samples(src))
+css=open(src+'v67.css',encoding='utf-8').read()+open(src+'v69.css',encoding='utf-8').read()+open(src+'v70.css',encoding='utf-8').read()+open(src+'v71.css',encoding='utf-8').read()+'\n/*v72*/\n'+open(src+'v72.css',encoding='utf-8').read()+open(src+'v73.css',encoding='utf-8').read()+open(src+'v74.css',encoding='utf-8').read()+open(src+'v75.css',encoding='utf-8').read()+open(src+'v76.css',encoding='utf-8').read()+open(src+'v77.css',encoding='utf-8').read()+open(src+'v80.css',encoding='utf-8').read()+open(src+'v81.css',encoding='utf-8').read()+open(src+'v82.css',encoding='utf-8').read()+open(src+'v83.css',encoding='utf-8').read()+open(src+'v85.css',encoding='utf-8').read()+open(src+'v87.css',encoding='utf-8').read()+open(src+'v88.css',encoding='utf-8').read()+open(src+'v90.css',encoding='utf-8').read()+open(src+'v93.css',encoding='utf-8').read()+open(src+'v98.css',encoding='utf-8').read()+open(src+'v99.css',encoding='utf-8').read()+open(src+'v100.css',encoding='utf-8').read()+open(src+'v101.css',encoding='utf-8').read()+open(src+'v102.css',encoding='utf-8').read()+'\n/*v103*/\n'+open(src+'v103.css',encoding='utf-8').read()+open(src+'v105.css',encoding='utf-8').read()+open(src+'v106.css',encoding='utf-8').read()+open(src+'v107.css',encoding='utf-8').read()+open(src+'v108.css',encoding='utf-8').read()+open(src+'v111.css',encoding='utf-8').read()
+js=open(src+'v67_ph.js',encoding='utf-8').read()+open(src+'v67.js',encoding='utf-8').read()+open(src+'v68.js',encoding='utf-8').read()+open(src+'v69_ph.js',encoding='utf-8').read()+open(src+'v69.js',encoding='utf-8').read()+open(src+'v70_ph.js',encoding='utf-8').read()+open(src+'v70.js',encoding='utf-8').read()+open(src+'v71.js',encoding='utf-8').read()+open(src+'v72.js',encoding='utf-8').read()+open(src+'v74.js',encoding='utf-8').read()+open(src+'v75.js',encoding='utf-8').read()+open(src+'v76.js',encoding='utf-8').read()+open(src+'v78.js',encoding='utf-8').read()+open(src+'v79.js',encoding='utf-8').read()+open(src+'v80.js',encoding='utf-8').read()+open(src+'v81.js',encoding='utf-8').read()+open(src+'v82.js',encoding='utf-8').read()+open(src+'v83.js',encoding='utf-8').read()+open(src+'v84.js',encoding='utf-8').read()+open(src+'v85.js',encoding='utf-8').read()+open(src+'v87.js',encoding='utf-8').read()+open(src+'v88.js',encoding='utf-8').read()+open(src+'v90.js',encoding='utf-8').read()+open(src+'v91.js',encoding='utf-8').read()+open(src+'v92.js',encoding='utf-8').read()+open(src+'v93.js',encoding='utf-8').read()+open(src+'v94.js',encoding='utf-8').read()+open(src+'v95.js',encoding='utf-8').read()+open(src+'v96.js',encoding='utf-8').read()+open(src+'v97.js',encoding='utf-8').read()+open(src+'v98.js',encoding='utf-8').read()+open(src+'v101.js',encoding='utf-8').read()+open(src+'v102.js',encoding='utf-8').read()+open(src+'v103_th.js',encoding='utf-8').read()+open(src+'v103.js',encoding='utf-8').read()+open(src+'v104.js',encoding='utf-8').read()+open(src+'v105.js',encoding='utf-8').read()+open(src+'v106.js',encoding='utf-8').read()+open(src+'v107.js',encoding='utf-8').read()+open(src+'v108.js',encoding='utf-8').read()+open(src+'v109.js',encoding='utf-8').read()+open(src+'v110.js',encoding='utf-8').read()+open(src+'v112.js',encoding='utf-8').read()+open(src+'v100.js',encoding='utf-8').read()+open(src+'v99.js',encoding='utf-8').read().replace('/*SAMPLES*/[]',__import__('words').samples(src))
+js=js.replace('/*TITLES*/{}',__import__('json').dumps({l.split('|')[0]:l.rstrip('\n').split('|')[1:] for l in open(src+'i18n/titles.txt',encoding='utf-8') if l.strip() and l[0]!='#'},ensure_ascii=False,separators=(',',':')))
 def rep(a,b,n=None):
     global s
     c=s.count(a)
     if c==0 or (n is not None and c!=n): sys.exit(f'patch failed ({c}): {a[:60]}')
     s=s.replace(a,b)
 i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
+# v161: left and right of a text are its beginning and its end (the same thing in Korean, the other way round in Arabic, Hebrew and Urdu)
+for a,b in (('text-align:left','text-align:start'),('text-align:right','text-align:end'),('margin-left:auto','margin-inline-start:auto'),('margin-right:auto','margin-inline-end:auto')):s=s.replace(a,b)
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v160'",1)
+rep("const SAI_VER='v89'","const SAI_VER='v161',SAI_SHOWN='1.0'",1)   # (the second: what the settings show, the version of the App Store)
 # v145: a turning leaf rose along its own face, so near upright it stood 8 pt off the spine and past upright its near edge went under the page.
 # It rises straight up from the book now, and a cover, which is hinged on the spine, does not rise at all (src/v90.js)
 rep("T.leaf.style.transform=`rotateY(${a.toFixed(2)}deg) translateZ(${(lift*16).toFixed(1)}px)`;","T.leaf.style.transform=`translateZ(${(1.5+(T.cover?0:lift*9)).toFixed(1)}px) rotateY(${a.toFixed(2)}deg)`;",1)
@@ -68,10 +71,12 @@ rep("""<li><b>광고:</b> 보상형 광고는 '광고 보기'를 눌렀을 때�
   <li><b>구매:</b> 이용권 구매와 복원은 App Store 결제로 처리되고, 앱은 결제 정보를 보관하지 않아요.</li>""","<li><b>광고·결제:</b> 책일기는 광고를 보여 주지 않고 인앱 결제도 없어요. 광고 회사나 결제 회사로 보내는 정보가 없어요.</li>",1)
 rep("앱을 삭제하면 책, 사진, 일기가 함께 삭제되고 광고로 연 칸도 다시 잠깁니다. 이용권은 구매 복원으로 되살릴 수 있습니다.","앱을 삭제하면 책, 사진, 일기가 함께 삭제됩니다. 일기장은 보내기로 따로 보관할 수 있습니다.",1)
 
+# (v161: the page inside a book said this in Korean, whatever the language, wherever no note was)
+rep("'아직 기록한 이야기가 없어요.\\n\\n이 책에서 기억하고 싶은 순간을 나만의 페이지에 남겨보세요.'","''",2)
 # v93: the diary lock
 rep("<li><b>일기장 보내기:</b> 에어드롭 등 기기의 공유 기능으로 일기장 파일을 보낼 때, 그 파일은 받는 사람의 기기로만 전달돼요. 보낼 때 사진을 뺄 수 있어요.</li>","<li><b>일기장 보내기:</b> 옆에 있는 아이폰으로 보낼 때는 에어드롭으로 링크만 가고, 일기장은 두 기기 사이에서 직접 암호화해 옮겨요. 이때 아이폰의 로컬 네트워크 권한을 쓰고, 서버는 거치지 않아요. 링크가 바로 열리지 않아 다시 보낼 때는 앱을 여는 일만 하는 웹 페이지(GitHub Pages)를 한 번 거치는데, 일기장과 열쇠는 그 페이지로 가지 않아요. 파일로 보낼 때도 그 파일은 받는 사람의 기기로만 전달돼요. 보낼 때 사진을 뺄 수 있어요. 두 사람이 주고받은 글은 두 기기만 가진 열쇠로 잠가서 보내요. 열쇠는 각 기기 안에만 있고 서버로 가지 않으며, 앱을 지우면 함께 사라져요.</li>",1)
 rep("<li>일기장 파일은 처음 주고받은 두 사람 사이에서만 열려요. 받은 일기장을 제3자에게 전달해도 열리지 않아요.</li>","<li>내가 쓴 일기장은 누구에게나 보낼 수 있어요. 다른 사람과 주고받은 글은 잠겨서 그 두 사람의 기기에서만 열려요. 받은 일기장은 보낸 사람에게만 다시 보낼 수 있고, 제3자에게 전달해도 열리지 않아요.</li>",1)
-rep("<li>OpenCV — Apache License 2.0</li>",'<li>@noble/curves · @noble/hashes · @noble/ciphers (일기장 잠금) — MIT License<details><summary>전문</summary><pre>The MIT License (MIT)\\n\\nCopyright (c) 2022 Paul Miller (https://paulmillr.com)\\nCopyright (c) 2016 Thomas Pornin &lt;pornin@bolet.org&gt; (@noble/ciphers)\\n\\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\\n\\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\\n\\nTHE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></details></li>'+"<li>OpenCV — Apache License 2.0</li>",1)
+# (v161: the library of the diary lock is not in the page any more: src/v70.js. OpenCV stays in the list)
 
 # v95: the AI look comes off — texts in the base page
 rep("font-family:Arial,'Noto Sans KR',sans-serif}","font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}",1)
@@ -84,7 +89,7 @@ rep("$('ntCount').textContent=`책 ${all.filter(b=>!isDiary(b)).length} · 일�
 rep('<small>READING NOTES</small>','<small>독후감</small>',1)
 rep("<h2>${dyEsc(b.title)}</h2><p>독후감</p>","<h2>${dyEsc(b.title)}</h2>",1)
 rep("${n?`기록 ${n}편 · ${usedPages(b)} / ${DY.MAXP}쪽`:'아직 비어 있어요 · 위의 ✎ 독후감으로 써 보세요'}","${n?`${n}편, ${usedPages(b)}/${DY.MAXP}쪽`:'위의 쓰기 버튼으로 첫 글을 써 보세요'}",1)
-rep("$('dvWrite').textContent=J?'✎ 독후감':'✎ 쓰기'","$('dvWrite').textContent='쓰기';$('dvWrite').setAttribute('aria-label',J?'독후감 쓰기':'오늘 일기 쓰기')",1)
+rep("$('dvWrite').textContent=J?'✎ 독후감':'✎ 쓰기'","window.RWWRITE?RWWRITE():$('dvWrite').textContent='쓰기';$('dvWrite').setAttribute('aria-label',J?'독후감 쓰기':'오늘 일기 쓰기')",1)
 rep('<small>DIARY</small>','<small>일기장</small>',1)
 rep("`일기 ${b.diary.entries.length}편 · ${usedPages(b)} / ${DY.MAXP}쪽`:`아직 비어 있어요 · ${DY.MAXP}쪽`","`일기 ${b.diary.entries.length}편, ${usedPages(b)}/${DY.MAXP}쪽`:`${DY.MAXP}쪽 모두 비어 있어요`",1)
 rep('✎ 그림 넣기','그림 넣기');rep('✎ 그림 고치기','그림 고치기')
@@ -173,7 +178,7 @@ for a,b in [
  ('찾는 기록이 없습니다','찾는 기록이 없어요'),('아직 기록이 없습니다. 책을 꽂거나 독후감을 쓰면 여기에 모입니다.','아직 기록이 없어요. 책을 꽂거나 독후감을 쓰면 여기에 모여요.'),
  ('언어를 바꿨습니다. 다음 실행부터 적용됩니다','언어를 바꿨어요. 앱을 다시 열면 적용돼요'),
  ('<b>모든 기록은 이 기기에만 저장됩니다</b><span>앱을 삭제하면 책, 사진, 일기가 함께 삭제됩니다. 일기장은 보내기로 따로 보관할 수 있습니다.</span>','<b>모든 기록은 이 기기에만 저장돼요</b><span>앱을 지우면 책, 사진, 일기도 함께 지워져요. 일기장은 보내기로 따로 보관할 수 있어요.</span>'),
- ('Readwood · 시험판 ','책일기 시험판 '),
+ ("'Readwood · 시험판 '+SAI_VER","'책일기 '+SAI_SHOWN"),
   # v124: a saved design's 3D picture that fails no longer leaves a promise nobody holds
   ('.then(u=>{if(u)el.style.backgroundImage=`url("${u}")`})}\nconst isDraft','.then(u=>{if(u)el.style.backgroundImage=`url("${u}")`}).catch(e=>{window.RWERR&&RWERR("thumb2",e)})}\nconst isDraft'),('<h2>이용약관 · 개인정보 처리방침</h2>','<h2>이용약관과 개인정보 처리방침</h2>'),
  # the language list opens on the language in use, not on the phone's
@@ -184,10 +189,20 @@ for a,b in [
 
 rep("""row.innerHTML='<button data-r="-90" aria-label="왼쪽으로 돌리기">↺</button><button data-r="180" aria-label="위아래 뒤집기">⟲ 뒤집기</button><button data-r="90" aria-label="오른쪽으로 돌리기">↻</button>'""","""row.innerHTML=`<button data-r="-90" aria-label="왼쪽으로 돌리기">${PH['arrow-counter-clockwise']}</button><button data-r="180" aria-label="위아래 뒤집기">뒤집기</button><button data-r="90" aria-label="오른쪽으로 돌리기">${PH['arrow-clockwise']}</button>`""",1)
 
-# the pixel font (픽셀, 모니터 속지) packed again with fontTools: same glyphs, but WebKit could not open the old file
+# v161: the letters of a diary (src/v112.js). On one of GitHub's machines the app was refused the handwriting and the pixel font at every one of 13 starts
+# (its pages stood in Maru Buri and in the letters of the system), on the other machines never: the two that were more than 500 KB in one piece. They come in
+# pieces under 300 KB now, each for its part of the letters, and a serif for Korean comes with them.
 import base64
-a="@font-face{font-family:'Galmuri11';src:url(data:font/woff2;base64,";assert s.count(a)==1
-i=s.index(a)+len(a);j=s.index(')',i);s=s[:i]+base64.b64encode(open(src+'Galmuri11.woff2','rb').read()).decode()+s[j:]
+def face(fam,f,rng=''):return "@font-face{font-family:'"+fam+"';src:url(data:font/woff2;base64,"+base64.b64encode(open(src+f,'rb').read()).decode()+") format('woff2');font-display:block"+(';unicode-range:'+rng if rng else '')+"}"
+def swapface(fam,new):
+    global s
+    a="@font-face{font-family:'"+fam+"';";assert s.count(a)==1,fam
+    i=s.index(a);s=s[:i]+new+s[s.index('}',i)+1:]
+swapface('Galmuri11',face('Galmuri11','BookPixel-1.woff2','U+0-33FF,U+A000-ABFF,U+D7A4-F8FF,U+FB00-FFFF')+face('Galmuri11','BookPixel-2.woff2','U+3400-9FFF,U+F900-FAFF')+face('Galmuri11','BookPixel-3.woff2','U+AC00-D7A3'))
+swapface('NanumHandGrandpa',face('NanumHandGrandpa','BookHand-1.woff2','U+0-C177,U+D7A4-FFFF')+face('NanumHandGrandpa','BookHand-2.woff2','U+C178-D7A3')+face('BookMyeongjo','BookMyeongjo.woff2'))
+rep("await document.fonts.load(`20px ${fam}`,'가A')","await document.fonts.load(`20px ${fam}`,'가힣A漢')",1)
+rep('const DFONT=','let DFONT=',1)
+rep('나눔손글씨 — SIL','나눔손글씨 · 나눔명조 — SIL',1)
 # v107: the cover of a barcode book is loaded from YES24 when shown — the privacy words say so
 rep('바코드로 책을 찾을 때는 바코드 번호만 예스24에 보내 책 정보를 받아 옵니다.','바코드로 책을 찾을 때는 바코드 번호만 예스24에 보내 책 정보를 받아 오고, 그 책의 표지는 볼 때마다 예스24에서 불러옵니다.',1)
 rep('바코드 번호(ISBN)만 예스24에 보내 제목·지은이·크기를 받아 와요. 받아 온 정보와 찍은 표지는 이 기기에만 저장돼요.','바코드 번호(ISBN)만 예스24에 보내 제목·지은이·크기를 받아 와요. 표지는 볼 때마다 예스24에서 불러오고, 받아 온 정보와 직접 찍은 표지만 이 기기에 저장돼요.',1)
@@ -232,12 +247,13 @@ rep("title:info.title||'새로 꽂은 책',","title:info.title||RWNEW('새로 �
 rep("||OB_LANGS[0])[0];","||OB_LANGS.find(([c])=>c==='en'))[0];")
 rep('本の写真・読書ノート・日記はサーバーに送られません。バックアップはなく、','本の写真・読書ノート・日記はサーバーに送られません。バーコードで本を探すときは、その番号だけを本の情報を提供するところ（日本の本はopenBD、韓国の本はYES24、そのほかはOpen Library）に送って本の情報を受け取り、表紙は表示するたびにそこから読み込みます。バックアップはなく、',1)
 rep("t61Lang()==='ko'?`'${nm}' 책장으로 시작해요`:`Starting with ${nm}`","`'${nm}' 책장으로 시작해요`",1)
-s,k=re.subn(r"const OB_LANGS=\[\[.*?\]\];","const OB_LANGS=[['ko','한국어'],['en','English'],['ja','日本語']];",s,count=1)
+WT,LG=__import__('words').tags(src)   # (v161: every language, src/i18n)
+s,k=re.subn(r"const OB_LANGS=\[\[.*?\]\];",lambda m:"const OB_LANGS="+__import__('json').dumps(LG,ensure_ascii=False)+";",s,count=1)
 if k!=1:sys.exit('languages')
 # v149: the shelf comes empty (the samples are for the tests: 'rw-samples'), and the case ends where its last row ends (src/v101.js)
 rep("if(DEMO)for(const b of books)b.gone=true;","let SAMPLES=false;try{SAMPLES=localStorage.getItem('rw-samples')==='1'}catch(e){}if(DEMO||!SAMPLES)for(const b of books)b.gone=true;",1)
 rep("Math.max(Math.ceil(open/lib.nb)+(open%lib.nb===0?1:0),Math.floor(maxBay/lib.nb)+1)","Math.max(Math.ceil(open/lib.nb),Math.floor(maxBay/lib.nb)+1)",1)
-rep("firstDesign();try{if(!localStorage.getItem('sai-hint-v4')){","firstDesign();try{if(liveBooks().length&&!localStorage.getItem('sai-hint-v4')){",1)
+rep("firstDesign();try{if(!localStorage.getItem('sai-hint-v4')){","firstDesign();try{if(liveBooks().length&&$('ob').hidden&&!localStorage.getItem('sai-hint-v4')){",1)
 # a picture can have arrived and still not be ready to be painted with (WebKit then says "The object is in an invalid state" and the little
 # bookcase came only at the second or third try; seen on the iPhone simulator): it is unpacked first
 rep("const [fi,bi]=await Promise.all([loadImg(fr),loadImg(bk)]);","const [fi,bi]=await Promise.all([fr,bk].map(u=>loadImg(u).then(async i=>{try{i&&i.decode&&await i.decode()}catch(e){}return i})));",1)
@@ -307,4 +323,35 @@ rep("(input!==null?inp:$('askYes')).focus();","(input!==null?inp:$('askYes')).fo
 # v158: a finger does not hover; what it touched last kept the look of a mouse lying on it
 rep(".controls button:hover,.actions button:hover{background:#ffffff18}","@media(hover:hover){.controls button:hover,.actions button:hover{background:#ffffff18}}",1)
 rep(".open-btn:hover{background:#d2ddc6}","@media(hover:hover){.open-btn:hover{background:#d2ddc6}}",1)
-open(out,'w',encoding='utf-8').write(s);print('ok',len(s))
+# ===== v161: a diary with a first and a last day (src/v108.js) =====
+# a page for every day of it, written on or not
+rep("const pages=[{kind:'frontcover'},{kind:'title'}];for(const e of ents)pages.push(...layoutEntry(e));","const pages=[{kind:'frontcover'},{kind:'title'}];if(b.diary.term&&!b.diary.journal)pages.push(...RWDATED.pages(b,ents));else for(const e of ents)pages.push(...layoutEntry(e));",1)
+# a sheet can turn straight to a page further on (DV.leap)
+rep("if(DV.turning)return null;typeFinish();const to=DV.vi+dir;","if(DV.turning)return null;typeFinish();const to=DV.leap??DV.vi+dir;",1)
+# it opens where today is
+rep("const book=$('dvBook'),g=viewGeom(DV.views[1]);DV.vi=1;dvRender(1);typePages(false);","const book=$('dvBook'),v0=RWDATED.first(b),g=viewGeom(DV.views[v0]);DV.vi=v0;dvRender(v0);typePages(false);",1)
+# an entry keeps its day as a word; a dated diary is not counted in pages; its page is there already, so nothing has to be turned to
+rep("e.at=new Date($('deDate').value+'T12:00:00').toISOString();","e.at=new Date($('deDate').value+'T12:00:00').toISOString();e.day=$('deDate').value;",1)
+rep("if(DE.isNew&&to>DV.vi+0&&!reducedMotionOK()){","if(b.diary.term)RWDATED.jump(to)||dvShow(DV.vi);else if(DE.isNew&&to>DV.vi+0&&!reducedMotionOK()){",1)
+rep("if(!e&&usedPages(DV.b)>=DY.MAXP){","if(!e&&!DV.b.diary.term&&usedPages(DV.b)>=DY.MAXP){",1)
+rep("const left=DY.MAXP-usedPages(DV.b,DE.e);","const left=DV.b.diary.term?9999:DY.MAXP-usedPages(DV.b,DE.e);",1)
+rep("diary:{faces:DM.faces,entries:[],received:null,style:{...DM.style}}};","diary:{faces:DM.faces,entries:[],received:null,style:{...DM.style},...(DM.term?{term:{...DM.term}}:{})}};",1)
+rep("$('ob').hidden=true;$('ob').innerHTML='';showToast('언어를 바꿨어요. 앱을 다시 열면 적용돼요',2000)}","$('ob').hidden=true;$('ob').innerHTML=''}",1)   # (src/v110.js)
+# what can be bought has its own place in 설정 (src/v109.js)
+rep("""    <div class="set-pass"><div><b>평생 이용권</b><span>광고 없이 모든 칸 · 디자인 · 일기장</span></div><button id="setPass">${unlock.pass?'이용 중':'6,900원'}</button></div>\n""","",1)
+rep("""      <button class="set-row set-act" id="setRestore"><span>구매 복원</span><span class="set-val">›</span></button>\n    </div>""","    </div>",1)
+rep("""    <div class="set-group">\n      <button class="set-row set-act" id="setImport">""","""    <div class="set-group">\n      <button class="set-row set-act" id="setPlan"><span>일기장 이용권</span><span class="set-val">›</span></button>\n      <button class="set-row set-act" id="setRestore"><span>구매 복원</span><span class="set-val">›</span></button>\n    </div>\n    <div class="set-group">\n      <button class="set-row set-act" id="setImport">""",1)
+rep("""    $('setRestore').onclick=()=>showToast('구매 복원은 App Store 연결 후 동작합니다',1800);\n    $('setPass').onclick=()=>{if(unlock.pass){showToast('이미 이용 중입니다',1400);return}close();askUnlock('bay')}};""","    };",1)
+rep("showToast(`${CAM_NAME[face]}을(를) 넣었어요`,1400)","showToast('저장했습니다',1400)",1)
+rep("showToast(`${CAM_NAME[r.mode]}을(를) 넣었어요`,1400)","showToast('저장했습니다',1400)",1)
+rep("'내보내지 못했어요: '","'저장하지 못했습니다: '",1)
+# the first prototype's advert and pass sheet (never shown since v92) is gone: nothing in this app is opened by watching anything
+i=s.find("const UNLOCK_TEXT={");j=s.find("document.body.append(d)})();",i);assert 0<i<j<i+4000;s=s[:i]+"const askUnlock=async()=>true;"+s[j+len("document.body.append(d)})();"):]
+rep(",PASS_PRICE='6,900원';",";",1)
+# the old sentences of the base page, said plainly (src/plain.py)
+import plain
+s,k=plain.swap(s,plain.lines(src))
+# the button of a question says the same word as the question (삭제할까요? 삭제), and the menu it was asked from is closed
+s=s.replace("을 삭제할까요?`,'지우기'","을 삭제할까요?`,'삭제'").replace("함께 삭제됩니다.`,'지우기'","함께 삭제됩니다.`,'삭제'").replace("모두 삭제됩니다.`,'지우기'","모두 삭제됩니다.`,'삭제'").replace("이 일기를 삭제할까요?','지우기'","이 일기를 삭제할까요?','삭제'");assert "'지우기')" not in s,s[s.find("'지우기')")-160:s.find("'지우기')")+20]
+i=s.rfind('</style></head>');assert i>0;i+=len('</style>');s=s[:i]+WT+s[i:]
+open(out,'w',encoding='utf-8').write(s);print('ok',len(s),'plain',k,'languages',len(LG))

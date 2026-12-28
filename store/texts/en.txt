@@ -1,0 +1,51 @@
+name: Book Diary: Shelf & Journal
+sub: Reading log and daily diary
+key: bookshelf,tracker,library,barcode,isbn,quotes,notes,couple,shared,365,planner,notebook,read,tbr,list
+promo: A diary with your own dates. Choose up to 365 days and write a page a day. The first one is free for up to 30 days.
+c1: Your bookshelf,/on your phone
+c2: A diary,/a page a day
+c3: Scan it./Real size on the shelf.
+c4: Tap a date,/open that page
+c5: Highlight/the lines you love
+c6: Reading notes/in every book
+c7: Covers and shelves,/your way
+c8: One diary/for two
+iap1n: 100-Day Diary
+iap1d: One diary of up to 100 days
+iap2n: Unlimited Diaries
+iap2d: Any number of diaries, up to 365 days
+cam: Used to photograph books, scan barcodes and copy lines from a page. Photos stay on this device.
+photos: Used to choose photos you have already taken. They stay on this device.
+net: Used only to send a diary directly to an iPhone nearby or to receive one. No server is involved.
+doc: Diary
+shot: Photograph this page
+none: No photo was taken. Please try again
+near: Straight to an iPhone nearby
+desc:
+Put your books on a shelf and write a page a day.
+
+BOOKSHELF
+• Scan a barcode and the book appears at its real size.
+• Photograph the cover and the spine matches its color.
+• Take a book out, turn it and open it.
+• More than 30 shelf patterns and colors.
+
+READING NOTES
+• Write notes in every book, by date.
+• Photograph a page and save the lines you highlight.
+• See what you read each month on the calendar.
+
+DIARY
+• Choose the dates, up to 365 days. One page for each day.
+• Tap a date to open its page.
+• Choose the cover, paper and lettering. Add photos and drawings.
+• Exchange a diary by AirDrop. It is locked so that only two people can open it.
+
+PRIVACY
+• Everything is stored on your device. No account, no ads, no server.
+
+DIARY PASS
+• First diary: free for up to 30 days
+• 100 days: one diary
+• Unlimited: any number of diaries, up to 365 days each
+One-time purchases. No subscription.

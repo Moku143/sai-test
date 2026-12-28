@@ -1,0 +1,710 @@
+#1
+Kast
+Kalender
+Notities
+Stijl
+Boek toevoegen
+Instellingen
+Sluiten
+Annuleren
+OK
+Bewaar
+#2
+Bewaard
+Gereed
+Verwijderen
+Verwijderen
+Volgende
+Meer
+Bekijken
+Alles
+Appmenu
+Mijn boekenkast
+#3
+Mijn notities
+2
+3
+4
+{1} vakken per rij
+Vakken per rij: {1}
+Vakken per rij
+De boeken houden hun volgorde
+Tik om te pakken, houd vast om te verplaatsen
+{1}, rug
+#4
+Vooraan
+Achteraan
+Geen vrij vak.
+Nieuw boek
+Nieuw boek {1}
+Boek toegevoegd
+Boek verwijderd
+Boek fotograferen
+Streepjescode scannen
+Toegevoegd op ware grootte
+#5
+Titel typen
+Zonder streepjescode
+Ook de rug fotograferen
+Hoeken zelf instellen
+Dagboek maken
+Kies omslag en periode
+Ontvangen dagboek openen
+Ontvangen dagboekbestand (.saidiary)
+Met je eigen foto’s en tekeningen
+Rug, voorkant, dan achterkant
+#6
+Streepjescode
+Richt op de streepjescode
+Code van het scherm lezen
+Nummer typen
+Van een foto
+Titel typen
+Flitser
+Gevonden boek
+Zoeken
+De codelezer kon niet starten
+#7
+Gebruik de boekcode die begint met 978 of 979
+De camera kan niet worden geopend. Typ het nummer of kies een foto.
+De streepjescode kon niet worden gelezen
+Kom dichterbij of typ het nummer.
+Probeer opnieuw
+Geen streepjescode gevonden in de foto
+De foto kon niet worden gelezen
+Typ het nummer van de streepjescode
+De 13 cijfers onder de streepjescode (ISBN)
+Terug naar de camera
+#8
+Typ de 13 cijfers die beginnen met 978 of 979
+De boekgegevens konden niet worden geladen
+Boek niet gevonden
+Controleer je internetverbinding
+Niet op YES24. Streepjescode {1}
+Nergens geregistreerd. Streepjescode {1}
+Omslag van {1}
+YES24
+{1} {1|pagina|pagina’s}
+{1} pagina’s, formaat geschat
+#9
+Formaat geschat
+{1} {1|pagina|pagina’s}, {2} × {3} × {4} mm
+De omslag past niet bij de vorm van het boek. Maak de foto opnieuw
+Staat al in je boekenkast
+De rug krijgt de kleur van de omslag
+Fotografeer de omslag, dan past de rug erbij
+In de boekenkast zetten
+Toevoegen
+Omslag fotograferen
+Omslag opnieuw fotograferen
+#10
+Omslag fotograferen
+Voorkant, dan achterkant. De achterkant is optioneel.
+Zonder omslag toevoegen
+Ander boek
+Opnieuw
+van {1}
+van {1}, {2}
+De foto is niet gemaakt. Opnieuw proberen?
+Toevoegen mislukt: {1}
+Het aantal pagina’s bepaalt de dikte.
+#11
+Titel
+Zonder titel
+Auteur
+Auteur (optioneel)
+Pagina’s
+Pagina’s (optioneel)
+Camera
+Foto maken
+Rug
+Voorkant
+#12
+Achterkant
+{1} {2}/{3}
+Voorkant
+Achterkant
+Achterkant
+Rug
+Omslag
+Fotografeer de hele rug, rechtop
+Fotografeer de hele voorkant
+Fotografeer de hele achterkant
+#13
+Verander de hoek bij weerspiegeling
+Tik op X om over te slaan
+Een ogenblik
+Boek wordt gezocht
+Gevonden
+Tik op het vinkje of op het juiste boek.
+Tik op het vinkje of versleep de punten.
+Sleep de punten naar de hoeken of maak de foto opnieuw.
+Het boek valt buiten beeld. Maak de foto opnieuw met het hele boek.
+Er is weerspiegeling. Verander de hoek en probeer opnieuw.
+#14
+De foto is donker. Maak hem opnieuw bij meer licht.
+Ander boek gekozen. Tik op het vinkje als het klopt.
+Opnieuw gevonden. Tik op het vinkje als het klopt.
+Niet gevonden. Versleep de punten.
+Foto wordt rechtgezet
+De foto kon niet worden verwerkt. Maak hem opnieuw
+De foto kon niet worden gelezen. Opnieuw maken?
+De foto kon niet worden gelezen. Een andere kiezen?
+Je kunt hem later bij het boek maken
+Gebruik deze
+#15
+Herstel
+Bewaard
+Bewaren mislukt
+Even groot als ‘{1}’
+Boekgegevens
+Alles is optioneel en later te wijzigen.
+Titel (of ‘Nieuw boek {1}’)
+Formaat
+Zoals op de foto
+Naar verhouding
+#16
+Pocket
+Strip
+Roman
+Standaard
+Groot
+Tijdschrift
+{1} mm hoog, ongeveer {2} mm dik
+Zoals op de foto
+Boek sluiten
+Boek openen
+#17
+Terug naar de boekenkast
+Favoriet
+Leesstatus
+Te lezen
+Bezig
+Gelezen
+Begonnen
+Uitgelezen
+Begonnen op
+Toegevoegd op
+#18
+Gelezen in {1|dag|dagen}
+Dag {1}
+Uitgelezen. Staat bij {1}
+Leesnotities
+Leesnotities schrijven
+Leesnotities openen
+Bewaarde zinnen
+Nog geen zinnen
+Zin
+Zin toevoegen
+#19
+Zin typen
+{1} {1|zin|zinnen}
+Deze zin verwijderen
+Deze zin verwijderen?
+Een zin die je bijbleef
+pagina
+De zin is niet bewaard. Bij sluiten gaat hij verloren.
+Verder schrijven
+Foto’s
+Kanten zonder foto krijgen de kleur van de rug.
+#20
+Tik om opnieuw te fotograferen
+Geen foto ({1}), tik om er een te maken
+De app heeft de omslag getekend. Tik om een foto te maken.
+De rug is gemaakt van de titel en de kleur van de omslag. Tik om te wijzigen.
+De omslag komt van YES24, de rug is gemaakt van de titel. Tik voor je eigen foto.
+Foto van YES24. Tik voor je eigen foto.
+Omslag van {1}. Tik voor je eigen foto.
+Boekgegevens: {1}
+Omslag: {1}
+Eén vinger draait, twee vingers zoomen
+#21
+Uitgever
+Formaat
+Titel wijzigen
+Naam wijzigen
+Boektitel
+Opent naar
+Links
+Rechts
+Rechts (manga)
+Opent nu naar rechts
+#22
+Opent nu naar links
+Rug omkeren
+Boek verwijderen
+Alleen dagboeken kunnen worden verstuurd
+Schrijven
+Auto
+Twee
+Eén
+Vorige pagina
+Volgende pagina
+#23
+Papier en lettertype
+Papier
+Lettertype
+Maru Buri
+Handschrift
+Schreef
+Pixel
+Crème
+Wit
+Roze
+#24
+Mint
+Hemelsblauw
+Lavendel
+Nacht
+Groen scherm
+Amber scherm
+Omslag versieren
+Versturen met AirDrop
+Dit dagboek versturen
+Dagboek verwijderen
+#25
+Typgeluid uit
+Typgeluid aan
+Typgeluid aan
+Typgeluid uit
+{1} {1|stuk|stukken}, {2}/{3} {3|pagina|pagina’s}
+{1}, vervolg
+Nog niets geschreven
+Sinds {1}
+Een dagboek van {1}
+Schrijven
+#26
+Vandaag schrijven
+Tekst
+Datum wijzigen
+Vandaag
+Tekening toevoegen
+Tekening bewerken
+Tekening verwijderen
+De tekening verwijderen?
+Mijn tekening
+Tekenen
+#27
+Tekst verwijderen
+Dit stuk verwijderen?
+De tekst is niet bewaard. Bij sluiten gaat die verloren.
+De tekening is niet bewaard. Bij sluiten gaat die verloren.
+De omslag is niet bewaard. Bij sluiten gaat die verloren.
+Verder tekenen
+Verder versieren
+Maximaal {1} pagina’s, {2} te veel
+Beslaat {1} pagina’s, nog {2} over
+Pagina’s over: {1}
+#28
+Dit dagboek is vol. Maak een nieuw
+Maximaal {1} pagina’s
+Dun
+Middel
+Dik
+Gum
+Alles wissen
+Kleur {1}
+Andere kleur
+Foto toevoegen
+#29
+Foto maken
+Weghalen
+Grootte
+Grootte van de foto
+Kanteling
+Kanteling van de foto
+Geen rand
+Witte rand
+Cirkel
+Instantfoto
+#30
+Eén vinger verplaatst, twee vingers vergroten en draaien
+Foto op de pagina
+Maximaal {1} foto’s
+De foto kon niet worden geopend
+{1}×
+Dagboek
+Nieuw dagboek
+Dagboek {1}
+Dagboek versieren
+Naam van het dagboek
+#31
+Maken
+Voor
+Achter
+Leegmaken
+Materiaal
+Leer
+Linnen
+Stof
+Kraft
+Belettering
+#32
+Goud
+Zilver
+Reliëf
+Bedrukt
+Naam tonen
+Papieren label
+Patroon
+Geen
+Patroon kleuren
+Basiskleur
+#33
+Basiskleur {1}
+Omslag {1}
+De foto of tekening op deze kant verwijderen?
+Gebruik alleen je eigen foto’s en tekeningen. Boekomslagen zijn niet toegestaan.
+Dagboek toegevoegd
+Dagboek verwijderd
+Versturen
+Je naam
+bijv. Emma
+Foto’s meesturen
+#34
+Uit: alleen tekst en tekeningen worden verstuurd. Stuur geen foto’s van boekomslagen of werk van anderen.
+Direct verstuurd met AirDrop. Er wordt niets op een server bewaard.
+Je kunt het naar iedereen sturen.
+Het wordt een gedeeld dagboek met de eerste die antwoordt. Daarna kan het alleen op jullie twee apparaten worden geopend.
+Naar {1} sturen
+Een gedeeld dagboek met {1}.
+Vergrendeld verstuurd. Alleen op jullie twee apparaten te openen.
+Vergrendeld naar {1}. Anderen krijgen het zonder de teksten van {2}.
+Naar iemand anders sturen (mijn stukken: {1})
+Ontvangen van {1}. Kan alleen naar {2} worden gestuurd.
+#35
+Verstuurde stukken: {1}
+Dagboek als bestand bewaard
+Het dagboekbestand kon niet worden geopend
+Er is een dagboek binnen. Sluit dit scherm om het in de boekenkast te zetten
+‘{1}’: {2|nieuw stuk|nieuwe stukken}
+‘{1}’: {2} nieuw, {3} bijgewerkt
+‘{1}’: niets nieuws
+{1} heeft geantwoord in ‘{2}’
+‘{2}’ toegevoegd, je gedeelde dagboek met {1}
+Alleen {1} en {2} kunnen dit dagboek openen
+#36
+Dit dagboek kan alleen tussen de twee personen heen en weer
+Een dagboek van een ander apparaat kan niet worden geopend
+Het vergrendelde dagboek kon niet worden geopend
+Dit dagboek heb jij verstuurd
+De teksten van {1} kunnen niet worden bewerkt
+de ander
+Vriend
+de afzender
+de maker
+de ontvanger
+#37
+Ontvangen dagboek openen
+Boekenkast versieren
+Sleep om te draaien
+Kaststijlen
+Vorige stijl
+Volgende stijl
+Mijn stijlen
+Mijn stijl {1}
+Vorige van mijn stijlen
+Volgende van mijn stijlen
+#38
+Hout en steen
+Dierenprint
+Stof
+Houtnerf
+Wortelhout
+Visgraat
+Rotan
+Kurk
+Parelmoer
+Marmer
+#39
+Terrazzo
+Schaakbord
+Luipaard
+Zebra
+Koe
+Tijger
+Giraf
+Dalmatiër
+Python
+Krokodil
+#40
+Boerenruit
+Tartan
+Pied-de-poule
+Camouflage
+Paisley
+Stippen
+Bloemen
+Denim
+Ribfluweel
+Fluweel
+#41
+Patroon
+Achterwand
+Herstellen
+Standaard
+Leeg
+Eiken
+Walnoot
+Esdoorn
+De stijl {1} verwijderen?
+Naam van de stijl
+#42
+Geef deze stijl een naam
+Niet genoeg opslagruimte
+Er past niets meer bij.
+Geen bewaarde stijlen
+{1}
+Kies een boekenkast
+Je kunt dit altijd wijzigen bij Stijl.
+Start
+Boekenkast {1} toegepast
+Taal
+#43
+Weergave
+Licht
+Donker
+Hout
+Vakken per rij
+Geluidseffecten
+Achtergrondmuziek
+Uitleg
+Voorwaarden, privacy, licenties
+Alles wordt alleen op dit apparaat bewaard
+#44
+Als je de app verwijdert, worden je boeken, foto’s en dagboeken verwijderd. Een dagboek kun je als bestand bewaren.
+Vorige maand
+Volgende maand
+Geen boeken deze maand
+Geen boeken op deze dag
+Toegevoegd: {1}
+Gelezen: {1}
+Gelezen: {1}, toegevoegd: {2}
+Gelezen: {1} · Toegevoegd: {2}
+{1}
+#45
+Zoek op titel
+Zoek in notities
+{1} {1|boek|boeken}, {2} {2|dagboek|dagboeken}
+Nog niets hier
+Niets gevonden
+{1} {1|stuk|stukken}
+{1} {1|stuk|stukken}, {2}/{3} {3|pagina|pagina’s}
+{1} zoeken in de boekenkast
+{1}, zoeken in de boekenkast
+{1}, gelezen, zoeken in de boekenkast
+#46
+{1}, bezig, zoeken in de boekenkast
+Zinnen op de pagina kiezen
+Zinnen kiezen
+Zin bewaren
+Alle markeringen wissen
+De pagina
+Kleur van de markeerstift
+Neoncitroen
+Limoen
+Roze
+#47
+Mandarijn
+Lila
+Veeg met je vinger over de woorden. Eén tik kiest de hele zin.
+Maximaal {1} tekens
+Geen tekst gevonden. Maak de foto opnieuw bij meer licht.
+Tekst wordt gelezen
+De foto kon niet worden geopend. Maak hem opnieuw.
+De tekst kon niet worden gelezen. Maak de foto opnieuw.
+Zin overgenomen. Controleer op fouten
+Fotografeer een pagina en markeer
+#48
+Zin van een pagina overnemen
+De foto wordt niet bewaard.
+Jouw boeken in de kast
+Scan de streepjescode en het boek staat er op ware grootte.
+Met zijn eigen omslag
+Fotografeer de omslag en de rug krijgt dezelfde kleur.
+Notities en dagboeken
+Notities in je boeken, elke dag een pagina in je dagboek.
+Waar jij wilt
+Houd een boek vast om het te verplaatsen. Zoom met twee vingers.
+#49
+Na het lezen
+Een zin die me vandaag bijbleef
+Overslaan
+Start
+Tot {1} pagina’s
+Dagboek ‘{1}’ toegevoegd
+(Tekening)
+Eigen kleur mengen
+‘{1}’ verwijderen? De foto’s en notities worden ook verwijderd.
+‘{1}’ verwijderen? Alles wat erin staat wordt ook verwijderd.
+#50
+Bewaard als {1}
+Al bewaard als {1}
+{1} toegepast
+Boek
+Later
+Titel (optioneel)
+Alleen de twee personen kunnen dit dagboek openen
+‘{1}’ ontvangen
+Hoeken instellen
+Stel de hoeken in
+#51
+Sleep de punten naar de hoeken. Zoom met twee vingers.
+Klopt het niet, teken dan een kader om het boek.
+Automatisch
+boeken
+Boek niet gevonden. Sleep de punten naar de hoeken.
+Sleep de hoeken naar het boek
+Foto’s blijven in deze app.
+Naam
+Zoom
+{1} pakken
+#52
+Boven
+Onder
+{1}, {2} {2|boek|boeken}
+{1}, bezig {2}, zoeken in de boekenkast
+{1}, gelezen {2}, zoeken in de boekenkast
+{1} gebruiken voor de boekenkast
+{1}
+{1}, voorkant
+{1}, achterkant
+Rij toevoegen
+#53
+Onderste rij verwijderen
+Nog een rij van {1} vakken
+Zet er je
+eerste boek
+Zet er je eerste boek in
+Er is een rij toegevoegd
+Als bestand versturen
+Voor berichten of mail. Het bestand opent met 책일기.
+Gaat direct naar een iPhone in de buurt, die ook de nieuwste versie van 책일기 nodig heeft. Er wordt niets op een server bewaard.
+Niet geopend op het andere apparaat
+#54
+Installeer de nieuwste versie van 책일기 op de andere iPhone en verstuur het opnieuw.
+Verstuur het met AirDrop, Berichten of Mail. Er wordt niets op een server bewaard.
+Wordt voorbereid
+Een ogenblik geduld.
+Wordt verstuurd zodra de ander accepteert
+Houd beide iPhones dicht bij elkaar en dit scherm open.
+Opnieuw versturen
+Deze keer gaat het via Safari. Het wordt verstuurd zodra de ander op Open tikt.
+Versturen
+Verstuurd
+#55
+Lokaal netwerk staat uit
+Zet bij Instellingen het lokale netwerk voor 책일기 aan. Dat is nodig om de iPhone in de buurt te vinden.
+Open Instellingen
+De verbinding is verbroken
+Houd beide iPhones dicht bij elkaar en verstuur het opnieuw.
+Dagboek wordt ontvangen
+De andere iPhone wordt gezocht. Houd ze dicht bij elkaar.
+‘{1}’ wordt ontvangen
+Van {1}
+De andere iPhone is niet gevonden
+#56
+Houd beide iPhones dicht bij elkaar en 책일기 open op de iPhone die verstuurt.
+Opnieuw zoeken
+‘{1}’
+Het staat in je boekenkast zodra de eerste schermen klaar zijn.
+Periode
+Tot {1} dagen
+{1} dagen
+1 jaar
+Einde
+{1} dagen kiezen
+#57
+Vandaag
+{1} / {2}
+{1}, geschreven
+Verlengen
+Periode wijzigen
+Beschreven dagen kunnen niet weg
+Niet alle beschreven dagen passen erin
+Dagboekpas
+Eerste dagboek
+Gratis
+#58
+Eén dagboek
+In bezit
+Onbeperkt
+Zoveel dagboeken als je wilt, elk tot 365 dagen
+Dagboeken van 100 dagen in bezit: {1}
+Tot 365 dagen, elke dag een pagina
+100 dagen: {1}
+Eerste dagboek gratis
+Betaling loopt
+De App Store is niet bereikbaar
+#59
+{1} betalen
+Eenmalige betaling, geen verlenging
+Aankopen herstellen
+Gebruiksvoorwaarden
+Aankopen worden gecontroleerd
+Niets om te herstellen
+Gekocht
+Wacht op goedkeuring
+De betaling is niet gelukt
+Onbeperkte pas hersteld
+#60
+책일기
+Zet je boeken neer en schrijf elke dag
+Akkoord en beginnen
+Alleen op dit apparaat bewaard
+Als je de app verwijdert, worden je gegevens verwijderd.
+Boekfoto’s zijn alleen voor jou
+Fotografeer alleen je eigen boeken. Foto’s verlaten de app niet.
+Gedeelde dagboeken blijven onder twee
+Vergrendeld verstuurd, alleen te openen op jullie twee apparaten.
+Privacybeleid
+#61
+Appsymbool
+Turquoise
+Zwart
+Wit
+Rood
+Oranje
+Groen
+Blauw
+Marineblauw
+Paars
+#62
+Bruin
+Opnieuw scannen
+Er worden geen persoonsgegevens verzameld. Boekfoto’s, notities, dagboeken en instellingen worden alleen op dit apparaat bewaard.
+Om een boek op te zoeken wordt alleen het nummer van de streepjescode naar YES24, openBD of Open Library gestuurd. Omslagen worden bij elke weergave daarvandaan geladen.
+Dagboeken worden versleuteld en direct tussen de twee apparaten verstuurd, zonder server. Alleen als de link niet opent, wordt een webpagina gebruikt die de app opent (GitHub Pages); het dagboek wordt nooit naar die pagina gestuurd.
+Betalingen worden door Apple verwerkt. De app controleert alleen of er iets is gekocht en ontvangt geen betaalgegevens.
+Camera, foto’s en lokaal netwerk worden alleen gebruikt voor de functies die ze nodig hebben.
+Als je de app verwijdert, worden alle gegevens verwijderd. Er is geen back-up of synchronisatie.
+책일기 is een app om je boeken bij te houden en dagboeken te schrijven.
+Boekfoto’s zijn kopieën voor eigen gebruik. Fotografeer alleen boeken die van jou zijn, deel geen werk van anderen en gebruik het niet commercieel.
+#63
+Een dagboek dat je zelf schreef, kun je naar iedereen sturen. Uitgewisselde teksten openen alleen op jullie twee apparaten, en een ontvangen dagboek kan alleen naar de afzender terug.
+Het eerste dagboek is gratis tot 30 dagen. Een pas van 100 dagen geldt voor één dagboek. Met de onbeperkte pas maak je zoveel dagboeken als je wilt, elk tot 365 dagen.
+Passen zijn eenmalige aankopen en worden niet verlengd. Terugbetaling vraag je aan bij Apple, volgens het beleid van Apple.
+Gegevens op het apparaat kunnen niet worden hersteld. Bewaar belangrijke dagboeken als bestand.
+Zoeken
+In gebruik
+Cyaan
+Magenta
+Geel
+Zwart
+#64
+Voorbeeld van de kast, sleep om te draaien
+Opensource en lettertypen
+Voorwaarden en privacy
+Boekgegevens:
+Toevoegen mislukt:
+, uitgelezen
+, aan het lezen
+Dagboek {1} openen
+Taal gewijzigd
+Ondersteboven draaien
+#65
+C Cyaan
+M Magenta
+Y Geel
+K Zwart
+책일기 {1}

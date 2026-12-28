@@ -1,0 +1,51 @@
+name: Bokdagbok: Hylle og lesing
+sub: Lesenotater og dagbok
+key: bøker,bibliotek,strekkode,isbn,sitater,par,kalender,365,lese,setninger,journal,leseliste,bokhylle
+promo: En dagbok med dine egne datoer. Velg opptil 365 dager og skriv en side om dagen. Den første er gratis i opptil 30 dager.
+c1: Bokhyllen din/på telefonen
+c2: En dagbok,/en side om dagen
+c3: Skann den./Virkelig størrelse på hyllen.
+c4: Trykk på en dato,/og siden åpnes
+c5: Merk/setningene du liker
+c6: Lesenotater/i hver bok
+c7: Omslag og hylle/på din måte
+c8: Én dagbok/for to
+iap1n: Dagbok på 100 dager
+iap1d: Én dagbok på opptil 100 dager
+iap2n: Ubegrensede dagbøker
+iap2d: Så mange du vil, opptil 365 dager hver
+cam: Brukes til å fotografere bøker, skanne strekkoder og kopiere setninger fra en side. Bildene blir på denne enheten.
+photos: Brukes til å velge bilder du allerede har tatt. De blir på denne enheten.
+net: Brukes bare til å sende eller motta en dagbok direkte med en iPhone i nærheten, uten server.
+doc: Dagbok
+shot: Fotografer siden
+none: Det ble ikke tatt noe bilde. Prøv igjen
+near: Rett til en iPhone i nærheten
+desc:
+Sett bøkene på hyllen og skriv en side om dagen.
+
+HYLLE
+• Skann strekkoden, så står boken der i virkelig størrelse.
+• Fotografer omslaget, så får ryggen samme farge.
+• Ta ut en bok, snu den og åpne den.
+• Over 30 mønstre og farger til hyllen.
+
+LESENOTATER
+• Skriv notater i hver bok, etter dato.
+• Fotografer en side og lagre setningene du merker.
+• Se i kalenderen hva du leste hver måned.
+
+DAGBOK
+• Velg datoene, opptil 365 dager. En side for hver dag.
+• Trykk på en dato for å åpne siden.
+• Velg omslag, papir og skrift. Legg til bilder og tegninger.
+• Bytt dagbok med AirDrop. Den er låst: bare to personer kan åpne den.
+
+PERSONVERN
+• Alt blir på enheten din. Ingen konto, ingen reklame, ingen server.
+
+DAGBOKPASS
+• Første dagbok: gratis i opptil 30 dager
+• 100 dager: én dagbok
+• Ubegrenset: så mange dagbøker du vil, hver opptil 365 dager
+Engangskjøp. Ikke noe abonnement.

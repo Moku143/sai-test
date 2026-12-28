@@ -1,0 +1,710 @@
+#1
+Polc
+Naptár
+Jegyzetek
+Stílus
+Könyv hozzáadása
+Beállítások
+Bezárás
+Mégse
+OK
+Mentés
+#2
+Mentve
+Kész
+Törlés
+Törlés
+Tovább
+Több
+Megnyitás
+Mind
+Alkalmazásmenü
+Saját polc
+#3
+Jegyzeteim
+2
+3
+4
+Rekeszek soronként: {1}
+Rekeszek soronként: {1}
+Rekeszek soronként
+A könyvek sorrendje megmarad
+Koppintson a kivételhez, tartsa nyomva az áthelyezéshez
+{1}, gerinc
+#4
+Elejére
+Végére
+Nincs üres rekesz.
+Új könyv
+Új könyv {1}
+Könyv hozzáadva
+Könyv törölve
+Könyv fényképezése
+Vonalkód beolvasása
+Valódi méretben kerül a polcra
+#5
+Cím beírása
+Nincs vonalkód
+A gerinc fényképezése is
+Sarkok beállítása kézzel
+Napló készítése
+Borító és dátumok kiválasztása
+Kapott napló megnyitása
+Kapott naplófájl (.saidiary)
+Saját fotókkal és rajzokkal
+Gerinc, eleje, majd hátulja
+#6
+Vonalkód
+Irányítsa a vonalkódra
+Vonalkód olvasása a képernyőről
+Szám beírása
+Fotóból
+Cím beírása
+Vaku
+Talált könyv
+Keresés
+A vonalkódolvasó nem indult el
+#7
+A 978-cal vagy 979-cel kezdődő könyvkódot használja
+A kamera nem nyitható meg. Írja be a számot, vagy válasszon fotót.
+A vonalkód nem olvasható
+Menjen közelebb, vagy írja be a számot.
+Újra
+Nincs vonalkód a fotón
+A fotó nem olvasható
+Írja be a vonalkód számát
+A vonalkód alatti 13 számjegy (ISBN)
+Vissza a kamerához
+#8
+Írja be a 978-cal vagy 979-cel kezdődő 13 számjegyet
+A könyv adatai nem tölthetők be
+A könyv nem található
+Ellenőrizze az internetkapcsolatot
+Nincs a YES24 kínálatában. Vonalkód: {1}
+Sehol sem szerepel. Vonalkód: {1}
+Borító: {1}
+YES24
+{1} oldal
+{1} oldal, becsült méret
+#9
+Becsült méret
+{1} oldal, {2} × {3} × {4} mm
+A borító nem illik a könyv alakjához. Fényképezze le újra
+Már a polcon van
+A gerinc a borító színét kapta
+Fényképezze le a borítót, és a gerinc hozzáigazodik
+Polcra teszem
+Hozzáadás
+Borító fényképezése
+Borító újrafényképezése
+#10
+Borító fényképezése
+Először az eleje, majd a hátulja. A hátulja nem kötelező.
+Hozzáadás borító nélkül
+Másik könyv
+Újra
+{1}
+{1}, {2}
+A borító nem készült el. Megpróbálja újra?
+Nem adható hozzá: {1}
+Az oldalszám adja a vastagságot.
+#11
+Cím
+Cím nélkül
+Szerző
+Szerző (nem kötelező)
+Oldalak
+Oldalak (nem kötelező)
+Kamera
+Fényképezés
+Gerinc
+Eleje
+#12
+Hátulja
+{1} {2}/{3}
+Első borító
+Hátsó borító
+Hátsó borító
+Gerinc
+Borító
+Fényképezze le a teljes gerincet, állítva
+Fényképezze le a teljes első borítót
+Fényképezze le a teljes hátsó borítót
+#13
+Ha csillog, változtasson a szögön
+Kihagyás: X
+Egy pillanat
+Könyv keresése
+Megvan
+Koppintson a pipára vagy a megfelelő könyvre.
+Koppintson a pipára, vagy húzza a helyükre a pontokat.
+Húzza a pontokat a sarkokra, vagy fényképezze le újra.
+A könyv kilóg a képből. Fényképezze le az egészet.
+A kép becsillan. Változtasson a szögön, és próbálja újra.
+#14
+A fotó sötét. Fényképezze le jobb fénynél.
+Másik könyv kiválasztva. Ha jó, koppintson a pipára.
+Újra megvan. Ha jó, koppintson a pipára.
+Nem található. Húzza a helyükre a pontokat.
+Fotó kiegyenesítése
+A fotó nem dolgozható fel. Fényképezze le újra
+A fotó nem olvasható. Újrafényképezi?
+A fotó nem olvasható. Másikat választ?
+Később is lefényképezheti a könyvnél
+Ezt használom
+#15
+Visszavonás
+Mentve
+Nem sikerült menteni
+Ugyanakkora, mint „{1}”
+A könyv adatai
+Semmi sem kötelező, később is módosítható.
+Cím (vagy „Új könyv {1}”)
+Méret
+A fotó szerint
+Arány szerint
+#16
+Zsebkönyv
+Képregény
+Regény
+Normál
+Nagy
+Magazin
+{1} mm magas, kb. {2} mm vastag
+A fotó szerint
+Könyv becsukása
+Könyv kinyitása
+#17
+Vissza a polchoz
+Kedvenc
+Olvasási állapot
+Olvasnivaló
+Olvasom
+Elolvasva
+Kezdés
+Befejezés
+Elkezdve
+Hozzáadva
+#18
+{1} nap alatt olvasva
+{1}. nap
+Elolvasva. Jelölve: {1}
+Olvasónapló
+Jegyzet írása
+Jegyzetek megnyitása
+Mentett mondatok
+Még nincs mondat
+Mondat
+Mondat hozzáadása
+#19
+Mondat beírása
+{1} mondat
+A mondat törlése
+Törli ezt a mondatot?
+Egy mondat, ami megmaradt
+oldal
+A mondat nincs mentve. Bezáráskor elvész.
+Írom tovább
+Fotók
+A fotó nélküli oldalak a gerinc színét kapják.
+#20
+Koppintson az újrafényképezéshez
+Nincs fotó ({1}), koppintson a fényképezéshez
+A borítót az alkalmazás rajzolta. Koppintson a fényképezéshez.
+A gerinc a címből és a borító színéből készült. Koppintson a módosításhoz.
+A borító a YES24-ről való, a gerinc a címből készült. Koppintson a saját fotóhoz.
+Fotó: YES24. Koppintson a saját fotóhoz.
+Borító: {1}. Koppintson a saját fotóhoz.
+A könyv adatai: {1}
+Borító: {1}
+Egy ujjal forgat, két ujjal nagyít
+#21
+Kiadó
+Formátum
+Cím módosítása
+Átnevezés
+A könyv címe
+Nyílás iránya
+Balra
+Jobbra
+Jobbra (manga)
+Mostantól jobbra nyílik
+#22
+Mostantól balra nyílik
+Gerinc megfordítása
+Könyv törlése
+Csak naplót lehet küldeni
+Írás
+Auto
+Kettő
+Egy
+Előző oldal
+Következő oldal
+#23
+Papír és betűtípus
+Papír
+Betűtípus
+Maru Buri
+Kézírás
+Talpas
+Pixel
+Krém
+Fehér
+Rózsaszín
+#24
+Menta
+Égkék
+Levendula
+Éjszaka
+Zöld képernyő
+Borostyán képernyő
+Borító díszítése
+Küldés AirDroppal
+A napló küldése
+Napló törlése
+#25
+Gépelési hang ki
+Gépelési hang be
+Gépelési hang bekapcsolva
+Gépelési hang kikapcsolva
+{1} bejegyzés, {2}/{3} oldal
+{1}, folytatás
+Még nincs bejegyzés
+{1} óta
+Napló tőle: {1}
+Bejegyzés írása
+#26
+Mai bejegyzés írása
+Szöveg
+Dátum módosítása
+Ma
+Rajz hozzáadása
+Rajz szerkesztése
+Rajz törlése
+Törli a rajzot?
+Saját rajz
+Rajzolás
+#27
+Bejegyzés törlése
+Törli ezt a bejegyzést?
+A szöveg nincs mentve. Bezáráskor elvész.
+A rajz nincs mentve. Bezáráskor elvész.
+A borító nincs mentve. Bezáráskor elvész.
+Rajzolok tovább
+Díszítem tovább
+Legfeljebb {1} oldal, {2} oldallal több
+{1} oldalt foglal, {2} marad
+{1} oldal maradt
+#28
+A napló megtelt. Készítsen újat
+Legfeljebb {1} oldal
+Vékony
+Közepes
+Vastag
+Radír
+Mindent töröl
+Szín: {1}
+Más szín
+Fotó hozzáadása
+#29
+Fényképezés
+Eltávolítás
+Méret
+Fotó mérete
+Dőlés
+Fotó dőlése
+Keret nélkül
+Fehér keret
+Kör
+Instant fotó
+#30
+Egy ujjal mozgat, két ujjal méretez és forgat
+Fotó az oldalon
+Legfeljebb {1} fotó
+A fotó nem nyitható meg
+{1}×
+Napló
+Új napló
+{1}. napló
+Napló díszítése
+A napló neve
+#31
+Létrehozás
+Elöl
+Hátul
+Törlés
+Anyag
+Bőr
+Len
+Vászon
+Kraft
+Feliratozás
+#32
+Arany
+Ezüst
+Domború
+Nyomott
+Név megjelenítése
+Papírcímke
+Minta
+Nincs
+Minta színezése
+Alapszín
+#33
+Alapszín: {1}
+Borító {1}
+Törli a fotót vagy rajzot ezen az oldalon?
+Csak saját fotót és rajzot használjon. Könyvborító nem engedélyezett.
+Napló hozzáadva
+Napló törölve
+Küldés
+Az Ön neve
+pl. Anna
+Fotókkal együtt
+#34
+Kikapcsolva csak a szöveg és a rajzok mennek el. Ne küldjön könyvborítóról vagy mások művéről készült fotót.
+Közvetlenül, AirDroppal megy. Semmi sem kerül szerverre.
+Bárkinek elküldheti.
+Közös napló lesz azzal, aki elsőként válaszol. Ezután csak a két eszköz tudja megnyitni.
+Küldés neki: {1}
+Közös napló vele: {1}.
+Zárolva megy. Csak a két eszköz tudja megnyitni.
+Zárolva neki: {1}. Mások {2} bejegyzései nélkül kapják meg.
+Küldés másnak (saját bejegyzések: {1})
+Tőle kapta: {1}. Csak neki küldhető: {2}.
+#35
+{1} bejegyzés elküldve
+A napló fájlként mentve
+A naplófájl nem nyitható meg
+Napló érkezett. Zárja be ezt a képernyőt, és a polcra kerül
+„{1}”: {2} új bejegyzés
+„{1}”: {2} új, {3} módosított
+„{1}”: nincs új
+{1} válaszolt ebben: „{2}”
+„{2}” hozzáadva, közös napló vele: {1}
+Ezt a naplót csak {1} és {2} nyithatja meg
+#36
+Ez a napló csak két ember között járhat
+Másik eszközről küldött napló nem nyitható meg
+A zárolt napló nem nyitható meg
+Ezt a naplót Ön küldte
+{1} bejegyzései nem szerkeszthetők
+a másik személy
+Barát
+a feladó
+a szerző
+a címzett
+#37
+Kapott napló megnyitása
+Polc díszítése
+Húzza az elforgatáshoz
+Polcstílusok
+Előző stílus
+Következő stílus
+Saját stílusok
+Saját stílus {1}
+Előző saját stílus
+Következő saját stílus
+#38
+Fa és kő
+Állatminta
+Szövet
+Faerezet
+Gyökérfurnér
+Halszálka
+Rattan
+Parafa
+Gyöngyház
+Márvány
+#39
+Terrazzo
+Sakktábla
+Leopárd
+Zebra
+Tehén
+Tigris
+Zsiráf
+Dalmata
+Piton
+Krokodil
+#40
+Pepita kockás
+Skótkockás
+Tyúklábmintás
+Terepmintás
+Paisley
+Pöttyös
+Virágos
+Farmer
+Kordbársony
+Bársony
+#41
+Minta
+Hátlap
+Visszaállítás
+Alapértelmezett
+Üres
+Tölgy
+Dió
+Juhar
+Törli a(z) {1} stílust?
+A stílus neve
+#42
+Nevezze el a stílust
+Nincs elég tárhely
+Nem fér el több.
+Nincs mentett stílus
+{1}
+Válasszon polcot
+A Stílus menüben bármikor módosítható.
+Kezdés
+{1} polc beállítva
+Nyelv
+#43
+Megjelenés
+Világos
+Sötét
+Fa
+Rekeszek soronként
+Hangeffektek
+Háttérzene
+Használat
+Feltételek, adatvédelem, licencek
+Minden csak ezen az eszközön tárolódik
+#44
+Az alkalmazás törlésével a könyvek, fotók és naplók is törlődnek. A napló fájlként megőrizhető.
+Előző hónap
+Következő hónap
+Ebben a hónapban nincs könyv
+Ezen a napon nincs könyv
+Hozzáadva: {1}
+Elolvasva: {1}
+Elolvasva: {1}, hozzáadva: {2}
+Elolvasva: {1} · Hozzáadva: {2}
+{1}
+#45
+Keresés cím szerint
+Keresés a jegyzetekben
+{1} könyv, {2} napló
+Még nincs itt semmi
+Nincs találat
+{1} bejegyzés
+{1} bejegyzés, {2}/{3} oldal
+{1} keresése a polcon
+{1}, keresés a polcon
+{1}, elolvasva, keresés a polcon
+#46
+{1}, olvasom, keresés a polcon
+Mondatok kijelölése az oldalon
+Mondatok kijelölése
+Mondat mentése
+Minden jelölés törlése
+Az oldal
+Szövegkiemelő színe
+Neoncitrom
+Lime
+Rózsaszín
+#47
+Mandarin
+Orgona
+Húzza végig az ujját a szavakon. Egy koppintás a teljes mondatot kijelöli.
+Legfeljebb {1} karakter
+Nem található szöveg. Fényképezze le jobb fénynél.
+Szöveg olvasása
+A fotó nem nyitható meg. Fényképezze le újra.
+A szöveg nem olvasható. Fényképezze le újra.
+Mondat átmásolva. Ellenőrizze a hibákat
+Fényképezzen le egy oldalt, és emeljen ki
+#48
+Mondat másolása egy oldalról
+A fotó nem mentődik.
+Könyvei a polcon
+Olvassa be a vonalkódot, és a könyv valódi méretben jelenik meg.
+Saját borítóval
+Fényképezze le a borítót, és a gerinc átveszi a színét.
+Jegyzetek és naplók
+Jegyzet a könyvekbe, napi egy oldal a naplóba.
+Oda, ahová szeretné
+Tartsa nyomva a könyvet az áthelyezéshez. Két ujjal nagyíthat.
+#49
+Olvasás után
+Egy mondat, ami ma megmaradt
+Kihagyás
+Kezdés
+Legfeljebb {1} oldal
+„{1}” napló hozzáadva
+(Rajz)
+Saját szín
+Törli ezt: „{1}”? A fotók és jegyzetek is törlődnek.
+Törli ezt: „{1}”? Minden bejegyzés is törlődik.
+#50
+Mentve: {1}
+Már mentve: {1}
+{1} beállítva
+Könyv
+Később
+Cím (nem kötelező)
+Ezt a naplót csak két ember nyithatja meg
+Megérkezett: „{1}”
+Sarkok beállítása
+Állítsa be a sarkokat
+#51
+Húzza a pontokat a sarkokra. Két ujjal nagyíthat.
+Ha nem jó, rajzoljon keretet a könyv köré.
+Automatikus
+könyv
+A könyv nem található. Húzza a pontokat a sarkokra.
+Húzza a sarkokat a könyvhöz
+A fotók ebben az alkalmazásban maradnak.
+Név
+Nagyítás
+{1} kivétele
+#52
+Felül
+Alul
+{1}, {2} könyv
+{1}, olvasom {2}, keresés a polcon
+{1}, elolvasva {2}, keresés a polcon
+{1} használata a polcon
+{1}
+{1}, első borító
+{1}, hátsó borító
+Sor hozzáadása
+#53
+Az alsó sor eltávolítása
+Új sor {1} rekesszel
+Tegye fel az
+első könyvet
+Tegye fel az első könyvet
+Új sor hozzáadva
+Küldés fájlként
+Üzenethez vagy levélhez. A fájlt a(z) 책일기 nyitja meg.
+Egyenesen egy közeli iPhone-ra megy. Azon is a(z) 책일기 legújabb verziója kell. Semmi sem kerül szerverre.
+Nem nyílt meg a másik eszközön
+#54
+Telepítse a(z) 책일기 legújabb verzióját a másik iPhone-ra, és küldje el újra.
+Küldje AirDroppal, Üzenetekben vagy a Mailben. Semmi sem kerül szerverre.
+Előkészítés
+Egy pillanat türelmet.
+Akkor megy el, amikor a másik személy elfogadja
+Tartsa közel a két iPhone-t, és hagyja nyitva ezt a képernyőt.
+Újraküldés
+Ezúttal a Safarin át megy. Akkor indul, amikor a másik személy a Megnyitásra koppint.
+Küldés
+Elküldve
+#55
+A helyi hálózat ki van kapcsolva
+Kapcsolja be a Beállításokban a helyi hálózatot a(z) 책일기 számára. Ez kell a közeli iPhone megtalálásához.
+Beállítások megnyitása
+A kapcsolat megszakadt
+Vigye közel a két iPhone-t, és küldje el újra.
+Napló fogadása
+A másik iPhone keresése. Tartsa őket közel.
+„{1}” fogadása
+Tőle: {1}
+A másik iPhone nem található
+#56
+Tartsa közel a két iPhone-t, és hagyja nyitva a(z) 책일기 alkalmazást a küldő készüléken.
+Keresés újra
+„{1}”
+Az első képernyők után a polcra kerül.
+Dátumok
+Legfeljebb {1} nap
+{1} nap
+1 év
+Vége
+{1} nap kiválasztása
+#57
+Ma
+{1} / {2}
+{1}, van bejegyzés
+Meghosszabbítás
+Dátumok módosítása
+Bejegyzést tartalmazó nap nem hagyható ki
+Nem fér bele minden bejegyzett nap
+Naplóbérlet
+Első napló
+Ingyenes
+#58
+Egy napló
+Megvan
+Korlátlan
+Bármennyi napló, egyenként legfeljebb 365 nap
+100 napos naplók: {1}
+Legfeljebb 365 nap, napi egy oldal
+100 nap: {1}
+Az első napló ingyenes
+Fizetés folyamatban
+Az App Store nem érhető el
+#59
+Fizetés: {1}
+Egyszeri fizetés, nem újul meg
+Vásárlások visszaállítása
+Felhasználási feltételek
+Vásárlások ellenőrzése
+Nincs mit visszaállítani
+Megvásárolva
+Jóváhagyásra vár
+A fizetés nem sikerült
+Korlátlan bérlet visszaállítva
+#60
+책일기
+Tegye polcra könyveit, és írjon minden nap
+Elfogadom, kezdés
+Csak ezen az eszközön tárolódik
+Az alkalmazás törlésével a bejegyzések is törlődnek.
+A könyvfotókat csak Ön látja
+Csak saját könyveit fényképezze. A fotók nem hagyják el az alkalmazást.
+A közös napló csak kettejüké
+Zárolva megy, csak a két eszköz tudja megnyitni.
+Adatvédelmi irányelvek
+#61
+Alkalmazás ikonja
+Türkiz
+Fekete
+Fehér
+Piros
+Narancs
+Zöld
+Kék
+Sötétkék
+Lila
+#62
+Barna
+Beolvasás újra
+Az alkalmazás nem gyűjt személyes adatot. A könyvfotók, jegyzetek, naplók és beállítások csak ezen az eszközön tárolódnak.
+Könyv kereséséhez csak a vonalkód száma megy el a YES24, az openBD vagy az Open Library felé. A borítók minden megjelenítéskor onnan töltődnek be.
+A naplók titkosítva, közvetlenül a két eszköz között mennek, szerver nélkül. Csak ha a hivatkozás nem nyílik meg, akkor használunk egy weboldalt, amely megnyitja az alkalmazást (GitHub Pages); a napló sosem kerül erre az oldalra.
+A fizetéseket az Apple kezeli. Az alkalmazás csak azt ellenőrzi, hogy történt-e vásárlás, fizetési adatot nem kap.
+A kamera, a fotók és a helyi hálózat csak azokhoz a funkciókhoz kell, amelyek használják őket.
+Az alkalmazás törlésével minden adat törlődik. Nincs biztonsági mentés és szinkronizálás.
+A(z) 책일기 a saját könyvek nyilvántartására és naplóírásra szolgál.
+A könyvfotók személyes használatra készült másolatok. Csak saját könyveit fényképezze, ne ossza meg mások műveit, és ne használja őket kereskedelmi célra.
+#63
+Az Ön által írt napló bárkinek elküldhető. A kicserélt bejegyzések csak a két eszközön nyílnak meg, a kapott napló pedig csak a feladónak küldhető vissza.
+Az első napló 30 napig ingyenes. A 100 napos bérlet egy naplóra szól. A korlátlan bérlettel bármennyi napló készíthető, egyenként legfeljebb 365 napra.
+A bérletek egyszeri vásárlások, nem újulnak meg. Visszatérítést az Apple-től, az Apple szabályai szerint lehet kérni.
+Az eszközön tárolt adatok nem állíthatók helyre. A fontos naplókat mentse fájlként.
+Keresés
+Használatban
+Cián
+Bíbor
+Sárga
+Fekete
+#64
+Polc előnézete, húzással forgatható
+Nyílt forráskód és betűtípusok
+Feltételek és adatvédelem
+Könyvadatok:
+Nem sikerült hozzáadni:
+, elolvasva
+, olvasás alatt
+{1} napló megnyitása
+Nyelv megváltoztatva
+Fejjel lefelé fordítás
+#65
+C Cián
+M Bíbor
+Y Sárga
+K Fekete
+책일기 {1}

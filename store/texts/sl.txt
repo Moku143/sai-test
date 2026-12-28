@@ -1,0 +1,51 @@
+name: Knjižni dnevnik: polica
+sub: Bralni zapiski in dnevnik
+key: branje,knjiga,knjižnica,črtna koda,isbn,citati,par,rokovnik,365,bralec,povedi,knjige,beležka
+promo: Dnevnik z vašimi datumi. Izberite do 365 dni in pišite stran na dan. Prvi je brezplačen do 30 dni.
+c1: Vaša knjižna polica/v telefonu
+c2: Dnevnik,/stran na dan
+c3: Preberite kodo./Prava velikost na polici.
+c4: Tapnite datum/in odprite stran
+c5: Označite/najljubše povedi
+c6: Zapiski/v vsaki knjigi
+c7: Platnice in polica/po vašem okusu
+c8: En dnevnik/za dva
+iap1n: Dnevnik za 100 dni
+iap1d: En dnevnik do 100 dni
+iap2n: Neomejeni dnevniki
+iap2d: Poljubno število, vsak do 365 dni
+cam: Za fotografiranje knjig, branje črtnih kod in kopiranje povedi s strani. Fotografije ostanejo v tej napravi.
+photos: Za izbiro že posnetih fotografij. Ostanejo v tej napravi.
+net: Samo za neposredno pošiljanje ali prejemanje dnevnika z bližnjim iPhonom, brez strežnika.
+doc: Dnevnik
+shot: Fotografiraj stran
+none: Fotografija ni bila posneta. Poskusite znova
+near: Neposredno v bližnji iPhone
+desc:
+Postavite knjige na polico in pišite stran na dan.
+
+POLICA
+• Preberite črtno kodo in knjiga se pojavi v pravi velikosti.
+• Fotografirajte platnico in hrbet prevzame njeno barvo.
+• Vzemite knjigo, jo obrnite in odprite.
+• Več kot 30 vzorcev in barv za polico.
+
+BRALNI ZAPISKI
+• Pišite zapiske v vsako knjigo, po datumih.
+• Fotografirajte stran in shranite označene povedi.
+• V koledarju vidite, kaj ste brali vsak mesec.
+
+DNEVNIK
+• Izberite datume, do 365 dni. Stran za vsak dan.
+• Tapnite datum, da odprete njegovo stran.
+• Izberite platnice, papir in pisavo. Dodajte fotografije in risbe.
+• Izmenjujte dnevnik z AirDropom. Zaklenjen je: odpreta ga samo dve osebi.
+
+ZASEBNOST
+• Vse ostane v vaši napravi. Brez računa, brez oglasov, brez strežnika.
+
+PAKET ZA DNEVNIKE
+• Prvi dnevnik: brezplačno do 30 dni
+• 100 dni: en dnevnik
+• Neomejeno: poljubno število dnevnikov, vsak do 365 dni
+Enkratni nakupi. Brez naročnine.

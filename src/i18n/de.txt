@@ -1,0 +1,710 @@
+#1
+Regal
+Kalender
+Notizen
+Design
+Buch hinzufügen
+Einstellungen
+Schließen
+Abbrechen
+OK
+Sichern
+#2
+Gesichert
+Fertig
+Löschen
+Löschen
+Weiter
+Mehr
+Ansehen
+Alle
+App-Menü
+Mein Regal
+#3
+Meine Notizen
+2
+3
+4
+{1} Fächer pro Reihe
+Fächer pro Reihe: {1}
+Fächer pro Reihe
+Die Reihenfolge der Bücher bleibt
+Tippen zum Herausnehmen, halten zum Verschieben
+{1}, Buchrücken
+#4
+Ganz vorn
+Ganz hinten
+Kein freies Fach.
+Neues Buch
+Neues Buch {1}
+Buch hinzugefügt
+Buch gelöscht
+Buch fotografieren
+Barcode scannen
+In echter Größe hinzugefügt
+#5
+Titel eingeben
+Ohne Barcode
+Auch den Rücken fotografieren
+Ecken von Hand setzen
+Tagebuch anlegen
+Einband und Zeitraum wählen
+Erhaltenes Tagebuch öffnen
+Erhaltene Tagebuchdatei (.saidiary)
+Mit eigenen Fotos und Zeichnungen
+Rücken, Vorderseite, Rückseite
+#6
+Barcode
+Kamera auf den Barcode richten
+Barcode vom Bild lesen
+Nummer eingeben
+Aus einem Foto
+Titel eingeben
+Licht
+Gefundenes Buch
+Suche läuft
+Der Barcodeleser konnte nicht starten
+#7
+Bitte den Buch-Barcode verwenden, der mit 978 oder 979 beginnt
+Die Kamera lässt sich nicht öffnen. Nummer eingeben oder Foto wählen.
+Der Barcode konnte nicht gelesen werden
+Näher herangehen oder die Nummer eingeben.
+Erneut versuchen
+Kein Barcode im Foto gefunden
+Das Foto konnte nicht gelesen werden
+Barcodenummer eingeben
+Die 13 Ziffern unter dem Barcode (ISBN)
+Zurück zur Kamera
+#8
+13 Ziffern eingeben, die mit 978 oder 979 beginnen
+Die Buchdaten konnten nicht geladen werden
+Buch nicht gefunden
+Internetverbindung prüfen
+Nicht bei YES24. Barcode {1}
+Nirgends verzeichnet. Barcode {1}
+Cover von {1}
+YES24
+{1} {1|Seite|Seiten}
+{1} Seiten, Größe geschätzt
+#9
+Größe geschätzt
+{1} {1|Seite|Seiten}, {2} × {3} × {4} mm
+Das Cover passt nicht zur Form des Buchs. Bitte neu aufnehmen
+Steht schon in deinem Regal
+Der Rücken übernimmt die Farbe des Covers
+Cover fotografieren, damit der Rücken passt
+Ins Regal stellen
+Wird hinzugefügt
+Cover fotografieren
+Cover neu aufnehmen
+#10
+Cover fotografieren
+Vorderseite, dann Rückseite. Die Rückseite ist optional.
+Ohne Cover hinzufügen
+Anderes Buch
+Neu aufnehmen
+von {1}
+von {1}, {2}
+Das Cover wurde nicht aufgenommen. Noch einmal?
+Hinzufügen nicht möglich: {1}
+Die Seitenzahl bestimmt die Dicke.
+#11
+Titel
+Ohne Titel
+Autor
+Autor (optional)
+Seiten
+Seiten (optional)
+Kamera
+Aufnehmen
+Rücken
+Vorderseite
+#12
+Rückseite
+{1} {2}/{3}
+Vorderseite
+Rückseite
+Rückseite
+Rücken
+Cover
+Den ganzen Rücken aufrecht aufnehmen
+Die ganze Vorderseite aufnehmen
+Die ganze Rückseite aufnehmen
+#13
+Bei Spiegelungen den Winkel ändern
+X tippen zum Überspringen
+Einen Moment
+Buch wird gesucht
+Gefunden
+Häkchen tippen oder das richtige Buch.
+Häkchen tippen oder die Punkte verschieben.
+Punkte auf die Ecken ziehen oder neu aufnehmen.
+Das Buch ist abgeschnitten. Bitte ganz aufnehmen.
+Es spiegelt. Winkel ändern und neu aufnehmen.
+#14
+Das Foto ist dunkel. Bei mehr Licht neu aufnehmen.
+Anderes Buch gewählt. Häkchen tippen, wenn es stimmt.
+Wieder gefunden. Häkchen tippen, wenn es stimmt.
+Nicht gefunden. Punkte verschieben.
+Foto wird begradigt
+Das Foto konnte nicht bearbeitet werden. Bitte neu aufnehmen
+Das Foto konnte nicht gelesen werden. Neu aufnehmen?
+Das Foto konnte nicht gelesen werden. Anderes wählen?
+Du kannst es später beim Buch aufnehmen
+Verwenden
+#15
+Rückgängig
+Gesichert
+Sichern nicht möglich
+Gleiche Größe wie „{1}“
+Buchdaten
+Alles optional und später änderbar.
+Titel (oder „Neues Buch {1}“)
+Größe
+Wie im Foto
+Nach Seitenverhältnis
+#16
+Taschenbuch
+Comic
+Roman
+Standard
+Groß
+Zeitschrift
+{1} mm hoch, etwa {2} mm dick
+Wie im Foto
+Buch schließen
+Buch öffnen
+#17
+Zurück zum Regal
+Favorit
+Lesestatus
+Ungelesen
+Lese ich
+Gelesen
+Begonnen
+Beendet
+Begonnen am
+Hinzugefügt
+#18
+In {1|Tag|Tagen} gelesen
+Tag {1}
+Fertig gelesen. Im Kalender: {1}
+Lesenotizen
+Lesenotizen schreiben
+Lesenotizen öffnen
+Gemerkte Sätze
+Noch keine Sätze
+Satz
+Satz hinzufügen
+#19
+Satz eingeben
+{1} {1|Satz|Sätze}
+Diesen Satz löschen
+Diesen Satz löschen?
+Ein Satz, der dir bleibt
+Seite
+Der Satz ist nicht gesichert. Beim Schließen geht er verloren.
+Weiterschreiben
+Fotos
+Seiten ohne Foto haben die Farbe des Rückens.
+#20
+Tippen für neues Foto
+Kein Foto ({1}), tippen zum Aufnehmen
+Das Cover hat die App gezeichnet. Tippen zum Fotografieren.
+Der Rücken entstand aus Titel und Coverfarbe. Tippen zum Ändern.
+Das Cover ist von YES24, der Rücken entstand aus dem Titel. Tippen für ein eigenes Foto.
+Foto von YES24. Tippen für ein eigenes.
+Cover von {1}. Tippen für ein eigenes Foto.
+Buchdaten: {1}
+Cover: {1}
+Ein Finger dreht, zwei Finger zoomen
+#21
+Verlag
+Format
+Titel ändern
+Umbenennen
+Buchtitel
+Öffnet nach
+Links
+Rechts
+Rechts (Manga)
+Öffnet jetzt nach rechts
+#22
+Öffnet jetzt nach links
+Rücken umdrehen
+Buch löschen
+Nur Tagebücher können gesendet werden
+Schreiben
+Auto
+Zwei
+Eine
+Vorherige Seite
+Nächste Seite
+#23
+Papier und Schrift
+Papier
+Schrift
+Maru Buri
+Handschrift
+Serif
+Pixel
+Creme
+Weiß
+Rosa
+#24
+Mint
+Himmelblau
+Lavendel
+Nacht
+Grüner Monitor
+Bernsteinmonitor
+Einband gestalten
+Per AirDrop senden
+Dieses Tagebuch senden
+Tagebuch löschen
+#25
+Tippgeräusch aus
+Tippgeräusch an
+Tippgeräusch an
+Tippgeräusch aus
+{1} {1|Eintrag|Einträge}, {2}/{3} {3|Seite|Seiten}
+{1}, Fortsetzung
+Noch nichts geschrieben
+Seit {1}
+Ein Tagebuch von {1}
+Eintrag schreiben
+#26
+Heutigen Eintrag schreiben
+Text
+Datum ändern
+Heute
+Zeichnung hinzufügen
+Zeichnung bearbeiten
+Zeichnung löschen
+Zeichnung löschen?
+Meine Zeichnung
+Zeichnen
+#27
+Eintrag löschen
+Diesen Eintrag löschen?
+Der Text ist nicht gesichert. Beim Schließen geht er verloren.
+Die Zeichnung ist nicht gesichert. Beim Schließen geht sie verloren.
+Der Einband ist nicht gesichert. Beim Schließen geht er verloren.
+Weiterzeichnen
+Weitergestalten
+Höchstens {1} Seiten, {2} zu viel
+Geht über {1} Seiten, {2} übrig
+Noch {1|Seite|Seiten}
+#28
+Dieses Tagebuch ist voll. Bitte ein neues anlegen
+Höchstens {1} Seiten
+Dünn
+Mittel
+Dick
+Radierer
+Alles löschen
+Farbe {1}
+Andere Farbe
+Foto einkleben
+#29
+Foto aufnehmen
+Entfernen
+Größe
+Fotogröße
+Neigung
+Fotoneigung
+Ohne Rand
+Weißer Rand
+Kreis
+Sofortbild
+#30
+Ein Finger verschiebt, zwei ändern Größe und Drehung
+Foto auf der Seite
+Höchstens {1} Fotos
+Das Foto konnte nicht geöffnet werden
+{1}×
+Tagebuch
+Neues Tagebuch
+Tagebuch {1}
+Tagebuch gestalten
+Name des Tagebuchs
+#31
+Anlegen
+Vorn
+Hinten
+Leeren
+Material
+Leder
+Leinen
+Stoff
+Kraftpapier
+Prägung
+#32
+Gold
+Silber
+Blind
+Gedruckt
+Namen anzeigen
+Papieretikett
+Muster
+Ohne
+Muster einfärben
+Grundfarbe
+#33
+Grundfarbe {1}
+Einband {1}
+Foto oder Zeichnung auf dieser Seite löschen?
+Nur eigene Fotos und Zeichnungen verwenden. Buchcover sind nicht erlaubt.
+Tagebuch hinzugefügt
+Tagebuch gelöscht
+Senden
+Dein Name
+z. B. Mia
+Fotos mitsenden
+#34
+Aus: Nur Text und Zeichnungen werden gesendet. Keine Fotos von Buchcovern oder Werken anderer senden.
+Direkt per AirDrop gesendet. Nichts wird auf einem Server gespeichert.
+Du kannst es an jeden senden.
+Es wird zum gemeinsamen Tagebuch mit der ersten Person, die antwortet. Danach lässt es sich nur auf euren beiden Geräten öffnen.
+An {1} senden
+Ein gemeinsames Tagebuch mit {1}.
+Wird verschlossen gesendet. Nur auf euren beiden Geräten zu öffnen.
+Verschlossen an {1}. Andere erhalten es ohne die Einträge von {2}.
+An jemand anderen senden (meine Einträge: {1})
+Von {1} erhalten. Es kann nur an {2} gesendet werden.
+#35
+Gesendete Einträge: {1}
+Tagebuch als Datei gesichert
+Die Tagebuchdatei konnte nicht geöffnet werden
+Ein Tagebuch ist da. Schließe diesen Bildschirm, um es ins Regal zu stellen
+„{1}“: {2|neuer Eintrag|neue Einträge}
+„{1}“: {2} neu, {3} geändert
+„{1}“: nichts Neues
+{1} hat in „{2}“ geantwortet
+„{2}“ hinzugefügt, dein gemeinsames Tagebuch mit {1}
+Nur {1} und {2} können dieses Tagebuch öffnen
+#36
+Dieses Tagebuch wandert nur zwischen seinen zwei Personen
+Ein von einem anderen Gerät gesendetes Tagebuch lässt sich nicht öffnen
+Das verschlossene Tagebuch konnte nicht geöffnet werden
+Dieses Tagebuch hast du gesendet
+Einträge von {1} können nicht bearbeitet werden
+der anderen Person
+Freund
+Absender
+Ersteller
+Empfänger
+#37
+Erhaltenes Tagebuch öffnen
+Regal gestalten
+Ziehen zum Drehen
+Regaldesigns
+Vorheriges Design
+Nächstes Design
+Meine Designs
+Mein Design {1}
+Vorheriges meiner Designs
+Nächstes meiner Designs
+#38
+Holz & Stein
+Tiermuster
+Stoff
+Maserung
+Wurzelholz
+Fischgrät
+Rattan
+Kork
+Perlmutt
+Marmor
+#39
+Terrazzo
+Schachbrett
+Leopard
+Zebra
+Kuh
+Tiger
+Giraffe
+Dalmatiner
+Python
+Krokodil
+#40
+Vichy
+Tartan
+Hahnentritt
+Camouflage
+Paisley
+Punkte
+Blumen
+Denim
+Cord
+Samt
+#41
+Muster
+Rückwand
+Zurücksetzen
+Standard
+Leer
+Eiche
+Walnuss
+Ahorn
+Design {1} löschen?
+Name des Designs
+#42
+Design benennen
+Nicht genug Speicherplatz
+Kein Platz mehr.
+Keine gesicherten Designs
+{1}
+Regal wählen
+Unter Design jederzeit änderbar.
+Start
+Regal {1} angewendet
+Sprache
+#43
+Erscheinungsbild
+Hell
+Dunkel
+Holz
+Fächer pro Reihe
+Toneffekte
+Hintergrundmusik
+Anleitung
+Nutzungsbedingungen, Datenschutz, Lizenzen
+Alles wird nur auf diesem Gerät gespeichert
+#44
+Beim Löschen der App werden deine Bücher, Fotos und Tagebücher gelöscht. Ein Tagebuch lässt sich als Datei aufbewahren.
+Voriger Monat
+Nächster Monat
+Keine Bücher in diesem Monat
+Keine Bücher an diesem Tag
+Neu: {1}
+Gelesen: {1}
+Gelesen: {1}, neu: {2}
+Gelesen: {1} · Neu: {2}
+{1}
+#45
+Nach Titel suchen
+Notizen durchsuchen
+{1} {1|Buch|Bücher}, {2} {2|Tagebuch|Tagebücher}
+Noch nichts da
+Nichts gefunden
+{1} {1|Eintrag|Einträge}
+{1} {1|Eintrag|Einträge}, {2}/{3} {3|Seite|Seiten}
+{1} im Regal finden
+{1}, im Regal finden
+{1}, gelesen, im Regal finden
+#46
+{1}, lese ich, im Regal finden
+Sätze auf der Seite wählen
+Sätze wählen
+Satz sichern
+Alle Markierungen löschen
+Die Seite
+Farbe des Textmarkers
+Neonzitrone
+Limette
+Pink
+#47
+Mandarine
+Flieder
+Mit dem Finger über die Wörter streichen. Einmal tippen wählt den ganzen Satz.
+Höchstens {1} Zeichen
+Kein Text gefunden. Bei mehr Licht neu aufnehmen.
+Text wird gelesen
+Das Foto konnte nicht geöffnet werden. Bitte neu aufnehmen.
+Der Text konnte nicht gelesen werden. Bitte neu aufnehmen.
+Satz übernommen. Bitte auf Fehler prüfen
+Seite fotografieren und markieren
+#48
+Satz von einer Seite übernehmen
+Das Foto wird nicht gespeichert.
+Deine Bücher im Regal
+Barcode scannen, und das Buch steht in echter Größe da.
+Mit echtem Cover
+Cover fotografieren, der Rücken übernimmt die Farbe.
+Notizen und Tagebücher
+Notizen in deinen Büchern, eine Seite pro Tag im Tagebuch.
+Wo du sie willst
+Buch halten zum Verschieben. Mit zwei Fingern zoomen.
+#49
+Nach dem Lesen
+Ein Satz, der mir heute bleibt
+Überspringen
+Start
+Bis zu {1} Seiten
+Tagebuch „{1}“ hinzugefügt
+(Zeichnung)
+Eigene Farbe mischen
+„{1}“ löschen? Fotos und Notizen werden ebenfalls gelöscht.
+„{1}“ löschen? Alle Einträge darin werden ebenfalls gelöscht.
+#50
+Als {1} gesichert
+Bereits als {1} gesichert
+{1} angewendet
+Buch
+Später
+Titel (optional)
+Nur die zwei Personen können dieses Tagebuch öffnen
+„{1}“ erhalten
+Ecken setzen
+Bitte die Ecken setzen
+#51
+Punkte auf die Ecken ziehen. Mit zwei Fingern zoomen.
+Falls es nicht stimmt, einen Rahmen um das Buch zeichnen.
+Automatisch
+Bücher
+Buch nicht gefunden. Punkte auf die Ecken ziehen.
+Die Ecken an das Buch ziehen
+Fotos bleiben in dieser App.
+Name
+Zoom
+{1} herausnehmen
+#52
+Oben
+Unten
+{1}, {2} {2|Buch|Bücher}
+{1}, lese ich {2}, im Regal finden
+{1}, gelesen {2}, im Regal finden
+{1} für das Regal verwenden
+{1}
+{1}, Vorderseite
+{1}, Rückseite
+Reihe hinzufügen
+#53
+Unterste Reihe entfernen
+Eine weitere Reihe mit {1} Fächern
+Erstes Buch
+hinzufügen
+Erstes Buch hinzufügen
+Eine Reihe wurde hinzugefügt
+Als Datei senden
+Für Nachrichten oder Mail. Die Datei wird mit 책일기 geöffnet.
+Geht direkt an ein iPhone in der Nähe. Es braucht ebenfalls die neueste Version von 책일기. Nichts wird auf einem Server gespeichert.
+Auf dem anderen Gerät nicht geöffnet
+#54
+Installiere die neueste Version von 책일기 auf dem anderen iPhone und sende es noch einmal.
+Per AirDrop, Nachrichten oder Mail senden. Nichts wird auf einem Server gespeichert.
+Wird vorbereitet
+Einen Moment bitte.
+Wird gesendet, sobald die andere Person annimmt
+Halte beide iPhones nah beieinander und diesen Bildschirm offen.
+Erneut senden
+Diesmal geht es über Safari. Es wird gesendet, sobald die andere Person auf Öffnen tippt.
+Wird gesendet
+Gesendet
+#55
+Lokales Netzwerk ist aus
+Schalte in den Einstellungen das lokale Netzwerk für 책일기 ein. Damit wird das iPhone in der Nähe gefunden.
+Einstellungen öffnen
+Die Verbindung wurde unterbrochen
+Halte beide iPhones nah beieinander und sende es noch einmal.
+Tagebuch wird empfangen
+Das andere iPhone wird gesucht. Bitte nah beieinander halten.
+„{1}“ wird empfangen
+Von {1}
+Das andere iPhone wurde nicht gefunden
+#56
+Halte beide iPhones nah beieinander und 책일기 auf dem sendenden offen.
+Erneut suchen
+„{1}“
+Es steht im Regal, sobald die ersten Schritte fertig sind.
+Zeitraum
+Bis zu {1} Tage
+{1} Tage
+1 Jahr
+Ende
+{1} Tage wählen
+#57
+Heute
+{1} / {2}
+{1}, geschrieben
+Verlängern
+Zeitraum ändern
+Tage mit Einträgen können nicht entfallen
+Nicht alle Tage mit Einträgen passen hinein
+Tagebuch-Pass
+Erstes Tagebuch
+Gratis
+#58
+Ein Tagebuch
+Vorhanden
+Unbegrenzt
+Beliebig viele Tagebücher, je bis zu 365 Tage
+Vorhandene 100-Tage-Tagebücher: {1}
+Bis zu 365 Tage, eine Seite pro Tag
+100 Tage: {1}
+Erstes Tagebuch gratis
+Zahlung läuft
+App Store nicht erreichbar
+#59
+{1} bezahlen
+Einmalzahlung, keine Verlängerung
+Käufe wiederherstellen
+Nutzungsbedingungen
+Käufe werden geprüft
+Nichts wiederherzustellen
+Gekauft
+Wartet auf Genehmigung
+Die Zahlung wurde nicht abgeschlossen
+Unbegrenzter Pass wiederhergestellt
+#60
+책일기
+Bücher ins Regal, jeden Tag eine Seite
+Zustimmen und starten
+Nur auf diesem Gerät gespeichert
+Beim Löschen der App werden deine Daten gelöscht.
+Buchfotos sind nur für dich
+Nur eigene Bücher fotografieren. Fotos verlassen die App nicht.
+Gemeinsame Tagebücher bleiben zu zweit
+Verschlossen gesendet, nur auf euren beiden Geräten zu öffnen.
+Datenschutz
+#61
+App-Symbol
+Türkis
+Schwarz
+Weiß
+Rot
+Orange
+Grün
+Blau
+Marineblau
+Violett
+#62
+Braun
+Erneut scannen
+Es werden keine personenbezogenen Daten erhoben. Buchfotos, Notizen, Tagebücher und Einstellungen werden nur auf diesem Gerät gespeichert.
+Um ein Buch zu finden, wird nur die Barcodenummer an YES24, openBD oder Open Library gesendet. Cover werden bei jeder Anzeige von dort geladen.
+Tagebücher werden verschlüsselt direkt zwischen den beiden Geräten gesendet, ohne Server. Nur wenn sich der Link nicht öffnet, wird eine Webseite verwendet, die die App öffnet (GitHub Pages); das Tagebuch wird nie an diese Seite gesendet.
+Zahlungen wickelt Apple ab. Die App prüft nur, ob etwas gekauft wurde, und erhält keine Zahlungsdaten.
+Kamera, Fotos und lokales Netzwerk werden nur für die Funktionen verwendet, die sie brauchen.
+Beim Löschen der App werden alle Daten gelöscht. Es gibt kein Backup und keine Synchronisierung.
+책일기 ist eine App, um eigene Bücher zu erfassen und Tagebuch zu schreiben.
+Buchfotos sind Kopien für den eigenen Gebrauch. Fotografiere nur Bücher, die dir gehören, gib keine Werke anderer weiter und nutze sie nicht gewerblich.
+#63
+Ein selbst geschriebenes Tagebuch kannst du an jeden senden. Ausgetauschte Einträge lassen sich nur auf euren beiden Geräten öffnen, und ein erhaltenes Tagebuch kann nur an den Absender zurückgesendet werden.
+Das erste Tagebuch ist bis zu 30 Tage gratis. Ein 100-Tage-Pass gilt für ein Tagebuch. Mit dem unbegrenzten Pass sind beliebig viele Tagebücher mit je bis zu 365 Tagen möglich.
+Pässe sind einmalige Käufe und verlängern sich nicht. Erstattungen werden bei Apple nach dessen Richtlinien beantragt.
+Auf dem Gerät gespeicherte Daten können nicht wiederhergestellt werden. Bewahre wichtige Tagebücher als Datei auf.
+Suchen
+Aktiv
+Cyan
+Magenta
+Gelb
+Schwarz
+#64
+Regalvorschau, zum Drehen ziehen
+Open Source und Schriften
+Bedingungen und Datenschutz
+Buchdaten:
+Nicht hinzugefügt:
+, gelesen
+, wird gelesen
+Tagebuch {1} öffnen
+Sprache geändert
+Auf den Kopf stellen
+#65
+C Cyan
+M Magenta
+Y Gelb
+K Schwarz
+책일기 {1}

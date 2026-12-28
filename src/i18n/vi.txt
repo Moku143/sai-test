@@ -1,0 +1,710 @@
+#1
+Kệ sách
+Lịch
+Ghi chép
+Kiểu dáng
+Thêm sách
+Cài đặt
+Đóng
+Hủy
+OK
+Lưu
+#2
+Đã lưu
+Xong
+Xóa
+Xóa
+Tiếp
+Thêm
+Xem
+Tất cả
+Menu ứng dụng
+Kệ sách của tôi
+#3
+Ghi chép của tôi
+2
+3
+4
+{1} ngăn mỗi hàng
+Số ngăn mỗi hàng: {1}
+Số ngăn mỗi hàng
+Thứ tự sách được giữ nguyên
+Chạm để lấy ra, giữ để di chuyển
+{1}, gáy sách
+#4
+Đầu kệ
+Cuối kệ
+Không còn ngăn trống.
+Sách mới
+Sách mới {1}
+Đã thêm sách
+Đã xóa sách
+Chụp ảnh sách
+Quét mã vạch
+Thêm vào đúng kích thước thật
+#5
+Nhập tên sách
+Không có mã vạch
+Chụp cả gáy sách
+Tự chỉnh các góc
+Tạo nhật ký
+Chọn bìa và thời gian
+Mở nhật ký đã nhận
+Tệp nhật ký đã nhận (.saidiary)
+Trang trí bằng ảnh và hình vẽ của bạn
+Gáy, bìa trước, rồi bìa sau
+#6
+Mã vạch
+Hướng vào mã vạch
+Đọc mã vạch trên màn hình
+Nhập số
+Từ ảnh
+Nhập tên sách
+Đèn flash
+Sách tìm thấy
+Đang tìm
+Không khởi động được trình đọc mã vạch
+#7
+Dùng mã vạch của sách bắt đầu bằng 978 hoặc 979
+Không mở được camera. Hãy nhập số hoặc chọn ảnh.
+Không đọc được mã vạch
+Hãy lại gần hơn hoặc nhập số.
+Thử lại
+Không thấy mã vạch trong ảnh
+Không đọc được ảnh
+Nhập số mã vạch
+13 chữ số dưới mã vạch (ISBN)
+Quay lại camera
+#8
+Nhập 13 chữ số bắt đầu bằng 978 hoặc 979
+Không tải được thông tin sách
+Không tìm thấy sách
+Kiểm tra kết nối internet
+Không có trên YES24. Mã vạch {1}
+Không có ở đâu cả. Mã vạch {1}
+Bìa từ {1}
+YES24
+{1} trang
+{1} trang, kích thước ước tính
+#9
+Kích thước ước tính
+{1} trang, {2} × {3} × {4} mm
+Bìa không khớp với hình dạng sách. Hãy chụp lại
+Đã có trên kệ
+Gáy dùng màu của bìa
+Chụp bìa để gáy hợp màu
+Đặt lên kệ
+Đang thêm
+Chụp bìa
+Chụp lại bìa
+#10
+Chụp bìa
+Bìa trước, rồi bìa sau. Bìa sau không bắt buộc.
+Thêm không có bìa
+Sách khác
+Chụp lại
+{1}
+{1}, {2}
+Chưa chụp được bìa. Thử lại?
+Không thêm được: {1}
+Số trang quyết định độ dày.
+#11
+Tên sách
+Chưa có tên
+Tác giả
+Tác giả (không bắt buộc)
+Số trang
+Số trang (không bắt buộc)
+Camera
+Chụp ảnh
+Gáy
+Bìa trước
+#12
+Bìa sau
+{1} {2}/{3}
+Bìa trước
+Bìa sau
+Bìa sau
+Gáy
+Bìa
+Chụp trọn gáy sách, dựng đứng
+Chụp trọn bìa trước
+Chụp trọn bìa sau
+#13
+Nếu bị lóa, hãy đổi góc chụp
+Chạm X để bỏ qua
+Vui lòng chờ
+Đang tìm sách
+Đã tìm thấy
+Chạm dấu chọn hoặc chạm đúng cuốn sách.
+Chạm dấu chọn hoặc kéo các điểm vào chỗ.
+Kéo các điểm đến góc hoặc chụp lại.
+Sách bị cắt mất một phần. Chụp lại toàn bộ cuốn sách.
+Ảnh bị lóa. Đổi góc và chụp lại.
+#14
+Ảnh tối. Chụp lại ở nơi sáng hơn.
+Đã chọn sách khác. Nếu đúng, chạm dấu chọn.
+Đã tìm lại. Nếu đúng, chạm dấu chọn.
+Không tìm thấy. Kéo các điểm vào chỗ.
+Đang chỉnh thẳng ảnh
+Không xử lý được ảnh. Hãy chụp lại
+Không đọc được ảnh. Chụp lại?
+Không đọc được ảnh. Chọn ảnh khác?
+Có thể chụp sau trong trang của sách
+Dùng ảnh này
+#15
+Hoàn tác
+Đã lưu
+Không lưu được
+Cùng kích thước với “{1}”
+Thông tin sách
+Không bắt buộc, có thể sửa sau.
+Tên sách (hoặc “Sách mới {1}”)
+Kích thước
+Như trong ảnh
+Theo tỷ lệ
+#16
+Bỏ túi
+Truyện tranh
+Tiểu thuyết
+Tiêu chuẩn
+Lớn
+Tạp chí
+Cao {1} mm, dày khoảng {2} mm
+Như trong ảnh
+Đóng sách
+Mở sách
+#17
+Về kệ sách
+Yêu thích
+Tình trạng đọc
+Muốn đọc
+Đang đọc
+Đã đọc
+Bắt đầu
+Đọc xong
+Ngày bắt đầu
+Ngày thêm
+#18
+Đọc trong {1} ngày
+Ngày {1}
+Đã đọc xong. Đánh dấu vào {1}
+Ghi chép đọc sách
+Viết ghi chép
+Mở ghi chép
+Câu đã lưu
+Chưa có câu nào
+Câu
+Thêm câu
+#19
+Nhập câu
+{1} câu
+Xóa câu này
+Xóa câu này?
+Một câu đáng nhớ
+trang
+Câu chưa được lưu. Đóng lại sẽ mất.
+Viết tiếp
+Ảnh
+Mặt không có ảnh dùng màu của gáy.
+#20
+Chạm để chụp lại
+Chưa có ảnh ({1}), chạm để chụp
+Bìa trước do ứng dụng vẽ. Chạm để chụp ảnh.
+Gáy được tạo từ tên sách và màu bìa. Chạm để đổi.
+Bìa từ YES24, gáy được tạo từ tên sách. Chạm để tự chụp.
+Ảnh từ YES24. Chạm để tự chụp.
+Bìa từ {1}. Chạm để tự chụp.
+Thông tin sách: {1}
+Bìa: {1}
+Một ngón để xoay, hai ngón để phóng to
+#21
+Nhà xuất bản
+Khổ sách
+Đổi tên
+Đổi tên
+Tên sách
+Mở về phía
+Trái
+Phải
+Phải (manga)
+Giờ mở về bên phải
+#22
+Giờ mở về bên trái
+Lật ngược gáy
+Xóa sách
+Chỉ gửi được nhật ký
+Viết
+Tự động
+Hai
+Một
+Trang trước
+Trang sau
+#23
+Giấy và phông chữ
+Giấy
+Phông chữ
+Maru Buri
+Viết tay
+Có chân
+Pixel
+Kem
+Trắng
+Hồng
+#24
+Bạc hà
+Xanh da trời
+Oải hương
+Đêm
+Màn hình xanh lá
+Màn hình hổ phách
+Trang trí bìa
+Gửi bằng AirDrop
+Gửi nhật ký này
+Xóa nhật ký
+#25
+Tắt tiếng gõ chữ
+Bật tiếng gõ chữ
+Đã bật tiếng gõ chữ
+Đã tắt tiếng gõ chữ
+{1} bài, {2}/{3} trang
+{1}, tiếp theo
+Chưa viết gì
+Từ {1}
+Nhật ký từ {1}
+Viết bài
+#26
+Viết bài hôm nay
+Chữ
+Đổi ngày
+Hôm nay
+Thêm hình vẽ
+Sửa hình vẽ
+Xóa hình vẽ
+Xóa hình vẽ?
+Hình vẽ của tôi
+Vẽ
+#27
+Xóa bài
+Xóa bài này?
+Chữ chưa được lưu. Đóng lại sẽ mất.
+Hình vẽ chưa được lưu. Đóng lại sẽ mất.
+Bìa chưa được lưu. Đóng lại sẽ mất.
+Vẽ tiếp
+Trang trí tiếp
+Tối đa {1} trang, thừa {2} trang
+Chiếm {1} trang, còn {2} trang
+Còn {1} trang
+#28
+Nhật ký đã đầy. Hãy tạo cuốn mới
+Tối đa {1} trang
+Mảnh
+Vừa
+Đậm
+Tẩy
+Xóa hết
+Màu {1}
+Màu khác
+Thêm ảnh
+#29
+Chụp ảnh
+Bỏ
+Kích thước
+Kích thước ảnh
+Độ nghiêng
+Độ nghiêng của ảnh
+Không viền
+Viền trắng
+Hình tròn
+Ảnh lấy liền
+#30
+Một ngón để di chuyển, hai ngón để đổi cỡ và xoay
+Ảnh trên trang
+Tối đa {1} ảnh
+Không mở được ảnh
+{1}×
+Nhật ký
+Nhật ký mới
+Nhật ký {1}
+Trang trí nhật ký
+Tên nhật ký
+#31
+Tạo
+Mặt trước
+Mặt sau
+Xóa sạch
+Chất liệu
+Da
+Vải lanh
+Vải
+Giấy kraft
+Kiểu chữ bìa
+#32
+Vàng
+Bạc
+Dập chìm
+In
+Hiện tên
+Nhãn giấy
+Họa tiết
+Không
+Tô màu họa tiết
+Màu nền
+#33
+Màu nền {1}
+Bìa {1}
+Xóa ảnh hoặc hình vẽ ở mặt này?
+Chỉ dùng ảnh và hình vẽ của chính bạn. Không được dùng bìa sách.
+Đã thêm nhật ký
+Đã xóa nhật ký
+Gửi
+Tên của bạn
+vd: Lan
+Gửi kèm ảnh
+#34
+Tắt: chỉ gửi chữ và hình vẽ. Đừng gửi ảnh bìa sách hoặc tác phẩm của người khác.
+Gửi trực tiếp bằng AirDrop. Không lưu gì trên máy chủ.
+Có thể gửi cho bất kỳ ai.
+Trở thành nhật ký chung với người trả lời đầu tiên. Từ đó chỉ hai thiết bị của hai bạn mở được.
+Gửi cho {1}
+Nhật ký chung với {1}.
+Được khóa khi gửi. Chỉ hai thiết bị của hai bạn mở được.
+Khóa gửi cho {1}. Người khác nhận được bản không có bài của {2}.
+Gửi cho người khác (bài của tôi: {1})
+Nhận từ {1}. Chỉ gửi được cho {2}.
+#35
+Đã gửi {1} bài của bạn
+Đã lưu nhật ký thành tệp
+Không mở được tệp nhật ký
+Có nhật ký mới đến. Đóng màn hình này để thêm vào kệ
+“{1}”: {2} bài mới
+“{1}”: {2} mới, {3} đã sửa
+“{1}”: không có gì mới
+{1} đã trả lời trong “{2}”
+Đã thêm “{2}”, nhật ký chung với {1}
+Chỉ {1} và {2} mở được nhật ký này
+#36
+Nhật ký này chỉ chuyển qua lại giữa hai người
+Không mở được nhật ký gửi từ thiết bị khác
+Không mở được nhật ký đã khóa
+Đây là nhật ký bạn đã gửi
+Không sửa được bài của {1}
+người kia
+Bạn bè
+người gửi
+người viết
+người nhận
+#37
+Mở nhật ký đã nhận
+Trang trí kệ sách
+Kéo để xoay
+Kiểu kệ
+Kiểu trước
+Kiểu sau
+Kiểu của tôi
+Kiểu của tôi {1}
+Kiểu trước của tôi
+Kiểu sau của tôi
+#38
+Gỗ và đá
+Động vật
+Vải
+Vân gỗ
+Gỗ nu
+Xương cá
+Mây đan
+Bần
+Xà cừ
+Đá hoa
+#39
+Terrazzo
+Bàn cờ
+Da báo
+Ngựa vằn
+Bò sữa
+Hổ
+Hươu cao cổ
+Chó đốm
+Trăn
+Cá sấu
+#40
+Ca rô nhỏ
+Ca rô Scotland
+Răng sói
+Rằn ri
+Paisley
+Chấm bi
+Hoa
+Vải bò
+Nhung tăm
+Nhung
+#41
+Họa tiết
+Mặt lưng
+Đặt lại
+Mặc định
+Trống
+Sồi
+Óc chó
+Phong
+Xóa kiểu {1}?
+Tên kiểu
+#42
+Đặt tên cho kiểu này
+Không đủ dung lượng
+Không còn chỗ.
+Chưa lưu kiểu nào
+{1}
+Chọn kệ sách
+Có thể đổi bất cứ lúc nào trong Kiểu dáng.
+Bắt đầu
+Đã áp dụng kệ {1}
+Ngôn ngữ
+#43
+Giao diện
+Sáng
+Tối
+Gỗ
+Số ngăn mỗi hàng
+Hiệu ứng âm thanh
+Nhạc nền
+Cách dùng
+Điều khoản, quyền riêng tư, giấy phép
+Mọi thứ chỉ lưu trên thiết bị này
+#44
+Xóa ứng dụng sẽ xóa cả sách, ảnh và nhật ký. Có thể giữ nhật ký dưới dạng tệp.
+Tháng trước
+Tháng sau
+Tháng này chưa có sách
+Ngày này chưa có sách
+Đã thêm {1}
+Đã đọc {1}
+Đã đọc {1}, đã thêm {2}
+Đã đọc {1} · Đã thêm {2}
+{1}
+#45
+Tìm theo tên sách
+Tìm trong ghi chép
+{1} sách, {2} nhật ký
+Chưa có gì ở đây
+Không tìm thấy gì
+{1} bài
+{1} bài, {2}/{3} trang
+Tìm {1} trên kệ
+{1}, tìm trên kệ
+{1}, đã đọc, tìm trên kệ
+#46
+{1}, đang đọc, tìm trên kệ
+Chọn câu từ trang sách
+Chọn câu
+Lưu câu
+Xóa hết đánh dấu
+Trang sách
+Màu bút dạ quang
+Chanh neon
+Chanh xanh
+Hồng
+#47
+Quýt
+Tử đinh hương
+Vuốt ngón tay qua các chữ. Chạm một lần để chọn cả câu.
+Tối đa {1} ký tự
+Không thấy chữ. Chụp lại ở nơi sáng hơn.
+Đang đọc chữ
+Không mở được ảnh. Hãy chụp lại.
+Không đọc được chữ. Hãy chụp lại.
+Đã chép câu. Hãy kiểm tra lỗi
+Chụp một trang và đánh dấu
+#48
+Chép câu từ trang sách
+Ảnh không được lưu.
+Sách của bạn trên kệ
+Quét mã vạch, sách hiện ra đúng kích thước thật.
+Với đúng bìa của nó
+Chụp bìa, gáy sách sẽ mang màu ấy.
+Ghi chép và nhật ký
+Ghi chép trong sách, mỗi ngày một trang trong nhật ký.
+Đặt ở đâu tùy bạn
+Giữ một cuốn sách để di chuyển. Phóng to bằng hai ngón tay.
+#49
+Sau khi đọc
+Một câu đọng lại hôm nay
+Bỏ qua
+Bắt đầu
+Tối đa {1} trang
+Đã thêm nhật ký “{1}”
+(Hình vẽ)
+Tự pha màu
+Xóa “{1}”? Ảnh và ghi chép cũng bị xóa.
+Xóa “{1}”? Mọi thứ viết trong đó cũng bị xóa.
+#50
+Đã lưu thành {1}
+Đã có sẵn với tên {1}
+Đã áp dụng {1}
+Sách
+Để sau
+Tên (không bắt buộc)
+Chỉ hai người của nhật ký này mở được
+Đã nhận “{1}”
+Chỉnh các góc
+Chỉnh các góc
+#51
+Kéo các điểm đến góc. Phóng to bằng hai ngón tay.
+Nếu sai, hãy vẽ khung quanh cuốn sách.
+Tự động
+sách
+Không tìm thấy sách. Kéo các điểm đến góc.
+Kéo các góc vào cuốn sách
+Ảnh chỉ ở trong ứng dụng này.
+Tên
+Thu phóng
+Lấy {1} ra
+#52
+Trên
+Dưới
+{1}, {2} sách
+{1}, đang đọc {2}, tìm trên kệ
+{1}, đã đọc {2}, tìm trên kệ
+Dùng {1} cho kệ
+{1}
+{1}, bìa trước
+{1}, bìa sau
+Thêm hàng
+#53
+Bỏ hàng dưới cùng
+Thêm một hàng {1} ngăn
+Thêm
+cuốn đầu tiên
+Thêm cuốn đầu tiên
+Đã thêm một hàng
+Gửi dưới dạng tệp
+Dùng cho tin nhắn hoặc email. Tệp mở bằng 책일기.
+Gửi thẳng tới iPhone ở gần. Máy đó cũng cần 책일기 bản mới nhất. Không lưu gì trên máy chủ.
+Không mở được trên thiết bị kia
+#54
+Cài 책일기 bản mới nhất trên iPhone kia rồi gửi lại.
+Gửi bằng AirDrop, Tin nhắn hoặc Mail. Không lưu gì trên máy chủ.
+Đang chuẩn bị
+Vui lòng chờ một chút.
+Sẽ gửi khi người kia chấp nhận
+Để hai iPhone gần nhau và giữ màn hình này mở.
+Gửi lại
+Lần này gửi qua Safari. Sẽ gửi khi người kia chạm Mở.
+Đang gửi
+Đã gửi
+#55
+Mạng cục bộ đang tắt
+Bật Mạng cục bộ cho 책일기 trong Cài đặt. Cần có để tìm iPhone bên cạnh.
+Mở Cài đặt
+Mất kết nối
+Để hai iPhone gần nhau rồi gửi lại.
+Đang nhận nhật ký
+Đang tìm iPhone kia. Hãy để hai máy gần nhau.
+Đang nhận “{1}”
+Từ {1}
+Không tìm thấy iPhone kia
+#56
+Để hai iPhone gần nhau và mở 책일기 trên máy gửi.
+Tìm lại
+“{1}”
+Nhật ký sẽ có trên kệ khi xong các màn hình đầu.
+Thời gian
+Tối đa {1} ngày
+{1} ngày
+1 năm
+Kết thúc
+Chọn {1} ngày
+#57
+Hôm nay
+{1} / {2}
+{1}, đã viết
+Kéo dài
+Đổi thời gian
+Không thể bỏ những ngày đã viết
+Không đủ chỗ cho mọi ngày đã viết
+Gói nhật ký
+Nhật ký đầu tiên
+Miễn phí
+#58
+Một cuốn nhật ký
+Đã có
+Không giới hạn
+Bao nhiêu nhật ký tùy ý, mỗi cuốn tối đa 365 ngày
+Nhật ký 100 ngày đang có: {1}
+Tối đa 365 ngày, mỗi ngày một trang
+100 ngày: {1}
+Nhật ký đầu tiên miễn phí
+Đang thanh toán
+Không kết nối được App Store
+#59
+Thanh toán {1}
+Trả một lần, không gia hạn
+Khôi phục giao dịch mua
+Điều khoản sử dụng
+Đang kiểm tra giao dịch
+Không có gì để khôi phục
+Đã mua
+Đang chờ phê duyệt
+Thanh toán không thành công
+Đã khôi phục gói không giới hạn
+#60
+책일기
+Xếp sách lên kệ và viết mỗi ngày
+Đồng ý tất cả và bắt đầu
+Chỉ lưu trên thiết bị này
+Xóa ứng dụng sẽ xóa dữ liệu của bạn.
+Ảnh sách chỉ mình bạn xem
+Chỉ chụp sách của bạn. Ảnh không rời khỏi ứng dụng.
+Nhật ký chung chỉ giữa hai người
+Được khóa khi gửi, chỉ mở trên hai thiết bị của hai bạn.
+Chính sách quyền riêng tư
+#61
+Biểu tượng ứng dụng
+Ngọc lam
+Đen
+Trắng
+Đỏ
+Cam
+Xanh lá
+Xanh dương
+Xanh đậm
+Tím
+#62
+Nâu
+Quét lại
+Không thu thập dữ liệu cá nhân. Ảnh sách, ghi chép, nhật ký và cài đặt chỉ lưu trên thiết bị này.
+Để tra sách, chỉ số mã vạch được gửi tới YES24, openBD hoặc Open Library. Bìa được tải từ đó mỗi lần hiển thị.
+Nhật ký được mã hóa và gửi trực tiếp giữa hai thiết bị, không qua máy chủ. Chỉ khi liên kết không mở được mới dùng một trang web để mở ứng dụng (GitHub Pages); nhật ký không bao giờ được gửi tới trang đó.
+Apple xử lý thanh toán. Ứng dụng chỉ kiểm tra đã mua hay chưa và không nhận thông tin thanh toán.
+Camera, ảnh và mạng cục bộ chỉ dùng cho các tính năng cần đến.
+Xóa ứng dụng sẽ xóa mọi dữ liệu. Không có sao lưu hay đồng bộ.
+책일기 là ứng dụng để ghi lại sách của bạn và viết nhật ký.
+Ảnh sách là bản sao để dùng cá nhân. Chỉ chụp sách bạn sở hữu, không chia sẻ tác phẩm của người khác và không dùng cho mục đích thương mại.
+#63
+Nhật ký do bạn viết có thể gửi cho bất kỳ ai. Bài trao đổi chỉ mở trên hai thiết bị của hai bạn, và nhật ký đã nhận chỉ gửi lại được cho người gửi.
+Nhật ký đầu tiên miễn phí tối đa 30 ngày. Gói 100 ngày dùng cho một cuốn. Với gói không giới hạn, bạn tạo bao nhiêu nhật ký tùy ý, mỗi cuốn tối đa 365 ngày.
+Các gói là mua một lần, không gia hạn. Yêu cầu hoàn tiền gửi tới Apple theo chính sách của Apple.
+Dữ liệu lưu trên thiết bị không thể khôi phục. Hãy lưu nhật ký quan trọng thành tệp.
+Tìm
+Đang dùng
+Lục lam
+Hồng sẫm
+Vàng
+Đen
+#64
+Xem trước kệ, kéo để xoay
+Mã nguồn mở và phông chữ
+Điều khoản và quyền riêng tư
+Thông tin sách:
+Không thêm được:
+, đã đọc xong
+, đang đọc
+Mở nhật ký {1}
+Đã đổi ngôn ngữ
+Lật ngược
+#65
+C Lục lam
+M Hồng sẫm
+Y Vàng
+K Đen
+책일기 {1}

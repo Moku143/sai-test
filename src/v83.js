@@ -16,6 +16,9 @@ const LEAVE='.ap-bye,.ap-ghost',leaving=not=>[...document.querySelectorAll(LEAVE
 // (They went at the first moment, and the foot of the shelf stood bare while the book was on its way.)
 let softly=false,shelfBits=null;const faint=e=>{if(!e.closest('#modal,#diaryView'))return false;for(let o=1;e&&e!==document.body;e=e.parentElement){o*=+getComputedStyle(e).opacity;if(o<.45)return true}return false};
 const under=(L,x,y)=>L.some(({r})=>x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom);
+// v161: a long word for a tab (Muistiinpanot, Anteckningar) is written a little smaller, so that it stands inside its own tab
+const fitTabs=()=>{for(const id of TABS){const t=document.getElementById(id),l=t&&t.querySelector('.lb');if(!l)continue;l.style.fontSize='';l.style.whiteSpace='nowrap';const room=t.clientWidth-4,R=document.createRange();R.selectNodeContents(l);const w=R.getBoundingClientRect().width;if(room>20&&w>room)l.style.fontSize=Math.max(9,Math.floor(parseFloat(getComputedStyle(l).fontSize)*room/w*10)/10)+'px'}};
+try{requestAnimationFrame(fitTabs);document.fonts&&document.fonts.ready.then(fitTabs);addEventListener('resize',fitTabs)}catch(e){}
 function navState(){const tabs=TABS.map(id=>document.getElementById(id)).filter(Boolean),add=document.getElementById('navAdd');if(tabs.length<2||!add)return null;
   const n=nav.getBoundingClientRect(),a=add.getBoundingClientRect(),bar={left:n.left,top:n.top,width:Math.max(0,a.left-10-n.left),height:n.height};
   const top=document.elementFromPoint(bar.left+bar.width/2,bar.top+bar.height/2);
@@ -26,7 +29,7 @@ function navState(){const tabs=TABS.map(id=>document.getElementById(id)).filter(
   let active=tabs.findIndex(t=>t.classList.contains('active')&&t.id!=='navStyle');if(active<0)active=tabs.findIndex(t=>t.classList.contains('active'));
   if(tabs.some(t=>t.id==='navStyle'&&t.classList.contains('active')))active=tabs.findIndex(t=>t.id==='navStyle');
   return {show,theme:theme(),active,bar:box(bar),add:box(a),
-    tabs:tabs.map(t=>({...box(t.getBoundingClientRect()),label:(t.textContent||'').replace(/[^\p{L}\p{N} ]/gu,'').trim().slice(0,8)}))}}
+    tabs:tabs.map(t=>({...box(t.getBoundingClientRect()),fs:(l=>l?Math.round(parseFloat(getComputedStyle(l).fontSize)*110/12)/10:11)(t.querySelector('.lb')),label:(t.textContent||'').replace(/[^\p{L}\p{N}\p{M}\u200c\u200d ]/gu,'').trim().slice(0,24)}))}}
 
 // ---- pictures: the page's own icons go along once each, as black shapes the phone tints ----
 const raster=(svgText,w,h)=>new Promise(res=>{try{const im=new Image();im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);res(cv.toDataURL('image/png'))}catch(e){res('')}};im.onerror=()=>res('');

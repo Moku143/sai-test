@@ -1,0 +1,43 @@
+# old classics as they are called in each language, for the shelf of the first pages (src/v100.js), in the order of its English row: Alice, then the twelve
+zh-Hans|爱丽丝梦游仙境|傲慢与偏见|白鲸|弗兰肯斯坦|简·爱|德古拉|小妇人|金银岛|瓦尔登湖|呼啸山庄|堂吉诃德|悲惨世界|浮士德
+zh-Hant|愛麗絲夢遊仙境|傲慢與偏見|白鯨記|科學怪人|簡愛|德古拉|小婦人|金銀島|湖濱散記|咆哮山莊|唐吉訶德|悲慘世界|浮士德
+es|Alicia en el país de las maravillas|Orgullo y prejuicio|Moby Dick|Frankenstein|Jane Eyre|Drácula|Mujercitas|La isla del tesoro|Walden|Cumbres borrascosas|Don Quijote|Los miserables|Fausto
+fr|Alice au pays des merveilles|Orgueil et Préjugés|Moby Dick|Frankenstein|Jane Eyre|Dracula|Les Quatre Filles du docteur March|L’Île au trésor|Walden|Les Hauts de Hurlevent|Don Quichotte|Les Misérables|Faust
+de|Alice im Wunderland|Stolz und Vorurteil|Moby Dick|Frankenstein|Jane Eyre|Dracula|Betty und ihre Schwestern|Die Schatzinsel|Walden|Sturmhöhe|Don Quijote|Die Elenden|Faust
+it|Alice nel Paese delle Meraviglie|Orgoglio e pregiudizio|Moby Dick|Frankenstein|Jane Eyre|Dracula|Piccole donne|L’isola del tesoro|Walden|Cime tempestose|Don Chisciotte|I miserabili|Faust
+pt-BR|Alice no País das Maravilhas|Orgulho e Preconceito|Moby Dick|Frankenstein|Jane Eyre|Drácula|Mulherzinhas|A Ilha do Tesouro|Walden|O Morro dos Ventos Uivantes|Dom Quixote|Os Miseráveis|Fausto
+pt-PT|Alice no País das Maravilhas|Orgulho e Preconceito|Moby Dick|Frankenstein|Jane Eyre|Drácula|Mulherzinhas|A Ilha do Tesouro|Walden|O Monte dos Vendavais|Dom Quixote|Os Miseráveis|Fausto
+nl|Alice in Wonderland|Trots en vooroordeel|Moby Dick|Frankenstein|Jane Eyre|Dracula|Onder moeders vleugels|Schateiland|Walden|Woeste hoogten|Don Quichot|De ellendigen|Faust
+ru|Алиса в Стране чудес|Гордость и предубеждение|Моби Дик|Франкенштейн|Джейн Эйр|Дракула|Маленькие женщины|Остров сокровищ|Уолден|Грозовой перевал|Дон Кихот|Отверженные|Фауст
+uk|Аліса в Країні Чудес|Гордість і упередження|Мобі Дік|Франкенштейн|Джейн Ейр|Дракула|Маленькі жінки|Острів скарбів|Волден|Буремний перевал|Дон Кіхот|Знедолені|Фауст
+pl|Alicja w Krainie Czarów|Duma i uprzedzenie|Moby Dick|Frankenstein|Jane Eyre|Dracula|Małe kobietki|Wyspa skarbów|Walden|Wichrowe Wzgórza|Don Kichot|Nędznicy|Faust
+cs|Alenka v říši divů|Pýcha a předsudek|Bílá velryba|Frankenstein|Jana Eyrová|Dracula|Malé ženy|Ostrov pokladů|Walden|Na Větrné hůrce|Don Quijote|Bídníci|Faust
+sk|Alica v krajine zázrakov|Pýcha a predsudok|Biela veľryba|Frankenstein|Jana Eyrová|Dracula|Malé ženy|Ostrov pokladov|Walden|Búrlivé výšiny|Don Quijote|Bedári|Faust
+hu|Alice Csodaországban|Büszkeség és balítélet|Moby Dick|Frankenstein|Jane Eyre|Drakula|Kisasszonyok|A kincses sziget|Walden|Üvöltő szelek|Don Quijote|A nyomorultak|Faust
+ro|Alice în Țara Minunilor|Mândrie și prejudecată|Moby Dick|Frankenstein|Jane Eyre|Dracula|Fiicele doctorului March|Comoara din insulă|Walden|La răscruce de vânturi|Don Quijote|Mizerabilii|Faust
+hr|Alica u Zemlji čudesa|Ponos i predrasude|Moby Dick|Frankenstein|Jane Eyre|Drakula|Male žene|Otok s blagom|Walden|Orkanski visovi|Don Quijote|Jadnici|Faust
+sl|Alica v čudežni deželi|Prevzetnost in pristranost|Moby Dick|Frankenstein|Sirota iz Lowooda|Drakula|Čas deklištva|Otok zakladov|Walden|Viharni vrh|Don Kihot|Nesrečniki|Faust
+el|Η Αλίκη στη Χώρα των Θαυμάτων|Περηφάνια και προκατάληψη|Μόμπι Ντικ|Φρανκενστάιν|Τζέιν Έιρ|Δράκουλας|Μικρές κυρίες|Το νησί των θησαυρών|Ουόλντεν|Ανεμοδαρμένα ύψη|Δον Κιχώτης|Οι Άθλιοι|Φάουστ
+tr|Alice Harikalar Diyarında|Gurur ve Önyargı|Moby Dick|Frankenstein|Jane Eyre|Drakula|Küçük Kadınlar|Define Adası|Walden|Uğultulu Tepeler|Don Kişot|Sefiller|Faust
+da|Alice i Eventyrland|Stolthed og fordom|Moby Dick|Frankenstein|Jane Eyre|Dracula|Pigebørn|Skatteøen|Walden|Stormfulde højder|Don Quixote|De elendige|Faust
+sv|Alice i Underlandet|Stolthet och fördom|Moby Dick|Frankenstein|Jane Eyre|Dracula|Unga kvinnor|Skattkammarön|Walden|Svindlande höjder|Don Quijote|Samhällets olycksbarn|Faust
+nb|Alice i Eventyrland|Stolthet og fordom|Moby Dick|Frankenstein|Jane Eyre|Dracula|Småfrøkner|Skatten på Sjørøverøya|Walden|Stormfulle høyder|Don Quijote|De elendige|Faust
+fi|Liisan seikkailut ihmemaassa|Ylpeys ja ennakkoluulo|Moby Dick|Frankenstein|Kotiopettajattaren romaani|Dracula|Pikku naisia|Aarresaari|Walden|Humiseva harju|Don Quijote|Kurjat|Faust
+ca|Alícia al país de les meravelles|Orgull i prejudici|Moby Dick|Frankenstein|Jane Eyre|Dràcula|Donetes|L’illa del tresor|Walden|Cims borrascosos|Don Quixot|Els miserables|Faust
+ar|أليس في بلاد العجائب|كبرياء وتحامل|موبي ديك|فرانكنشتاين|جين إير|دراكولا|نساء صغيرات|جزيرة الكنز|والدن|مرتفعات وذرينغ|دون كيخوته|البؤساء|فاوست
+he|הרפתקאות אליס בארץ הפלאות|גאווה ודעה קדומה|מובי דיק|פרנקנשטיין|ג'יין אייר|דרקולה|נשים קטנות|אי המטמון|וולדן|אנקת גבהים|דון קיחוטה|עלובי החיים|פאוסט
+ur|ایلس عجائبات کی دنیا میں|تکبر اور تعصب|موبی ڈک|فرینکنسٹائن|جین آئر|ڈریکولا|چھوٹی خواتین|خزانے کا جزیرہ|والڈن|وودرنگ ہائٹس|ڈان کیخوتے|مضراب|فاؤسٹ
+hi|ऐलिस इन वंडरलैंड|गोदान|मोबी डिक|फ्रैंकनस्टाइन|जेन आयर|ड्रैकुला|गबन|ख़ज़ाने का टापू|वॉल्डन|पंचतंत्र|डॉन क्विक्सोट|कर्मभूमि|फ़ाउस्ट
+bn|আজব দেশে অ্যালিস|গীতাঞ্জলি|মবি ডিক|ফ্রাঙ্কেনস্টাইন|জেন আয়ার|ড্রাকুলা|গোরা|ট্রেজার আইল্যান্ড|ওয়ালডেন|দেবদাস|ডন কুইক্সোট|লে মিজারেবল|ফাউস্ট
+gu|એલિસ ઇન વન્ડરલેન્ડ|સરસ્વતીચંદ્ર|મોબી ડિક|ફ્રેન્કેસ્ટાઇન|જેન આયર|ડ્રેક્યુલા|પંચતંત્ર|ટ્રેઝર આઇલેન્ડ|વોલ્ડન|ગીતાંજલિ|ડોન કિહોટે|લા મિઝરેબલ|ફાઉસ્ટ
+kn|ಆಲಿಸ್ ಇನ್ ವಂಡರ್‌ಲ್ಯಾಂಡ್|ಪಂಚತಂತ್ರ|ಮೋಬಿ ಡಿಕ್|ಫ್ರಾಂಕೆನ್‌ಸ್ಟೈನ್|ಜೇನ್ ಐರ್|ಡ್ರಾಕುಲಾ|ಗೀತಾಂಜಲಿ|ಟ್ರೆಷರ್ ಐಲ್ಯಾಂಡ್|ವಾಲ್ಡೆನ್|ಇಂದಿರಾಬಾಯಿ|ಡಾನ್ ಕ್ವಿಕ್ಸೋಟ್|ಲೆ ಮಿಸರಾಬ್ಲ್|ಫೌಸ್ಟ್
+ml|ആലീസ് ഇൻ വണ്ടർലാൻഡ്|ഇന്ദുലേഖ|മോബി ഡിക്ക്|ഫ്രാങ്കൻസ്റ്റൈൻ|ജെയ്ൻ ഐർ|ഡ്രാക്കുള|ഗീതാഞ്ജലി|ട്രഷർ ഐലൻഡ്|വാൾഡൻ|പഞ്ചതന്ത്രം|ഡോൺ ക്വിക്സോട്ട്|പാവങ്ങൾ|ഫൗസ്റ്റ്
+mr|ॲलिस इन वंडरलँड|पंचतंत्र|मोबी डिक|फ्रँकेन्स्टाइन|जेन आयर|ड्रॅक्युला|गीतांजली|ट्रेझर आयलंड|वॉल्डन|ज्ञानेश्वरी|डॉन क्विक्झोट|ले मिझराब्ल|फाउस्ट
+or|ଆଲିସ୍ ଇନ୍ ୱଣ୍ଡରଲ୍ୟାଣ୍ଡ|ଛ ମାଣ ଆଠ ଗୁଣ୍ଠ|ମୋବି ଡିକ୍|ଫ୍ରାଙ୍କେନଷ୍ଟାଇନ୍|ଜେନ୍ ଆୟର୍|ଡ୍ରାକୁଲା|ଗୀତାଞ୍ଜଳି|ଟ୍ରେଜର ଆଇଲ୍ୟାଣ୍ଡ|ୱାଲ୍ଡେନ୍|ପଞ୍ଚତନ୍ତ୍ର|ଡନ୍ କ୍ୱିକ୍ସୋଟ୍|ଲେ ମିଜେରାବଲ୍|ଫାଉଷ୍ଟ
+pa|ਐਲਿਸ ਇਨ ਵੰਡਰਲੈਂਡ|ਪੰਚਤੰਤਰ|ਮੋਬੀ ਡਿਕ|ਫ੍ਰੈਂਕਨਸਟਾਈਨ|ਜੇਨ ਆਇਰ|ਡ੍ਰੈਕੁਲਾ|ਗੀਤਾਂਜਲੀ|ਖਜ਼ਾਨੇ ਦਾ ਟਾਪੂ|ਵਾਲਡਨ|ਹੀਰ|ਡਾਨ ਕਿਹੋਤੇ|ਲੇ ਮਿਜ਼ਰਾਬਲ|ਫਾਉਸਟ
+ta|ஆலிஸின் அற்புத உலகம்|திருக்குறள்|மோபி டிக்|பிராங்கென்ஸ்டைன்|ஜேன் ஐர்|டிராகுலா|கீதாஞ்சலி|புதையல் தீவு|வால்டன்|சிலப்பதிகாரம்|டான் குயிக்சோட்|ஏழைபடும் பாடு|ஃபாஸ்ட்
+te|ఆలిస్ ఇన్ వండర్‌లాండ్|కన్యాశుల్కం|మోబీ డిక్|ఫ్రాంకెన్‌స్టైన్|జేన్ ఐర్|డ్రాకులా|గీతాంజలి|ట్రెజర్ ఐలాండ్|వాల్డెన్|పంచతంత్రం|డాన్ క్విక్సోట్|బీదలపాట్లు|ఫౌస్ట్
+th|อลิซในแดนมหัศจรรย์|สาวทรงเสน่ห์|โมบี้ดิก|แฟรงเกนสไตน์|เจน แอร์|แดร็กคูลา|สี่ดรุณี|เกาะมหาสมบัติ|วอลเดน|ต้นรักดอกงิ้ว|ดอนกิโฆเต้|เหยื่ออธรรม|เฟาสต์
+vi|Alice ở xứ sở thần tiên|Kiêu hãnh và định kiến|Moby Dick|Frankenstein|Jane Eyre|Dracula|Những người phụ nữ bé nhỏ|Đảo giấu vàng|Walden|Đồi gió hú|Đôn Ki-hô-tê|Những người khốn khổ|Faust
+id|Alice di Negeri Ajaib|Keangkuhan dan Prasangka|Moby Dick|Frankenstein|Jane Eyre|Dracula|Gadis-Gadis March|Pulau Harta Karun|Walden|Wuthering Heights|Don Quixote|Les Misérables|Faust
+ms|Alice di Alam Ajaib|Keangkuhan dan Prasangka|Moby Dick|Frankenstein|Jane Eyre|Dracula|Wanita Kecil|Pulau Harta Karun|Walden|Wuthering Heights|Don Quixote|Les Misérables|Faust

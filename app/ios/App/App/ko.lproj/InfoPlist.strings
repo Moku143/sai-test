@@ -1,6 +1,6 @@
 "CFBundleDisplayName" = "책일기";
 "CFBundleName" = "책일기";
-"NSCameraUsageDescription" = "책등과 앞·뒤표지를 찍어 책장에 꽂거나, 바코드를 읽거나, 책 속 문장을 기록할 때 카메라를 씁니다. 사진은 이 기기 안에만 저장돼요.";
-"NSLocalNetworkUsageDescription" = "옆에 있는 아이폰과 일기장을 직접 주고받을 때만 씁니다. 서버를 거치지 않아요.";
-"NSPhotoLibraryUsageDescription" = "이미 찍어 둔 책 사진을 골라 책장에 꽂을 때 사진 보관함을 엽니다. 사진은 이 기기 안에만 저장돼요.";
-"책일기 일기장" = "책일기 일기장";
+"NSCameraUsageDescription" = "책 촬영, 바코드 인식, 책 속 문장 기록에 사용합니다. 사진은 이 기기에만 저장됩니다.";
+"NSLocalNetworkUsageDescription" = "옆에 있는 아이폰과 일기장을 직접 주고받을 때만 사용합니다. 서버를 거치지 않습니다.";
+"NSPhotoLibraryUsageDescription" = "이미 찍은 사진을 고를 때 사용합니다. 사진은 이 기기에만 저장됩니다.";
+"책일기 일기장" = "일기장";

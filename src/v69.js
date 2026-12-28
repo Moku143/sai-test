@@ -58,16 +58,16 @@ function paintRead(){const b=current;if(!b||!isBookish(b)){read.hidden=quotes.hi
   {const ds=read.querySelector('.rw-dates');let sep=ds.querySelector('.rw-dsep'),cap=ds.querySelector('.rw-dcap');
     if(!sep){sep=document.createElement('i');sep.className='rw-dsep';sep.setAttribute('aria-hidden','true');ds.querySelector('.rw-d').after(sep);cap=document.createElement('small');cap.className='rw-dcap';ds.append(cap)}
     sep.textContent=st==='done'?'–':'~';const span=(a,z)=>Math.max(1,Math.round((Date.parse(z)-Date.parse(a))/864e5)+1);
-    cap.textContent=st==='done'&&b.started&&b.finished?`${span(b.started,b.finished)}일 동안 읽었어요`:st==='reading'&&b.started?`읽기 시작한 지 ${span(b.started,today())}일째`:''}
+    cap.textContent=st==='done'&&b.started&&b.finished?`${span(b.started,b.finished)}일 동안 읽음`:st==='reading'&&b.started?`읽기 시작한 지 ${span(b.started,today())}일째`:''}
   read.querySelector('.rw-dates').hidden=st==='todo';
   const qs=b.quotes||[];quotes.querySelector('.rw-sec em').textContent=qs.length||'';const list=quotes.querySelector('.rw-qlist');list.replaceChildren();
-  if(!qs.length){const e=document.createElement('p');e.className='rw-qempty';e.textContent='마음에 남은 문장을 모아 두세요';list.append(e)}
+  if(!qs.length){const e=document.createElement('p');e.className='rw-qempty';e.textContent='모은 문장이 없습니다';list.append(e)}
   qs.slice().reverse().forEach(q=>{const i=qs.indexOf(q),c=document.createElement('button');c.type='button';c.className='rw-q';
     c.innerHTML='<span class="t"></span><span class="m"><span class="d"></span><span class="p"></span></span>';c.querySelector('.t').textContent=q.t;c.querySelector('.d').textContent=md(q.at);c.querySelector('.p').textContent=q.p?`${q.p}쪽`:'';
     c.onclick=()=>quoteSheet(b,i);list.append(c)})}
 read.querySelectorAll('.rw-stat button').forEach(x=>x.onclick=()=>{const b=current;if(!b)return;rd(b);const s=x.dataset.s,t=today();
   b.status=s;if(s==='todo'){delete b.started;delete b.finished}else if(s==='reading'){b.started=b.started||t;delete b.finished}else{b.started=b.started||t;b.finished=t}
-  rdSave(b);paintRead();markShelf();if(s==='done')showToast(`다 읽었어요. 달력 ${md(b.finished)} 칸으로 옮겼어요`,1800)});
+  rdSave(b);paintRead();markShelf();if(s==='done')showToast(`완독했습니다. 달력 ${md(b.finished)}에 표시됩니다`,1800)});
 read.querySelector('.rw-fav').onclick=()=>{const b=current;if(!b)return;rd(b);b.fav=!b.fav;if(!b.fav)delete b.fav;rdSave(b);paintRead()};
 read.querySelectorAll('.rw-d input').forEach(inp=>inp.onchange=()=>{const b=current;if(!b||!inp.value)return;const k=inp.closest('.rw-d').dataset.k;b[k]=inp.value;
   if(b.started&&b.finished&&b.started>b.finished){if(k==='started')b.finished=b.started;else b.started=b.finished}rdSave(b);paintRead()});
@@ -79,17 +79,17 @@ function quoteSheet(b,i){const q=i>=0?b.quotes[i]:{t:'',p:''};qs.hidden=qdim.hid
   qs.innerHTML=`<i class="rw-grab"></i><div class="bc-head"><b>${i>=0?'모은 문장':'문장 추가'}</b><span></span></div>
   <textarea class="rw-qt" maxlength="400" rows="5" placeholder="책에서 마음에 남은 문장"></textarea>
   <div class="rw-qrow"><label><input class="rw-qp" inputmode="numeric" maxlength="5" aria-label="쪽수">쪽</label><small class="rw-qn">0 / 400</small></div>
-  <p class="rw-qhint">글 칸을 누르면 뜨는 <b>텍스트 스캔</b>으로 책 글자를 바로 옮길 수 있어요. 사진은 남지 않아요.</p>
+  <p class="rw-qhint">글 칸을 누르면 뜨는 <b>텍스트 스캔</b>으로 책 글자를 가져올 수 있습니다.</p>
   <button type="button" class="rw-primary rw-qsave">${pi('check')}<span>저장</span></button>
-  ${i>=0?'<button type="button" class="bc-sec rw-qdel">이 문장 지우기</button>':'<button type="button" class="bc-sec rw-qcancel">취소</button>'}`;
+  ${i>=0?'<button type="button" class="bc-sec rw-qdel">이 문장 삭제</button>':'<button type="button" class="bc-sec rw-qcancel">취소</button>'}`;
   qs.querySelector('.bc-head span').textContent=b.title||'';
   const t=qs.querySelector('.rw-qt'),p=qs.querySelector('.rw-qp'),n=qs.querySelector('.rw-qn');t.value=q.t||'';p.value=q.p||'';const cnt=()=>n.textContent=`${t.value.length} / 400`;cnt();t.oninput=cnt;setTimeout(()=>t.focus({preventScroll:true}),80);
   const close=()=>{qs.hidden=qdim.hidden=true};
   // words typed but not saved are not lost to a tap beside the sheet
-  const leave=async()=>{const v=t.value.trim();if(v&&v!==(q.t||'').trim()&&!await askDialog('저장하지 않은 문장이 있어요. 닫으면 사라져요.',{ok:'닫기',cancel:'계속 쓰기',danger:true}))return;close()};qdim.onclick=leave;
+  const leave=async()=>{const v=t.value.trim();if(v&&v!==(q.t||'').trim()&&!await askDialog('저장하지 않은 문장이 있습니다. 닫으면 삭제됩니다.',{ok:'닫기',cancel:'계속 쓰기',danger:true}))return;close()};qdim.onclick=leave;
   qs.querySelector('.rw-qsave').onclick=()=>{const v=t.value.trim();if(!v){t.focus();return}rd(b);b.quotes=b.quotes||[];const item={t:v,p:p.value.replace(/\D/g,'').slice(0,5),at:q.at||today()};
-    if(i>=0)b.quotes[i]=item;else b.quotes.push(item);rdSave(b);close();paintRead();showToast(i>=0?'문장을 고쳤어요':'문장을 모았어요',1200)};
-  const del=qs.querySelector('.rw-qdel');if(del)del.onclick=async()=>{if(!await askConfirm('이 문장을 지울까요?','지우기'))return;b.quotes.splice(i,1);if(!b.quotes.length)delete b.quotes;rdSave(b);close();paintRead()};
+    if(i>=0)b.quotes[i]=item;else b.quotes.push(item);rdSave(b);close();paintRead();showToast(i>=0?'저장했습니다':'저장했습니다',1200)};
+  const del=qs.querySelector('.rw-qdel');if(del)del.onclick=async()=>{if(!await askConfirm('이 문장을 삭제할까요?','삭제'))return;b.quotes.splice(i,1);if(!b.quotes.length)delete b.quotes;rdSave(b);close();paintRead()};
   const cc=qs.querySelector('.rw-qcancel');if(cc)cc.onclick=leave}
 {const _o=openBook;openBook=function(b,btn){const r=_o(b,btn);try{paintRead()}catch(e){console.warn(e)}return r}}
 
@@ -121,7 +121,7 @@ function thumb(b,cls){const el=document.createElement('span');el.className='cal-
 function renderCal(){const by=calBooks(),y=calMonth.getFullYear(),m=calMonth.getMonth(),first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),mk=`${y}-${pad(m+1)}`;
   let added=0,done=0;for(const [d,bs] of Object.entries(by))if(d.startsWith(mk))for(const b of bs)(b.status==='done'?done++:added++);
   cal.innerHTML=`<div class="cal-head"><h2>${y}년 ${m+1}월</h2><button type="button" class="cal-nav" data-d="-1" aria-label="지난달">${PH['r-caret-left']||'‹'}</button><button type="button" class="cal-nav" data-d="1" aria-label="다음 달">${PH['r-caret-right']||'›'}</button></div>
-    <p class="cal-sum">${done||added?[done?`다 읽은 책 ${done}권`:'',added?`새로 꽂은 책 ${added}권`:''].filter(Boolean).join(', '):'이달에는 아직 꽂은 책이 없어요'}</p>
+    <p class="cal-sum">${done||added?[done?`다 읽은 책 ${done}권`:'',added?`새로 꽂은 책 ${added}권`:''].filter(Boolean).join(', '):'이달에 꽂은 책이 없습니다'}</p>
     <div class="cal-wd">${'일월화수목금토'.split('').map(c=>`<span>${c}</span>`).join('')}</div><div class="cal-grid"></div><div class="cal-day"></div>`;
   cal.querySelectorAll('.cal-nav').forEach(x=>x.onclick=()=>{calMonth=new Date(y,m+(+x.dataset.d),1);const fd=`${calMonth.getFullYear()}-${pad(calMonth.getMonth()+1)}`;
     const days=Object.keys(by).filter(d=>d.startsWith(fd)).sort();calSel=today().startsWith(fd)?today():(days[days.length-1]||`${fd}-01`);renderCal()});
@@ -138,7 +138,7 @@ function renderCal(){const by=calBooks(),y=calMonth.getFullYear(),m=calMonth.get
     c.onclick=()=>{calSel=key;if(d.getMonth()!==m){calMonth=new Date(d.getFullYear(),d.getMonth(),1)}renderCal()};grid.append(c)}
   const day=cal.querySelector('.cal-day'),bs=by[calSel]||[],sd=new Date(calSel+'T00:00:00');
   day.innerHTML=`<div class="cal-dh"><b>${sd.getMonth()+1}월 ${sd.getDate()}일 ${'일월화수목금토'[sd.getDay()]}요일</b><span>${bs.length?bs.length+'권':''}</span></div>`;
-  if(!bs.length){const e=document.createElement('p');e.className='cal-empty';e.textContent='이날 꽂거나 다 읽은 책이 없어요';day.append(e)}
+  if(!bs.length){const e=document.createElement('p');e.className='cal-empty';e.textContent='이날의 책이 없습니다';day.append(e)}
   for(const b of bs){const card=document.createElement('button');card.type='button';card.className='cal-card';card.append(thumb(b,'big'));
     const tx=document.createElement('span');tx.className='cal-tx';tx.innerHTML='<b></b><small class="a"></small><span class="chips"></span>';tx.querySelector('b').textContent=b.title||'';
     tx.querySelector('.a').textContent=b.auth?`${b.auth} 지음`:'';tx.querySelector('.a').hidden=!b.auth;const ch=tx.querySelector('.chips');const st=b.status||'todo';

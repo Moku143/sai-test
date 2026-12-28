@@ -1,0 +1,106 @@
+
+/* ===== v161 — 날짜가 있는 일기장: 기간, 날짜 띠, 달력으로 바로 가기, 이용권 (src/v108.js, v109.js) ===== */
+/* a row in the maker, like the name above it */
+.dm-term{flex:none;display:flex;align-items:center;gap:10px;width:100%;height:46px;padding:0 14px 0 16px;border:0;border-radius:999px;background:var(--rw-s2);color:var(--rw-t1);font:inherit;font-size:16px;text-align:left}
+.dm-term svg{width:20px;height:20px;flex:none;color:var(--rw-t2)}.dm-term b{flex:1;min-width:0;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-term i{font-style:normal;font-size:14px;color:var(--rw-t3);font-variant-numeric:tabular-nums}.dm-term .go{width:15px;height:15px;color:var(--rw-t3)}
+/* the sheet: from which day to which */
+.tm-chips{display:flex;gap:8px;margin:12px -18px 0;padding:0 18px;overflow-x:auto;scrollbar-width:none}.tm-chips::-webkit-scrollbar{display:none}
+.tm-chips button{flex:1 0 auto;height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--rw-s3);color:var(--rw-t1);font:inherit;font-size:15px;white-space:nowrap}
+.tm-chips button[aria-pressed=true]{background:var(--rw-cream);color:var(--rw-ink);font-weight:600}
+.tm-ends{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.tm-ends button{height:62px;padding:0 13px;border:1.5px solid transparent;border-radius:18px;background:var(--rw-s3);color:var(--rw-t1);font:inherit;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.tm-ends b,.dm-term b{line-height:1.25}.tm-ends small{font-size:12px;color:var(--rw-t3)}.tm-ends b{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm-ends button[aria-pressed=true]{border-color:var(--rw-amber)}
+.tm-mon{display:flex;align-items:center;margin:14px 0 4px}.tm-mon b{flex:1;font-size:18px;font-weight:600}.tm-mon button{width:44px;height:44px;border:0;background:none;color:var(--rw-t2);display:grid;place-items:center;padding:0}.tm-mon svg{width:20px;height:20px}
+.tm-wd,.tm-grid{display:grid;grid-template-columns:repeat(7,1fr)}.tm-wd span{text-align:center;font-size:12px;color:var(--rw-t3);padding:2px 0 6px}.tm-wd span:first-child,.tm-c.sun{color:var(--tm-sun,#b0402f)}
+.tm-grid{row-gap:2px}.tm-c{position:relative;height:44px;border:0;background:none;color:var(--rw-t1);font:inherit;font-size:16px;font-variant-numeric:tabular-nums;padding:0;z-index:0}
+.tm-c:not(.in){color:var(--rw-t3)}.tm-c.in::before{content:'';position:absolute;inset:3px 0;background:rgba(127,127,127,.17);z-index:-1}
+.tm-c.in.l::before{border-radius:19px 0 0 19px}.tm-c.in.r::before{border-radius:0 19px 19px 0}.tm-c.in.l.r::before{border-radius:19px}
+.tm-c.end{color:var(--rw-ink)!important;font-weight:700}.tm-c.end::after{content:'';position:absolute;left:50%;top:3px;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:var(--rw-cream);z-index:-1}
+html[data-theme=dark] body,html[data-theme=brown] body{--tm-sun:#e39a86}
+/* the sheet: which one */
+.pl-cards{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.pl{position:relative;display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:2px 12px;padding:16px 18px 16px 16px;border:1.5px solid transparent;border-radius:22px;background:var(--rw-s3);color:var(--rw-t1);font:inherit;text-align:left}
+.pl .o{grid-row:1/3;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--rw-t3);box-sizing:border-box;display:grid;place-items:center}.pl .o svg{width:14px;height:14px;opacity:0;color:var(--rw-ink)}
+.pl b{font-size:18px;font-weight:700}.pl .p{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;grid-row:1/3;grid-column:3}.pl small{font-size:14px;line-height:1.4;color:var(--rw-t2);grid-column:2}
+.pl[aria-checked=true]{border-color:var(--rw-amber)}.pl[aria-checked=true] .o{background:var(--rw-cream);border-color:var(--rw-cream)}.pl[aria-checked=true] .o svg{opacity:1}
+.pl-foot{margin:12px 0 0;text-align:center;font-size:13px;line-height:1.5;color:var(--rw-t3)}
+.pl-more{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px;margin:0}.pl-more button{height:44px;padding:0 14px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;border:0;background:none;color:var(--rw-t2);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:.5px}
+/* the days under the open diary: one button a day */
+.dv-days{flex:none;display:flex;align-items:center;gap:8px;padding:0 0 4px 12px;height:70px;box-sizing:border-box}
+.dv-mo{flex:none;display:flex;align-items:center;gap:5px;height:44px;padding:0 13px 0 12px;border:0;border-radius:999px;background:var(--rw-s2);color:var(--rw-t1);font:inherit;font-size:15px;font-weight:600;white-space:nowrap}.dv-mo svg{width:18px;height:18px}
+.dv-strip{flex:1;min-width:0;display:flex;overflow-x:auto;scrollbar-width:none;align-items:center;-webkit-mask:linear-gradient(90deg,transparent,#000 12px calc(100% - 26px),transparent);mask:linear-gradient(90deg,transparent,#000 12px calc(100% - 26px),transparent);padding:0 26px 0 0}.dv-strip::-webkit-scrollbar{display:none}
+.dv-d{position:relative;flex:none;width:44px;height:64px;border:0;padding:0;background:none;color:var(--rw-t2);font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.dv-d small{font-size:11px;line-height:1.2;color:var(--rw-t3)}.dv-d b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
+.dv-d.now b{box-shadow:inset 0 0 0 1.5px var(--rw-t2)}.dv-d.sun small,.dv-d.sun b{color:var(--tm-sun,#b0402f)}
+.dv-d.w b{background:var(--dy-ink);color:var(--dy-on)!important;font-weight:700;box-shadow:none}
+.dv-d.on::before{content:'';position:absolute;inset:0;background:var(--rw-s3);z-index:-1}.dv-d.on.l::before{border-radius:20px 0 0 20px}.dv-d.on.r::before{border-radius:0 20px 20px 0}.dv-d.on.l.r::before{border-radius:20px}.dv-d.on b{font-weight:700}.dv-d.on:not(.w):not(.sun) b,.dv-d.on:not(.sun) small{color:var(--rw-t1)}
+.dv-strip{isolation:isolate;direction:ltr;padding-left:8px!important}.dv-more{flex:none;height:44px;margin:0 8px 0 12px;padding:0 16px;border:0;border-radius:999px;background:var(--rw-s2);color:var(--rw-t1);font:inherit;font-size:14px;font-weight:600;white-space:nowrap}
+/* the colour of a day that has been written on: the app's amber, strong enough for white (light) or dark (dark) figures on it */
+html body{--dy-ink:#8f4a08;--dy-on:#fff}html[data-theme=dark] body,html[data-theme=brown] body{--dy-ink:#f0b45c;--dy-on:#1d1206}
+.dv-m1{flex:none;width:44px;text-align:center;font-size:13px;font-weight:600;color:var(--rw-t2)}
+.dated .dv-bar{padding-top:0}
+/* the month as a whole: the same discs */
+.dc-mons{display:flex;gap:4px;margin:12px -18px 0;padding:0 18px;overflow-x:auto;scrollbar-width:none}.dc-mons::-webkit-scrollbar{display:none}
+.dc-mons button{flex:none;min-width:50px;height:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--rw-t2);font:inherit;font-size:15px}.dc-mons button[aria-pressed=true]{background:var(--rw-cream);color:var(--rw-ink);font-weight:600}
+.rw-qsheet2 .dc-mons+.tm-wd{margin-top:12px}.dc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:2px 0 6px}
+.dc-today{position:absolute;right:18px;top:20px;height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--rw-s3);color:var(--rw-t1);font:inherit;font-size:15px;font-weight:600}
+.dc-c{position:relative;height:48px;border:0;padding:0;background:none;color:var(--rw-t1);font:inherit;font-size:16px;font-variant-numeric:tabular-nums;display:grid;place-items:center;z-index:0}.dc-c:disabled{color:var(--rw-t3);opacity:.4}.dc-c.sun{color:var(--tm-sun,#b0402f)}
+.dc-c span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}.dc-c.now span{box-shadow:inset 0 0 0 1.5px var(--rw-t2);font-weight:700}
+.dc-c.w span{background:var(--dy-ink);color:var(--dy-on);font-weight:700;box-shadow:none}
+.dc-c.on::before{content:'';position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--rw-t1);z-index:-1}
+/* a day nothing is written on yet */
+.dy-day .dy-lines{flex:1 1 auto!important;margin:0 -24px;background:repeating-linear-gradient(180deg,transparent 0 36px,#c9b8a040 36px 37px)}
+.dy-day{cursor:pointer}.dy-day .dy-put{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);height:76px;padding:0 42px;border-radius:999px;border:2px dashed #a08b7488;background:none;color:color-mix(in srgb,#2b231c 70%,var(--pc,#fbf6ec));font-size:22px;font-family:inherit;white-space:nowrap}
+/* with a page a day the date is what one looks for: it is written large */
+.dated .dy-date{font-size:21px;letter-spacing:0;color:color-mix(in srgb,#2b231c 86%,var(--pc,#fbf6ec))!important}
+
+/* (the same glass as every other sheet: src/v83.css) */
+.rw-qsheet2{z-index:1001;max-height:calc(100% - env(safe-area-inset-top) - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.rw-qsheet2::-webkit-scrollbar{display:none}.dy-dim{z-index:1000}
+.rw-qsheet2 .rw-primary:disabled{background:var(--rw-s3)!important;color:var(--rw-t3)!important}
+html body .bc-sheet.rw-qsheet2{
+  background:linear-gradient(180deg,rgba(255,244,228,.13),rgba(255,244,228,0) 90px),rgba(44,29,18,.5)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(1.5) brightness(.82)!important;backdrop-filter:blur(30px) saturate(1.5) brightness(.82)!important;
+  border:0!important;box-shadow:inset 0 0 0 .5px rgba(255,240,220,.22),inset 0 1px 0 rgba(255,240,220,.38),0 22px 60px rgba(0,0,0,.5)!important;
+  --rw-s2:rgba(255,240,220,.09);--rw-s3:rgba(255,240,220,.17)}
+html[data-theme=light] body .bc-sheet.rw-qsheet2{
+  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 90px),rgba(255,255,255,.5)!important;
+  -webkit-backdrop-filter:blur(46px) saturate(1.7) brightness(1.22)!important;backdrop-filter:blur(46px) saturate(1.7) brightness(1.22)!important;
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.75),inset 0 1.5px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,.35),0 22px 60px rgba(0,0,0,.28)!important;
+  --rw-s2:rgba(255,255,255,.34);--rw-s3:rgba(255,255,255,.66);--rw-t2:#232326;--rw-t3:#303034;--rw-amber:#6f3c0b;--rw-sep:rgba(0,0,0,.14)}
+html[data-theme=dark] body .bc-sheet.rw-qsheet2{
+  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 90px),rgba(28,28,30,.5)!important;
+  -webkit-backdrop-filter:blur(46px) saturate(1.6) brightness(.78)!important;backdrop-filter:blur(46px) saturate(1.6) brightness(.78)!important;
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.34),0 22px 60px rgba(0,0,0,.55)!important;
+  --rw-s2:rgba(255,255,255,.09);--rw-s3:rgba(255,255,255,.17);--rw-t3:#c6c6ca;--rw-sep:rgba(255,255,255,.14)}
+
+/* ===== v161 — 첫 화면 한 장 (src/v110.js) ===== */
+.obp-start .obp-vis{min-height:150px;margin-top:max(44px,5vh)}
+.obp-start .obp-text h2{font-size:34px!important}
+.obp-start .obp-text p{font-size:17px}
+.st-lang{position:absolute;z-index:3;top:calc(8px + env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));height:44px;padding:0 14px 0 12px;border:0;border-radius:999px;background:var(--rw-s2);color:var(--rw-t1);font:inherit;font-size:15px;display:flex;align-items:center;gap:7px}
+.st-lang svg{width:19px;height:19px;color:var(--rw-t2)}.st-lang svg:last-child{width:13px;height:13px}
+.st-list{list-style:none;margin:20px 0 0;padding:0 2px;display:flex;flex-direction:column;gap:14px}
+.st-list li{display:flex;gap:14px;align-items:flex-start}.st-list .i{flex:none;width:24px;height:24px;margin-top:1px;color:var(--rw-t1)}.st-list .i svg{width:24px;height:24px;display:block}
+.st-list li>span:last-child{min-width:0;display:flex;flex-direction:column;gap:2px}.st-list b{font-size:16px;font-weight:600;line-height:1.35}.st-list small{font-size:14px;line-height:1.45;color:var(--rw-t2)}
+.st-law{display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px;margin:0}.st-law .ob-link{height:44px;white-space:nowrap;padding:0 12px;border:0;background:none;color:var(--rw-t2)!important;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:.5px}
+.obp-start .obp-foot{gap:4px;padding-top:8px}
+@media (max-height:700px){.obp-start .obp-vis{min-height:110px;margin-top:40px}.obp-start .obp-text h2{font-size:28px!important}.st-list{gap:10px;margin-top:14px}.st-list b{font-size:15px}.st-list small{font-size:13px}}
+
+/* ===== v161 — 앱 아이콘 ===== */
+.set-row.set-icon{display:block!important;height:auto!important;padding-top:14px!important;padding-bottom:14px!important}
+.ic-row{display:flex;gap:10px;margin:12px -16px 0;padding:4px 16px;overflow-x:auto;scrollbar-width:none}.ic-row::-webkit-scrollbar{display:none}
+.ic{position:relative;flex:none;width:60px;height:60px;padding:4px;border:0;border-radius:18px;background:none}
+.ic svg{display:block;width:52px;height:52px;border-radius:12px;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.16)}
+.ic[aria-checked=true]{box-shadow:0 0 0 2.5px var(--rw-t1) inset}
+/* the terms can be read from the first page: they lie over it */
+#legalBox{z-index:1400}
+/* the list of languages */
+.lg-x{position:absolute;z-index:3;top:calc(8px + env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--rw-s2);color:var(--rw-t1);display:grid;place-items:center}.lg-x svg{width:20px;height:20px}
+.obp-lang .obp-scroll{margin-bottom:0}
+
+/* a word for 쓰기 is long in many languages: the pencil stands for it there */
+html body #dvWrite.ico{width:44px;padding:0!important;justify-content:center;gap:0}html body #dvWrite.ico[hidden]{display:none}#dvWrite.ico :is(.pw,.pi){display:block!important;width:22px!important;height:22px!important;margin:0!important;font-style:normal}#dvWrite.ico svg{width:22px;height:22px;display:block}
+@media (max-height:600px){.obp-start .obp-vis{min-height:64px;margin-top:52px}.obp-start .obp-text h2{font-size:24px!important;margin-top:0!important}.obp-start .obp-text p{font-size:14px;line-height:1.35}.st-list{gap:7px;margin-top:8px}.st-list b{font-size:14px;line-height:1.25}.st-list small{font-size:12px;line-height:1.3}.st-list .i,.st-list .i svg{width:20px;height:20px}.st-list li{gap:10px}.obp-start .obp-foot{gap:0;padding-top:0}.obp-start .st-law .ob-link{height:34px}}
+/* the page inside a book: its small heading and its number can be read */
+.inside-page .page-label{font-size:11px;color:#6b6555}.t3d-page small{color:#6b6555}html body #diaryMaker #dmTitle{min-height:44px}.page-number{color:#6f6858}

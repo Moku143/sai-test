@@ -128,7 +128,7 @@ el.innerHTML=`<div class="pp-top"><button type="button" class="pp-x" aria-label=
 <div class="pp-bar"><div class="pp-inks" role="radiogroup" aria-label="형광펜 색"></div><p class="pp-pre"></p><div class="pp-row"><label class="pp-pg"><input class="pp-p" inputmode="numeric" maxlength="5" aria-label="쪽수"><span>쪽</span></label><small class="pp-n"></small><button type="button" class="pp-go" disabled>문장 기록</button></div></div>`;
 document.body.append(el);
 const $=s=>el.querySelector(s),img=$('img'),ov=$('.pp-ov'),stage=$('.pp-stage'),view=$('.pp-view'),sheet=$('.pp-marks'),inks=$('.pp-inks'),msg=$('.pp-msg'),pre=$('.pp-pre'),pg=$('.pp-p'),go=$('.pp-go'),cnt=$('.pp-n'),clear=$('.pp-clear');
-const MAX=400,HINT='형광펜처럼 글자 위를 손가락으로 그어 주세요. 그은 글자만 담겨요. 톡 누르면 한 문장이 골라져요.';
+const MAX=400,HINT='글자 위를 손가락으로 그으세요. 한 번 누르면 문장 전체를 선택합니다.';
 // v127 — 사용자: "형광펜 칠할때 색상 좀 더 잘보이게 처리해주고 확대 시켜주지 말고 줄 그으면 바로 밑에 글씨 나오도록" → 시안 6색 →
 // "레몬에 형광을 좀 넣어줘 · 아니면 색상 여러개 다 추가해줘". Six inks, each stroke keeps the ink it was drawn with; no loupe;
 // the words just marked appear in a strip right under the marked lines.
@@ -170,11 +170,11 @@ function bar(r,now){const t=words(r);
   go.disabled=!t;clear.disabled=!r.length;
   if(!typed&&P){const first=r.length?P.rows.find(m=>m.e>r[0][0]):null,v=first?pageFor(P,first):(pg.dataset.keep||'');if(pg.value!==v)pg.value=v}}
 function paint(r,now){r=r||sel;marks(r);bar(r,now)}
-const full=()=>{try{showToast(`한 번에 ${MAX}자까지 담을 수 있어요`,1600)}catch(_){}};
+const full=()=>{try{showToast(`최대 ${MAX}자입니다`,1600)}catch(_){}};
 function toggle(s){const k=sel.findIndex(x=>x[0]<=s.a&&x[1]>=s.b);if(k>=0){const [a,b,c]=sel[k];sel.splice(k,1);if(a<s.a)sel.push([a,s.a,c|0]);if(b>s.b)sel.push([s.b,b,c|0]);sel=tidyUp(sel);paint()}
   else{const next=tidyUp(sel.concat([[s.a,s.b,ink]]));if(words(next).length>MAX){full();return}sel=next;paint(sel,[[s.a,s.b]])}}
 function show(lines){P=parse(lines);spacing(P);sel=[];pen=null;rest();sheet.replaceChildren();ov.replaceChildren();msg.hidden=true;layout();
-  if(!P.sentences.length){msg.textContent='글자를 찾지 못했어요. 밝은 곳에서 글이 또렷하게 보이도록 다시 찍어 주세요.';msg.hidden=false;paint();return}
+  if(!P.sentences.length){msg.textContent='글자를 찾지 못했습니다. 밝은 곳에서 다시 찍어 주세요.';msg.hidden=false;paint();return}
   // one button per sentence for VoiceOver and keyboards; fingers go to the page itself
   const U=P.box;P.sentences.forEach((s,i)=>{const f=frags(P,s.a,s.b)[0];if(!f)return;const d=document.createElement('i');d.className='pp-f';d.dataset.s=i;d.setAttribute('role','button');d.setAttribute('aria-label',s.t);d.setAttribute('aria-pressed','false');
     d.style.cssText=`left:${(f.x-U.x)/U.w*100}%;top:${(f.y-U.y)/U.h*100}%;width:${f.w/U.w*100}%;height:${f.h/U.h*100}%`;d.addEventListener('click',()=>toggle(s));ov.append(d)});paint()}
@@ -248,11 +248,11 @@ const langs=()=>{let l='ko';try{l=String(DY_LANG||'ko').slice(0,2)}catch(e){}ret
 const native=(m,o)=>{if(!window.Capacitor||!window.Capacitor.nativePromise)return Promise.reject(new Error('none'));return window.Capacitor.nativePromise('BookScan',m,o)};
 async function put(data){img.src=data;await new Promise(r=>{if(img.complete&&img.naturalWidth)r();else{img.onload=r;img.onerror=r}});layout()}
 // a photo from the phone's own camera (the way for phones without the page camera): read here, then marked
-async function read(file){const my=++token;rest();P=null;sel=[];ov.replaceChildren();sheet.replaceChildren();el.hidden=false;busy('글자를 읽는 중이에요…');paint();
-  let data;try{data=await load(file)}catch(e){if(my===token)busy('사진을 열지 못했어요. 다시 찍어 주세요.');return}
+async function read(file){const my=++token;rest();P=null;sel=[];ov.replaceChildren();sheet.replaceChildren();el.hidden=false;busy('글자 읽는 중');paint();
+  let data;try{data=await load(file)}catch(e){if(my===token)busy('사진을 열지 못했습니다. 다시 찍어 주세요.');return}
   if(my!==token)return;await put(data);
   let out=null;try{out=await native('text',{image:data,langs:langs()})}
-  catch(e){if(my===token)busy(String(e&&e.message)==='none'?'글자 읽기는 아이폰 앱에서 쓸 수 있어요.':'글자를 읽지 못했어요. 다시 찍어 주세요.');return}
+  catch(e){if(my===token)busy(String(e&&e.message)==='none'?'글자 인식은 아이폰 앱에서만 사용할 수 있습니다.':'글자를 읽지 못했습니다. 다시 찍어 주세요.');return}
   if(my!==token)return;show((out&&out.lines)||[])}
 function shoot(){const f=document.createElement('input');f.type='file';f.accept='image/*';f.capture='environment';f.className='pp-file';f.hidden=true;document.body.append(f);
   f.onchange=()=>{const x=f.files&&f.files[0];f.remove();if(x)read(x)};f.oncancel=()=>f.remove();f.click();return f}
@@ -265,13 +265,13 @@ async function scan(keep,after){typed=false;pg.value='';pg.dataset.keep=keep||''
   shoot()}
 $('.pp-again').onclick=()=>scan(pg.dataset.keep,done);
 function fill(sheet,r){const t=sheet.querySelector('.rw-qt'),p=sheet.querySelector('.rw-qp');if(!t||!t.isConnected)return;const cur=t.value.trim();t.value=(cur?cur+' '+r.t:r.t).slice(0,MAX);t.dispatchEvent(new Event('input',{bubbles:true}));if(p&&r.p)p.value=r.p;
-  try{showToast('문장을 옮겼어요. 틀린 글자가 있으면 고쳐 주세요',2200)}catch(e){}}
+  try{showToast('문장을 가져왔습니다. 틀린 글자를 확인하세요',2200)}catch(e){}}
 const qs=document.querySelector('.rw-qsheet'),calm=()=>{try{document.activeElement&&document.activeElement.blur()}catch(e){}};
-if(qs){const add=()=>{const t=qs.querySelector('.rw-qt');if(!t||qs.querySelector('.rw-qshot'))return;const b=document.createElement('button');b.type='button';b.className='rw-qshot';b.innerHTML=icon('camera')+'<span>책 페이지 찍어서 형광펜으로 긋기</span>';
-    b.onclick=()=>{calm();const p=qs.querySelector('.rw-qp');scan(p&&p.value,r=>fill(qs,r))};t.before(b);const h=qs.querySelector('.rw-qhint');if(h)h.textContent='찍은 사진은 남지 않고 고른 글자만 옮겨져요.'};
+if(qs){const add=()=>{const t=qs.querySelector('.rw-qt');if(!t||qs.querySelector('.rw-qshot'))return;const b=document.createElement('button');b.type='button';b.className='rw-qshot';b.innerHTML=icon('camera')+'<span>페이지를 찍고 형광펜으로 선택</span>';
+    b.onclick=()=>{calm();const p=qs.querySelector('.rw-qp');scan(p&&p.value,r=>fill(qs,r))};t.before(b);const h=qs.querySelector('.rw-qhint');if(h)h.textContent='사진은 저장되지 않습니다.'};
   new MutationObserver(add).observe(qs,{childList:true});add()}
 {const plus=document.querySelector('#modal .rw-qadd');if(plus&&qs){plus.setAttribute('aria-label','문장 직접 쓰기');plus.insertAdjacentHTML('afterbegin',icon('plus'));
-    const cam=document.createElement('button');cam.type='button';cam.className='rw-qcam';cam.setAttribute('aria-label','책 페이지 찍어서 문장 가져오기');cam.innerHTML=icon('camera');
+    const cam=document.createElement('button');cam.type='button';cam.className='rw-qcam';cam.setAttribute('aria-label','페이지를 찍어 문장 가져오기');cam.innerHTML=icon('camera');
     const box=document.createElement('span');box.className='rw-qtools';plus.before(box);box.append(cam,plus);
     cam.onclick=()=>scan('',r=>{plus.click();if(qs.querySelector('.rw-qt')){fill(qs,r);setTimeout(calm,160)}})}}
 window.RWPAGE={parse,pageFor,hit,frags,near,spacing,lie,read,show:(lines,src)=>{el.hidden=false;if(src)img.src=src;show(lines)}};

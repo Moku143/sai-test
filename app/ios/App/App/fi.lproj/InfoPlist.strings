@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "Lukupäiväkirja";
+"CFBundleName" = "Lukupäiväkirja";
+"NSCameraUsageDescription" = "Käytetään kirjojen kuvaamiseen, viivakoodien skannaamiseen ja lauseiden kopioimiseen sivuilta. Kuvat pysyvät tällä laitteella.";
+"NSLocalNetworkUsageDescription" = "Käytetään vain päiväkirjan lähettämiseen tai vastaanottamiseen suoraan lähellä olevan iPhonen kanssa ilman palvelinta.";
+"NSPhotoLibraryUsageDescription" = "Käytetään jo otettujen kuvien valitsemiseen. Kuvat pysyvät tällä laitteella.";
+"책일기 일기장" = "Päiväkirja";

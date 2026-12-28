@@ -1,0 +1,51 @@
+name: Könyvnapló: polc és jegyzetek
+sub: Olvasónapló és személyes napló
+key: olvasás,könyv,könyvtár,vonalkód,isbn,idézet,páros,határidőnapló,365,könyvespolc,olvasó,mondat
+promo: Napló a saját dátumaival. Válasszon legfeljebb 365 napot, és írjon napi egy oldalt. Az első 30 napig ingyenes.
+c1: Könyvespolca/a telefonján
+c2: Napló,/napi egy oldal
+c3: Olvassa be./Valódi méret a polcon.
+c4: Koppintson egy dátumra,/és nyílik az oldal
+c5: Emelje ki/kedvenc mondatait
+c6: Jegyzetek/minden könyvhöz
+c7: Borító és polc/ízlése szerint
+c8: Egy napló/kettejüknek
+iap1n: 100 napos napló
+iap1d: Egy napló, legfeljebb 100 nap
+iap2n: Korlátlan napló
+iap2d: Bármennyi, egyenként legfeljebb 365 nap
+cam: Könyvek fényképezéséhez, vonalkódok beolvasásához és mondatok átmásolásához kell. A fotók ezen az eszközön maradnak.
+photos: A már elkészült fotók kiválasztásához kell. A fotók ezen az eszközön maradnak.
+net: Csak ahhoz kell, hogy naplót küldjön vagy fogadjon közvetlenül egy közeli iPhone-nal, szerver nélkül.
+doc: Napló
+shot: Oldal fényképezése
+none: Nem készült fotó. Próbálja újra
+near: Egyenesen egy közeli iPhone-ra
+desc:
+Tegye polcra könyveit, és írjon napi egy oldalt.
+
+POLC
+• Olvassa be a vonalkódot, és a könyv valódi méretben jelenik meg.
+• Fényképezze le a borítót, és a gerinc átveszi a színét.
+• Vegye le a könyvet, forgassa meg és nyissa ki.
+• Több mint 30 minta és szín a polchoz.
+
+OLVASÓNAPLÓ
+• Írjon jegyzetet minden könyvhöz, dátum szerint.
+• Fényképezzen le egy oldalt, és mentse a kiemelt mondatokat.
+• A naptárban látja, mit olvasott az adott hónapban.
+
+NAPLÓ
+• Válasszon dátumokat, legfeljebb 365 napot. Minden napra egy oldal jut.
+• Koppintson egy dátumra, és megnyílik az oldala.
+• Válasszon borítót, papírt és betűtípust. Tegyen bele fotókat és rajzokat.
+• Cseréljen naplót AirDroppal. Zárolva van: csak két ember nyithatja meg.
+
+ADATVÉDELEM
+• Minden az eszközén marad. Nincs fiók, nincs reklám, nincs szerver.
+
+NAPLÓBÉRLET
+• Első napló: 30 napig ingyenes
+• 100 nap: egy napló
+• Korlátlan: bármennyi napló, egyenként legfeljebb 365 nap
+Egyszeri vásárlások. Nincs előfizetés.

@@ -1,0 +1,51 @@
+name: Knižný denník: polica, zápisky
+sub: Čitateľský aj osobný denník
+key: čítanie,knihy,knižnica,čiarový kód,isbn,citáty,poznámky,pár,diár,365,čítať,kniha,evidencia
+promo: Denník s vlastnými dátumami. Vyberte až 365 dní a píšte stránku denne. Prvý je zadarmo do 30 dní.
+c1: Vaša knižnica/v telefóne
+c2: Denník,/stránka denne
+c3: Naskenujte./Skutočná veľkosť v polici.
+c4: Ťuknite na dátum/a otvorte stránku
+c5: Zvýraznite/obľúbené vety
+c6: Poznámky/v každej knihe
+c7: Obálky aj polica/podľa vás
+c8: Jeden denník/pre dvoch
+iap1n: Denník na 100 dní
+iap1d: Jeden denník, až 100 dní
+iap2n: Denníky bez obmedzenia
+iap2d: Ľubovoľný počet, každý až 365 dní
+cam: Slúži na fotenie kníh, skenovanie čiarových kódov a kopírovanie viet zo stránky. Fotky zostávajú v tomto zariadení.
+photos: Slúži na výber už odfotených fotiek. Zostávajú v tomto zariadení.
+net: Slúži len na priame odoslanie alebo prijatie denníka s iPhonom v blízkosti, bez servera.
+doc: Denník
+shot: Odfotiť túto stránku
+none: Fotka nebola odfotená. Skúste to znova
+near: Priamo do iPhonu v blízkosti
+desc:
+Dajte knihy do police a píšte stránku denne.
+
+POLICA
+• Naskenujte čiarový kód a kniha sa objaví v skutočnej veľkosti.
+• Odfoťte obálku a chrbát prevezme jej farbu.
+• Knihu vyberte, otočte a otvorte.
+• Viac ako 30 vzorov a farieb police.
+
+POZNÁMKY Z ČÍTANIA
+• Píšte poznámky ku každej knihe podľa dátumu.
+• Odfoťte stránku a uložte zvýraznené vety.
+• V kalendári uvidíte, čo ste každý mesiac čítali.
+
+DENNÍK
+• Vyberte dátumy, až 365 dní. Stránka na každý deň.
+• Ťuknutím na dátum otvoríte jeho stránku.
+• Vyberte obálku, papier a písmo. Pridajte fotky a kresby.
+• Vymieňajte si denník cez AirDrop. Je zamknutý: otvoria ho len dvaja ľudia.
+
+SÚKROMIE
+• Všetko zostáva vo vašom zariadení. Bez účtu, bez reklám, bez servera.
+
+DENNÍKOVÝ BALÍK
+• Prvý denník: zadarmo do 30 dní
+• 100 dní: jeden denník
+• Bez obmedzenia: ľubovoľný počet denníkov, každý až 365 dní
+Jednorazové nákupy. Bez predplatného.

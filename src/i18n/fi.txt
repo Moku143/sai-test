@@ -1,0 +1,710 @@
+#1
+Hylly
+Kalenteri
+Merkinnät
+Tyyli
+Lisää kirja
+Asetukset
+Sulje
+Kumoa
+OK
+Tallenna
+#2
+Tallennettu
+Valmis
+Poista
+Poista
+Seuraava
+Lisää
+Näytä
+Kaikki
+Valikko
+Oma hylly
+#3
+Omat muistiinpanot
+2
+3
+4
+Lokeroita rivillä: {1}
+Lokeroita rivillä: {1}
+Lokeroita rivillä
+Kirjojen järjestys säilyy
+Ota kirja napauttamalla, siirrä pitämällä painettuna
+{1}, selkä
+#4
+Alkuun
+Loppuun
+Ei vapaata lokeroa.
+Uusi kirja
+Uusi kirja {1}
+Kirja lisätty
+Kirja poistettu
+Kuvaa kirja
+Skannaa viivakoodi
+Lisätään oikeassa koossa
+#5
+Kirjoita nimi
+Ei viivakoodia
+Kuvaa myös selkä
+Aseta kulmat käsin
+Luo päiväkirja
+Valitse kansi ja päivät
+Avaa saatu päiväkirja
+Saatu päiväkirjatiedosto (.saidiary)
+Omilla kuvilla ja piirroksilla
+Selkä, etukansi, sitten takakansi
+#6
+Viivakoodi
+Osoita viivakoodia
+Lue viivakoodi näytöltä
+Kirjoita numero
+Kuvasta
+Kirjoita nimi
+Salama
+Löydetty kirja
+Haetaan
+Viivakoodin lukija ei käynnistynyt
+#7
+Käytä kirjan viivakoodia, joka alkaa 978 tai 979
+Kamera ei avaudu. Kirjoita numero tai valitse kuva.
+Viivakoodia ei voitu lukea
+Mene lähemmäs tai kirjoita numero.
+Yritä uudelleen
+Kuvassa ei ole viivakoodia
+Kuvaa ei voitu lukea
+Kirjoita viivakoodin numero
+Viivakoodin alla olevat 13 numeroa (ISBN)
+Takaisin kameraan
+#8
+Kirjoita 13 numeroa, jotka alkavat 978 tai 979
+Kirjan tietoja ei voitu ladata
+Kirjaa ei löytynyt
+Tarkista internetyhteys
+Ei YES24-palvelussa. Viivakoodi {1}
+Ei rekisterissä. Viivakoodi {1}
+Kansi: {1}
+YES24
+{1} {1|sivu|sivua}
+{1} sivua, koko arvioitu
+#9
+Koko arvioitu
+{1} {1|sivu|sivua}, {2} × {3} × {4} mm
+Kansi ei sovi kirjan muotoon. Kuvaa uudelleen
+On jo hyllyssäsi
+Selkä sai kannen värin
+Kuvaa kansi, niin selkä sopii siihen
+Laita hyllyyn
+Lisätään
+Kuvaa kansi
+Kuvaa kansi uudelleen
+#10
+Kuvaa kansi
+Etukansi, sitten takakansi. Takakansi on valinnainen.
+Lisää ilman kantta
+Toinen kirja
+Kuvaa uudelleen
+{1}
+{1}, {2}
+Kantta ei kuvattu. Yritetäänkö uudelleen?
+Ei voitu lisätä: {1}
+Sivumäärä määrää paksuuden.
+#11
+Nimi
+Nimetön
+Tekijä
+Tekijä (valinnainen)
+Sivut
+Sivut (valinnainen)
+Kamera
+Ota kuva
+Selkä
+Etukansi
+#12
+Takakansi
+{1} {2}/{3}
+Etukansi
+Takakansi
+Takakansi
+Selkä
+Kansi
+Kuvaa koko selkä pystyssä
+Kuvaa koko etukansi
+Kuvaa koko takakansi
+#13
+Jos valo heijastaa, vaihda kulmaa
+Ohita napauttamalla X
+Hetki
+Etsitään kirjaa
+Löytyi
+Napauta hyväksyntämerkkiä tai oikeaa kirjaa.
+Napauta hyväksyntämerkkiä tai siirrä pisteitä.
+Vedä pisteet kulmiin tai kuvaa uudelleen.
+Kirja jää osin kuvan ulkopuolelle. Kuvaa se kokonaan.
+Kuvassa on heijastus. Vaihda kulmaa ja kuvaa uudelleen.
+#14
+Kuva on tumma. Kuvaa uudelleen paremmassa valossa.
+Toinen kirja valittu. Jos se on oikea, napauta hyväksyntämerkkiä.
+Löytyi uudelleen. Jos se on oikein, napauta hyväksyntämerkkiä.
+Ei löytynyt. Siirrä pisteet paikoilleen.
+Suoristetaan kuvaa
+Kuvaa ei voitu käsitellä. Kuvaa uudelleen
+Kuvaa ei voitu lukea. Kuvataanko uudelleen?
+Kuvaa ei voitu lukea. Valitaanko toinen?
+Voit kuvata sen myöhemmin kirjan sivulta
+Käytä tätä
+#15
+Peru
+Tallennettu
+Ei voitu tallentaa
+Sama koko kuin ”{1}”
+Kirjan tiedot
+Kaikki on valinnaista ja muutettavissa myöhemmin.
+Nimi (tai ”Uusi kirja {1}”)
+Koko
+Kuten kuvassa
+Mittasuhteiden mukaan
+#16
+Pokkari
+Sarjakuva
+Romaani
+Vakio
+Suuri
+Lehti
+Korkeus {1} mm, paksuus noin {2} mm
+Kuten kuvassa
+Sulje kirja
+Avaa kirja
+#17
+Takaisin hyllyyn
+Suosikki
+Lukutilanne
+Lukematta
+Kesken
+Luettu
+Alku
+Loppu
+Aloitettu
+Lisätty
+#18
+Luettu {1} {1|päivässä|päivässä}
+Päivä {1}
+Luettu. Merkitty: {1}
+Lukumuistiinpanot
+Kirjoita muistiinpano
+Avaa muistiinpanot
+Tallennetut lauseet
+Ei vielä lauseita
+Lause
+Lisää lause
+#19
+Kirjoita lause
+Lauseita: {1}
+Poista tämä lause
+Poistetaanko tämä lause?
+Lause, joka jäi mieleen
+sivu
+Lausetta ei ole tallennettu. Se katoaa, jos suljet.
+Jatka kirjoittamista
+Kuvat
+Kuvattomat sivut saavat selän värin.
+#20
+Kuvaa uudelleen napauttamalla
+Ei kuvaa ({1}), ota kuva napauttamalla
+Sovellus piirsi etukannen. Ota kuva napauttamalla.
+Selkä tehtiin nimestä ja kannen väristä. Muuta napauttamalla.
+Kansi on YES24-palvelusta ja selkä tehtiin nimestä. Ota oma kuva napauttamalla.
+Kuva: YES24. Ota oma kuva napauttamalla.
+Kansi: {1}. Ota oma kuva napauttamalla.
+Kirjan tiedot: {1}
+Kansi: {1}
+Yksi sormi kääntää, kaksi zoomaa
+#21
+Kustantaja
+Koko
+Muuta nimeä
+Nimeä uudelleen
+Kirjan nimi
+Avautuu
+Vasemmalle
+Oikealle
+Oikealle (manga)
+Avautuu nyt oikealle
+#22
+Avautuu nyt vasemmalle
+Käännä selkä ympäri
+Poista kirja
+Vain päiväkirjoja voi lähettää
+Kirjoita
+Auto
+Kaksi
+Yksi
+Edellinen sivu
+Seuraava sivu
+#23
+Paperi ja fontti
+Paperi
+Fontti
+Maru Buri
+Käsiala
+Antiikva
+Pikseli
+Kerma
+Valkoinen
+Pinkki
+#24
+Minttu
+Taivaansininen
+Laventeli
+Yö
+Vihreä näyttö
+Meripihkanäyttö
+Koristele kansi
+Lähetä AirDropilla
+Lähetä tämä päiväkirja
+Poista päiväkirja
+#25
+Kirjoitusääni pois
+Kirjoitusääni päälle
+Kirjoitusääni päällä
+Kirjoitusääni pois päältä
+Merkintöjä: {1}, sivuja: {2}/{3}
+{1}, jatkuu
+Ei vielä merkintöjä
+{1} alkaen
+Päiväkirja henkilöltä {1}
+Kirjoita merkintä
+#26
+Kirjoita tämän päivän merkintä
+Teksti
+Muuta päivää
+Tänään
+Lisää piirros
+Muokkaa piirrosta
+Poista piirros
+Poistetaanko piirros?
+Oma piirros
+Piirrä
+#27
+Poista merkintä
+Poistetaanko tämä merkintä?
+Tekstiä ei ole tallennettu. Se katoaa, jos suljet.
+Piirrosta ei ole tallennettu. Se katoaa, jos suljet.
+Kantta ei ole tallennettu. Se katoaa, jos suljet.
+Jatka piirtämistä
+Jatka koristelua
+Enintään {1} sivua, {2} liikaa
+Vie {1} sivua, jäljellä {2}
+Sivuja jäljellä: {1}
+#28
+Päiväkirja on täynnä. Luo uusi
+Enintään {1} sivua
+Ohut
+Keskikoko
+Paksu
+Pyyhekumi
+Tyhjennä kaikki
+Väri {1}
+Muu väri
+Lisää kuva
+#29
+Ota kuva
+Poista
+Koko
+Kuvan koko
+Kallistus
+Kuvan kallistus
+Ei reunaa
+Valkoinen reuna
+Ympyrä
+Pikakuva
+#30
+Yksi sormi siirtää, kaksi muuttaa kokoa ja kulmaa
+Kuva sivulla
+Enintään {1} kuvaa
+Kuvaa ei voitu avata
+{1}×
+Päiväkirja
+Uusi päiväkirja
+Päiväkirja {1}
+Koristele päiväkirja
+Päiväkirjan nimi
+#31
+Luo
+Etu
+Taka
+Tyhjennä
+Materiaali
+Nahka
+Pellava
+Kangas
+Voimapaperi
+Kirjaimet
+#32
+Kulta
+Hopea
+Kohokuvio
+Painettu
+Näytä nimi
+Paperietiketti
+Kuvio
+Ei mitään
+Värjää kuvio
+Pohjaväri
+#33
+Pohjaväri {1}
+Kansi {1}
+Poistetaanko tämän puolen kuva tai piirros?
+Käytä vain omia kuvia ja piirroksia. Kirjojen kannet eivät ole sallittuja.
+Päiväkirja lisätty
+Päiväkirja poistettu
+Lähetä
+Nimesi
+esim. Aino
+Sisällytä kuvat
+#34
+Pois päältä: vain teksti ja piirrokset lähetetään. Älä lähetä kuvia kirjojen kansista tai muiden teoksista.
+Lähetetään suoraan AirDropilla. Mitään ei tallenneta palvelimelle.
+Voit lähettää sen kenelle tahansa.
+Siitä tulee yhteinen ensimmäisen vastaajan kanssa. Sen jälkeen vain teidän kaksi laitettanne voivat avata sen.
+Lähetä: {1}
+Yhteinen päiväkirja: {1}.
+Lähetetään lukittuna. Vain teidän kaksi laitettanne voivat avata sen.
+Lukittu vastaanottajalle {1}. Muut saavat sen ilman merkintöjä henkilöltä {2}.
+Lähetä jollekin toiselle (omat merkinnät: {1})
+Lähettäjä: {1}. Voidaan lähettää vain: {2}.
+#35
+Lähetettyjä merkintöjä: {1}
+Päiväkirja tallennettu tiedostona
+Päiväkirjatiedostoa ei voitu avata
+Päiväkirja saapui. Sulje tämä näyttö, niin se menee hyllyyn
+”{1}”: uusia merkintöjä: {2}
+”{1}”: uusia {2}, muutettuja {3}
+”{1}”: ei uutta
+{1} vastasi päiväkirjassa ”{2}”
+Lisätty ”{2}”, yhteinen päiväkirja: {1}
+Vain {1} ja {2} voivat avata tämän päiväkirjan
+#36
+Tämä päiväkirja kulkee vain kahden henkilön välillä
+Toiselta laitteelta lähetettyä päiväkirjaa ei voi avata
+Lukittua päiväkirjaa ei voitu avata
+Tämä on lähettämäsi päiväkirja
+Henkilön {1} merkintöjä ei voi muokata
+toinen henkilö
+Ystävä
+lähettäjä
+omistaja
+vastaanottaja
+#37
+Avaa saatu päiväkirja
+Koristele hylly
+Käännä vetämällä
+Hyllytyylit
+Edellinen tyyli
+Seuraava tyyli
+Omat tyylit
+Oma tyyli {1}
+Edellinen oma tyyli
+Seuraava oma tyyli
+#38
+Puu ja kivi
+Eläin
+Kangas
+Puunsyy
+Visa
+Kalanruoto
+Rottinki
+Korkki
+Helmiäinen
+Marmori
+#39
+Terrazzo
+Ruutukuvio
+Leopardi
+Seepra
+Lehmä
+Tiikeri
+Kirahvi
+Dalmatialainen
+Python
+Krokotiili
+#40
+Pikkuruutu
+Skottiruutu
+Kukonaskel
+Maastokuvio
+Paisley
+Pallot
+Kukat
+Farkku
+Vakosametti
+Sametti
+#41
+Kuvio
+Tausta
+Palauta
+Oletus
+Tyhjä
+Tammi
+Pähkinäpuu
+Vaahtera
+Poistetaanko tyyli {1}?
+Tyylin nimi
+#42
+Nimeä tyyli
+Tallennustila ei riitä
+Enempää ei mahdu.
+Ei tallennettuja tyylejä
+{1}
+Valitse hylly
+Voit vaihtaa sen milloin vain Tyyli-kohdassa.
+Aloita
+Hylly {1} käytössä
+Kieli
+#43
+Ulkoasu
+Vaalea
+Tumma
+Puu
+Lokeroita rivillä
+Äänitehosteet
+Taustamusiikki
+Käyttöohje
+Ehdot, tietosuoja, lisenssit
+Kaikki tallennetaan vain tälle laitteelle
+#44
+Sovelluksen poistaminen poistaa kirjat, kuvat ja päiväkirjat. Päiväkirjan voi tallentaa tiedostona.
+Edellinen kuukausi
+Seuraava kuukausi
+Ei kirjoja tässä kuussa
+Ei kirjoja tänä päivänä
+Lisätty: {1}
+Luettu: {1}
+Luettu: {1}, lisätty: {2}
+Luettu: {1} · Lisätty: {2}
+{1}
+#45
+Hae nimellä
+Hae muistiinpanoista
+Kirjoja: {1}, päiväkirjoja: {2}
+Täällä ei ole vielä mitään
+Mitään ei löytynyt
+Merkintöjä: {1}
+Merkintöjä: {1}, sivuja: {2}/{3}
+Etsi {1} hyllystä
+{1}, etsi hyllystä
+{1}, luettu, etsi hyllystä
+#46
+{1}, kesken, etsi hyllystä
+Valitse lauseita sivulta
+Valitse lauseita
+Tallenna lause
+Poista kaikki merkinnät
+Sivu
+Korostuskynän väri
+Neonsitruuna
+Lime
+Pinkki
+#47
+Mandariini
+Liila
+Vedä sormella sanojen yli. Yksi napautus valitsee koko lauseen.
+Enintään {1} merkkiä
+Tekstiä ei löytynyt. Kuvaa uudelleen paremmassa valossa.
+Luetaan tekstiä
+Kuvaa ei voitu avata. Kuvaa uudelleen.
+Tekstiä ei voitu lukea. Kuvaa uudelleen.
+Lause kopioitu. Tarkista virheet
+Kuvaa sivu ja korosta
+#48
+Kopioi lause sivulta
+Kuvaa ei tallenneta.
+Kirjasi hyllyssä
+Skannaa viivakoodi, niin kirja ilmestyy oikeassa koossa.
+Omalla kannellaan
+Kuvaa kansi, niin selkä saa sen värin.
+Muistiinpanot ja päiväkirjat
+Muistiinpanot kirjoihin, päiväkirjaan sivu päivässä.
+Minne haluat
+Siirrä kirjaa pitämällä sitä painettuna. Zoomaa kahdella sormella.
+#49
+Lukemisen jälkeen
+Lause, joka jäi tänään mieleen
+Ohita
+Alku
+Enintään {1} sivua
+Lisätty päiväkirja ”{1}”
+(Piirros)
+Oma väri
+Poistetaanko ”{1}”? Myös kuvat ja muistiinpanot poistetaan.
+Poistetaanko ”{1}”? Myös kaikki siihen kirjoitettu poistetaan.
+#50
+Tallennettu nimellä {1}
+Jo tallennettu nimellä {1}
+{1} käytössä
+Kirja
+Myöhemmin
+Nimi (valinnainen)
+Vain kaksi henkilöä voi avata tämän päiväkirjan
+Vastaanotettu ”{1}”
+Aseta kulmat
+Aseta kulmat
+#51
+Vedä pisteet kulmiin. Zoomaa kahdella sormella.
+Jos se on väärin, piirrä kehys kirjan ympärille.
+Automaattinen
+kirjaa
+Kirjaa ei löytynyt. Vedä pisteet kulmiin.
+Vedä kulmat kirjan kulmiin
+Kuvat pysyvät tässä sovelluksessa.
+Nimi
+Zoomaus
+Ota {1}
+#52
+Ylhäällä
+Alhaalla
+{1}, kirjoja: {2}
+{1}, kesken {2}, etsi hyllystä
+{1}, luettu {2}, etsi hyllystä
+Käytä hyllyssä: {1}
+{1}
+{1}, etukansi
+{1}, takakansi
+Lisää rivi
+#53
+Poista alin rivi
+Lisää rivi, jossa on {1} lokeroa
+Lisää
+ensimmäinen kirja
+Lisää ensimmäinen kirja
+Rivi lisätty
+Lähetä tiedostona
+Viesteihin tai sähköpostiin. Tiedosto avautuu sovelluksessa 책일기.
+Menee suoraan lähellä olevaan iPhoneen. Myös siinä on oltava 책일기 uusimpana versiona. Mitään ei tallenneta palvelimelle.
+Ei avautunut toisessa laitteessa
+#54
+Asenna uusin 책일기 toiseen iPhoneen ja lähetä uudelleen.
+Lähetä AirDropilla, Viesteillä tai Maililla. Mitään ei tallenneta palvelimelle.
+Valmistellaan
+Hetki.
+Lähetetään, kun toinen hyväksyy
+Pidä iPhonet lähekkäin ja tämä näyttö auki.
+Lähetä uudelleen
+Tällä kertaa Safarin kautta. Lähetetään, kun toinen napauttaa Avaa.
+Lähetetään
+Lähetetty
+#55
+Paikallisverkko on pois päältä
+Salli paikallisverkko sovellukselle 책일기 Asetuksissa. Sitä tarvitaan vieressä olevan iPhonen löytämiseen.
+Avaa Asetukset
+Yhteys katkesi
+Pidä iPhonet lähekkäin ja lähetä uudelleen.
+Vastaanotetaan päiväkirjaa
+Etsitään toista iPhonea. Pidä ne lähekkäin.
+Vastaanotetaan ”{1}”
+Lähettäjä: {1}
+Toista iPhonea ei löytynyt
+#56
+Pidä iPhonet lähekkäin ja 책일기 auki lähettävässä laitteessa.
+Etsi uudelleen
+”{1}”
+Se on hyllyssä ensimmäisten näyttöjen jälkeen.
+Päivät
+Enintään {1} päivää
+{1} päivää
+1 vuosi
+Loppu
+Valitse {1} päivää
+#57
+Tänään
+{1} / {2}
+{1}, kirjoitettu
+Pidennä
+Muuta päiviä
+Päiviä, joilla on merkintä, ei voi jättää pois
+Kaikki merkityt päivät eivät mahdu
+Päiväkirjapassi
+Ensimmäinen päiväkirja
+Ilmainen
+#58
+Yksi päiväkirja
+Sinulla on
+Rajaton
+Niin monta päiväkirjaa kuin haluat, kukin enintään 365 päivää
+100 päivän päiväkirjoja: {1}
+Enintään 365 päivää, sivu päivässä
+100 päivää: {1}
+Ensimmäinen päiväkirja ilmaiseksi
+Maksu käynnissä
+App Storeen ei saada yhteyttä
+#59
+Maksa {1}
+Kertamaksu, ei uusiudu
+Palauta ostokset
+Käyttöehdot
+Tarkistetaan ostoksia
+Ei palautettavaa
+Ostettu
+Odottaa hyväksyntää
+Maksu ei onnistunut
+Rajaton passi palautettu
+#60
+책일기
+Laita kirjasi hyllyyn ja kirjoita joka päivä
+Hyväksy kaikki ja aloita
+Tallennetaan vain tälle laitteelle
+Sovelluksen poistaminen poistaa tietosi.
+Kirjakuvat näkyvät vain sinulle
+Kuvaa vain omia kirjojasi. Kuvat eivät poistu sovelluksesta.
+Yhteinen päiväkirja pysyy kahden kesken
+Lähetetään lukittuna, avautuu vain teidän kahdessa laitteessanne.
+Tietosuojakäytäntö
+#61
+Sovelluksen kuvake
+Turkoosi
+Musta
+Valkoinen
+Punainen
+Oranssi
+Vihreä
+Sininen
+Tummansininen
+Violetti
+#62
+Ruskea
+Skannaa uudelleen
+Henkilötietoja ei kerätä. Kirjakuvat, muistiinpanot, päiväkirjat ja asetukset tallennetaan vain tälle laitteelle.
+Kirjan hakua varten YES24-, openBD- tai Open Library -palveluun lähetetään vain viivakoodin numero. Kannet ladataan sieltä aina, kun ne näytetään.
+Päiväkirjat lähetetään salattuina suoraan kahden laitteen välillä ilman palvelinta. Vain jos linkki ei avaudu, käytetään verkkosivua, joka avaa sovelluksen (GitHub Pages); päiväkirjaa ei koskaan lähetetä tälle sivulle.
+Maksut käsittelee Apple. Sovellus tarkistaa vain, onko ostos tehty, eikä saa maksutietoja.
+Kameraa, kuvia ja paikallisverkkoa käytetään vain niitä vaativiin toimintoihin.
+Sovelluksen poistaminen poistaa kaikki tiedot. Varmuuskopiota tai synkronointia ei ole.
+책일기 on sovellus omien kirjojen kirjaamiseen ja päiväkirjan kirjoittamiseen.
+Kirjakuvat ovat kopioita omaan käyttöön. Kuvaa vain omistamiasi kirjoja, älä jaa muiden teoksia äläkä käytä niitä kaupallisesti.
+#63
+Itse kirjoittamasi päiväkirjan voit lähettää kenelle tahansa. Vaihdetut merkinnät avautuvat vain teidän kahdessa laitteessanne, ja saadun päiväkirjan voi lähettää takaisin vain lähettäjälle.
+Ensimmäinen päiväkirja on ilmainen 30 päivään asti. 100 päivän passi koskee yhtä päiväkirjaa. Rajattomalla passilla voit luoda niin monta päiväkirjaa kuin haluat, kukin enintään 365 päivää.
+Passit ovat kertaostoksia eivätkä uusiudu. Hyvitystä haetaan Applelta sen käytäntöjen mukaan.
+Laitteelle tallennettuja tietoja ei voi palauttaa. Säilytä tärkeät päiväkirjat tiedostoina.
+Hae
+Käytössä
+Syaani
+Magenta
+Keltainen
+Musta
+#64
+Hyllyn esikatselu, käännä vetämällä
+Avoin lähdekoodi ja fontit
+Ehdot ja tietosuoja
+Kirjan tiedot:
+Lisääminen ei onnistunut:
+, luettu
+, kesken
+Avaa päiväkirja {1}
+Kieli vaihdettu
+Käännä ylösalaisin
+#65
+C Syaani
+M Magenta
+Y Keltainen
+K Musta
+책일기 {1}

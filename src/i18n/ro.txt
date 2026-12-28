@@ -1,0 +1,710 @@
+#1
+Raft
+Calendar
+Note
+Stil
+Adaugă o carte
+Setări
+Închide
+Anulează
+OK
+Salvează
+#2
+Salvat
+Gata
+Șterge
+Șterge
+Înainte
+Mai mult
+Vezi
+Toate
+Meniul aplicației
+Raftul meu
+#3
+Notele mele
+2
+3
+4
+Compartimente pe rând: {1}
+Compartimente pe rând: {1}
+Compartimente pe rând
+Cărțile își păstrează ordinea
+Atinge pentru a scoate, ține apăsat pentru a muta
+{1}, cotor
+#4
+La început
+La sfârșit
+Niciun compartiment liber.
+Carte nouă
+Carte nouă {1}
+Carte adăugată
+Carte ștearsă
+Fotografiază o carte
+Scanează un cod de bare
+Adăugată la mărimea reală
+#5
+Scrie titlul
+Fără cod de bare
+Fotografiază și cotorul
+Fixează colțurile manual
+Creează un jurnal
+Alege coperta și datele
+Deschide un jurnal primit
+Un fișier de jurnal primit (.saidiary)
+Cu fotografiile și desenele tale
+Cotor, față, apoi spate
+#6
+Cod de bare
+Îndreaptă spre codul de bare
+Citește codul de pe ecran
+Scrie numărul
+Dintr-o fotografie
+Scrie titlul
+Bliț
+Carte găsită
+Se caută
+Cititorul de coduri nu a putut porni
+#7
+Folosește codul cărții care începe cu 978 sau 979
+Camera nu poate fi deschisă. Scrie numărul sau alege o fotografie.
+Codul de bare nu a putut fi citit
+Apropie-te sau scrie numărul.
+Încearcă din nou
+Niciun cod de bare în fotografie
+Fotografia nu a putut fi citită
+Scrie numărul codului de bare
+Cele 13 cifre de sub codul de bare (ISBN)
+Înapoi la cameră
+#8
+Scrie cele 13 cifre care încep cu 978 sau 979
+Datele cărții nu au putut fi încărcate
+Cartea nu a fost găsită
+Verifică conexiunea la internet
+Nu există pe YES24. Cod {1}
+Nu apare nicăieri. Cod {1}
+Copertă: {1}
+YES24
+Pagini: {1}
+Pagini: {1}, mărime estimată
+#9
+Mărime estimată
+Pagini: {1}, {2} × {3} × {4} mm
+Coperta nu se potrivește cu forma cărții. Refă fotografia
+E deja pe raftul tău
+Cotorul are culoarea copertei
+Fotografiază coperta și cotorul se va potrivi
+Pune pe raft
+Se adaugă
+Fotografiază coperta
+Refă fotografia copertei
+#10
+Fotografiază coperta
+Fața, apoi spatele. Spatele este opțional.
+Adaugă fără copertă
+Altă carte
+Refă
+de {1}
+de {1}, {2}
+Coperta nu a fost fotografiată. Încerci din nou?
+Nu s-a putut adăuga: {1}
+Numărul de pagini dă grosimea.
+#11
+Titlu
+Fără titlu
+Autor
+Autor (opțional)
+Pagini
+Pagini (opțional)
+Cameră
+Fotografiază
+Cotor
+Față
+#12
+Spate
+{1} {2}/{3}
+Coperta din față
+Coperta din spate
+Coperta din spate
+Cotor
+Copertă
+Fotografiază tot cotorul, în picioare
+Fotografiază toată fața
+Fotografiază tot spatele
+#13
+Dacă apar reflexii, schimbă unghiul
+Atinge X pentru a sări peste
+O clipă
+Se caută cartea
+Găsită
+Atinge bifa sau cartea potrivită.
+Atinge bifa sau mută punctele.
+Trage punctele la colțuri sau refă fotografia.
+Cartea iese din cadru. Fotografiaz-o în întregime.
+Apar reflexii. Schimbă unghiul și încearcă din nou.
+#14
+Fotografia este întunecată. Refă-o la lumină mai bună.
+Altă carte selectată. Dacă e corect, atinge bifa.
+Găsită din nou. Dacă e corect, atinge bifa.
+Nu a fost găsită. Mută punctele.
+Se îndreaptă fotografia
+Fotografia nu a putut fi procesată. Refă-o
+Fotografia nu a putut fi citită. O refaci?
+Fotografia nu a putut fi citită. Alegi alta?
+O poți fotografia mai târziu, din pagina cărții
+Folosește
+#15
+Anulează modificarea
+Salvat
+Nu s-a putut salva
+Aceeași mărime ca „{1}”
+Datele cărții
+Totul este opțional și se poate schimba mai târziu.
+Titlu (sau „Carte nouă {1}”)
+Mărime
+Ca în fotografie
+După proporții
+#16
+Buzunar
+Bandă desenată
+Roman
+Standard
+Mare
+Revistă
+{1} mm înălțime, circa {2} mm grosime
+Ca în fotografie
+Închide cartea
+Deschide cartea
+#17
+Înapoi la raft
+Favorită
+Starea lecturii
+De citit
+Citesc
+Citită
+Început
+Sfârșit
+Începută la
+Adăugată la
+#18
+Zile de lectură: {1}
+Ziua {1}
+Citită. Marcată la {1}
+Note de lectură
+Scrie note de lectură
+Deschide notele
+Fraze salvate
+Nicio frază încă
+Frază
+Adaugă o frază
+#19
+Scrie o frază
+Fraze: {1}
+Șterge fraza
+Ștergi această frază?
+O frază care ți-a rămas în minte
+pagina
+Fraza nu este salvată. Dacă închizi, se pierde.
+Scrie mai departe
+Fotografii
+Părțile fără fotografie iau culoarea cotorului.
+#20
+Atinge pentru a reface fotografia
+Fără fotografie ({1}), atinge pentru a face una
+Coperta a fost desenată de aplicație. Atinge pentru a o fotografia.
+Cotorul a fost creat din titlu și din culoarea copertei. Atinge pentru a-l schimba.
+Coperta este de la YES24, iar cotorul a fost creat din titlu. Atinge pentru fotografia ta.
+Fotografie de la YES24. Atinge pentru fotografia ta.
+Copertă: {1}. Atinge pentru fotografia ta.
+Datele cărții: {1}
+Copertă: {1}
+Un deget rotește, două degete măresc
+#21
+Editură
+Format
+Schimbă titlul
+Redenumește
+Titlul cărții
+Se deschide spre
+Stânga
+Dreapta
+Dreapta (manga)
+Acum se deschide spre dreapta
+#22
+Acum se deschide spre stânga
+Întoarce cotorul
+Șterge cartea
+Se pot trimite doar jurnale
+Scrie
+Auto
+Două
+Una
+Pagina anterioară
+Pagina următoare
+#23
+Hârtie și font
+Hârtie
+Font
+Maru Buri
+De mână
+Cu serife
+Pixel
+Crem
+Alb
+Roz
+#24
+Mentă
+Bleu
+Lavandă
+Noapte
+Ecran verde
+Ecran chihlimbar
+Decorează coperta
+Trimite prin AirDrop
+Trimite acest jurnal
+Șterge jurnalul
+#25
+Oprește sunetul de tastare
+Pornește sunetul de tastare
+Sunet de tastare pornit
+Sunet de tastare oprit
+Însemnări: {1}, pagini: {2}/{3}
+{1}, continuare
+Nimic scris încă
+Din {1}
+Un jurnal de la {1}
+Scrie o însemnare
+#26
+Scrie însemnarea de azi
+Text
+Schimbă data
+Azi
+Adaugă un desen
+Editează desenul
+Șterge desenul
+Ștergi desenul?
+Desenul meu
+Desenează
+#27
+Șterge însemnarea
+Ștergi această însemnare?
+Textul nu este salvat. Dacă închizi, se pierde.
+Desenul nu este salvat. Dacă închizi, se pierde.
+Coperta nu este salvată. Dacă închizi, se pierde.
+Desenează mai departe
+Decorează mai departe
+Cel mult {1} pagini, cu {2} prea mult
+Ocupă pagini: {1}, rămân: {2}
+Pagini rămase: {1}
+#28
+Jurnalul este plin. Creează unul nou
+Cel mult {1} pagini
+Subțire
+Mediu
+Gros
+Radieră
+Șterge tot
+Culoarea {1}
+Altă culoare
+Adaugă o fotografie
+#29
+Fă o fotografie
+Elimină
+Mărime
+Mărimea fotografiei
+Înclinare
+Înclinarea fotografiei
+Fără chenar
+Chenar alb
+Cerc
+Fotografie instant
+#30
+Un deget mută, două degete redimensionează și rotesc
+Fotografie pe pagină
+Cel mult {1} fotografii
+Fotografia nu a putut fi deschisă
+{1}×
+Jurnal
+Jurnal nou
+Jurnal {1}
+Decorează jurnalul
+Numele jurnalului
+#31
+Creează
+Față
+Spate
+Golește
+Material
+Piele
+In
+Pânză
+Kraft
+Inscripție
+#32
+Aurie
+Argintie
+În relief
+Tipărită
+Arată numele
+Etichetă de hârtie
+Model
+Fără
+Colorează modelul
+Culoare de bază
+#33
+Culoare de bază {1}
+Coperta {1}
+Ștergi fotografia sau desenul de pe această parte?
+Folosește doar fotografiile și desenele tale. Copertele de cărți nu sunt permise.
+Jurnal adăugat
+Jurnal șters
+Trimite
+Numele tău
+de ex. Ana
+Include fotografiile
+#34
+Oprit: se trimit doar textul și desenele. Nu trimite fotografii cu coperte de cărți sau lucrările altora.
+Se trimite direct prin AirDrop. Nimic nu se păstrează pe un server.
+Îl poți trimite oricui.
+Devine un jurnal comun cu prima persoană care răspunde. De atunci, doar cele două dispozitive ale voastre îl pot deschide.
+Trimite către {1}
+Un jurnal comun cu {1}.
+Se trimite blocat. Doar cele două dispozitive ale voastre îl pot deschide.
+Blocat pentru {1}. Ceilalți îl primesc fără însemnările de la {2}.
+Trimite altcuiva (însemnările mele: {1})
+Primit de la {1}. Poate fi trimis doar către {2}.
+#35
+Însemnări trimise: {1}
+Jurnal salvat ca fișier
+Fișierul jurnalului nu a putut fi deschis
+A sosit un jurnal. Închide acest ecran pentru a-l pune pe raft
+„{1}”: însemnări noi: {2}
+„{1}”: noi: {2}, modificate: {3}
+„{1}”: nimic nou
+{1} a răspuns în „{2}”
+S-a adăugat „{2}”, jurnalul comun cu {1}
+Doar {1} și {2} pot deschide acest jurnal
+#36
+Acest jurnal circulă doar între cele două persoane
+Un jurnal de pe alt dispozitiv nu poate fi deschis
+Jurnalul blocat nu a putut fi deschis
+Acest jurnal a fost trimis de tine
+Însemnările lui {1} nu pot fi editate
+cealaltă persoană
+Prieten
+expeditorul
+autorul
+destinatarul
+#37
+Deschide un jurnal primit
+Decorează raftul
+Trage pentru a roti
+Stiluri de raft
+Stilul anterior
+Stilul următor
+Stilurile mele
+Stilul meu {1}
+Anteriorul din stilurile mele
+Următorul din stilurile mele
+#38
+Lemn și piatră
+Animale
+Textile
+Fibră de lemn
+Rădăcină
+Spic
+Ratan
+Plută
+Sidef
+Marmură
+#39
+Terrazzo
+Tablă de șah
+Leopard
+Zebră
+Vacă
+Tigru
+Girafă
+Dalmațian
+Piton
+Crocodil
+#40
+Vichy
+Tartan
+Picior de cocoș
+Camuflaj
+Paisley
+Buline
+Flori
+Denim
+Raiat
+Catifea
+#41
+Model
+Fundal
+Resetează
+Implicit
+Gol
+Stejar
+Nuc
+Arțar
+Ștergi stilul {1}?
+Numele stilului
+#42
+Dă un nume stilului
+Spațiu insuficient
+Nu mai încape nimic.
+Niciun stil salvat
+{1}
+Alege un raft
+Îl poți schimba oricând din Stil.
+Începe
+Raft aplicat: {1}
+Limbă
+#43
+Aspect
+Luminos
+Întunecat
+Lemn
+Compartimente pe rând
+Efecte sonore
+Muzică de fundal
+Cum se folosește
+Termeni, confidențialitate, licențe
+Totul se păstrează doar pe acest dispozitiv
+#44
+Ștergerea aplicației șterge cărțile, fotografiile și jurnalele. Un jurnal poate fi păstrat ca fișier.
+Luna anterioară
+Luna următoare
+Nicio carte în această lună
+Nicio carte în această zi
+Adăugate: {1}
+Citite: {1}
+Citite: {1}, adăugate: {2}
+Citite: {1} · Adăugate: {2}
+{1}
+#45
+Caută după titlu
+Caută în note
+Cărți: {1}, jurnale: {2}
+Nimic aici încă
+Niciun rezultat
+Însemnări: {1}
+Însemnări: {1}, pagini: {2}/{3}
+Caută „{1}” pe raft
+{1}, caută pe raft
+{1}, citită, caută pe raft
+#46
+{1}, citesc, caută pe raft
+Alege fraze din pagină
+Alege fraze
+Salvează fraza
+Șterge toate marcajele
+Pagina
+Culoarea markerului
+Lămâie neon
+Lime
+Roz
+#47
+Mandarină
+Liliac
+Trece degetul peste cuvinte. O atingere alege toată fraza.
+Cel mult {1} caractere
+Niciun text găsit. Refă fotografia la lumină mai bună.
+Se citește textul
+Fotografia nu a putut fi deschisă. Refă-o.
+Textul nu a putut fi citit. Refă fotografia.
+Frază copiată. Verifică greșelile
+Fotografiază o pagină și subliniază
+#48
+Copiază o frază dintr-o pagină
+Fotografia nu se salvează.
+Cărțile tale pe raft
+Scanează codul de bare și cartea apare la mărimea reală.
+Cu propria copertă
+Fotografiază coperta și cotorul îi ia culoarea.
+Note și jurnale
+Note în cărți, o pagină pe zi în jurnal.
+Unde vrei tu
+Ține apăsată o carte pentru a o muta. Mărește cu două degete.
+#49
+După lectură
+O frază care mi-a rămas azi în minte
+Sari peste
+Început
+Până la {1} pagini
+S-a adăugat jurnalul „{1}”
+(Desen)
+Culoare proprie
+Ștergi „{1}”? Se șterg și fotografiile și notele.
+Ștergi „{1}”? Se șterge și tot ce e scris în el.
+#50
+Salvat ca {1}
+Deja salvat ca {1}
+{1} aplicat
+Carte
+Mai târziu
+Titlu (opțional)
+Doar cele două persoane pot deschide acest jurnal
+S-a primit „{1}”
+Fixează colțurile
+Fixează colțurile
+#51
+Trage punctele la colțuri. Mărește cu două degete.
+Dacă nu e corect, desenează un chenar în jurul cărții.
+Automat
+cărți
+Cartea nu a fost găsită. Trage punctele la colțuri.
+Trage colțurile spre carte
+Fotografiile rămân în această aplicație.
+Nume
+Zoom
+Scoate „{1}”
+#52
+Sus
+Jos
+{1}, cărți: {2}
+{1}, citesc {2}, caută pe raft
+{1}, citită {2}, caută pe raft
+Folosește pe raft: {1}
+{1}
+{1}, coperta din față
+{1}, coperta din spate
+Adaugă un rând
+#53
+Elimină rândul de jos
+Adaugă un rând cu {1} compartimente
+Adaugă
+prima carte
+Adaugă prima carte
+S-a adăugat un rând
+Trimite ca fișier
+Pentru mesaje sau e-mail. Fișierul se deschide cu 책일기.
+Ajunge direct la un iPhone din apropiere. Și acela are nevoie de ultima versiune 책일기. Nimic nu se păstrează pe un server.
+Nu s-a deschis pe celălalt dispozitiv
+#54
+Instalează ultima versiune 책일기 pe celălalt iPhone și trimite din nou.
+Trimite prin AirDrop, Mesaje sau Mail. Nimic nu se păstrează pe un server.
+Se pregătește
+O clipă, te rugăm.
+Se trimite când cealaltă persoană acceptă
+Ține ambele iPhone-uri aproape și acest ecran deschis.
+Trimite din nou
+De data aceasta prin Safari. Se trimite când cealaltă persoană atinge Deschide.
+Se trimite
+Trimis
+#55
+Rețeaua locală este oprită
+Pornește rețeaua locală pentru 책일기 în Setări. Este necesară pentru a găsi iPhone-ul din apropiere.
+Deschide Setări
+Conexiunea s-a întrerupt
+Apropie cele două iPhone-uri și trimite din nou.
+Se primește un jurnal
+Se caută celălalt iPhone. Ține-le aproape.
+Se primește „{1}”
+De la {1}
+Celălalt iPhone nu a fost găsit
+#56
+Ține ambele iPhone-uri aproape și 책일기 deschisă pe cel care trimite.
+Caută din nou
+„{1}”
+Va fi pe raft după primele ecrane.
+Date
+Până la {1} zile
+{1} zile
+1 an
+Sfârșit
+Alege zile: {1}
+#57
+Azi
+{1} / {2}
+{1}, scris
+Prelungește
+Schimbă datele
+Zilele cu însemnări nu pot fi excluse
+Nu încap toate zilele cu însemnări
+Pachet pentru jurnale
+Primul jurnal
+Gratuit
+#58
+Un jurnal
+Deținut
+Nelimitat
+Oricâte jurnale, fiecare până la 365 de zile
+Jurnale de 100 de zile: {1}
+Până la 365 de zile, o pagină pe zi
+100 de zile: {1}
+Primul jurnal e gratuit
+Plată în curs
+App Store nu este disponibil
+#59
+Plătește {1}
+Plată unică, fără reînnoire
+Restabilește achizițiile
+Termeni de utilizare
+Se verifică achizițiile
+Nimic de restabilit
+Cumpărat
+Se așteaptă aprobarea
+Plata nu a reușit
+Pachet nelimitat restabilit
+#60
+책일기
+Pune-ți cărțile pe raft și scrie zilnic
+Accept tot și încep
+Păstrat doar pe acest dispozitiv
+Ștergerea aplicației șterge însemnările.
+Fotografiile cărților le vezi doar tu
+Fotografiază doar cărțile tale. Fotografiile nu părăsesc aplicația.
+Jurnalul comun rămâne între voi doi
+Trimis blocat, deschis doar pe cele două dispozitive ale voastre.
+Politica de confidențialitate
+#61
+Pictograma aplicației
+Turcoaz
+Negru
+Alb
+Roșu
+Portocaliu
+Verde
+Albastru
+Bleumarin
+Mov
+#62
+Maro
+Scanează din nou
+Nu se colectează date personale. Fotografiile cărților, notele, jurnalele și setările se păstrează doar pe acest dispozitiv.
+Pentru a căuta o carte, către YES24, openBD sau Open Library se trimite doar numărul codului de bare. Copertele se încarcă de acolo la fiecare afișare.
+Jurnalele se trimit criptate, direct între cele două dispozitive, fără server. Doar dacă linkul nu se deschide se folosește o pagină web care deschide aplicația (GitHub Pages); jurnalul nu ajunge niciodată pe acea pagină.
+Plățile sunt procesate de Apple. Aplicația verifică doar dacă există o achiziție și nu primește date de plată.
+Camera, fotografiile și rețeaua locală se folosesc doar pentru funcțiile care au nevoie de ele.
+Ștergerea aplicației șterge toate însemnările. Nu există copie de rezervă sau sincronizare.
+책일기 este o aplicație pentru evidența cărților tale și pentru scris jurnale.
+Fotografiile cărților sunt copii pentru uz personal. Fotografiază doar cărțile tale, nu distribui lucrările altora și nu le folosi comercial.
+#63
+Un jurnal scris de tine poate fi trimis oricui. Însemnările schimbate se deschid doar pe cele două dispozitive ale voastre, iar un jurnal primit poate fi trimis înapoi doar expeditorului.
+Primul jurnal este gratuit până la 30 de zile. Pachetul de 100 de zile este valabil pentru un jurnal. Pachetul nelimitat permite oricâte jurnale, fiecare până la 365 de zile.
+Pachetele sunt achiziții unice și nu se reînnoiesc. Rambursările se cer la Apple, conform politicii Apple.
+Datele păstrate pe dispozitiv nu pot fi recuperate. Păstrează jurnalele importante ca fișiere.
+Caută
+Activ
+Cyan
+Magenta
+Galben
+Negru
+#64
+Previzualizarea raftului, trage pentru a roti
+Open source și fonturi
+Termeni și confidențialitate
+Detalii despre carte:
+Nu s-a putut adăuga:
+, citită
+, în curs de citire
+Deschide jurnalul {1}
+Limba a fost schimbată
+Întoarce cu susul în jos
+#65
+C Cyan
+M Magenta
+Y Galben
+K Negru
+책일기 {1}

@@ -1,0 +1,710 @@
+#1
+Estante
+Calendário
+Notas
+Estilo
+Adicionar um livro
+Ajustes
+Fechar
+Cancelar
+OK
+Salvar
+#2
+Salvo
+Concluído
+Excluir
+Excluir
+Seguinte
+Mais
+Ver
+Tudo
+Menu do app
+Minha estante
+#3
+Minhas notas
+2
+3
+4
+{1} vãos por fileira
+Vãos por fileira: {1}
+Vãos por fileira
+Os livros mantêm a ordem
+Toque para tirar, segure para mover
+{1}, lombada
+#4
+No início
+No fim
+Nenhum vão livre.
+Novo livro
+Novo livro {1}
+Livro adicionado
+Livro excluído
+Fotografar um livro
+Escanear código de barras
+Adicionado em tamanho real
+#5
+Digitar o título
+Sem código de barras
+Fotografar também a lombada
+Ajustar os cantos à mão
+Criar um diário
+Escolha a capa e as datas
+Abrir um diário recebido
+Arquivo de diário recebido (.saidiary)
+Com suas fotos e desenhos
+Lombada, capa e contracapa
+#6
+Código de barras
+Aponte para o código de barras
+Ler o código da tela
+Digitar número
+De uma foto
+Digitar título
+Flash
+Livro encontrado
+Procurando
+Não foi possível iniciar o leitor de códigos
+#7
+Use o código do livro que começa com 978 ou 979
+Não foi possível abrir a câmera. Digite o número ou escolha uma foto.
+Não foi possível ler o código
+Chegue mais perto ou digite o número.
+Tentar novamente
+Nenhum código encontrado na foto
+Não foi possível ler a foto
+Digite o número do código
+Os 13 dígitos abaixo do código (ISBN)
+Voltar à câmera
+#8
+Digite os 13 dígitos que começam com 978 ou 979
+Não foi possível carregar os dados do livro
+Livro não encontrado
+Verifique sua conexão com a internet
+Não está no YES24. Código {1}
+Livro não registrado. Código {1}
+Capa de {1}
+YES24
+{1} {1|página|páginas}
+{1} páginas, tamanho estimado
+#9
+Tamanho estimado
+{1} {1|página|páginas}, {2} × {3} × {4} mm
+A capa não corresponde ao formato do livro. Tire a foto de novo
+Já está na sua estante
+A lombada usa a cor da capa
+Fotografe a capa para combinar a lombada
+Colocar na estante
+Adicionando
+Fotografar a capa
+Refazer a capa
+#10
+Fotografar a capa
+Capa e depois contracapa. A contracapa é opcional.
+Adicionar sem capa
+Outro livro
+Refazer
+de {1}
+de {1}, {2}
+A foto não foi tirada. Tentar novamente?
+Não foi possível adicionar: {1}
+As páginas definem a espessura.
+#11
+Título
+Sem título
+Autor
+Autor (opcional)
+Páginas
+Páginas (opcional)
+Câmera
+Tirar foto
+Lombada
+Capa
+#12
+Contracapa
+{1} {2}/{3}
+Capa
+Contracapa
+Contracapa
+Lombada
+Capa
+Fotografe toda a lombada, em pé
+Fotografe toda a capa
+Fotografe toda a contracapa
+#13
+Se houver reflexo, mude o ângulo
+Toque em X para pular
+Um momento
+Procurando o livro
+Encontrado
+Toque na marca ou no livro certo.
+Toque na marca ou arraste os pontos.
+Arraste os pontos até os cantos ou tire a foto de novo.
+O livro saiu do quadro. Tire a foto com o livro inteiro.
+Há reflexo. Mude o ângulo e tire a foto de novo.
+#14
+A foto está escura. Tire de novo com mais luz.
+Outro livro selecionado. Toque na marca se estiver certo.
+Encontrado de novo. Toque na marca se estiver certo.
+Não encontrado. Arraste os pontos.
+Endireitando a foto
+Não foi possível processar a foto. Tire de novo
+Não foi possível ler a foto. Tirar de novo?
+Não foi possível ler a foto. Escolher outra?
+Você pode fotografar depois, no livro
+Usar esta
+#15
+Desfazer
+Salvo
+Não foi possível salvar
+Mesmo tamanho de “{1}”
+Dados do livro
+Tudo é opcional e pode ser alterado depois.
+Título (ou “Novo livro {1}”)
+Tamanho
+Como na foto
+Por proporção
+#16
+Bolso
+Quadrinhos
+Romance
+Padrão
+Grande
+Revista
+{1} mm de altura, cerca de {2} mm de espessura
+Como na foto
+Fechar o livro
+Abrir o livro
+#17
+Voltar à estante
+Favorito
+Status de leitura
+Para ler
+Lendo
+Lido
+Início
+Fim
+Começado em
+Adicionado em
+#18
+Lido em {1|dia|dias}
+Dia {1}
+Terminado. Marcado em {1}
+Notas de leitura
+Escrever notas de leitura
+Abrir notas de leitura
+Trechos salvos
+Nenhum trecho ainda
+Trecho
+Adicionar um trecho
+#19
+Digitar um trecho
+{1} {1|trecho|trechos}
+Excluir este trecho
+Excluir este trecho?
+Uma frase que marcou você
+página
+O trecho não foi salvo. Ao fechar, ele será perdido.
+Continuar escrevendo
+Fotos
+Os lados sem foto usam a cor da lombada.
+#20
+Toque para refazer
+Sem foto ({1}), toque para tirar
+A capa foi desenhada pelo app. Toque para fotografar.
+A lombada foi feita com o título e a cor da capa. Toque para mudar.
+A capa é do YES24 e a lombada foi feita com o título. Toque para usar sua foto.
+Foto do YES24. Toque para usar a sua.
+Capa de {1}. Toque para usar sua foto.
+Dados do livro: {1}
+Capa: {1}
+Um dedo gira, dois dedos ampliam
+#21
+Editora
+Formato
+Alterar título
+Renomear
+Título do livro
+Abre para
+Esquerda
+Direita
+Direita (mangá)
+Agora abre para a direita
+#22
+Agora abre para a esquerda
+Virar a lombada
+Excluir livro
+Só diários podem ser enviados
+Escrever
+Auto
+Duas
+Uma
+Página anterior
+Próxima página
+#23
+Papel e letra
+Papel
+Letra
+Maru Buri
+Manuscrita
+Serif
+Pixel
+Creme
+Branco
+Rosa
+#24
+Menta
+Céu
+Lavanda
+Noite
+Tela verde
+Tela âmbar
+Decorar a capa
+Enviar por AirDrop
+Enviar este diário
+Excluir diário
+#25
+Desativar som de digitação
+Ativar som de digitação
+Som de digitação ativado
+Som de digitação desativado
+{1} {1|registro|registros}, {2}/{3} {3|página|páginas}
+{1}, continuação
+Nada escrito ainda
+Desde {1}
+Um diário de {1}
+Escrever um registro
+#26
+Escrever o registro de hoje
+Texto
+Mudar a data
+Hoje
+Adicionar um desenho
+Editar o desenho
+Excluir desenho
+Excluir o desenho?
+Meu desenho
+Desenhar
+#27
+Excluir registro
+Excluir este registro?
+O texto não foi salvo. Ao fechar, ele será perdido.
+O desenho não foi salvo. Ao fechar, ele será perdido.
+A capa não foi salva. Ao fechar, ela será perdida.
+Continuar desenhando
+Continuar decorando
+No máximo {1} páginas, {2} a mais
+Ocupa {1} páginas, restam {2}
+Páginas restantes: {1}
+#28
+Este diário está cheio. Crie um novo
+No máximo {1} páginas
+Fino
+Médio
+Grosso
+Borracha
+Apagar tudo
+Cor {1}
+Outra cor
+Adicionar uma foto
+#29
+Tirar uma foto
+Remover
+Tamanho
+Tamanho da foto
+Inclinação
+Inclinação da foto
+Sem borda
+Borda branca
+Círculo
+Foto instantânea
+#30
+Um dedo move, dois dedos mudam o tamanho e giram
+Foto na página
+No máximo {1} fotos
+Não foi possível abrir a foto
+{1}×
+Diário
+Novo diário
+Diário {1}
+Decorar o diário
+Nome do diário
+#31
+Criar
+Frente
+Verso
+Limpar
+Material
+Couro
+Linho
+Tecido
+Kraft
+Gravação
+#32
+Dourado
+Prateado
+Em relevo
+Impresso
+Mostrar o nome
+Etiqueta de papel
+Estampa
+Nenhuma
+Tingir a estampa
+Cor de base
+#33
+Cor de base {1}
+Capa {1}
+Excluir a foto ou o desenho deste lado?
+Use apenas suas próprias fotos e desenhos. Capas de livros não são permitidas.
+Diário adicionado
+Diário excluído
+Enviar
+Seu nome
+ex.: Ana
+Incluir fotos
+#34
+Desativado: só texto e desenhos são enviados. Não envie fotos de capas de livros nem de obras de outras pessoas.
+Enviado diretamente por AirDrop. Nada fica em um servidor.
+Você pode enviar para qualquer pessoa.
+Ele vira um diário compartilhado com a primeira pessoa que responder. Depois disso, só abre nos dois aparelhos de vocês.
+Enviar para {1}
+Um diário compartilhado com {1}.
+Enviado bloqueado. Só abre nos dois aparelhos de vocês.
+Enviado bloqueado para {1}. Outras pessoas recebem sem os textos de {2}.
+Enviar para outra pessoa (meus registros: {1})
+Recebido de {1}. Só pode ser enviado para {2}.
+#35
+Registros enviados: {1}
+Diário salvo como arquivo
+Não foi possível abrir o arquivo do diário
+Chegou um diário. Feche esta tela para colocá-lo na estante
+“{1}”: {2|novo registro|novos registros}
+“{1}”: {2} novos, {3} atualizados
+“{1}”: nada de novo
+{1} respondeu em “{2}”
+“{2}” adicionado, seu diário compartilhado com {1}
+Só {1} e {2} podem abrir este diário
+#36
+Este diário só pode passar entre suas duas pessoas
+Um diário enviado de outro aparelho não pode ser aberto
+Não foi possível abrir o diário bloqueado
+Este diário foi enviado por você
+Os textos de {1} não podem ser editados
+a outra pessoa
+Amigo
+quem enviou
+quem criou
+quem recebeu
+#37
+Abrir um diário recebido
+Decorar sua estante
+Arraste para girar
+Estilos de estante
+Estilo anterior
+Próximo estilo
+Meus estilos
+Meu estilo {1}
+Anterior dos meus estilos
+Próximo dos meus estilos
+#38
+Madeira e pedra
+Animal
+Tecido
+Veio da madeira
+Raiz
+Espinha de peixe
+Rattan
+Cortiça
+Madrepérola
+Mármore
+#39
+Granilite
+Xadrez
+Leopardo
+Zebra
+Vaca
+Tigre
+Girafa
+Dálmata
+Píton
+Crocodilo
+#40
+Vichy
+Tartan
+Pied de poule
+Camuflado
+Paisley
+Bolinhas
+Floral
+Jeans
+Veludo cotelê
+Veludo
+#41
+Estampa
+Fundo
+Restaurar
+Padrão
+Vazio
+Carvalho
+Nogueira
+Bordo
+Excluir o estilo {1}?
+Nome do estilo
+#42
+Dê um nome a este estilo
+Espaço insuficiente
+Não cabe mais.
+Nenhum estilo salvo
+{1}
+Escolha uma estante
+Você pode mudar quando quiser em Estilo.
+Começar
+Estante {1} aplicada
+Idioma
+#43
+Aparência
+Claro
+Escuro
+Madeira
+Vãos por fileira
+Efeitos sonoros
+Música de fundo
+Como usar
+Termos, privacidade, licenças
+Tudo fica salvo apenas neste aparelho
+#44
+Ao excluir o app, seus livros, fotos e diários são excluídos. Um diário pode ser guardado como arquivo.
+Mês anterior
+Próximo mês
+Nenhum livro neste mês
+Nenhum livro neste dia
+Adicionados: {1}
+Lidos: {1}
+Lidos: {1}, adicionados: {2}
+Lidos: {1} · Adicionados: {2}
+{1}
+#45
+Buscar por título
+Buscar nas notas
+{1} {1|livro|livros}, {2} {2|diário|diários}
+Nada aqui ainda
+Nada encontrado
+{1} {1|registro|registros}
+{1} {1|registro|registros}, {2}/{3} {3|página|páginas}
+Encontrar {1} na estante
+{1}, encontrar na estante
+{1}, lido, encontrar na estante
+#46
+{1}, lendo, encontrar na estante
+Escolher trechos da página
+Escolher trechos
+Salvar trecho
+Apagar todas as marcas
+A página
+Cor do marca-texto
+Limão neon
+Lima
+Rosa
+#47
+Tangerina
+Lilás
+Passe o dedo sobre as palavras. Um toque seleciona a frase inteira.
+No máximo {1} caracteres
+Nenhum texto encontrado. Tire a foto com mais luz.
+Lendo o texto
+Não foi possível abrir a foto. Tire de novo.
+Não foi possível ler o texto. Tire a foto de novo.
+Trecho copiado. Confira se há erros
+Fotografe uma página e destaque
+#48
+Copiar um trecho de uma página
+A foto não é salva.
+Seus livros na estante
+Escaneie o código e o livro aparece em tamanho real.
+Com a própria capa
+Fotografe a capa e a lombada ganha a mesma cor.
+Notas e diários
+Notas nos seus livros, uma página por dia no diário.
+Onde você quiser
+Segure um livro para movê-lo. Amplie com dois dedos.
+#49
+Depois de ler
+Uma frase que ficou comigo hoje
+Pular
+Início
+Até {1} páginas
+Diário “{1}” adicionado
+(Desenho)
+Misturar uma cor
+Excluir “{1}”? As fotos e notas também serão excluídas.
+Excluir “{1}”? Tudo o que foi escrito nele também será excluído.
+#50
+Salvo como {1}
+Já está salvo como {1}
+{1} aplicado
+Livro
+Mais tarde
+Título (opcional)
+Só as duas pessoas dele podem abrir este diário
+Você recebeu “{1}”
+Ajustar os cantos
+Ajuste os cantos
+#51
+Arraste os pontos até os cantos. Amplie com dois dedos.
+Se não estiver certo, desenhe um quadro em volta do livro.
+Automático
+livros
+Livro não encontrado. Arraste os pontos até os cantos.
+Arraste os cantos até o livro
+As fotos ficam neste app.
+Nome
+Ampliar
+Tirar {1}
+#52
+Em cima
+Embaixo
+{1}, {2} {2|livro|livros}
+{1}, lendo {2}, encontrar na estante
+{1}, lido {2}, encontrar na estante
+Usar {1} na estante
+{1}
+{1}, capa
+{1}, contracapa
+Adicionar uma fileira
+#53
+Remover a fileira de baixo
+Adicionar mais uma fileira de {1} vãos
+Adicione seu
+primeiro livro
+Adicione seu primeiro livro
+Uma fileira foi adicionada
+Enviar como arquivo
+Para mensagens ou e-mail. O arquivo abre com o 책일기.
+Vai direto para um iPhone próximo, que também precisa da versão mais recente do 책일기. Nada fica em um servidor.
+Não abriu no outro aparelho
+#54
+Instale a versão mais recente do 책일기 no outro iPhone e envie de novo.
+Envie por AirDrop, Mensagens ou e-mail. Nada fica em um servidor.
+Preparando o envio
+Um momento, por favor.
+Enviado quando a outra pessoa aceitar
+Mantenha os dois iPhones próximos e esta tela aberta.
+Enviar de novo
+Desta vez passa pelo Safari. É enviado quando a outra pessoa tocar em Abrir.
+Enviando
+Enviado
+#55
+A rede local está desativada
+Ative a rede local para o 책일기 em Ajustes. Ela é necessária para encontrar o iPhone próximo.
+Abrir Ajustes
+A conexão foi perdida
+Aproxime os dois iPhones e envie de novo.
+Recebendo um diário
+Procurando o outro iPhone. Mantenha os dois próximos.
+Recebendo “{1}”
+De {1}
+O outro iPhone não foi encontrado
+#56
+Mantenha os dois iPhones próximos e o 책일기 aberto no que enviou.
+Procurar de novo
+“{1}”
+Ele vai para a estante quando as primeiras telas terminarem.
+Datas
+Até {1} dias
+{1} dias
+1 ano
+Fim
+Escolher {1} dias
+#57
+Hoje
+{1} / {2}
+{1}, escrito
+Estender
+Mudar datas
+Dias já escritos não podem ser retirados
+Nem todos os dias escritos cabem
+Passe de diário
+Primeiro diário
+Grátis
+#58
+Um diário
+Disponível
+Ilimitado
+Quantos diários quiser, até 365 dias cada
+Diários de 100 dias disponíveis: {1}
+Até 365 dias, uma página por dia
+100 dias: {1}
+Primeiro diário grátis
+Processando
+Não foi possível conectar à App Store
+#59
+Pagar {1}
+Pagamento único, sem renovação
+Restaurar compras
+Termos de uso
+Verificando compras
+Nada para restaurar
+Comprado
+Aguardando aprovação
+O pagamento não foi concluído
+Passe ilimitado restaurado
+#60
+책일기
+Coloque seus livros na estante e escreva todo dia
+Aceitar e começar
+Salvo apenas neste aparelho
+Ao excluir o app, seus registros são excluídos.
+As fotos dos livros são só para você
+Fotografe apenas seus livros. As fotos não saem do app.
+Diários compartilhados são só de dois
+Enviados bloqueados, abrem só nos dois aparelhos de vocês.
+Política de privacidade
+#61
+Ícone do app
+Turquesa
+Preto
+Branco
+Vermelho
+Laranja
+Verde
+Azul
+Azul-marinho
+Roxo
+#62
+Marrom
+Escanear de novo
+Nenhum dado pessoal é coletado. Fotos de livros, notas, diários e ajustes ficam salvos apenas neste aparelho.
+Para buscar um livro, só o número do código de barras é enviado ao YES24, openBD ou Open Library. As capas são carregadas de lá sempre que são exibidas.
+Os diários são enviados criptografados, diretamente entre os dois aparelhos, sem servidor. Só se o link não abrir é usada uma página da web que abre o app (GitHub Pages); o diário nunca é enviado a essa página.
+Os pagamentos são processados pela Apple. O app só verifica se algo foi comprado e não recebe dados de pagamento.
+Câmera, fotos e rede local são usadas apenas nos recursos que precisam delas.
+Ao excluir o app, todos os registros são excluídos. Não há backup nem sincronização.
+책일기 é um app para registrar seus livros e escrever diários.
+As fotos de livros são cópias para uso próprio. Fotografe apenas livros que são seus, não compartilhe obras de outras pessoas nem as use comercialmente.
+#63
+Você pode enviar a qualquer pessoa um diário escrito por você. Os registros trocados só abrem nos dois aparelhos de vocês, e um diário recebido só pode ser devolvido a quem o enviou.
+O primeiro diário é grátis por até 30 dias. Um passe de 100 dias vale para um diário. O passe ilimitado permite quantos diários quiser, de até 365 dias cada.
+Os passes são compras únicas e não se renovam. Reembolsos são solicitados à Apple, conforme as políticas da Apple.
+Registros salvos no aparelho não podem ser recuperados. Guarde os diários importantes como arquivos.
+Buscar
+Em uso
+Ciano
+Magenta
+Amarelo
+Preto
+#64
+Prévia da estante, arraste para girar
+Código aberto e fontes
+Termos e privacidade
+Dados do livro:
+Não foi possível adicionar:
+, lido
+, lendo
+Abrir o diário {1}
+Idioma alterado
+Virar de cabeça para baixo
+#65
+C Ciano
+M Magenta
+Y Amarelo
+K Preto
+책일기 {1}

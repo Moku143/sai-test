@@ -1,0 +1,51 @@
+name: Nhật Ký Sách: Kệ Sách
+sub: Ghi chép đọc sách và nhật ký
+key: đọc sách,thư viện,mã vạch,isbn,trích dẫn,câu hay,cặp đôi,sổ tay,365,tủ sách,ghi chú,theo dõi
+promo: Nhật ký với thời gian do bạn chọn. Chọn tối đa 365 ngày, mỗi ngày viết một trang. Cuốn đầu tiên miễn phí tối đa 30 ngày.
+c1: Kệ sách của bạn/trên điện thoại
+c2: Nhật ký,/mỗi ngày một trang
+c3: Quét mã vạch./Đúng kích thước thật.
+c4: Chạm vào ngày,/trang ấy mở ra
+c5: Đánh dấu/câu bạn thích
+c6: Ghi chép/cho từng cuốn sách
+c7: Bìa và kệ/theo ý bạn
+c8: Một nhật ký/cho hai người
+iap1n: Nhật ký 100 ngày
+iap1d: Một nhật ký tối đa 100 ngày
+iap2n: Nhật ký không giới hạn
+iap2d: Bao nhiêu tùy ý, mỗi cuốn đến 365 ngày
+cam: Dùng để chụp sách, quét mã vạch và chép câu từ trang sách. Ảnh chỉ ở trên thiết bị này.
+photos: Dùng để chọn ảnh bạn đã chụp. Ảnh chỉ ở trên thiết bị này.
+net: Chỉ dùng để gửi hoặc nhận nhật ký trực tiếp với iPhone ở gần, không qua máy chủ.
+doc: Nhật ký
+shot: Chụp trang này
+none: Chưa chụp được ảnh. Hãy thử lại
+near: Gửi thẳng tới iPhone ở gần
+desc:
+Xếp sách lên kệ và mỗi ngày viết một trang.
+
+KỆ SÁCH
+• Quét mã vạch, sách hiện ra đúng kích thước thật.
+• Chụp bìa, gáy sách sẽ mang màu ấy.
+• Lấy sách ra, xoay và mở.
+• Hơn 30 họa tiết và màu cho kệ.
+
+GHI CHÉP ĐỌC SÁCH
+• Viết ghi chép cho từng cuốn, theo ngày.
+• Chụp một trang và lưu những câu bạn đánh dấu.
+• Xem trên lịch mỗi tháng đã đọc gì.
+
+NHẬT KÝ
+• Chọn thời gian, tối đa 365 ngày. Mỗi ngày một trang.
+• Chạm vào ngày để mở trang của ngày đó.
+• Chọn bìa, giấy và phông chữ. Thêm ảnh và hình vẽ.
+• Trao đổi nhật ký bằng AirDrop. Nhật ký được khóa: chỉ hai người mở được.
+
+QUYỀN RIÊNG TƯ
+• Mọi thứ ở trên thiết bị của bạn. Không tài khoản, không quảng cáo, không máy chủ.
+
+GÓI NHẬT KÝ
+• Nhật ký đầu tiên: miễn phí tối đa 30 ngày
+• 100 ngày: một cuốn
+• Không giới hạn: bao nhiêu nhật ký tùy ý, mỗi cuốn tối đa 365 ngày
+Mua một lần. Không đăng ký.

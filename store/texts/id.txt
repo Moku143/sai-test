@@ -1,0 +1,51 @@
+name: Diari Buku: Rak & Jurnal Baca
+sub: Catatan baca dan buku harian
+key: membaca,perpustakaan,barcode,isbn,kutipan,kalimat,pasangan,agenda,365,novel,koleksi,bacaan
+promo: Diari dengan tanggal pilihan Anda. Pilih hingga 365 hari dan tulis satu halaman sehari. Diari pertama gratis hingga 30 hari.
+c1: Rak buku Anda/di ponsel
+c2: Diari,/satu halaman sehari
+c3: Pindai barcode./Ukuran asli di rak.
+c4: Ketuk tanggal,/halamannya terbuka
+c5: Tandai/kalimat favorit
+c6: Catatan baca/di setiap buku
+c7: Sampul dan rak/sesuai selera
+c8: Satu diari/untuk berdua
+iap1n: Diari 100 hari
+iap1d: Satu diari hingga 100 hari
+iap2n: Diari tanpa batas
+iap2d: Berapa pun, masing-masing s.d. 365 hari
+cam: Digunakan untuk memotret buku, memindai barcode, dan menyalin kalimat dari halaman. Foto tetap di perangkat ini.
+photos: Digunakan untuk memilih foto yang sudah diambil. Foto tetap di perangkat ini.
+net: Hanya digunakan untuk mengirim atau menerima diari langsung dengan iPhone di dekat Anda, tanpa server.
+doc: Diari
+shot: Foto halaman ini
+none: Foto tidak diambil. Coba lagi
+near: Langsung ke iPhone terdekat
+desc:
+Taruh buku di rak dan tulis satu halaman sehari.
+
+RAK
+• Pindai barcode, buku tampil dalam ukuran asli.
+• Foto sampulnya, punggung buku mengikuti warnanya.
+• Ambil buku, putar, dan buka.
+• Lebih dari 30 motif dan warna rak.
+
+CATATAN BACA
+• Tulis catatan di setiap buku menurut tanggal.
+• Foto halaman dan simpan kalimat yang ditandai.
+• Lihat di kalender apa yang dibaca setiap bulan.
+
+DIARI
+• Pilih tanggal, hingga 365 hari. Satu halaman untuk setiap hari.
+• Ketuk tanggal untuk membuka halamannya.
+• Pilih sampul, kertas, dan huruf. Tambahkan foto dan gambar.
+• Bertukar diari lewat AirDrop. Diari terkunci: hanya dua orang yang dapat membukanya.
+
+PRIVASI
+• Semua tetap di perangkat Anda. Tanpa akun, tanpa iklan, tanpa server.
+
+PAKET DIARI
+• Diari pertama: gratis hingga 30 hari
+• 100 hari: satu diari
+• Tanpa batas: diari sebanyak apa pun, masing-masing hingga 365 hari
+Sekali bayar. Tanpa langganan.

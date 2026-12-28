@@ -1,0 +1,51 @@
+name: Kirjapäiväkirja: hylly
+sub: Lukumuistiinpanot, päiväkirja
+key: lukeminen,kirja,kirjasto,viivakoodi,isbn,lainaukset,pari,kalenteri,365,lukija,kirjahylly,luettu
+promo: Päiväkirja omilla päivilläsi. Valitse enintään 365 päivää ja kirjoita sivu päivässä. Ensimmäinen on ilmainen 30 päivään asti.
+c1: Kirjahyllysi/puhelimessa
+c2: Päiväkirja,/sivu päivässä
+c3: Skannaa./Oikea koko hyllyssä.
+c4: Napauta päivää,/niin sivu avautuu
+c5: Korosta/lempilauseesi
+c6: Muistiinpanot/joka kirjaan
+c7: Kannet ja hylly/omaan makuusi
+c8: Yksi päiväkirja/kahdelle
+iap1n: 100 päivän päiväkirja
+iap1d: Yksi päiväkirja, enintään 100 päivää
+iap2n: Rajattomasti päiväkirjoja
+iap2d: Ilman ylärajaa, kukin enintään 365 päivää
+cam: Käytetään kirjojen kuvaamiseen, viivakoodien skannaamiseen ja lauseiden kopioimiseen sivuilta. Kuvat pysyvät tällä laitteella.
+photos: Käytetään jo otettujen kuvien valitsemiseen. Kuvat pysyvät tällä laitteella.
+net: Käytetään vain päiväkirjan lähettämiseen tai vastaanottamiseen suoraan lähellä olevan iPhonen kanssa ilman palvelinta.
+doc: Päiväkirja
+shot: Kuvaa tämä sivu
+none: Kuvaa ei otettu. Yritä uudelleen
+near: Suoraan lähellä olevaan iPhoneen
+desc:
+Laita kirjasi hyllyyn ja kirjoita sivu päivässä.
+
+HYLLY
+• Skannaa viivakoodi, niin kirja ilmestyy oikeassa koossa.
+• Kuvaa kansi, niin selkä saa sen värin.
+• Ota kirja, käännä sitä ja avaa se.
+• Yli 30 kuviota ja väriä hyllyyn.
+
+LUKUMUISTIINPANOT
+• Kirjoita muistiinpanoja joka kirjaan päivän mukaan.
+• Kuvaa sivu ja tallenna korostamasi lauseet.
+• Näe kalenterista, mitä luit kunakin kuukautena.
+
+PÄIVÄKIRJA
+• Valitse päivät, enintään 365. Sivu joka päivälle.
+• Avaa sivu napauttamalla päivää.
+• Valitse kansi, paperi ja fontti. Lisää kuvia ja piirroksia.
+• Vaihda päiväkirjaa AirDropilla. Se on lukittu: vain kaksi henkilöä voi avata sen.
+
+TIETOSUOJA
+• Kaikki pysyy laitteellasi. Ei tiliä, ei mainoksia, ei palvelinta.
+
+PÄIVÄKIRJAPASSI
+• Ensimmäinen päiväkirja: ilmainen 30 päivään asti
+• 100 päivää: yksi päiväkirja
+• Rajaton: niin monta päiväkirjaa kuin haluat, kukin enintään 365 päivää
+Kertaostoksia. Ei tilausta.

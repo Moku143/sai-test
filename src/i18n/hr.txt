@@ -1,0 +1,710 @@
+#1
+Polica
+Kalendar
+Bilješke
+Stil
+Dodaj knjigu
+Postavke
+Zatvori
+Odustani
+OK
+Spremi
+#2
+Spremljeno
+Gotovo
+Obriši
+Obriši
+Dalje
+Više
+Prikaži
+Sve
+Izbornik aplikacije
+Moja polica
+#3
+Moje bilješke
+2
+3
+4
+Pretinaca u redu: {1}
+Pretinaca u redu: {1}
+Pretinaca u redu
+Redoslijed knjiga ostaje isti
+Dodirnite za vađenje, držite za premještanje
+{1}, hrbat
+#4
+Na početak
+Na kraj
+Nema slobodnog pretinca.
+Nova knjiga
+Nova knjiga {1}
+Knjiga dodana
+Knjiga obrisana
+Fotografiraj knjigu
+Skeniraj crtični kod
+Dodaje se u stvarnoj veličini
+#5
+Upiši naslov
+Bez crtičnog koda
+Fotografiraj i hrbat
+Ručno postavi kutove
+Izradi dnevnik
+Odaberite korice i datume
+Otvori primljeni dnevnik
+Datoteka primljenog dnevnika (.saidiary)
+S vlastitim fotografijama i crtežima
+Hrbat, prednja, zatim stražnja strana
+#6
+Crtični kod
+Usmjerite na crtični kod
+Pročitaj kod sa zaslona
+Upiši broj
+Iz fotografije
+Upiši naslov
+Bljeskalica
+Pronađena knjiga
+Traženje
+Čitač kodova nije se pokrenuo
+#7
+Upotrijebite kod knjige koji počinje s 978 ili 979
+Kamera se ne može otvoriti. Upišite broj ili odaberite fotografiju.
+Kod se nije mogao pročitati
+Približite se ili upišite broj.
+Pokušaj ponovno
+Na fotografiji nema crtičnog koda
+Fotografija se nije mogla pročitati
+Upišite broj crtičnog koda
+13 znamenki ispod crtičnog koda (ISBN)
+Natrag na kameru
+#8
+Upišite 13 znamenki koje počinju s 978 ili 979
+Podaci o knjizi nisu se učitali
+Knjiga nije pronađena
+Provjerite internetsku vezu
+Nema je na YES24. Kod {1}
+Knjiga nigdje nije zabilježena. Kod {1}
+Korice: {1}
+YES24
+Stranica: {1}
+Stranica: {1}, veličina procijenjena
+#9
+Veličina procijenjena
+Stranica: {1}, {2} × {3} × {4} mm
+Korice ne odgovaraju obliku knjige. Fotografirajte ponovno
+Već je na vašoj polici
+Hrbat ima boju korica
+Fotografirajte korice i hrbat će se uskladiti
+Stavi na policu
+Dodavanje
+Fotografiraj korice
+Ponovno fotografiraj korice
+#10
+Fotografiraj korice
+Prednja, zatim stražnja strana. Stražnja nije obavezna.
+Dodaj bez korica
+Druga knjiga
+Ponovi
+{1}
+{1}, {2}
+Korice nisu fotografirane. Pokušati ponovno?
+Nije dodano: {1}
+Broj stranica određuje debljinu.
+#11
+Naslov
+Bez naslova
+Autor
+Autor (nije obavezno)
+Stranice
+Stranice (nije obavezno)
+Kamera
+Snimi
+Hrbat
+Prednja strana
+#12
+Stražnja strana
+{1} {2}/{3}
+Prednja korica
+Stražnja korica
+Stražnja korica
+Hrbat
+Korice
+Snimite cijeli hrbat, uspravno
+Snimite cijelu prednju stranu
+Snimite cijelu stražnju stranu
+#13
+Ako ima odsjaja, promijenite kut
+Dodirnite X za preskakanje
+Samo trenutak
+Traženje knjige
+Pronađeno
+Dodirnite kvačicu ili pravu knjigu.
+Dodirnite kvačicu ili pomaknite točke.
+Povucite točke do kutova ili snimite ponovno.
+Knjiga izlazi iz kadra. Snimite je cijelu.
+Ima odsjaja. Promijenite kut i snimite ponovno.
+#14
+Fotografija je tamna. Snimite ponovno uz bolje svjetlo.
+Odabrana je druga knjiga. Ako je točno, dodirnite kvačicu.
+Ponovno pronađeno. Ako je točno, dodirnite kvačicu.
+Nije pronađeno. Pomaknite točke.
+Ravnanje fotografije
+Fotografija se nije mogla obraditi. Snimite ponovno
+Fotografija se nije mogla pročitati. Snimiti ponovno?
+Fotografija se nije mogla pročitati. Odabrati drugu?
+Možete je snimiti poslije, na stranici knjige
+Upotrijebi
+#15
+Poništi
+Spremljeno
+Spremanje nije uspjelo
+Ista veličina kao „{1}”
+Podaci o knjizi
+Sve je neobavezno i može se promijeniti poslije.
+Naslov (ili „Nova knjiga {1}”)
+Veličina
+Kao na fotografiji
+Prema omjeru
+#16
+Džepna
+Strip
+Roman
+Standardna
+Velika
+Časopis
+Visina {1} mm, debljina oko {2} mm
+Kao na fotografiji
+Zatvori knjigu
+Otvori knjigu
+#17
+Natrag na policu
+Omiljena
+Status čitanja
+Za čitanje
+Čitam
+Pročitano
+Početak
+Kraj
+Započeto
+Dodano
+#18
+Dana čitanja: {1}
+{1}. dan
+Pročitano. Označeno: {1}
+Bilješke o čitanju
+Napiši bilješku
+Otvori bilješke
+Spremljene rečenice
+Još nema rečenica
+Rečenica
+Dodaj rečenicu
+#19
+Upiši rečenicu
+Rečenica: {1}
+Obriši ovu rečenicu
+Obrisati ovu rečenicu?
+Rečenica koja vam je ostala u sjećanju
+stranica
+Rečenica nije spremljena. Zatvaranjem će se izgubiti.
+Nastavi pisati
+Fotografije
+Strane bez fotografije imaju boju hrpta.
+#20
+Dodirnite za ponovno snimanje
+Nema fotografije ({1}), dodirnite za snimanje
+Korice je nacrtala aplikacija. Dodirnite za fotografiranje.
+Hrbat je izrađen od naslova i boje korica. Dodirnite za promjenu.
+Korice su s YES24, hrbat je izrađen od naslova. Dodirnite za svoju fotografiju.
+Fotografija s YES24. Dodirnite za svoju.
+Korice: {1}. Dodirnite za svoju fotografiju.
+Podaci o knjizi: {1}
+Korice: {1}
+Jedan prst okreće, dva povećavaju
+#21
+Izdavač
+Format
+Promijeni naslov
+Preimenuj
+Naslov knjige
+Otvara se
+Ulijevo
+Udesno
+Udesno (manga)
+Sada se otvara udesno
+#22
+Sada se otvara ulijevo
+Okreni hrbat
+Obriši knjigu
+Mogu se slati samo dnevnici
+Piši
+Auto
+Dvije
+Jedna
+Prethodna stranica
+Sljedeća stranica
+#23
+Papir i font
+Papir
+Font
+Maru Buri
+Rukopis
+Serifni
+Pikseli
+Krem
+Bijeli
+Ružičasti
+#24
+Menta
+Nebeskoplavi
+Lavanda
+Noć
+Zeleni zaslon
+Jantarni zaslon
+Ukrasi korice
+Pošalji AirDropom
+Pošalji ovaj dnevnik
+Obriši dnevnik
+#25
+Isključi zvuk tipkanja
+Uključi zvuk tipkanja
+Zvuk tipkanja uključen
+Zvuk tipkanja isključen
+Zapisa: {1}, stranica: {2}/{3}
+{1}, nastavak
+Još ništa nije napisano
+Od {1}
+Dnevnik od: {1}
+Napiši zapis
+#26
+Napiši današnji zapis
+Tekst
+Promijeni datum
+Danas
+Dodaj crtež
+Uredi crtež
+Obriši crtež
+Obrisati crtež?
+Moj crtež
+Crtaj
+#27
+Obriši zapis
+Obrisati ovaj zapis?
+Tekst nije spremljen. Zatvaranjem će se izgubiti.
+Crtež nije spremljen. Zatvaranjem će se izgubiti.
+Korice nisu spremljene. Zatvaranjem će se izgubiti.
+Nastavi crtati
+Nastavi ukrašavati
+Najviše {1} str., {2} previše
+Zauzima stranica: {1}, ostaje: {2}
+Preostalo stranica: {1}
+#28
+Dnevnik je pun. Izradite novi
+Najviše {1} str.
+Tanko
+Srednje
+Debelo
+Gumica
+Obriši sve
+Boja {1}
+Druga boja
+Dodaj fotografiju
+#29
+Snimi fotografiju
+Ukloni
+Veličina
+Veličina fotografije
+Nagib
+Nagib fotografije
+Bez ruba
+Bijeli rub
+Krug
+Instant-fotografija
+#30
+Jedan prst pomiče, dva mijenjaju veličinu i kut
+Fotografija na stranici
+Najviše fotografija: {1}
+Fotografija se nije mogla otvoriti
+{1}×
+Dnevnik
+Novi dnevnik
+Dnevnik {1}
+Ukrasi dnevnik
+Naziv dnevnika
+#31
+Izradi
+Sprijeda
+Straga
+Očisti
+Materijal
+Koža
+Lan
+Platno
+Kraft
+Slova
+#32
+Zlatna
+Srebrna
+Utisnuta
+Tiskana
+Prikaži naziv
+Papirnata naljepnica
+Uzorak
+Bez
+Oboji uzorak
+Osnovna boja
+#33
+Osnovna boja {1}
+Korice {1}
+Obrisati fotografiju ili crtež na ovoj strani?
+Upotrebljavajte samo vlastite fotografije i crteže. Korice knjiga nisu dopuštene.
+Dnevnik dodan
+Dnevnik obrisan
+Pošalji
+Vaše ime
+npr. Ana
+Uključi fotografije
+#34
+Isključeno: šalju se samo tekst i crteži. Ne šaljite fotografije korica knjiga ni tuđih djela.
+Šalje se izravno AirDropom. Ništa se ne sprema na poslužitelj.
+Možete ga poslati bilo kome.
+Postaje zajednički s prvom osobom koja odgovori. Nakon toga ga mogu otvoriti samo vaša dva uređaja.
+Pošalji: {1}
+Zajednički dnevnik: {1}.
+Šalje se zaključan. Otvaraju ga samo vaša dva uređaja.
+Zaključan za: {1}. Ostali ga dobivaju bez zapisa osobe {2}.
+Pošalji nekom drugom (moji zapisi: {1})
+Primljeno od: {1}. Može se poslati samo: {2}.
+#35
+Poslano zapisa: {1}
+Dnevnik spremljen kao datoteka
+Datoteka dnevnika nije se mogla otvoriti
+Stigao je dnevnik. Zatvorite ovaj zaslon da ga stavite na policu
+„{1}”: novih zapisa: {2}
+„{1}”: novih: {2}, izmijenjenih: {3}
+„{1}”: ništa novo
+{1} odgovara u „{2}”
+Dodano „{2}”, zajednički dnevnik: {1}
+Ovaj dnevnik mogu otvoriti samo {1} i {2}
+#36
+Ovaj dnevnik ide samo između dvije osobe
+Dnevnik s drugog uređaja ne može se otvoriti
+Zaključani dnevnik nije se mogao otvoriti
+Ovaj ste dnevnik poslali vi
+Zapisi osobe {1} ne mogu se uređivati
+druga osoba
+Prijatelj
+pošiljatelj
+autor
+primatelj
+#37
+Otvori primljeni dnevnik
+Ukrasi policu
+Povucite za okretanje
+Stilovi police
+Prethodni stil
+Sljedeći stil
+Moji stilovi
+Moj stil {1}
+Prethodni od mojih stilova
+Sljedeći od mojih stilova
+#38
+Drvo i kamen
+Životinjski
+Tkanina
+Godovi
+Korijen drva
+Riblja kost
+Ratan
+Pluto
+Sedef
+Mramor
+#39
+Teraco
+Šahovnica
+Leopard
+Zebra
+Krava
+Tigar
+Žirafa
+Dalmatiner
+Piton
+Krokodil
+#40
+Vichy
+Tartan
+Pepito
+Maskirni
+Paisley
+Točkice
+Cvjetni
+Traper
+Samt
+Baršun
+#41
+Uzorak
+Pozadina
+Vrati
+Zadano
+Prazno
+Hrast
+Orah
+Javor
+Obrisati stil {1}?
+Naziv stila
+#42
+Imenujte ovaj stil
+Nema dovoljno prostora
+Nema više mjesta.
+Nema spremljenih stilova
+{1}
+Odaberite policu
+Možete je promijeniti bilo kada u Stilu.
+Početak
+Primijenjena polica: {1}
+Jezik
+#43
+Izgled
+Svijetlo
+Tamno
+Drvo
+Pretinaca u redu
+Zvučni efekti
+Pozadinska glazba
+Upute
+Uvjeti, privatnost, licence
+Sve se sprema samo na ovaj uređaj
+#44
+Brisanjem aplikacije brišu se knjige, fotografije i dnevnici. Dnevnik se može sačuvati kao datoteka.
+Prethodni mjesec
+Sljedeći mjesec
+Nema knjiga ovaj mjesec
+Nema knjiga na ovaj dan
+Dodano: {1}
+Pročitano: {1}
+Pročitano: {1}, dodano: {2}
+Pročitano: {1} · Dodano: {2}
+{1}
+#45
+Traži po naslovu
+Traži u bilješkama
+Knjiga: {1}, dnevnika: {2}
+Ovdje još nema ničega
+Ništa nije pronađeno
+Zapisa: {1}
+Zapisa: {1}, stranica: {2}/{3}
+Pronađi „{1}” na polici
+{1}, pronađi na polici
+{1}, pročitano, pronađi na polici
+#46
+{1}, čitam, pronađi na polici
+Odaberi rečenice sa stranice
+Odaberi rečenice
+Spremi rečenicu
+Obriši sve oznake
+Stranica
+Boja markera
+Neonski limun
+Limeta
+Ružičasta
+#47
+Mandarina
+Lila
+Prijeđite prstom preko riječi. Jedan dodir odabire cijelu rečenicu.
+Najviše znakova: {1}
+Tekst nije pronađen. Snimite ponovno uz bolje svjetlo.
+Čitanje teksta
+Fotografija se nije mogla otvoriti. Snimite ponovno.
+Tekst se nije mogao pročitati. Snimite ponovno.
+Rečenica kopirana. Provjerite pogreške
+Fotografirajte stranicu i označite
+#48
+Kopiraj rečenicu sa stranice
+Fotografija se ne sprema.
+Vaše knjige na polici
+Skenirajte kod i knjiga se pojavi u stvarnoj veličini.
+S vlastitim koricama
+Fotografirajte korice i hrbat preuzima njihovu boju.
+Bilješke i dnevnici
+Bilješke u knjigama, u dnevniku stranica na dan.
+Gdje želite
+Držite knjigu da je premjestite. Povećajte s dva prsta.
+#49
+Nakon čitanja
+Rečenica koja mi je danas ostala
+Preskoči
+Početak
+Najviše {1} str.
+Dodan dnevnik „{1}”
+(Crtež)
+Vlastita boja
+Obrisati „{1}”? Brišu se i fotografije i bilješke.
+Obrisati „{1}”? Briše se i sve što je u njemu napisano.
+#50
+Spremljeno kao {1}
+Već spremljeno kao {1}
+Primijenjeno: {1}
+Knjiga
+Poslije
+Naslov (nije obavezno)
+Ovaj dnevnik mogu otvoriti samo dvije osobe
+Primljeno „{1}”
+Postavi kutove
+Postavite kutove
+#51
+Povucite točke do kutova. Povećajte s dva prsta.
+Ako nije točno, nacrtajte okvir oko knjige.
+Automatski
+knjiga
+Knjiga nije pronađena. Povucite točke do kutova.
+Povucite kutove do knjige
+Fotografije ostaju u ovoj aplikaciji.
+Naziv
+Povećanje
+Izvadi „{1}”
+#52
+Gore
+Dolje
+{1}, knjiga: {2}
+{1}, čitam {2}, pronađi na polici
+{1}, pročitano {2}, pronađi na polici
+Upotrijebi na polici: {1}
+{1}
+{1}, prednja korica
+{1}, stražnja korica
+Dodaj red
+#53
+Ukloni donji red
+Dodaj red s pretincima: {1}
+Dodajte
+prvu knjigu
+Dodaj prvu knjigu
+Red je dodan
+Pošalji kao datoteku
+Za poruke ili poštu. Datoteka se otvara u aplikaciji 책일기.
+Ide izravno na iPhone u blizini. I on treba najnoviju verziju aplikacije 책일기. Ništa se ne sprema na poslužitelj.
+Nije se otvorilo na drugom uređaju
+#54
+Instalirajte najnoviju verziju aplikacije 책일기 na drugi iPhone i pošaljite ponovno.
+Pošaljite AirDropom, Porukama ili Mailom. Ništa se ne sprema na poslužitelj.
+Priprema
+Samo trenutak.
+Šalje se kad druga osoba prihvati
+Držite oba iPhonea blizu i ovaj zaslon otvoren.
+Pošalji ponovno
+Ovaj put ide preko Safarija. Šalje se kad druga osoba dodirne Otvori.
+Slanje
+Poslano
+#55
+Lokalna mreža je isključena
+Uključite lokalnu mrežu za 책일기 u Postavkama. Potrebna je za pronalaženje iPhonea u blizini.
+Otvori Postavke
+Veza je prekinuta
+Približite oba iPhonea i pošaljite ponovno.
+Primanje dnevnika
+Traženje drugog iPhonea. Držite ih blizu.
+Primanje „{1}”
+Od: {1}
+Drugi iPhone nije pronađen
+#56
+Držite oba iPhonea blizu i 책일기 otvorenu na onom koji šalje.
+Traži ponovno
+„{1}”
+Bit će na polici nakon prvih zaslona.
+Datumi
+Do {1} dana
+{1} dana
+1 godina
+Kraj
+Odaberi dana: {1}
+#57
+Danas
+{1} / {2}
+{1}, zapisano
+Produlji
+Promijeni datume
+Dani sa zapisima ne mogu se izostaviti
+Ne stanu svi dani sa zapisima
+Paket za dnevnike
+Prvi dnevnik
+Besplatno
+#58
+Jedan dnevnik
+Imate
+Neograničeno
+Koliko god dnevnika, svaki do 365 dana
+Dnevnici od 100 dana: {1}
+Do 365 dana, stranica na dan
+100 dana: {1}
+Prvi dnevnik besplatno
+Plaćanje u tijeku
+App Store nije dostupan
+#59
+Plati {1}
+Jednokratno plaćanje, bez obnavljanja
+Vrati kupnje
+Uvjeti korištenja
+Provjera kupnji
+Nema se što vratiti
+Kupljeno
+Čeka odobrenje
+Plaćanje nije uspjelo
+Neograničeni paket vraćen
+#60
+책일기
+Složite knjige na policu i pišite svaki dan
+Prihvaćam i počinjem
+Spremljeno samo na ovom uređaju
+Brisanjem aplikacije brišu se zapisi.
+Fotografije knjiga vidite samo vi
+Fotografirajte samo svoje knjige. Fotografije ne napuštaju aplikaciju.
+Zajednički dnevnik ostaje među vama dvoje
+Šalje se zaključan, otvara se samo na vaša dva uređaja.
+Pravila privatnosti
+#61
+Ikona aplikacije
+Tirkizna
+Crna
+Bijela
+Crvena
+Narančasta
+Zelena
+Plava
+Tamnoplava
+Ljubičasta
+#62
+Smeđa
+Skeniraj ponovno
+Ne prikupljaju se osobni podaci. Fotografije knjiga, bilješke, dnevnici i postavke spremaju se samo na ovaj uređaj.
+Za pretraživanje knjige na YES24, openBD ili Open Library šalje se samo broj crtičnog koda. Korice se odande učitavaju pri svakom prikazu.
+Dnevnici se šalju šifrirani, izravno između dva uređaja, bez poslužitelja. Samo ako se poveznica ne otvori, koristi se web-stranica koja otvara aplikaciju (GitHub Pages); dnevnik se nikada ne šalje na tu stranicu.
+Plaćanja obrađuje Apple. Aplikacija samo provjerava postoji li kupnja i ne prima podatke o plaćanju.
+Kamera, fotografije i lokalna mreža koriste se samo za funkcije kojima su potrebne.
+Brisanjem aplikacije brišu se svi zapisi. Nema sigurnosne kopije ni sinkronizacije.
+책일기 je aplikacija za evidenciju vlastitih knjiga i pisanje dnevnika.
+Fotografije knjiga kopije su za osobnu uporabu. Fotografirajte samo knjige koje posjedujete, ne dijelite tuđa djela i ne koristite ih u komercijalne svrhe.
+#63
+Dnevnik koji ste sami napisali možete poslati bilo kome. Razmijenjeni zapisi otvaraju se samo na vaša dva uređaja, a primljeni dnevnik može se vratiti samo pošiljatelju.
+Prvi dnevnik besplatan je do 30 dana. Paket od 100 dana vrijedi za jedan dnevnik. Neograničeni paket omogućuje koliko god dnevnika, svaki do 365 dana.
+Paketi su jednokratne kupnje i ne obnavljaju se. Povrat novca traži se od Applea, prema Appleovim pravilima.
+Zapisi na uređaju ne mogu se vratiti. Važne dnevnike sačuvajte kao datoteke.
+Traži
+U upotrebi
+Cijan
+Magenta
+Žuta
+Crna
+#64
+Pregled police, povucite za okretanje
+Otvoreni kôd i fontovi
+Uvjeti i privatnost
+Podaci o knjizi:
+Dodavanje nije uspjelo:
+, pročitano
+, čitam
+Otvori dnevnik {1}
+Jezik je promijenjen
+Okreni naopako
+#65
+C Cijan
+M Magenta
+Y Žuta
+K Crna
+책일기 {1}

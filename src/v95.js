@@ -75,15 +75,15 @@ function quality(crop,q,auto){try{const W=120,H=Math.max(8,Math.round(W*crop.hei
     drop(c);if(n<24)return null;const e=auto||q,edge=Math.max(...[p=>p.x<.012,p=>p.x>.988,p=>p.y<.009,p=>p.y>.991].map(f=>e.filter(f).length));      // (a whole side on the photo's own edge)
     return {mean:sum/n,hot:hot/n,rest:n>hot?rest/(n-hot):255,halo:hot?halo/hot:0,edge,q:q.map(p=>[+p.x.toFixed(3),+p.y.toFixed(3)])}}catch(e){return null}}
 function verdict(crop,mode,many){const q=SAMC.crop===crop?SAMC.q:null,sp=mode==='spine';
-  if(q){title(sp?'책등을 이렇게 찾았어요':'표지를 이렇게 찾았어요');say(many?'맞으면 체크, 다른 책이면 그 책을 톡 치세요.':'맞으면 체크를 눌러요. 어긋났으면 점을 끌어 맞춰요.')}
-  else{title('책을 찾지 못했어요');say('점을 끌어 책 모서리에 맞추거나, 다시 찍어 주세요.')}
+  if(q){title(sp?'찾았습니다':'찾았습니다');say(many?'맞으면 체크, 아니면 맞는 책을 누르세요.':'맞으면 체크, 아니면 점을 옮겨 맞추세요.')}
+  else{title('책을 찾지 못했습니다');say('점을 책 모서리에 맞추거나 다시 찍어 주세요.')}
   const m=q&&quality(crop,q,(SHOT.get(crop)||{}).auto);let w='';
-  if(m){if(m.edge>=2)w='책이 화면 밖으로 나간 것 같아요. 전체가 들어오게 다시 찍어 보세요.';
-    else if(m.hot>.03&&m.hot<.35&&m.rest<205&&m.halo>.45)w='빛이 반사돼 하얗게 날아간 곳이 있어요. 각도를 바꿔 다시 찍으면 더 깨끗해요.';
-    else if(m.mean<48)w='사진이 어두워요. 밝은 곳에서 다시 찍으면 더 잘 나와요.'}
+  if(m){if(m.edge>=2)w='책이 화면을 벗어났습니다. 전체가 나오게 다시 찍어 주세요.';
+    else if(m.hot>.03&&m.hot<.35&&m.rest<205&&m.halo>.45)w='빛이 반사된 곳이 있습니다. 각도를 바꿔 다시 찍어 주세요.';
+    else if(m.mean<48)w='사진이 어둡습니다. 밝은 곳에서 다시 찍어 주세요.'}
   warn.textContent=w;warn.hidden=!w;window.RWSHOT={found:!!q,quality:m,warn:w}}
 const gate=on=>{root.classList.toggle('qf-finding',on);const ok=$$('qfOk');if(ok)ok.disabled=on};
-function begin(crop,mode){G.crop=crop;G.mode=mode;gate(true);warn.hidden=true;title(mode==='spine'?'책등을 찾는 중이에요':'표지를 찾는 중이에요');say('찍은 사진에서 찾고 있어요');WAIT.show('find',mode==='spine'?'사진에서 책등을 찾고 있어요':'사진에서 표지를 찾고 있어요')}
+function begin(crop,mode){G.crop=crop;G.mode=mode;gate(true);warn.hidden=true;title(mode==='spine'?'찾는 중입니다':'찾는 중입니다');say('찾는 중입니다');WAIT.show('find',mode==='spine'?'찾는 중입니다':'찾는 중입니다')}
 // one line at the foot of 설정 on how the last one went ("최근 촬영 …"): nothing else about it can be seen from outside the phone
 function jot(crop){try{const S=SHOT.get(crop)||{},L=S.L||{},b=[({spine:'책등',front:'앞표지',back:'뒤표지'})[S.mode]||S.mode||'',L.how||'없음'];if(L.conf!==undefined)b.push('conf '+L.conf);if(L.sc!==undefined)b.push('변 '+L.sc+'/'+L.low);if(L.move!==undefined)b.push('옮김 '+L.move);if(L.n!==undefined)b.push('본 책 '+L.n);
     if(L.sub)b.push('누끼 '+L.sub.n+'개 '+L.sub.ms+'ms'+(L.ring?' 둘레 '+L.ring:'')+(L.sub.fix?' '+L.sub.fix:'')+(L.sub.err?' err '+L.sub.err:''));if(L.neterr)b.push('모델 '+L.neterr);b.push('찾기 '+(L.ms/1000||0).toFixed(1)+'초 ('+(L.T||'')+')');
@@ -109,12 +109,12 @@ samRefine=async function(){};                                              // th
     const end=()=>{delete crop.toDataURL;QP=null;c.hidden=true;c.width=c.height=1;if(G.crop===crop)G.crop=null;gate(false);WAIT.hide();warn.hidden=true};p.then(end,end);return p}}
 // another book of the photo, tapped: its corners come from what our net already said
 ynetRepick=async function(at){const crop=PEND.crop,mode=PEND.mode||'spine',S=crop&&SHOT.get(crop);if(!S||!S.run||$$('quadFix').hidden)return false;let q=null;try{q=RWFIND.other(S.run,crop,S.full,mode,at)}catch(e){window.RWERR&&RWERR('other',e)}if(!q)return false;
-  SAMC.crop=crop;SAMC.q=RWFIND.inward(q,crop.width,crop.height);SAMC.touched=false;S.auto=q;S.hiAuto=null;S.again&&S.again();if(QP){const k=back(q,QP.cw,QP.ch);if(k<QP.k){QP.k=k;qfLayout()}}$$('qfAuto').onclick&&$$('qfAuto').onclick();warn.hidden=true;say(mode==='spine'?'그 책등으로 바꿨어요. 맞으면 체크를 눌러요.':'그 표지로 바꿨어요. 맞으면 체크를 눌러요.');return true};
+  SAMC.crop=crop;SAMC.q=RWFIND.inward(q,crop.width,crop.height);SAMC.touched=false;S.auto=q;S.hiAuto=null;S.again&&S.again();if(QP){const k=back(q,QP.cw,QP.ch);if(k<QP.k){QP.k=k;qfLayout()}}$$('qfAuto').onclick&&$$('qfAuto').onclick();warn.hidden=true;say(mode==='spine'?'다른 책을 선택했습니다. 맞으면 체크를 누르세요.':'다른 책을 선택했습니다. 맞으면 체크를 누르세요.');return true};
 // a box drawn on the photo: looked for again inside it
 redetectIn=async function(r){const crop=PEND.crop,mode=PEND.mode||'spine',S=crop&&shots(crop);if(!crop||$$('quadFix').hidden)return;const mx=r.w*.12,my=r.h*.06,X0=Math.max(0,r.x-mx),Y0=Math.max(0,r.y-my),X1=Math.min(1,r.x+r.w+mx),Y1=Math.min(1,r.y+r.h+my);
-  gate(true);WAIT.show('find','네모 안에서 다시 찾고 있어요');await shown();let q=null;try{const cut=c=>{const s=mk((X1-X0)*c.width,(Y1-Y0)*c.height);s.getContext('2d').drawImage(c,X0*c.width,Y0*c.height,(X1-X0)*c.width,(Y1-Y0)*c.height,0,0,s.width,s.height);return s},a=cut(crop),b=S.full?cut(S.full):null,f=await RWFIND.find(a,mode,{full:b});drop(a);drop(b);q=f.q&&f.q.map(p=>({x:X0+p.x*(X1-X0),y:Y0+p.y*(Y1-Y0)}))}catch(e){window.RWERR&&RWERR('box',e)}
+  gate(true);WAIT.show('find','찾는 중입니다');await shown();let q=null;try{const cut=c=>{const s=mk((X1-X0)*c.width,(Y1-Y0)*c.height);s.getContext('2d').drawImage(c,X0*c.width,Y0*c.height,(X1-X0)*c.width,(Y1-Y0)*c.height,0,0,s.width,s.height);return s},a=cut(crop),b=S.full?cut(S.full):null,f=await RWFIND.find(a,mode,{full:b});drop(a);drop(b);q=f.q&&f.q.map(p=>({x:X0+p.x*(X1-X0),y:Y0+p.y*(Y1-Y0)}))}catch(e){window.RWERR&&RWERR('box',e)}
   await WAIT.done();if(PEND.crop!==crop||$$('quadFix').hidden)return;gate(false);if(q){SAMC.crop=crop;SAMC.q=RWFIND.inward(q,crop.width,crop.height);SAMC.touched=false;S.auto=q;S.hiAuto=null;S.again&&S.again();$$('qfAuto').onclick&&$$('qfAuto').onclick()}warn.hidden=true;
-  say(q?'네모 안에서 다시 찾았어요. 맞으면 체크를 눌러요.':'네모 안에서 찾지 못했어요. 점을 끌어 맞춰 주세요.')};
+  say(q?'다시 찾았습니다. 맞으면 체크를 누르세요.':'찾지 못했습니다. 점을 옮겨 맞춰 주세요.')};
 {const svg=$$('qfSvg');if(svg)svg.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.qf-hit,.qf-mid-hit'))warn.hidden=true},true)}
 
 // ---------- 4. the camera's own large photograph, behind ----------
@@ -148,7 +148,7 @@ $$('camShot').onclick=async()=>{const v=vid;if(!v.videoWidth||!CAM.stream||CAM.s
     if(q==='retake'){S.over=true;release(S);document.body.style.overflow='hidden';$$('camTitle').textContent=old;CAM.shooting=false;try{await v.play()}catch(e){}
       if(!CAM.stream||!CAM.stream.getTracks().some(t=>t.readyState==='live')){CAM.resolve=null;const o=QF.opts||{};camClose(null);resolve&&resolve(await openCamera(mode,o))}return}
     // the yes: the face is cut from the large photograph when its edges are known, else from the picture on the screen
-    WAIT.show('cut',mode==='spine'?'책등을 반듯하게 다듬고 있어요':'표지를 반듯하게 다듬고 있어요');gate(true);$$('quadFix').hidden=false;showPhoto(crop);const t0=now();await shown();
+    WAIT.show('cut',mode==='spine'?'사진을 다듬는 중입니다':'사진을 다듬는 중입니다');gate(true);$$('quadFix').hidden=false;showPhoto(crop);const t0=now();await shown();
     if(!S.hiAuto&&S.hiWork)await Promise.race([S.hiWork,new Promise(r=>setTimeout(r,1800))]);
     // corners put by hand round something else than what was found (or nothing was found): the large photograph is read afresh
     // from them, if there are edges where they were put; else the picture on the screen is what is cut
@@ -160,7 +160,7 @@ $$('camShot').onclick=async()=>{const v=vid;if(!v.videoWidth||!CAM.stream||CAM.s
     S.cut=now()-t0;S.kept=out.width+'×'+out.height+(RWSTILL.grown?' ('+RWSTILL.grown+'배로 키움)':'');S.over=true;jot(crop);release(S);
     await WAIT.done();gate(false);$$('quadFix').hidden=true;photo.hidden=true;photo.width=photo.height=1;document.body.style.overflow='';
     CAM.resolve=null;CAM.shooting=false;PARK.next=true;camClose(null);resolve&&resolve(res)}
-  catch(e){console.error('shot',e);window.RWERR&&RWERR('shot',e);WAIT.hide();gate(false);$$('quadFix').hidden=true;photo.hidden=true;if(S)release(S);try{v.play()}catch(x){}showToast('사진을 다듬지 못했어요. 다시 찍어 주세요',2200)}
+  catch(e){console.error('shot',e);window.RWERR&&RWERR('shot',e);WAIT.hide();gate(false);$$('quadFix').hidden=true;photo.hidden=true;if(S)release(S);try{v.play()}catch(x){}showToast('사진을 다듬지 못했습니다. 다시 찍어 주세요',2200)}
   finally{CAM.shooting=false}};
 function release(S){drop(S.full);drop(S.hi);S.full=S.hi=null;S.hiPx=null;S.run=null}
 
@@ -175,17 +175,17 @@ const PARK=window.RWPARK={next:false,stream:null,timer:0,keep(s){const n=this.ne
 
 // ---------- 7. a spine taken anew from the open book ----------
 // 사용자: "오류 떠서 사진이 안 넘어가". The camera hands over a finished spine since v45; this door still waited for a raw photograph
-// to look for a spine in, and said "사진을 읽지 못했어요" every time. The book's thickness follows the new spine, unless a
+// to look for a spine in, and said "사진을 읽지 못했습니다" every time. The book's thickness follows the new spine, unless a
 // shop told us its measures.
 applySpine=async function(b,got){if(!b)return;let cut=got&&got.cut||null;
-  if(!cut){const src=typeof got==='string'?got:got&&got.src;showToast('책등을 다듬는 중이에요…',0);try{if(!src)throw new Error('사진 없음');cut=await detectSpine(src)}catch(e){showToast('사진을 읽지 못했어요. 다시 찍어 볼까요?',2200);return}}
+  if(!cut){const src=typeof got==='string'?got:got&&got.src;showToast('사진을 다듬는 중입니다',0);try{if(!src)throw new Error('사진 없음');cut=await detectSpine(src)}catch(e){showToast('사진을 읽지 못했습니다. 다시 찍을까요?',2200);return}}
   if(cut.aspect<1&&typeof rotateCut==='function')try{await rotateCut(cut,90)}catch(e){}
   b.spine=cut.spine;b.color=cut.color;b.ink=cut.ink;if(b.dsig)delete b.dsig;const w0=b.width;
   if(b.user&&b.src!=='isbn'&&cut.aspect>1){if(Array.isArray(b.mm)&&b.mm[1]>0){const d=Math.max(3,Math.min(90,b.mm[1]/cut.aspect));b.mm=[b.mm[0],b.mm[1],Math.round(d*10)/10];b.width=Math.round(Math.max(5,d));b.aspect=b.mm[1]/Math.max(1,d)}
     else{const z=bookSizeFrom(cut.aspect);b.aspect=cut.aspect;b.width=Math.round(Math.max(10,Math.min(64,(b.height||z.height)/cut.aspect)))}delete b.twin}
   const el=bookButtons[b.id];if(el){el.style.setProperty('--color',b.color);el.style.setProperty('--ink',b.ink);el.style.setProperty('--sw',b.width+'px');const sp=el.querySelector('.shelf-spine');if(sp){const img=imageHtml(b.spine);img.className='spine-photo';sp.replaceChildren(img)}}
   if(current===b){object.style.setProperty('--bc',b.color);object.style.setProperty('--bi',b.ink);$$('left').replaceChildren(imageHtml(b.spine));updatePhoto()}
-  if(b.user)await store.put(userRecord(b));else await saveBook(b);showToast('책등을 바꿨어요',1400);
+  if(b.user)await store.put(userRecord(b));else await saveBook(b);showToast('저장했습니다',1400);
   // its neighbours on the shelf make room for the new thickness once the book is closed
   if(b.width!==w0){const t=setInterval(()=>{const m=$$('modal');if(m&&m.classList.contains('open'))return;clearInterval(t);try{render();fitTitles();placeDom();wakePhysics();window.RWLIVE&&RWLIVE.all&&RWLIVE.all()}catch(e){console.warn('reshelve',e)}},350)}};
 {const b=$$('bkSpine');if(b)b.onclick=async()=>{const bk=current;if(!bk)return;const r=await openCamera('spine',{title:`${bk.title} · 책등`});if(r==='fallback'){$$('uploadSpine').click();return}if(!r)return;await applySpine(bk,r)}}

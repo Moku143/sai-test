@@ -1,0 +1,710 @@
+#1
+Étagère
+Calendrier
+Notes
+Décor
+Ajouter un livre
+Réglages
+Fermer
+Annuler
+OK
+Enregistrer
+#2
+Enregistré
+Terminé
+Supprimer
+Supprimer
+Suivant
+Plus
+Voir
+Tout
+Menu de l’app
+Mon étagère
+#3
+Mes notes
+2
+3
+4
+{1} cases par rangée
+Cases par rangée : {1}
+Cases par rangée
+Les livres gardent leur ordre
+Toucher pour sortir, maintenir pour déplacer
+{1}, dos
+#4
+Au début
+À la fin
+Aucune case libre.
+Nouveau livre
+Nouveau livre {1}
+Livre ajouté
+Livre supprimé
+Photographier un livre
+Scanner un code-barres
+Ajouté à sa taille réelle
+#5
+Saisir le titre
+Sans code-barres
+Photographier aussi le dos
+Régler les coins à la main
+Créer un journal
+Choisir la couverture et les dates
+Ouvrir un journal reçu
+Fichier de journal reçu (.saidiary)
+Avec vos photos et vos dessins
+Dos, couverture, puis quatrième
+#6
+Code-barres
+Visez le code-barres
+Lire le code à l’écran
+Saisir le numéro
+Depuis une photo
+Saisir le titre
+Flash
+Livre trouvé
+Recherche
+Le lecteur de codes n’a pas pu démarrer
+#7
+Utilisez le code-barres du livre commençant par 978 ou 979
+Impossible d’ouvrir l’appareil photo. Saisissez le numéro ou choisissez une photo.
+Code-barres illisible
+Rapprochez-vous ou saisissez le numéro.
+Réessayer
+Aucun code-barres sur la photo
+Photo illisible
+Saisir le numéro du code-barres
+Les 13 chiffres sous le code-barres (ISBN)
+Retour à l’appareil photo
+#8
+Saisissez les 13 chiffres commençant par 978 ou 979
+Impossible de charger les infos du livre
+Livre introuvable
+Vérifiez votre connexion internet
+Absent de YES24. Code-barres {1}
+Livre non répertorié. Code-barres {1}
+Couverture : {1}
+YES24
+{1} {1|page|pages}
+{1} pages, taille estimée
+#9
+Taille estimée
+{1} {1|page|pages}, {2} × {3} × {4} mm
+La couverture ne correspond pas à la forme du livre. Reprenez la photo
+Déjà sur votre étagère
+Le dos reprend la couleur de la couverture
+Photographiez la couverture pour accorder le dos
+Mettre sur l’étagère
+Ajout en cours
+Photographier la couverture
+Reprendre la couverture
+#10
+Photographier la couverture
+Couverture, puis quatrième. La quatrième est facultative.
+Ajouter sans couverture
+Autre livre
+Reprendre
+de {1}
+de {1}, {2}
+La photo n’a pas été prise. Réessayer ?
+Ajout impossible : {1}
+Le nombre de pages fixe l’épaisseur.
+#11
+Titre
+Sans titre
+Auteur
+Auteur (facultatif)
+Pages
+Pages (facultatif)
+Appareil photo
+Prendre la photo
+Dos
+Couverture
+#12
+Quatrième
+{1} {2}/{3}
+Couverture
+Quatrième de couverture
+Quatrième de couverture
+Dos
+Couverture
+Photographiez tout le dos, à la verticale
+Photographiez toute la couverture
+Photographiez toute la quatrième
+#13
+En cas de reflet, changez d’angle
+Touchez X pour passer
+Un instant
+Recherche du livre
+Trouvé
+Touchez la coche, ou le bon livre.
+Touchez la coche, ou déplacez les points.
+Placez les points sur les coins ou reprenez la photo.
+Le livre dépasse du cadre. Reprenez-le en entier.
+Il y a un reflet. Changez d’angle et reprenez.
+#14
+La photo est sombre. Reprenez-la avec plus de lumière.
+Autre livre choisi. Touchez la coche si c’est le bon.
+Retrouvé. Touchez la coche si c’est le bon.
+Introuvable. Déplacez les points.
+Redressement de la photo
+La photo n’a pas pu être traitée. Reprenez-la
+Photo illisible. La reprendre ?
+Photo illisible. En choisir une autre ?
+Vous pourrez la prendre plus tard depuis le livre
+Utiliser
+#15
+Rétablir
+Enregistré
+Enregistrement impossible
+Même taille que « {1} »
+Infos du livre
+Tout est facultatif et modifiable plus tard.
+Titre (ou « Nouveau livre {1} »)
+Taille
+Selon la photo
+Selon les proportions
+#16
+Poche
+BD
+Roman
+Standard
+Grand
+Magazine
+{1} mm de haut, env. {2} mm d’épaisseur
+Comme sur la photo
+Fermer le livre
+Ouvrir le livre
+#17
+Retour à l’étagère
+Favori
+État de lecture
+À lire
+En cours
+Lu
+Début
+Fin
+Commencé le
+Ajouté le
+#18
+Lu en {1|jour|jours}
+Jour {1}
+Terminé. Indiqué au {1}
+Notes de lecture
+Écrire des notes
+Ouvrir les notes
+Extraits
+Aucun extrait
+Extrait
+Ajouter un extrait
+#19
+Saisir un extrait
+{1} {1|extrait|extraits}
+Supprimer cet extrait
+Supprimer cet extrait ?
+Une phrase qui vous a marqué
+page
+L’extrait n’est pas enregistré. Il sera perdu à la fermeture.
+Continuer à écrire
+Photos
+Les faces sans photo prennent la couleur du dos.
+#20
+Toucher pour reprendre
+Pas de photo ({1}), toucher pour la prendre
+La couverture a été dessinée par l’app. Touchez pour la photographier.
+Le dos a été créé avec le titre et la couleur de la couverture. Touchez pour le changer.
+La couverture vient de YES24, le dos a été créé avec le titre. Touchez pour prendre votre photo.
+Photo de YES24. Touchez pour prendre la vôtre.
+Couverture : {1}. Touchez pour prendre la vôtre.
+Infos du livre : {1}
+Couverture : {1}
+Un doigt tourne, deux doigts zooment
+#21
+Éditeur
+Format
+Modifier le titre
+Renommer
+Titre du livre
+S’ouvre vers
+La gauche
+La droite
+La droite (manga)
+S’ouvre maintenant vers la droite
+#22
+S’ouvre maintenant vers la gauche
+Retourner le dos
+Supprimer le livre
+Seuls les journaux peuvent être envoyés
+Écrire
+Auto
+Double
+Simple
+Page précédente
+Page suivante
+#23
+Papier et police
+Papier
+Police
+Maru Buri
+Manuscrite
+Serif
+Pixel
+Crème
+Blanc
+Rose
+#24
+Menthe
+Ciel
+Lavande
+Nuit
+Écran vert
+Écran ambre
+Décorer la couverture
+Envoyer par AirDrop
+Envoyer ce journal
+Supprimer le journal
+#25
+Couper le son de frappe
+Activer le son de frappe
+Son de frappe activé
+Son de frappe désactivé
+{1} {1|entrée|entrées}, {2}/{3} {3|page|pages}
+{1}, suite
+Rien d’écrit pour l’instant
+Depuis le {1}
+Un journal de {1}
+Écrire une entrée
+#26
+Écrire l’entrée du jour
+Texte
+Changer la date
+Aujourd’hui
+Ajouter un dessin
+Modifier le dessin
+Supprimer le dessin
+Supprimer le dessin ?
+Mon dessin
+Dessiner
+#27
+Supprimer l’entrée
+Supprimer cette entrée ?
+Le texte n’est pas enregistré. Il sera perdu à la fermeture.
+Le dessin n’est pas enregistré. Il sera perdu à la fermeture.
+La couverture n’est pas enregistrée. Elle sera perdue à la fermeture.
+Continuer à dessiner
+Continuer à décorer
+{1} pages au maximum, {2} en trop
+Occupe {1} pages, {2} restantes
+Pages restantes : {1}
+#28
+Ce journal est plein. Créez-en un nouveau
+{1} pages au maximum
+Fin
+Moyen
+Épais
+Gomme
+Tout effacer
+Couleur {1}
+Autre couleur
+Ajouter une photo
+#29
+Prendre une photo
+Retirer
+Taille
+Taille de la photo
+Inclinaison
+Inclinaison de la photo
+Sans bord
+Bord blanc
+Cercle
+Photo instantanée
+#30
+Un doigt déplace, deux doigts redimensionnent et tournent
+Photo sur la page
+{1} photos au maximum
+Impossible d’ouvrir la photo
+{1}×
+Journal
+Nouveau journal
+Journal {1}
+Décorer le journal
+Nom du journal
+#31
+Créer
+Avant
+Arrière
+Vider
+Matière
+Cuir
+Lin
+Toile
+Kraft
+Marquage
+#32
+Or
+Argent
+Gaufré
+Imprimé
+Afficher le nom
+Étiquette papier
+Motif
+Aucun
+Teinter le motif
+Couleur de fond
+#33
+Couleur de fond {1}
+Couverture {1}
+Supprimer la photo ou le dessin de cette face ?
+Utilisez uniquement vos photos et vos dessins. Les couvertures de livres ne sont pas autorisées.
+Journal ajouté
+Journal supprimé
+Envoyer
+Votre nom
+p. ex. Léa
+Inclure les photos
+#34
+Désactivé : seuls le texte et les dessins sont envoyés. N’envoyez pas de photos de couvertures ou d’œuvres d’autrui.
+Envoyé directement par AirDrop. Rien n’est stocké sur un serveur.
+Vous pouvez l’envoyer à n’importe qui.
+Il devient un journal partagé avec la première personne qui répond. Ensuite, seuls vos deux appareils peuvent l’ouvrir.
+Envoyer à {1}
+Un journal partagé avec {1}.
+Envoyé verrouillé. Seuls vos deux appareils peuvent l’ouvrir.
+Envoyé verrouillé à {1}. Les autres le reçoivent sans les textes de {2}.
+Envoyer à quelqu’un d’autre (mes entrées : {1})
+Reçu de {1}. Il ne peut être envoyé qu’à {2}.
+#35
+Entrées envoyées : {1}
+Journal enregistré comme fichier
+Impossible d’ouvrir le fichier du journal
+Un journal est arrivé. Fermez cet écran pour le mettre sur l’étagère
+« {1} » : {2|nouvelle entrée|nouvelles entrées}
+« {1} » : {2} nouvelles, {3} mises à jour
+« {1} » : rien de nouveau
+{1} a répondu dans « {2} »
+« {2} » ajouté, votre journal partagé avec {1}
+Seuls {1} et {2} peuvent ouvrir ce journal
+#36
+Ce journal ne circule qu’entre ses deux personnes
+Un journal envoyé depuis un autre appareil ne peut pas être ouvert
+Impossible d’ouvrir le journal verrouillé
+C’est un journal que vous avez envoyé
+Les textes de {1} ne sont pas modifiables
+l’autre personne
+Ami
+l’expéditeur
+l’auteur
+le destinataire
+#37
+Ouvrir un journal reçu
+Décorer l’étagère
+Glisser pour tourner
+Styles d’étagère
+Style précédent
+Style suivant
+Mes styles
+Mon style {1}
+Précédent de mes styles
+Suivant de mes styles
+#38
+Bois et pierre
+Animal
+Tissu
+Fil du bois
+Loupe
+Chevrons
+Rotin
+Liège
+Nacre
+Marbre
+#39
+Terrazzo
+Damier
+Léopard
+Zèbre
+Vache
+Tigre
+Girafe
+Dalmatien
+Python
+Crocodile
+#40
+Vichy
+Tartan
+Pied-de-poule
+Camouflage
+Cachemire
+Pois
+Floral
+Denim
+Velours côtelé
+Velours
+#41
+Motif
+Fond
+Rétablir
+Par défaut
+Vide
+Chêne
+Noyer
+Érable
+Supprimer le style {1} ?
+Nom du style
+#42
+Nommer ce style
+Espace de stockage insuffisant
+Plus de place.
+Aucun style enregistré
+{1}
+Choisir une étagère
+Modifiable à tout moment dans Décor.
+Commencer
+Étagère {1} appliquée
+Langue
+#43
+Apparence
+Clair
+Sombre
+Bois
+Cases par rangée
+Effets sonores
+Musique de fond
+Mode d’emploi
+Conditions, confidentialité, licences
+Tout est stocké uniquement sur cet appareil
+#44
+Supprimer l’app supprime vos livres, photos et journaux. Un journal peut être conservé comme fichier.
+Mois précédent
+Mois suivant
+Aucun livre ce mois-ci
+Aucun livre ce jour-là
+Ajoutés : {1}
+Lus : {1}
+Lus : {1}, ajoutés : {2}
+Lus : {1} · Ajoutés : {2}
+{1}
+#45
+Rechercher par titre
+Rechercher dans les notes
+{1} {1|livre|livres}, {2} {2|journal|journaux}
+Rien pour l’instant
+Aucun résultat
+{1} {1|entrée|entrées}
+{1} {1|entrée|entrées}, {2}/{3} {3|page|pages}
+Trouver {1} sur l’étagère
+{1}, trouver sur l’étagère
+{1}, lu, trouver sur l’étagère
+#46
+{1}, en cours, trouver sur l’étagère
+Choisir des phrases sur la page
+Choisir des phrases
+Enregistrer
+Effacer toutes les marques
+La page
+Couleur du surligneur
+Citron fluo
+Vert citron
+Rose
+#47
+Mandarine
+Lilas
+Passez le doigt sur les mots. Un toucher sélectionne la phrase entière.
+{1} caractères au maximum
+Aucun texte trouvé. Reprenez avec plus de lumière.
+Lecture du texte
+Impossible d’ouvrir la photo. Reprenez-la.
+Texte illisible. Reprenez la photo.
+Phrase copiée. Vérifiez les erreurs
+Photographier une page et surligner
+#48
+Copier une phrase d’une page
+La photo n’est pas conservée.
+Vos livres sur l’étagère
+Scannez le code-barres : le livre apparaît à sa taille réelle.
+Avec sa vraie couverture
+Photographiez la couverture, le dos prend sa couleur.
+Notes et journaux
+Des notes dans vos livres, une page par jour dans votre journal.
+Où vous voulez
+Maintenez un livre pour le déplacer. Zoomez à deux doigts.
+#49
+Après la lecture
+Une phrase qui me reste aujourd’hui
+Passer
+Commencer
+{1} pages au maximum
+Journal « {1} » ajouté
+(Dessin)
+Créer une couleur
+Supprimer « {1} » ? Ses photos et ses notes seront aussi supprimées.
+Supprimer « {1} » ? Tout ce qui y est écrit sera aussi supprimé.
+#50
+Enregistré sous {1}
+Déjà enregistré sous {1}
+{1} appliqué
+Livre
+Plus tard
+Titre (facultatif)
+Seules ses deux personnes peuvent ouvrir ce journal
+« {1} » reçu
+Régler les coins
+Réglez les coins
+#51
+Placez les points sur les coins. Zoomez à deux doigts.
+Si ce n’est pas le bon, entourez le livre d’un cadre.
+Automatique
+livres
+Livre introuvable. Placez les points sur les coins.
+Ajustez les coins au livre
+Les photos restent dans cette app.
+Nom
+Zoom
+Sortir {1}
+#52
+Haut
+Bas
+{1}, {2} {2|livre|livres}
+{1}, en cours {2}, trouver sur l’étagère
+{1}, lu {2}, trouver sur l’étagère
+Utiliser {1} sur l’étagère
+{1}
+{1}, couverture
+{1}, quatrième de couverture
+Ajouter une rangée
+#53
+Retirer la rangée du bas
+Ajouter une rangée de {1} cases
+Votre premier
+livre
+Ajouter votre premier livre
+Une rangée a été ajoutée
+Envoyer comme fichier
+Pour Messages ou Mail. Le fichier s’ouvre avec 책일기.
+Envoyé directement à un iPhone à proximité, qui doit aussi avoir la dernière version de 책일기. Rien n’est stocké sur un serveur.
+L’autre appareil ne l’a pas ouvert
+#54
+Installez la dernière version de 책일기 sur l’autre iPhone, puis renvoyez-le.
+Envoyez-le par AirDrop, Messages ou Mail. Rien n’est stocké sur un serveur.
+Préparation de l’envoi
+Un instant, s’il vous plaît.
+Envoyé dès que l’autre personne accepte
+Gardez les deux iPhone proches et cet écran ouvert.
+Renvoyer
+Cette fois, l’envoi passe par Safari. Il part quand l’autre personne touche Ouvrir.
+Envoi en cours
+Envoyé
+#55
+Le réseau local est désactivé
+Activez le réseau local pour 책일기 dans Réglages. Il sert à trouver l’iPhone à proximité.
+Ouvrir Réglages
+La connexion a été perdue
+Rapprochez les deux iPhone et renvoyez.
+Réception d’un journal
+Recherche de l’autre iPhone. Gardez-les proches.
+Réception de « {1} »
+De {1}
+L’autre iPhone est introuvable
+#56
+Gardez les deux iPhone proches et 책일기 ouverte sur celui qui envoie.
+Chercher à nouveau
+« {1} »
+Il sera sur votre étagère après les premiers écrans.
+Dates
+{1} jours au maximum
+{1} jours
+1 an
+Fin
+Choisir {1} jours
+#57
+Aujourd’hui
+{1} / {2}
+{1}, écrit
+Prolonger
+Changer les dates
+Les jours déjà écrits ne peuvent pas être exclus
+Tous les jours écrits ne tiennent pas
+Pass journal
+Premier journal
+Gratuit
+#58
+Un journal
+Acquis
+Illimité
+Autant de journaux que vous voulez, 365 jours maximum chacun
+Journaux de 100 jours disponibles : {1}
+365 jours maximum, une page par jour
+100 jours : {1}
+Premier journal gratuit
+Paiement en cours
+Impossible de joindre l’App Store
+#59
+Payer {1}
+Paiement unique, sans renouvellement
+Restaurer les achats
+Conditions d’utilisation
+Vérification des achats
+Rien à restaurer
+Acheté
+En attente d’approbation
+Le paiement n’a pas abouti
+Pass illimité restauré
+#60
+책일기
+Rangez vos livres, écrivez chaque jour
+Tout accepter et commencer
+Stocké uniquement sur cet appareil
+Supprimer l’app supprime vos données.
+Vos photos de livres restent à vous
+Photographiez seulement vos livres. Les photos ne quittent pas l’app.
+Un journal partagé reste à deux
+Envoyé verrouillé, ouvert seulement sur vos deux appareils.
+Politique de confidentialité
+#61
+Icône de l’app
+Turquoise
+Noir
+Blanc
+Rouge
+Orange
+Vert
+Bleu
+Bleu marine
+Violet
+#62
+Marron
+Scanner à nouveau
+Aucune donnée personnelle n’est collectée. Photos de livres, notes, journaux et réglages sont stockés uniquement sur cet appareil.
+Pour chercher un livre, seul le numéro du code-barres est envoyé à YES24, openBD ou Open Library. Les couvertures y sont chargées à chaque affichage.
+Les journaux sont envoyés chiffrés, directement entre les deux appareils, sans serveur. Seulement si le lien ne s’ouvre pas, une page web qui ouvre l’app (GitHub Pages) est utilisée ; le journal n’est jamais envoyé à cette page.
+Les paiements sont gérés par Apple. L’app vérifie seulement si un achat a été fait et ne reçoit aucune donnée de paiement.
+L’appareil photo, les photos et le réseau local ne servent qu’aux fonctions qui en ont besoin.
+Supprimer l’app supprime toutes les données. Il n’y a ni sauvegarde ni synchronisation.
+책일기 est une app pour répertorier vos livres et tenir des journaux.
+Les photos de livres sont des copies réservées à votre usage. Photographiez uniquement des livres que vous possédez, ne partagez pas les œuvres d’autrui et n’en faites pas un usage commercial.
+#63
+Vous pouvez envoyer à n’importe qui un journal que vous avez écrit. Les entrées échangées ne s’ouvrent que sur vos deux appareils, et un journal reçu ne peut être renvoyé qu’à son expéditeur.
+Le premier journal est gratuit jusqu’à 30 jours. Un pass de 100 jours sert pour un journal. Le pass illimité permet autant de journaux que vous voulez, de 365 jours maximum chacun.
+Les pass sont des achats uniques, sans renouvellement. Les remboursements se demandent à Apple, selon ses règles.
+Les données stockées sur l’appareil ne peuvent pas être récupérées. Conservez les journaux importants comme fichiers.
+Rechercher
+En cours
+Cyan
+Magenta
+Jaune
+Noir
+#64
+Aperçu de l’étagère, faites glisser pour tourner
+Open source et polices
+Conditions et confidentialité
+Infos sur le livre :
+Ajout impossible :
+, terminé
+, en cours
+Ouvrir le journal {1}
+Langue modifiée
+Retourner de haut en bas
+#65
+C Cyan
+M Magenta
+Y Jaune
+K Noir
+책일기 {1}

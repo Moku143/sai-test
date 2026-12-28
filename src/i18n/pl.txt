@@ -1,0 +1,710 @@
+#1
+Półka
+Kalendarz
+Notatki
+Styl
+Dodaj książkę
+Ustawienia
+Zamknij
+Anuluj
+OK
+Zapisz
+#2
+Zapisano
+Gotowe
+Usuń
+Usuń
+Dalej
+Więcej
+Pokaż
+Wszystko
+Menu aplikacji
+Moja półka
+#3
+Moje notatki
+2
+3
+4
+Przegródek w rzędzie: {1}
+Przegródek w rzędzie: {1}
+Przegródek w rzędzie
+Kolejność książek się nie zmienia
+Dotknij, aby wyjąć, przytrzymaj, aby przenieść
+{1}, grzbiet
+#4
+Na początku
+Na końcu
+Brak wolnej przegródki.
+Nowa książka
+Nowa książka {1}
+Dodano książkę
+Usunięto książkę
+Sfotografuj książkę
+Skanuj kod kreskowy
+Dodawana w prawdziwym rozmiarze
+#5
+Wpisz tytuł
+Bez kodu kreskowego
+Sfotografuj też grzbiet
+Ustaw rogi ręcznie
+Utwórz dziennik
+Wybierz okładkę i daty
+Otwórz otrzymany dziennik
+Plik otrzymanego dziennika (.saidiary)
+Z twoimi zdjęciami i rysunkami
+Grzbiet, przód, potem tył
+#6
+Kod kreskowy
+Skieruj na kod kreskowy
+Odczytaj kod z ekranu
+Wpisz numer
+Ze zdjęcia
+Wpisz tytuł
+Lampa
+Znaleziona książka
+Szukanie
+Nie udało się uruchomić czytnika kodów
+#7
+Użyj kodu książki zaczynającego się od 978 lub 979
+Nie można otworzyć aparatu. Wpisz numer lub wybierz zdjęcie.
+Nie udało się odczytać kodu
+Podejdź bliżej lub wpisz numer.
+Spróbuj ponownie
+Na zdjęciu nie ma kodu kreskowego
+Nie udało się odczytać zdjęcia
+Wpisz numer kodu kreskowego
+13 cyfr pod kodem kreskowym (ISBN)
+Wróć do aparatu
+#8
+Wpisz 13 cyfr zaczynających się od 978 lub 979
+Nie udało się wczytać danych książki
+Nie znaleziono książki
+Sprawdź połączenie z internetem
+Brak w YES24. Kod {1}
+Książka nigdzie nie zarejestrowana. Kod {1}
+Okładka: {1}
+YES24
+Stron: {1}
+Stron: {1}, rozmiar szacowany
+#9
+Rozmiar szacowany
+Stron: {1}, {2} × {3} × {4} mm
+Okładka nie pasuje do kształtu książki. Zrób zdjęcie ponownie
+Już jest na twojej półce
+Grzbiet ma kolor okładki
+Sfotografuj okładkę, aby dopasować grzbiet
+Postaw na półce
+Dodawanie
+Sfotografuj okładkę
+Sfotografuj okładkę ponownie
+#10
+Sfotografuj okładkę
+Najpierw przód, potem tył. Tył jest opcjonalny.
+Dodaj bez okładki
+Inna książka
+Powtórz
+{1}
+{1}, {2}
+Nie zrobiono zdjęcia. Spróbować ponownie?
+Nie udało się dodać: {1}
+Liczba stron określa grubość.
+#11
+Tytuł
+Bez tytułu
+Autor
+Autor (opcjonalnie)
+Strony
+Strony (opcjonalnie)
+Aparat
+Zrób zdjęcie
+Grzbiet
+Przód
+#12
+Tył
+{1} {2}/{3}
+Przód okładki
+Tył okładki
+Tył okładki
+Grzbiet
+Okładka
+Sfotografuj cały grzbiet w pionie
+Sfotografuj cały przód
+Sfotografuj cały tył
+#13
+Gdy widać odblask, zmień kąt
+Dotknij X, aby pominąć
+Chwileczkę
+Szukanie książki
+Znaleziono
+Dotknij znacznika lub właściwej książki.
+Dotknij znacznika lub przesuń punkty.
+Przeciągnij punkty do rogów lub zrób zdjęcie ponownie.
+Książka wystaje poza kadr. Sfotografuj ją w całości.
+Widać odblask. Zmień kąt i spróbuj ponownie.
+#14
+Zdjęcie jest ciemne. Zrób je przy lepszym świetle.
+Wybrano inną książkę. Jeśli się zgadza, dotknij znacznika.
+Znaleziono ponownie. Jeśli się zgadza, dotknij znacznika.
+Nie znaleziono. Przesuń punkty.
+Prostowanie zdjęcia
+Nie udało się przetworzyć zdjęcia. Zrób je ponownie
+Nie udało się odczytać zdjęcia. Zrobić ponownie?
+Nie udało się odczytać zdjęcia. Wybrać inne?
+Możesz ją sfotografować później w widoku książki
+Użyj tego
+#15
+Cofnij
+Zapisano
+Nie udało się zapisać
+Ten sam rozmiar co „{1}”
+Dane książki
+Wszystko jest opcjonalne, można zmienić później.
+Tytuł (lub „Nowa książka {1}”)
+Rozmiar
+Jak na zdjęciu
+Według proporcji
+#16
+Kieszonkowa
+Komiks
+Powieść
+Standardowa
+Duża
+Czasopismo
+Wysokość {1} mm, grubość ok. {2} mm
+Jak na zdjęciu
+Zamknij książkę
+Otwórz książkę
+#17
+Wróć do półki
+Ulubiona
+Stan czytania
+Do przeczytania
+Czytam
+Przeczytana
+Początek
+Koniec
+Rozpoczęto
+Dodano
+#18
+Dni czytania: {1}
+Dzień {1}
+Przeczytana. Zaznaczono: {1}
+Notatki z lektury
+Napisz notatkę
+Otwórz notatki
+Zapisane cytaty
+Brak cytatów
+Cytat
+Dodaj cytat
+#19
+Wpisz cytat
+Cytaty: {1}
+Usuń ten cytat
+Usunąć ten cytat?
+Zdanie, które zapadło w pamięć
+strona
+Cytat nie jest zapisany. Zamknięcie go usunie.
+Pisz dalej
+Zdjęcia
+Strony bez zdjęcia mają kolor grzbietu.
+#20
+Dotknij, aby powtórzyć
+Brak zdjęcia ({1}), dotknij, aby zrobić
+Okładkę narysowała aplikacja. Dotknij, aby zrobić zdjęcie.
+Grzbiet powstał z tytułu i koloru okładki. Dotknij, aby zmienić.
+Okładka pochodzi z YES24, grzbiet powstał z tytułu. Dotknij, aby zrobić własne zdjęcie.
+Zdjęcie z YES24. Dotknij, aby zrobić własne.
+Okładka: {1}. Dotknij, aby zrobić własne zdjęcie.
+Dane książki: {1}
+Okładka: {1}
+Jeden palec obraca, dwa powiększają
+#21
+Wydawca
+Format
+Zmień tytuł
+Zmień nazwę
+Tytuł książki
+Otwiera się
+W lewo
+W prawo
+W prawo (manga)
+Teraz otwiera się w prawo
+#22
+Teraz otwiera się w lewo
+Odwróć grzbiet
+Usuń książkę
+Można wysyłać tylko dzienniki
+Pisz
+Auto
+Dwie
+Jedna
+Poprzednia strona
+Następna strona
+#23
+Papier i czcionka
+Papier
+Czcionka
+Maru Buri
+Odręczna
+Szeryfowa
+Pikselowa
+Kremowy
+Biały
+Różowy
+#24
+Miętowy
+Błękitny
+Lawendowy
+Noc
+Zielony ekran
+Bursztynowy ekran
+Ozdób okładkę
+Wyślij przez AirDrop
+Wyślij ten dziennik
+Usuń dziennik
+#25
+Wyłącz dźwięk pisania
+Włącz dźwięk pisania
+Dźwięk pisania włączony
+Dźwięk pisania wyłączony
+Wpisy: {1}, strony: {2}/{3}
+{1}, ciąg dalszy
+Jeszcze nic nie napisano
+Od {1}
+Dziennik od: {1}
+Napisz wpis
+#26
+Napisz dzisiejszy wpis
+Tekst
+Zmień datę
+Dziś
+Dodaj rysunek
+Edytuj rysunek
+Usuń rysunek
+Usunąć rysunek?
+Mój rysunek
+Rysuj
+#27
+Usuń wpis
+Usunąć ten wpis?
+Tekst nie jest zapisany. Zamknięcie go usunie.
+Rysunek nie jest zapisany. Zamknięcie go usunie.
+Okładka nie jest zapisana. Zamknięcie ją usunie.
+Rysuj dalej
+Ozdabiaj dalej
+Maksymalnie {1} str., za dużo o {2}
+Zajmie stron: {1}, zostanie: {2}
+Pozostało stron: {1}
+#28
+Ten dziennik jest pełny. Utwórz nowy
+Maksymalnie {1} str.
+Cienka
+Średnia
+Gruba
+Gumka
+Wyczyść wszystko
+Kolor {1}
+Inny kolor
+Dodaj zdjęcie
+#29
+Zrób zdjęcie
+Usuń
+Rozmiar
+Rozmiar zdjęcia
+Pochylenie
+Pochylenie zdjęcia
+Bez ramki
+Biała ramka
+Koło
+Zdjęcie natychmiastowe
+#30
+Jeden palec przesuwa, dwa zmieniają rozmiar i obrót
+Zdjęcie na stronie
+Maksymalnie zdjęć: {1}
+Nie udało się otworzyć zdjęcia
+{1}×
+Dziennik
+Nowy dziennik
+Dziennik {1}
+Ozdób dziennik
+Nazwa dziennika
+#31
+Utwórz
+Przód
+Tył
+Wyczyść
+Materiał
+Skóra
+Len
+Płótno
+Kraft
+Tłoczenie
+#32
+Złote
+Srebrne
+Suche
+Druk
+Pokaż nazwę
+Papierowa etykieta
+Wzór
+Brak
+Zabarw wzór
+Kolor bazowy
+#33
+Kolor bazowy {1}
+Okładka {1}
+Usunąć zdjęcie lub rysunek z tej strony?
+Używaj tylko własnych zdjęć i rysunków. Okładki książek są niedozwolone.
+Dodano dziennik
+Usunięto dziennik
+Wyślij
+Twoje imię
+np. Ola
+Dołącz zdjęcia
+#34
+Wyłączone: wysyłany jest tylko tekst i rysunki. Nie wysyłaj zdjęć okładek książek ani cudzych prac.
+Wysyłany bezpośrednio przez AirDrop. Nic nie trafia na serwer.
+Możesz go wysłać każdemu.
+Stanie się wspólny z pierwszą osobą, która odpowie. Od tej pory otworzą go tylko wasze dwa urządzenia.
+Wyślij do: {1}
+Wspólny dziennik z: {1}.
+Wysyłany zablokowany. Otworzą go tylko wasze dwa urządzenia.
+Zablokowany dla: {1}. Inni otrzymają go bez wpisów, które dodaje {2}.
+Wyślij komuś innemu (moje wpisy: {1})
+Otrzymany od: {1}. Można go wysłać tylko do: {2}.
+#35
+Wysłane wpisy: {1}
+Dziennik zapisany jako plik
+Nie udało się otworzyć pliku dziennika
+Przyszedł dziennik. Zamknij ten ekran, aby postawić go na półce
+„{1}”: nowe wpisy: {2}
+„{1}”: nowe: {2}, zmienione: {3}
+„{1}”: nic nowego
+{1} odpowiada w „{2}”
+Dodano „{2}”, wspólny dziennik z: {1}
+Ten dziennik mogą otworzyć tylko {1} i {2}
+#36
+Ten dziennik krąży tylko między dwiema osobami
+Dziennika z innego urządzenia nie można otworzyć
+Nie udało się otworzyć zablokowanego dziennika
+To dziennik wysłany przez ciebie
+Wpisów osoby {1} nie można edytować
+druga osoba
+Znajomy
+nadawca
+autor
+odbiorca
+#37
+Otwórz otrzymany dziennik
+Ozdób półkę
+Przeciągnij, aby obrócić
+Style półki
+Poprzedni styl
+Następny styl
+Moje style
+Mój styl {1}
+Poprzedni z moich stylów
+Następny z moich stylów
+#38
+Drewno i kamień
+Zwierzęta
+Tkanina
+Słoje
+Czeczota
+Jodełka
+Rattan
+Korek
+Masa perłowa
+Marmur
+#39
+Lastryko
+Szachownica
+Lampart
+Zebra
+Krowa
+Tygrys
+Żyrafa
+Dalmatyńczyk
+Pyton
+Krokodyl
+#40
+Vichy
+Tartan
+Pepitka
+Moro
+Paisley
+Kropki
+Kwiaty
+Dżins
+Sztruks
+Aksamit
+#41
+Wzór
+Tył
+Przywróć
+Domyślny
+Puste
+Dąb
+Orzech
+Klon
+Usunąć styl {1}?
+Nazwa stylu
+#42
+Nazwij ten styl
+Za mało miejsca
+Nie ma więcej miejsca.
+Brak zapisanych stylów
+{1}
+Wybierz półkę
+Możesz to zmienić w każdej chwili w sekcji Styl.
+Start
+Zastosowano półkę: {1}
+Język
+#43
+Wygląd
+Jasny
+Ciemny
+Drewno
+Przegródek w rzędzie
+Efekty dźwiękowe
+Muzyka w tle
+Jak używać
+Warunki, prywatność, licencje
+Wszystko jest zapisane tylko na tym urządzeniu
+#44
+Usunięcie aplikacji usuwa książki, zdjęcia i dzienniki. Dziennik można zachować jako plik.
+Poprzedni miesiąc
+Następny miesiąc
+Brak książek w tym miesiącu
+Brak książek w tym dniu
+Dodane: {1}
+Przeczytane: {1}
+Przeczytane: {1}, dodane: {2}
+Przeczytane: {1} · Dodane: {2}
+{1}
+#45
+Szukaj po tytule
+Szukaj w notatkach
+Książki: {1}, dzienniki: {2}
+Jeszcze nic tu nie ma
+Nic nie znaleziono
+Wpisy: {1}
+Wpisy: {1}, strony: {2}/{3}
+Znajdź „{1}” na półce
+{1}, znajdź na półce
+{1}, przeczytana, znajdź na półce
+#46
+{1}, czytam, znajdź na półce
+Wybierz zdania ze strony
+Wybierz zdania
+Zapisz zdanie
+Usuń wszystkie zaznaczenia
+Strona
+Kolor zakreślacza
+Neonowa cytryna
+Limonka
+Różowy
+#47
+Mandarynka
+Liliowy
+Przeciągnij palcem po słowach. Jedno dotknięcie zaznacza całe zdanie.
+Maksymalnie znaków: {1}
+Nie znaleziono tekstu. Zrób zdjęcie przy lepszym świetle.
+Odczytywanie tekstu
+Nie udało się otworzyć zdjęcia. Zrób je ponownie.
+Nie udało się odczytać tekstu. Zrób zdjęcie ponownie.
+Skopiowano zdanie. Sprawdź błędy
+Sfotografuj stronę i zakreśl
+#48
+Skopiuj zdanie ze strony
+Zdjęcie nie jest zapisywane.
+Twoje książki na półce
+Zeskanuj kod, a książka pojawi się w prawdziwym rozmiarze.
+Z własną okładką
+Sfotografuj okładkę, a grzbiet przejmie jej kolor.
+Notatki i dzienniki
+Notatki w książkach, a w dzienniku jedna strona dziennie.
+Tam, gdzie chcesz
+Przytrzymaj książkę, aby ją przenieść. Powiększaj dwoma palcami.
+#49
+Po przeczytaniu
+Zdanie, które dziś ze mną zostało
+Pomiń
+Start
+Do {1} str.
+Dodano dziennik „{1}”
+(Rysunek)
+Własny kolor
+Usunąć „{1}”? Zdjęcia i notatki też zostaną usunięte.
+Usunąć „{1}”? Wszystkie wpisy też zostaną usunięte.
+#50
+Zapisano jako {1}
+Już zapisano jako {1}
+Zastosowano: {1}
+Książka
+Później
+Tytuł (opcjonalnie)
+Ten dziennik mogą otworzyć tylko dwie osoby
+Otrzymano „{1}”
+Ustaw rogi
+Ustaw rogi
+#51
+Przeciągnij punkty do rogów. Powiększaj dwoma palcami.
+Jeśli to nie ta, narysuj ramkę wokół książki.
+Automatycznie
+książek
+Nie znaleziono książki. Przeciągnij punkty do rogów.
+Przeciągnij rogi do książki
+Zdjęcia zostają w tej aplikacji.
+Nazwa
+Powiększenie
+Wyjmij „{1}”
+#52
+Góra
+Dół
+{1}, książki: {2}
+{1}, czytam {2}, znajdź na półce
+{1}, przeczytana {2}, znajdź na półce
+Użyj na półce: {1}
+{1}
+{1}, przód okładki
+{1}, tył okładki
+Dodaj rząd
+#53
+Usuń dolny rząd
+Dodaj rząd, przegródek: {1}
+Dodaj
+pierwszą książkę
+Dodaj pierwszą książkę
+Dodano rząd
+Wyślij jako plik
+Do wiadomości lub poczty. Plik otwiera się w 책일기.
+Trafia prosto do iPhone’a w pobliżu. On też potrzebuje najnowszej wersji 책일기. Nic nie trafia na serwer.
+Nie otworzył się na drugim urządzeniu
+#54
+Zainstaluj najnowszą wersję 책일기 na drugim iPhonie i wyślij ponownie.
+Wyślij przez AirDrop, Wiadomości lub Mail. Nic nie trafia na serwer.
+Przygotowywanie
+Chwileczkę.
+Zostanie wysłany, gdy druga osoba zaakceptuje
+Trzymaj oba iPhone’y blisko i nie zamykaj tego ekranu.
+Wyślij ponownie
+Tym razem przez Safari. Zostanie wysłany, gdy druga osoba dotknie Otwórz.
+Wysyłanie
+Wysłano
+#55
+Sieć lokalna jest wyłączona
+Włącz sieć lokalną dla 책일기 w Ustawieniach. Jest potrzebna, aby znaleźć iPhone’a w pobliżu.
+Otwórz Ustawienia
+Połączenie zostało przerwane
+Zbliż oba iPhone’y i wyślij ponownie.
+Odbieranie dziennika
+Szukanie drugiego iPhone’a. Trzymaj je blisko.
+Odbieranie „{1}”
+Od: {1}
+Nie znaleziono drugiego iPhone’a
+#56
+Trzymaj oba iPhone’y blisko i zostaw 책일기 otwartą na tym, który wysyła.
+Szukaj ponownie
+„{1}”
+Pojawi się na półce po pierwszych ekranach.
+Daty
+Do {1} dni
+{1} dni
+1 rok
+Koniec
+Wybierz dni: {1}
+#57
+Dziś
+{1} / {2}
+{1}, zapisany
+Przedłuż
+Zmień daty
+Zapisanych dni nie można pominąć
+Nie wszystkie zapisane dni się mieszczą
+Karnet na dzienniki
+Pierwszy dziennik
+Za darmo
+#58
+Jeden dziennik
+Masz
+Bez limitu
+Dowolna liczba dzienników, każdy do 365 dni
+Dzienniki na 100 dni: {1}
+Do 365 dni, strona dziennie
+100 dni: {1}
+Pierwszy dziennik za darmo
+Trwa płatność
+Brak połączenia z App Store
+#59
+Zapłać {1}
+Jednorazowa płatność, bez odnawiania
+Przywróć zakupy
+Warunki użytkowania
+Sprawdzanie zakupów
+Nie ma czego przywrócić
+Kupiono
+Oczekuje na zgodę
+Płatność nie powiodła się
+Przywrócono karnet bez limitu
+#60
+책일기
+Ustaw książki na półce i pisz codziennie
+Zgadzam się, zaczynamy
+Zapisane tylko na tym urządzeniu
+Usunięcie aplikacji usuwa zapisy.
+Zdjęcia książek widzisz tylko ty
+Fotografuj tylko własne książki. Zdjęcia nie opuszczają aplikacji.
+Wspólny dziennik jest tylko dla dwojga
+Wysyłany zablokowany, otwierany tylko na waszych dwóch urządzeniach.
+Polityka prywatności
+#61
+Ikona aplikacji
+Turkusowy
+Czarny
+Biały
+Czerwony
+Pomarańczowy
+Zielony
+Niebieski
+Granatowy
+Fioletowy
+#62
+Brązowy
+Skanuj ponownie
+Nie są zbierane żadne dane osobowe. Zdjęcia książek, notatki, dzienniki i ustawienia są zapisane tylko na tym urządzeniu.
+Aby znaleźć książkę, do YES24, openBD lub Open Library wysyłany jest tylko numer kodu kreskowego. Okładki są stamtąd wczytywane przy każdym wyświetleniu.
+Dzienniki są wysyłane zaszyfrowane, bezpośrednio między dwoma urządzeniami, bez serwera. Tylko gdy link się nie otwiera, używana jest strona internetowa otwierająca aplikację (GitHub Pages); dziennik nigdy nie jest na nią wysyłany.
+Płatności obsługuje Apple. Aplikacja sprawdza tylko, czy coś kupiono, i nie otrzymuje danych płatniczych.
+Aparat, zdjęcia i sieć lokalna są używane tylko do funkcji, które ich potrzebują.
+Usunięcie aplikacji usuwa wszystkie zapisy. Nie ma kopii zapasowej ani synchronizacji.
+책일기 to aplikacja do zapisywania swoich książek i pisania dzienników.
+Zdjęcia książek to kopie na własny użytek. Fotografuj tylko książki, które posiadasz, nie udostępniaj cudzych utworów i nie używaj ich w celach zarobkowych.
+#63
+Dziennik napisany przez siebie możesz wysłać każdemu. Wymieniane wpisy otwierają się tylko na waszych dwóch urządzeniach, a otrzymany dziennik można odesłać tylko nadawcy.
+Pierwszy dziennik jest darmowy do 30 dni. Karnet na 100 dni obejmuje jeden dziennik. Karnet bez limitu pozwala utworzyć dowolną liczbę dzienników, każdy do 365 dni.
+Karnety to jednorazowe zakupy i się nie odnawiają. O zwrot pieniędzy występuje się do Apple zgodnie z zasadami Apple.
+Zapisów na urządzeniu nie da się odzyskać. Ważne dzienniki zachowaj jako pliki.
+Szukaj
+W użyciu
+Cyjan
+Magenta
+Żółty
+Czarny
+#64
+Podgląd regału, przeciągnij, aby obrócić
+Oprogramowanie open source i czcionki
+Warunki i prywatność
+Dane książki:
+Nie udało się dodać:
+, przeczytana
+, w trakcie czytania
+Otwórz dziennik {1}
+Zmieniono język
+Odwróć do góry nogami
+#65
+C Cyjan
+M Magenta
+Y Żółty
+K Czarny
+책일기 {1}

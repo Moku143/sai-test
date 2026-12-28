@@ -1,0 +1,710 @@
+#1
+Reol
+Kalender
+Noter
+Stil
+Tilføj bog
+Indstillinger
+Luk
+Annuller
+OK
+Gem
+#2
+Gemt
+Færdig
+Slet
+Slet
+Næste
+Mere
+Vis
+Alle
+Appmenu
+Min reol
+#3
+Mine noter
+2
+3
+4
+{1} rum pr. række
+Rum pr. række: {1}
+Rum pr. række
+Bøgernes rækkefølge bevares
+Tryk for at tage ud, hold for at flytte
+{1}, ryg
+#4
+Først
+Sidst
+Intet ledigt rum.
+Ny bog
+Ny bog {1}
+Bog tilføjet
+Bog slettet
+Fotografer en bog
+Scan en stregkode
+Tilføjes i rigtig størrelse
+#5
+Skriv en titel
+Ingen stregkode
+Fotografer også ryggen
+Indstil hjørner manuelt
+Lav en dagbog
+Vælg omslag og datoer
+Åbn en modtaget dagbog
+Modtaget dagbogsfil (.saidiary)
+Med dine egne fotos og tegninger
+Ryg, forside, så bagside
+#6
+Stregkode
+Ret mod en stregkode
+Læs stregkoden på skærmen
+Skriv nummer
+Fra et foto
+Skriv titel
+Blitz
+Fundet bog
+Søger
+Stregkodelæseren kunne ikke starte
+#7
+Brug bogens stregkode, der begynder med 978 eller 979
+Kameraet kan ikke åbnes. Skriv nummeret, eller vælg et foto.
+Stregkoden kunne ikke læses
+Gå tættere på, eller skriv nummeret.
+Prøv igen
+Ingen stregkode i fotoet
+Fotoet kunne ikke læses
+Skriv stregkodens nummer
+De 13 cifre under stregkoden (ISBN)
+Tilbage til kameraet
+#8
+Skriv de 13 cifre, der begynder med 978 eller 979
+Bogens oplysninger kunne ikke hentes
+Bogen blev ikke fundet
+Tjek din internetforbindelse
+Ikke på YES24. Stregkode {1}
+Ikke registreret nogen steder. Stregkode {1}
+Omslag fra {1}
+YES24
+{1} {1|side|sider}
+{1} sider, anslået størrelse
+#9
+Anslået størrelse
+{1} {1|side|sider}, {2} × {3} × {4} mm
+Omslaget passer ikke til bogens form. Tag det igen
+Står allerede på din reol
+Ryggen har fået omslagets farve
+Fotografer omslaget, så passer ryggen
+Sæt på reolen
+Tilføjer
+Fotografer omslaget
+Tag omslaget igen
+#10
+Fotografer omslaget
+Forside, så bagside. Bagsiden er valgfri.
+Tilføj uden omslag
+En anden bog
+Tag igen
+af {1}
+af {1}, {2}
+Omslaget blev ikke fotograferet. Prøv igen?
+Kunne ikke tilføjes: {1}
+Sidetallet bestemmer tykkelsen.
+#11
+Titel
+Uden titel
+Forfatter
+Forfatter (valgfrit)
+Sider
+Sider (valgfrit)
+Kamera
+Tag foto
+Ryg
+Forside
+#12
+Bagside
+{1} {2}/{3}
+Forside
+Bagside
+Bagside
+Ryg
+Omslag
+Tag hele ryggen, lodret
+Tag hele forsiden
+Tag hele bagsiden
+#13
+Skift vinkel, hvis lyset spejler
+Tryk på X for at springe over
+Et øjeblik
+Finder bogen
+Fundet
+Tryk på fluebenet eller den rigtige bog.
+Tryk på fluebenet, eller flyt punkterne.
+Træk punkterne til hjørnerne, eller tag det igen.
+Bogen er skåret af. Tag den igen med hele bogen i billedet.
+Der er genskin. Skift vinkel, og tag det igen.
+#14
+Fotoet er mørkt. Tag det igen i bedre lys.
+En anden bog er valgt. Tryk på fluebenet, hvis den er rigtig.
+Fundet igen. Tryk på fluebenet, hvis det er rigtigt.
+Ikke fundet. Flyt punkterne på plads.
+Retter fotoet op
+Fotoet kunne ikke behandles. Tag det igen
+Fotoet kunne ikke læses. Tag det igen?
+Fotoet kunne ikke læses. Vælg et andet?
+Du kan tage det senere fra bogen
+Brug dette
+#15
+Fortryd
+Gemt
+Kunne ikke gemmes
+Samme størrelse som “{1}”
+Bogoplysninger
+Alt er valgfrit og kan ændres senere.
+Titel (eller “Ny bog {1}”)
+Størrelse
+Som på fotoet
+Efter proportioner
+#16
+Pocket
+Tegneserie
+Roman
+Standard
+Stor
+Blad
+{1} mm høj, ca. {2} mm tyk
+Som på fotoet
+Luk bogen
+Åbn bogen
+#17
+Tilbage til reolen
+Favorit
+Læsestatus
+Vil læse
+Læser
+Læst
+Start
+Slut
+Startet
+Tilføjet
+#18
+Læst på {1} {1|dag|dage}
+Dag {1}
+Læst. Markeret den {1}
+Læsenoter
+Skriv læsenoter
+Åbn læsenoter
+Gemte sætninger
+Ingen sætninger endnu
+Sætning
+Tilføj sætning
+#19
+Skriv en sætning
+{1} {1|sætning|sætninger}
+Slet denne sætning
+Slet denne sætning?
+En sætning, der blev hos dig
+side
+Sætningen er ikke gemt. Den forsvinder, hvis du lukker.
+Skriv videre
+Fotos
+Sider uden foto får ryggens farve.
+#20
+Tryk for at tage igen
+Intet foto ({1}), tryk for at tage et
+Forsiden er tegnet af appen. Tryk for at tage et foto.
+Ryggen er lavet af titlen og omslagets farve. Tryk for at ændre den.
+Omslaget er fra YES24, og ryggen er lavet af titlen. Tryk for at tage dit eget.
+Foto fra YES24. Tryk for at tage dit eget.
+Omslag fra {1}. Tryk for at tage dit eget.
+Bogoplysninger: {1}
+Omslag: {1}
+Én finger drejer, to fingre zoomer
+#21
+Forlag
+Format
+Skift titel
+Omdøb
+Bogens titel
+Åbner mod
+Venstre
+Højre
+Højre (manga)
+Åbner nu mod højre
+#22
+Åbner nu mod venstre
+Vend ryggen
+Slet bog
+Kun dagbøger kan sendes
+Skriv
+Auto
+To
+Én
+Forrige side
+Næste side
+#23
+Papir og skrift
+Papir
+Skrift
+Maru Buri
+Håndskrift
+Antikva
+Pixel
+Creme
+Hvid
+Lyserød
+#24
+Mint
+Himmelblå
+Lavendel
+Nat
+Grøn skærm
+Ravgul skærm
+Pynt omslaget
+Send med AirDrop
+Send denne dagbog
+Slet dagbog
+#25
+Slå skrivelyd fra
+Slå skrivelyd til
+Skrivelyd til
+Skrivelyd fra
+{1} {1|indlæg|indlæg}, {2}/{3} {3|side|sider}
+{1}, fortsat
+Intet skrevet endnu
+Siden {1}
+En dagbog fra {1}
+Skriv et indlæg
+#26
+Skriv dagens indlæg
+Tekst
+Skift dato
+I dag
+Tilføj en tegning
+Rediger tegningen
+Slet tegning
+Slet tegningen?
+Min tegning
+Tegn
+#27
+Slet indlæg
+Slet dette indlæg?
+Teksten er ikke gemt. Den forsvinder, hvis du lukker.
+Tegningen er ikke gemt. Den forsvinder, hvis du lukker.
+Omslaget er ikke gemt. Det forsvinder, hvis du lukker.
+Tegn videre
+Pynt videre
+Højst {1} sider, {2} for mange
+Fylder {1} sider, {2} tilbage
+Sider tilbage: {1}
+#28
+Dagbogen er fuld. Lav en ny
+Højst {1} sider
+Tynd
+Mellem
+Tyk
+Viskelæder
+Ryd alt
+Farve {1}
+Anden farve
+Tilføj foto
+#29
+Tag et foto
+Fjern
+Størrelse
+Fotoets størrelse
+Hældning
+Fotoets hældning
+Ingen kant
+Hvid kant
+Cirkel
+Instantfoto
+#30
+Én finger flytter, to fingre ændrer størrelse og drejer
+Foto på siden
+Højst {1} fotos
+Fotoet kunne ikke åbnes
+{1}×
+Dagbog
+Ny dagbog
+Dagbog {1}
+Pynt dagbogen
+Dagbogens navn
+#31
+Opret
+Forside
+Bagside
+Ryd
+Materiale
+Læder
+Hør
+Stof
+Kraft
+Tryk
+#32
+Guld
+Sølv
+Præget
+Trykt
+Vis navnet
+Papiretiket
+Mønster
+Ingen
+Farv mønsteret
+Grundfarve
+#33
+Grundfarve {1}
+Omslag {1}
+Slet fotoet eller tegningen på denne side?
+Brug kun dine egne fotos og tegninger. Bogomslag er ikke tilladt.
+Dagbog tilføjet
+Dagbog slettet
+Send
+Dit navn
+f.eks. Emma
+Medtag fotos
+#34
+Fra: kun tekst og tegninger sendes. Send ikke fotos af bogomslag eller andres værker.
+Sendes direkte med AirDrop. Intet gemmes på en server.
+Du kan sende den til hvem som helst.
+Den bliver en fælles dagbog med den første, der svarer. Derefter kan kun jeres to enheder åbne den.
+Send til {1}
+En fælles dagbog med {1}.
+Sendes låst. Kun jeres to enheder kan åbne den.
+Låst til {1}. Andre får den uden indlæg fra {2}.
+Send til en anden (mine indlæg: {1})
+Modtaget fra {1}. Den kan kun sendes til {2}.
+#35
+Sendte indlæg: {1}
+Dagbog gemt som fil
+Dagbogsfilen kunne ikke åbnes
+En dagbog er kommet. Luk denne skærm for at sætte den på reolen
+“{1}”: {2} {2|nyt indlæg|nye indlæg}
+“{1}”: {2} nye, {3} opdaterede
+“{1}”: intet nyt
+{1} svarede i “{2}”
+Tilføjede “{2}”, din fælles dagbog med {1}
+Kun {1} og {2} kan åbne denne dagbog
+#36
+Denne dagbog kan kun gå mellem de to personer
+En dagbog fra en anden enhed kan ikke åbnes
+Den låste dagbog kunne ikke åbnes
+Det er en dagbog, du har sendt
+Indlæg fra {1} kan ikke redigeres
+den anden person
+Ven
+afsenderen
+ejeren
+modtageren
+#37
+Åbn en modtaget dagbog
+Pynt din reol
+Træk for at dreje
+Reolstile
+Forrige stil
+Næste stil
+Mine stile
+Min stil {1}
+Forrige af mine stile
+Næste af mine stile
+#38
+Træ og sten
+Dyr
+Stof
+Træårer
+Rodtræ
+Sildeben
+Rattan
+Kork
+Perlemor
+Marmor
+#39
+Terrazzo
+Skakternet
+Leopard
+Zebra
+Ko
+Tiger
+Giraf
+Dalmatiner
+Pyton
+Krokodille
+#40
+Ginghamtern
+Skotskternet
+Hanefjed
+Camouflage
+Paisley
+Prikker
+Blomster
+Denim
+Fløjl med riller
+Fløjl
+#41
+Mønster
+Bagside
+Nulstil
+Standard
+Tom
+Eg
+Valnød
+Ahorn
+Slet stilen {1}?
+Stilens navn
+#42
+Giv stilen et navn
+Ikke nok lagerplads
+Der er ikke plads til flere.
+Ingen gemte stile
+{1}
+Vælg en reol
+Du kan altid ændre den under Stil.
+Start
+Reolen {1} er valgt
+Sprog
+#43
+Udseende
+Lys
+Mørk
+Træ
+Rum pr. række
+Lydeffekter
+Baggrundsmusik
+Sådan bruges den
+Vilkår, privatliv, licenser
+Alt gemmes kun på denne enhed
+#44
+Sletter du appen, slettes bøger, fotos og dagbøger. En dagbog kan gemmes som fil.
+Forrige måned
+Næste måned
+Ingen bøger denne måned
+Ingen bøger denne dag
+{1} tilføjet
+{1} læst
+{1} læst, {2} tilføjet
+{1} læst · {2} tilføjet
+{1}
+#45
+Søg efter titel
+Søg i noter
+{1} {1|bog|bøger}, {2} {2|dagbog|dagbøger}
+Intet her endnu
+Intet fundet
+{1} indlæg
+{1} indlæg, {2}/{3} {3|side|sider}
+Find {1} på reolen
+{1}, find på reolen
+{1}, læst, find på reolen
+#46
+{1}, læser, find på reolen
+Vælg sætninger fra siden
+Vælg sætninger
+Gem sætning
+Ryd alle markeringer
+Siden
+Farve på overstregning
+Neoncitron
+Lime
+Lyserød
+#47
+Mandarin
+Lilla
+Træk en finger hen over ordene. Ét tryk vælger hele sætningen.
+Højst {1} tegn
+Ingen tekst fundet. Tag det igen i bedre lys.
+Læser teksten
+Fotoet kunne ikke åbnes. Tag det igen.
+Teksten kunne ikke læses. Tag det igen.
+Sætning kopieret. Tjek for fejl
+Fotografer en side, og markér
+#48
+Kopiér en sætning fra en side
+Fotoet gemmes ikke.
+Dine bøger på en reol
+Scan stregkoden, og bogen står der i rigtig størrelse.
+Med sit eget omslag
+Fotografer omslaget, og ryggen får samme farve.
+Noter og dagbøger
+Noter i bøgerne, en side om dagen i dagbogen.
+Hvor du vil have dem
+Hold på en bog for at flytte den. Zoom med to fingre.
+#49
+Efter læsning
+En sætning, der blev hos mig i dag
+Spring over
+Start
+Op til {1} sider
+Tilføjede dagbogen “{1}”
+(Tegning)
+Bland din egen
+Slet “{1}”? Fotos og noter slettes også.
+Slet “{1}”? Alt, der er skrevet i den, slettes også.
+#50
+Gemt som {1}
+Allerede gemt som {1}
+{1} anvendt
+Bog
+Senere
+Titel (valgfri)
+Kun de to personer kan åbne denne dagbog
+Modtog “{1}”
+Indstil hjørner
+Indstil hjørnerne
+#51
+Træk punkterne til hjørnerne. Zoom med to fingre.
+Er det forkert, så tegn en ramme om bogen.
+Automatisk
+bøger
+Bogen blev ikke fundet. Træk punkterne til hjørnerne.
+Træk hjørnerne til bogen
+Fotos bliver i denne app.
+Navn
+Zoom
+Tag {1} ud
+#52
+Øverst
+Nederst
+{1}, {2} {2|bog|bøger}
+{1}, læser {2}, find på reolen
+{1}, læst {2}, find på reolen
+Brug {1} på reolen
+{1}
+{1}, forside
+{1}, bagside
+Tilføj række
+#53
+Fjern nederste række
+Tilføj en række med {1} rum
+Tilføj din
+første bog
+Tilføj din første bog
+En række er tilføjet
+Send som fil
+Til beskeder eller mail. Filen åbnes med 책일기.
+Går direkte til en iPhone i nærheden. Den skal også have den nyeste version af 책일기. Intet gemmes på en server.
+Den åbnede ikke på den anden enhed
+#54
+Installer den nyeste version af 책일기 på den anden iPhone, og send igen.
+Send med AirDrop, Beskeder eller Mail. Intet gemmes på en server.
+Gør klar
+Et øjeblik.
+Sendes, når den anden accepterer
+Hold begge iPhones tæt på hinanden og denne skærm åben.
+Send igen
+Denne gang går det via Safari. Den sendes, når den anden trykker på Åbn.
+Sender
+Sendt
+#55
+Lokalt netværk er slået fra
+Slå Lokalt netværk til for 책일기 i Indstillinger. Det bruges til at finde iPhonen ved siden af dig.
+Åbn Indstillinger
+Forbindelsen blev afbrudt
+Hold de to iPhones tæt sammen, og send igen.
+Modtager en dagbog
+Søger efter den anden iPhone. Hold dem tæt sammen.
+Modtager “{1}”
+Fra {1}
+Den anden iPhone blev ikke fundet
+#56
+Hold begge iPhones tæt sammen og 책일기 åben på den, der sender.
+Søg igen
+“{1}”
+Den står på din reol, når de første skærme er færdige.
+Datoer
+Op til {1} dage
+{1} dage
+1 år
+Slut
+Vælg {1} dage
+#57
+I dag
+{1} / {2}
+{1}, skrevet
+Forlæng
+Skift datoer
+Dage med indlæg kan ikke udelades
+Der er ikke plads til alle dage med indlæg
+Dagbogspas
+Første dagbog
+Gratis
+#58
+Én dagbog
+Købt
+Ubegrænset
+Så mange dagbøger du vil, hver op til 365 dage
+100-dages dagbøger: {1}
+Op til 365 dage, en side om dagen
+100 dage: {1}
+Første dagbog er gratis
+Betaling i gang
+App Store kan ikke nås
+#59
+Betal {1}
+Engangsbetaling, ingen fornyelse
+Gendan køb
+Vilkår for brug
+Tjekker køb
+Intet at gendanne
+Købt
+Venter på godkendelse
+Betalingen gik ikke igennem
+Ubegrænset pas gendannet
+#60
+책일기
+Stil dine bøger op, og skriv hver dag
+Acceptér alt og start
+Gemmes kun på denne enhed
+Sletter du appen, slettes dine data.
+Bogfotos er kun for dig
+Fotografer kun dine egne bøger. Fotos forlader ikke appen.
+Fælles dagbøger bliver mellem to
+Sendes låst og åbnes kun på jeres to enheder.
+Privatlivspolitik
+#61
+Appsymbol
+Turkis
+Sort
+Hvid
+Rød
+Orange
+Grøn
+Blå
+Marineblå
+Violet
+#62
+Brun
+Scan igen
+Der indsamles ingen personlige data. Bogfotos, noter, dagbøger og indstillinger gemmes kun på denne enhed.
+For at slå en bog op sendes kun stregkodens nummer til YES24, openBD eller Open Library. Omslag hentes derfra, hver gang de vises.
+Dagbøger sendes krypteret direkte mellem de to enheder uden server. Kun hvis linket ikke åbner, bruges en webside, der åbner appen (GitHub Pages); dagbogen sendes aldrig til den side.
+Betalinger håndteres af Apple. Appen tjekker kun, om der er foretaget et køb, og modtager ingen betalingsoplysninger.
+Kamera, fotos og lokalt netværk bruges kun til de funktioner, der kræver dem.
+Sletter du appen, slettes alle data. Der er ingen sikkerhedskopi eller synkronisering.
+책일기 er en app til at holde styr på dine bøger og skrive dagbøger.
+Bogfotos er kopier til privat brug. Fotografer kun bøger, du ejer, del ikke andres værker, og brug dem ikke kommercielt.
+#63
+En dagbog, du selv har skrevet, kan sendes til hvem som helst. Udvekslede indlæg åbnes kun på jeres to enheder, og en modtaget dagbog kan kun sendes tilbage til afsenderen.
+Den første dagbog er gratis i op til 30 dage. Et 100-dages pas gælder for én dagbog. Med det ubegrænsede pas kan du lave så mange dagbøger, du vil, hver op til 365 dage.
+Pas er engangskøb og fornyes ikke. Refusion søges hos Apple efter Apples regler.
+Data på enheden kan ikke gendannes. Gem vigtige dagbøger som filer.
+Søg
+I brug
+Cyan
+Magenta
+Gul
+Sort
+#64
+Visning af reolen, træk for at dreje
+Open source og skrifttyper
+Vilkår og privatliv
+Bogoplysninger:
+Kunne ikke tilføjes:
+, læst
+, læser
+Åbn dagbogen {1}
+Sproget er ændret
+Vend på hovedet
+#65
+C Cyan
+M Magenta
+Y Gul
+K Sort
+책일기 {1}

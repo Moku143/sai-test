@@ -1,0 +1,51 @@
+name: Diario dei Libri: Libreria
+sub: Note di lettura e diario
+key: leggere,libro,scaffale,codice a barre,isbn,citazioni,frasi,coppia,agenda,365,segreto,biblioteca
+promo: Un diario con le tue date. Scegli fino a 365 giorni e scrivi una pagina al giorno. Il primo è gratis fino a 30 giorni.
+c1: La tua libreria,/sul telefono
+c2: Un diario,/una pagina al giorno
+c3: Scansiona./Grandezza reale in libreria.
+c4: Tocca una data,/apri quella pagina
+c5: Evidenzia/le frasi che ami
+c6: Note di lettura/in ogni libro
+c7: Copertine e libreria/a modo tuo
+c8: Un diario/per due
+iap1n: Diario da 100 giorni
+iap1d: Un diario fino a 100 giorni
+iap2n: Diari illimitati
+iap2d: Senza limiti, fino a 365 giorni ciascuno
+cam: Serve per fotografare i libri, scansionare i codici a barre e copiare frasi da una pagina. Le foto restano su questo dispositivo.
+photos: Serve per scegliere foto già scattate. Restano su questo dispositivo.
+net: Serve solo per inviare o ricevere un diario direttamente con un iPhone vicino, senza server.
+doc: Diario
+shot: Fotografa questa pagina
+none: La foto non è stata scattata. Riprova
+near: Direttamente a un iPhone vicino
+desc:
+Metti i tuoi libri in libreria e scrivi una pagina al giorno.
+
+LIBRERIA
+• Scansiona il codice a barre e il libro appare a grandezza reale.
+• Fotografa la copertina e il dorso prende il suo colore.
+• Estrai un libro, ruotalo, aprilo.
+• Oltre 30 motivi e colori per la libreria.
+
+NOTE DI LETTURA
+• Scrivi note in ogni libro, per data.
+• Fotografa una pagina e salva le frasi evidenziate.
+• Guarda nel calendario cosa hai letto ogni mese.
+
+DIARIO
+• Scegli le date, fino a 365 giorni. Una pagina per ogni giorno.
+• Tocca una data per aprire la sua pagina.
+• Scegli copertina, carta e carattere. Aggiungi foto e disegni.
+• Scambia un diario con AirDrop. È bloccato: possono aprirlo solo due persone.
+
+PRIVACY
+• Tutto è salvato sul tuo dispositivo. Nessun account, nessuna pubblicità, nessun server.
+
+PASS DIARIO
+• Primo diario: gratis fino a 30 giorni
+• 100 giorni: un diario
+• Illimitato: tutti i diari che vuoi, fino a 365 giorni ciascuno
+Acquisti unici. Nessun abbonamento.

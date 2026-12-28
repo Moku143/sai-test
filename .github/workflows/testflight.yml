@@ -51,7 +51,7 @@ jobs:
       - name: Archive (unsigned; Apple signs it in the next step)
         run: |
           set +e
-          VER=$(node -p "require('./app/package.json').version")
+          VER=$(node -p "require('./app/package.json').version"); VER=${VER%.0}   # npm wants three figures (1.0.0), the App Store page says 1.0
           BUILD=$((100 + ${{ github.run_number }}))
           echo "version $VER build $BUILD"
           xcodebuild -project app/ios/App/App.xcodeproj -scheme App -configuration Release \

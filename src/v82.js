@@ -37,13 +37,13 @@ if(typeof openCamera==='function'&&$('cam')){
   // what is taken is what is seen: the part of the camera's picture that is on the screen (see build.py, the shutter)
   window.RWCAMV=(vw,vh)=>{const W=innerWidth,H=innerHeight,s=Math.max(W/vw,H/vh)*scaleOf($('camV')),w=Math.min(vw,W/s),h=Math.min(vh,H/s);return {x0:(vw-w)/2,x1:(vw+w)/2,y0:(vh-h)/2,y1:(vh+h)/2}};
   // the corner screen says what to do in the same voice
-  try{const N=window.QF_NOTES;if(N){N.guide='책을 찾지 못했어요. 점을 끌어 책 모서리에 맞춰 주세요.';N.none='책을 찾지 못했어요. 점을 끌어 책 모서리에 맞춰 주세요.'}}catch(e){}
+  try{const N=window.QF_NOTES;if(N){N.guide='책을 찾지 못했습니다. 점을 책 모서리에 맞추세요.';N.none='책을 찾지 못했습니다. 점을 책 모서리에 맞추세요.'}}catch(e){}
 }
 // ---------- the barcode: while a sheet is up the camera's buttons are put away ----------
 {const sh=$('bcSheet'),bc=$('bcCam');if(sh&&bc){const sync=()=>bc.classList.toggle('bc-up',!sh.hidden);new MutationObserver(sync).observe(sh,{attributes:true,attributeFilter:['hidden']});sync()}}
 })();
 
-// ===== v115 — no "이렇게 꽂을까요?" =====
+// ===== v115 — no "사진 확인" =====
 // The corner screen is already the check: "이대로 쓰기" there puts the book on the shelf (after the covers, when they
 // are asked for). A spine taken lying down is stood up by itself. What that screen was for moves into the open book's
 // ⋯ menu: giving the book its name, and turning a spine that came out upside down.
@@ -56,11 +56,11 @@ const sizeFor=(kind,aspect)=>{const k=KINDS.find(x=>x[0]===kind);if(!k||!k[2])re
 function nameSheet(cut){return new Promise(res=>{let box=$('nbSheet');if(!box){box=document.createElement('div');box.id='nbSheet';box.className='nb-wrap';box.hidden=true;document.body.append(box)}
   let kind='auto';try{kind=localStorage.getItem('rw-kind')||'auto'}catch(e){}if(!KINDS.some(k=>k[0]===kind))kind='auto';
   const n=books.filter(b=>b.user).length+1;
-  box.innerHTML=`<div class="bc-sheet nb-sheet" role="dialog" aria-label="책 정보"><i class="rw-grab"></i><div class="bc-head"><b>어떤 책인가요?</b><span>안 적어도 돼요. 제목은 책을 열어 나중에 바꿀 수 있어요.</span></div>
+  box.innerHTML=`<div class="bc-sheet nb-sheet" role="dialog" aria-label="책 정보"><i class="rw-grab"></i><div class="bc-head"><b>책 정보</b><span>모두 선택 사항이며 나중에 바꿀 수 있습니다.</span></div>
     <input id="nbT" class="bc-in" maxlength="40" placeholder="제목 (비워 두면 '새로 꽂은 책 ${n}')" aria-label="제목" autocomplete="off"><input id="nbA" class="bc-in" maxlength="40" placeholder="지은이" aria-label="지은이" autocomplete="off">
     <div class="nb-kinds" id="nbKinds" role="radiogroup" aria-label="책 크기">${KINDS.map(([id,name,mm])=>`<button type="button" role="radio" data-k="${id}" aria-checked="${id===kind}"><b>${name}</b><small>${mm?mm[0]+'×'+mm[1]:'비율대로'}</small></button>`).join('')}</div>
     <p class="bc-tip" id="nbTip"></p><button type="button" class="rw-primary" id="nbGo"><span>책장에 꽂기</span></button></div>`;
-  const tip=()=>{const z=sizeFor(kind,cut.aspect);$('nbTip').textContent=z.mm?`높이 ${z.mm[1]}mm, 두께는 찍은 책등에 맞춰 약 ${Math.round(z.mm[2])}mm`:'찍은 책등의 비율대로 꽂아요'};
+  const tip=()=>{const z=sizeFor(kind,cut.aspect);$('nbTip').textContent=z.mm?`높이 ${z.mm[1]}mm, 두께 약 ${Math.round(z.mm[2])}mm`:'사진 비율 그대로'};
   box.querySelectorAll('#nbKinds button').forEach(b=>b.onclick=()=>{kind=b.dataset.k;box.querySelectorAll('#nbKinds button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));tip()});tip();
   const on=box.querySelector('[aria-checked=true]');box.hidden=false;document.body.style.overflow='hidden';try{on&&on.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
   $('nbGo').onclick=()=>{ // the fields are read before the sheet is emptied
@@ -81,14 +81,14 @@ const rename=mk('rwRename','pencil-simple-line','제목 바꾸기',async()=>{con
   b.title=v;try{await store.put(userRecord(b))}catch(e){}
   for(const id of ['bookTitle','pageTitle']){const el=$(id);if(el)el.textContent=v}
   try{const btn=bookButtons[b.id];if(btn&&btn.getAttribute('aria-label'))btn.setAttribute('aria-label',btn.getAttribute('aria-label').replace(/^[^,·]*/,v))}catch(e){}
-  showToast('제목을 바꿨어요',1400)});
+  showToast('저장했습니다',1400)});
 const flip=mk('rwFlip','arrow-clockwise','책등 위아래 뒤집기',async()=>{const b=current;if(!shot(b))return;
   try{const im=await loadImage(b.spine),c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.translate(c.width/2,c.height/2);g.rotate(Math.PI);g.drawImage(im,-c.width/2,-c.height/2);
     b.spine=c.toDataURL('image/jpeg',.92);c.width=c.height=0;await store.put(userRecord(b));
     const left=$('left');if(left&&current===b)left.replaceChildren(imageHtml(b.spine));
     const sp=bookButtons[b.id]&&bookButtons[b.id].querySelector('.shelf-spine');if(sp){const img=imageHtml(b.spine);img.className='spine-photo';sp.replaceChildren(img)}
     try{if(typeof updatePhoto==='function')updatePhoto()}catch(e){}
-    showToast('책등을 뒤집었어요',1400)}catch(e){showToast('뒤집지 못했어요',1600)}});
+    showToast('저장했습니다',1400)}catch(e){showToast('저장하지 못했습니다',1600)}});
 const del=$('deleteBook');if(del&&del.parentElement===menu)del.before(rename,flip);else menu.append(rename,flip);
 const show=()=>{const ok=shot(typeof current!=='undefined'?current:null);rename.hidden=flip.hidden=!ok};
 if(typeof openBook==='function'){const _o=openBook;openBook=function(b,btn){const r=_o.apply(this,arguments);try{show()}catch(e){}return r}}
@@ -96,6 +96,6 @@ window.RWBOOKMENU={shot,show};
 })();
 
 // v117: the corner screen says it the way the sketch did
-if(typeof quadFix==='function'){const _f=quadFix;quadFix=function(crop,mode,gf){const p=_f.apply(this,arguments);try{$('qfTitle').textContent='모서리를 끌어 책에 맞춰요'}catch(e){}return p}}
+if(typeof quadFix==='function'){const _f=quadFix;quadFix=function(crop,mode,gf){const p=_f.apply(this,arguments);try{$('qfTitle').textContent='모서리를 책에 맞추세요'}catch(e){}return p}}
 // the book is marked with a line now, not painted over: the note says so
 {const n=$('qfNote');if(n){const fix=()=>{const t=n.textContent;if(t.includes('칠해진 '))n.textContent=t.replace('칠해진 ','')};new MutationObserver(fix).observe(n,{childList:true,characterData:true,subtree:true});fix()}}

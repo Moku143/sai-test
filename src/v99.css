@@ -3,8 +3,8 @@
 /* Japanese letters in Japanese shapes: the Korean faces of the phone have kana and many Chinese characters of their own, drawn the Korean way */
 html[lang=ja],html[lang=ja].ap{--rw-sans:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Noto Sans CJK JP',sans-serif;--rw-serif:-apple-system,'SF Pro Display','Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Noto Sans CJK JP',sans-serif}
 html[lang=ja] body{font-family:var(--rw-sans)}
-html[lang=ja] .dy-f-serif{font-family:'Hiragino Mincho ProN','AppleMyungjo','Nanum Myeongjo','Noto Serif CJK JP','Noto Serif KR',serif!important}
 /* Japanese may break between any two letters, but no line starts with 、。ー or っ (the app keeps Korean words whole, which there left
    short ragged lines) */
-html[lang=ja] body,html[lang=ja] body *{word-break:normal!important;line-break:strict}
+/* (and Thai, written without spaces, is broken between its words: with keep-all an iPhone cut them in the middle) */
+html:is([lang=ja],[lang^=zh],[lang=th]) body,html:is([lang=ja],[lang^=zh],[lang=th]) body *{word-break:normal!important;line-break:strict}
 html:not([lang=ko]) .style-opt{font-size:11px!important;letter-spacing:-.01em;white-space:nowrap;word-break:normal;overflow-wrap:normal}

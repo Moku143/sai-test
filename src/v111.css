@@ -1,0 +1,52 @@
+
+.dv-days[hidden]{display:none}
+
+/* ===== v161 — 아랍어·히브리어·우르두어: 오른쪽에서 왼쪽으로 =====
+   What is read (sheets, lists, settings, the first pages, words over the camera) runs from the right; what is a thing in space (the shelf, a book that is
+   turned, the camera's picture, strips that code scrolls) stays as it is. text-align:start / margin-inline-start are put in by build.py for the whole page. */
+html.rw-rtl :is(#notesPanel,#calPanel,#addMenu,#ask,#styleSheet,#modal,#toast,#unlock,#diaryMaker,#drawPad,#diaryView,#diaryEdit,#shotOk,#sendSheet,#gridPop,#quadFix,#settings,#bcSheet,.rw-qsheet,.rw-qsheet2,#pagePick,#dropCard,#nbSheet,#rwWait,#ob,#legalBox,.app-nav,.bc-cam .bc-tip,.first-book){direction:rtl}
+html.rw-rtl :is(#styleList,#savedList,.ic-row,.dc-mons,.dv-strip,.nb-kinds,.tm-chips,.dv-stage,#dvStage,#dyScene,.dy-scene,.scene,#bookStage,.stage,canvas){direction:ltr}
+html.rw-rtl :is(#styleList,#savedList,.dc-mons,.nb-kinds,.tm-chips)>*{direction:rtl}
+/* what people wrote themselves goes by its own letters */
+:is(.nt-card,.rw-q,#bookTitle,.rw-by,.dy-text,.dy-line,.dv-name,.cal-tx,.rw-qt,textarea,input[type=text],.nt-search){unicode-bidi:plaintext}
+/* arrows that point on or back */
+html.rw-rtl :is(.chev,.go:not(.de-tool),.set-act>svg,.set-val>svg:last-child,.dm-term .go){transform:scaleX(-1)}
+html.rw-rtl #settings :is(.set-top){padding-left:0;padding-right:4px}
+html.rw-rtl .set-row input[type=checkbox]{transform:scaleX(-1)}
+html.rw-rtl .obp-skip{right:auto!important;left:max(10px,env(safe-area-inset-left))!important}
+html.rw-rtl body #modal #rwJournal.rw-primary::after{transform:rotate(-135deg)!important}
+/* a stretch of days: its round ends change places */
+html.rw-rtl .tm-c.in.l::before{border-radius:0 19px 19px 0}html.rw-rtl .tm-c.in.r::before{border-radius:19px 0 0 19px}html.rw-rtl .tm-c.in.l.r::before{border-radius:19px}
+html.rw-rtl .tm-mon svg{transform:scaleX(-1)}
+html.rw-rtl .st-lang,html.rw-rtl .lg-x{right:auto;left:max(14px,env(safe-area-inset-left))}
+html.rw-rtl .dc-today{right:auto;left:18px}
+/* the handwriting of Urdu stands taller than a line of a button: the plain letters of the screen are used */
+html[lang=ur] body,html[lang=ur] body :is(button,input,textarea,h1,h2,h3,h4,.obp h1,.obp h2,.st-t,.toast,.rw-row,.ss-tog,.set-row,.set-val,.bc-head,.bc-head b){font-family:'Geeza Pro','SF Arabic','Noto Sans Arabic',-apple-system,sans-serif}
+/* a row of the settings: its name and what is chosen share the width, and neither is broken inside a word */
+.set-row>span:first-child{flex:1 1 auto;min-width:min-content;overflow-wrap:break-word}
+.set-row>.set-val{flex:0 1 auto;overflow-wrap:break-word}
+/* (the sliders keep zero on the left, where their colours have it) */
+html.rw-rtl input[type=range]{direction:ltr}
+html.rw-rtl .sheet-top,html.rw-rtl #styleSheet .style-top{gap:12px}
+/* the buttons over a book change sides as well */
+html.rw-rtl body #modal #close{left:auto!important;right:max(16px,env(safe-area-inset-right))!important}
+html.rw-rtl body #modal .rw-more{right:auto!important;left:max(16px,env(safe-area-inset-left))!important}
+html.rw-rtl body #modal .rw-fav{right:auto!important;left:calc(max(16px,env(safe-area-inset-left)) + 52px)!important}
+html.rw-rtl body #rwMoreMenu{right:auto!important;left:max(16px,env(safe-area-inset-left))!important;transform-origin:0 0!important}
+html.rw-rtl :is(.add-menu .rw-x,.set-card .set-x,.legal-x,#styleClose,.cal-head){margin-right:0!important;margin-left:-12px!important}
+html.rw-rtl .rw-qtools{margin-right:0!important;margin-left:-10px!important}html.rw-rtl .rw-sec b em{margin-left:0;margin-right:4px}
+html.rw-rtl body #modal .rw-stat button:first-child::before{left:auto;right:5px}html.rw-rtl body #modal .rw-stat button:last-child::before{right:auto;left:5px}
+/* words of a row of choices share the row by their length */
+.set-seg button{flex:1 1 auto!important}
+html[lang=ml] #diaryEdit .dy-top h3{font-size:15px}html[lang=ml] #dpUndo{font-size:12px}
+/* what lies over what: a sheet opened from the settings stood under them, and a short message under every full screen */
+.dy-dim{z-index:1200!important}.rw-qsheet2{z-index:1201!important}#ask{z-index:1250!important}#toast{z-index:1500!important}
+html:not([lang=ko]):not([lang=ja]) .case-hint{max-width:96px;white-space:normal;text-align:end;line-height:1.3}
+/* the narrowest phones: long words of other languages get two lines, or smaller letters, instead of a cut */
+@media (max-width:350px){.dy-top h3,#dmHead{font-size:14px!important;line-height:1.2!important;white-space:normal!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#dvPapers .dv-paper span{white-space:normal;overflow-wrap:anywhere;font-size:11px;line-height:1.2}}
+/* the two sheets that open over the bright page of a diary: a darker glass, or their letters stand grey on grey */
+html[data-theme=dark] body :is(#dvStyleSheet,#dvMenu,#dvMenu.dv-menu){background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 90px),rgba(26,26,28,.84)!important}
+html[data-theme=brown] body :is(#dvStyleSheet,#dvMenu,#dvMenu.dv-menu){background:linear-gradient(180deg,rgba(255,244,228,.1),rgba(255,244,228,0) 90px),rgba(40,27,17,.84)!important}
+html:is([data-theme=dark],[data-theme=brown]) body #dvStyleSheet .dv-fonts button:not(.on) span{color:color-mix(in srgb,var(--rw-t1) 86%,transparent)!important}
+/* a colour code is read from the left also there */
+html.rw-rtl .tint-hex{direction:ltr;unicode-bidi:isolate}

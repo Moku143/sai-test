@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "يوميات الكتب";
+"CFBundleName" = "يوميات الكتب";
+"NSCameraUsageDescription" = "لتصوير الكتب ومسح الباركود ونسخ الجمل من الصفحات. تبقى الصور على هذا الجهاز.";
+"NSLocalNetworkUsageDescription" = "فقط لإرسال اليوميات أو استلامها مباشرة مع iPhone قريب، بلا خادم.";
+"NSPhotoLibraryUsageDescription" = "لاختيار صور التقطتها من قبل. تبقى على هذا الجهاز.";
+"책일기 일기장" = "يوميات";

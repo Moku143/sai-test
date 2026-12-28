@@ -1,0 +1,51 @@
+name: Buchtagebuch: Lesen & Regal
+sub: Lesenotizen und Tagebuch
+key: bücher,bücherregal,lesetagebuch,bibliothek,barcode,isbn,zitate,paar,kalender,365,journal,leseliste
+promo: Ein Tagebuch mit eigenem Zeitraum. Bis zu 365 Tage, jeden Tag eine Seite. Das erste ist bis zu 30 Tage gratis.
+c1: Dein Bücherregal/auf dem Handy
+c2: Ein Tagebuch,/jeden Tag eine Seite
+c3: Scannen./In echter Größe im Regal.
+c4: Datum antippen,/Seite öffnen
+c5: Lieblingssätze/markieren
+c6: Lesenotizen/in jedem Buch
+c7: Einband und Regal/nach deinem Geschmack
+c8: Ein Tagebuch/für zwei
+iap1n: 100-Tage-Tagebuch
+iap1d: Ein Tagebuch mit bis zu 100 Tagen
+iap2n: Unbegrenzte Tagebücher
+iap2d: Beliebig viele, je bis zu 365 Tage
+cam: Zum Fotografieren von Büchern, Scannen von Barcodes und Übernehmen von Sätzen einer Seite. Fotos bleiben auf diesem Gerät.
+photos: Zum Auswählen bereits aufgenommener Fotos. Sie bleiben auf diesem Gerät.
+net: Nur um ein Tagebuch direkt an ein iPhone in der Nähe zu senden oder von dort zu empfangen. Ohne Server.
+doc: Tagebuch
+shot: Diese Seite fotografieren
+none: Kein Foto aufgenommen. Bitte noch einmal
+near: Direkt an ein iPhone in der Nähe
+desc:
+Stell deine Bücher ins Regal und schreib jeden Tag eine Seite.
+
+REGAL
+• Barcode scannen, und das Buch steht in echter Größe da.
+• Cover fotografieren, der Rücken übernimmt die Farbe.
+• Buch herausnehmen, drehen, aufschlagen.
+• Über 30 Muster und Farben für das Regal.
+
+LESENOTIZEN
+• Notizen zu jedem Buch, nach Datum.
+• Seite fotografieren und markierte Sätze sichern.
+• Im Kalender sehen, was du in jedem Monat gelesen hast.
+
+TAGEBUCH
+• Zeitraum selbst wählen, bis zu 365 Tage. Eine Seite pro Tag.
+• Datum antippen, und die Seite öffnet sich.
+• Einband, Papier und Schrift wählen. Fotos und Zeichnungen einkleben.
+• Per AirDrop austauschen. Verschlossen: Nur zwei Personen können es öffnen.
+
+DATENSCHUTZ
+• Alles bleibt auf deinem Gerät. Kein Konto, keine Werbung, kein Server.
+
+TAGEBUCH-PASS
+• Erstes Tagebuch: bis zu 30 Tage gratis
+• 100 Tage: ein Tagebuch
+• Unbegrenzt: beliebig viele Tagebücher, je bis zu 365 Tage
+Einmalige Käufe. Kein Abo.

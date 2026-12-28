@@ -1,0 +1,51 @@
+name: Kitap Günlüğü: Kitaplık
+sub: Okuma notları ve günlük
+key: kütüphane,barkod,isbn,alıntı,cümle,çift,ajanda,365,okur,defter,takip,roman,okumak,liste,kitaplar
+promo: Tarihlerini sizin seçtiğiniz bir günlük. En çok 365 gün seçin, her gün bir sayfa yazın. İlki 30 güne kadar ücretsiz.
+c1: Kitaplığınız/telefonunuzda
+c2: Günlük:/her gün bir sayfa
+c3: Tarayın./Rafta gerçek boyut.
+c4: Tarihe dokunun,/o sayfa açılsın
+c5: Sevdiğiniz cümleleri/işaretleyin
+c6: Her kitaba/okuma notları
+c7: Kapak ve raf/size göre
+c8: Bir günlük,/iki kişi
+iap1n: 100 günlük günlük
+iap1d: Bir günlük, en çok 100 gün
+iap2n: Sınırsız günlük
+iap2d: İstediğiniz kadar, her biri 365 güne dek
+cam: Kitap fotoğrafı çekmek, barkod taramak ve sayfadan cümle kopyalamak için kullanılır. Fotoğraflar bu cihazda kalır.
+photos: Daha önce çektiğiniz fotoğrafları seçmek için kullanılır. Bu cihazda kalırlar.
+net: Yalnızca yakındaki bir iPhone ile sunucu olmadan doğrudan günlük göndermek veya almak için kullanılır.
+doc: Günlük
+shot: Bu sayfayı çek
+none: Fotoğraf çekilmedi. Tekrar deneyin
+near: Doğrudan yakındaki iPhone’a
+desc:
+Kitaplarınızı rafa koyun ve her gün bir sayfa yazın.
+
+RAF
+• Barkodu tarayın, kitap gerçek boyutuyla görünsün.
+• Kapağın fotoğrafını çekin, sırt da rengini alsın.
+• Kitabı çıkarın, döndürün ve açın.
+• Raf için 30’dan fazla desen ve renk.
+
+OKUMA NOTLARI
+• Her kitaba tarihe göre not yazın.
+• Bir sayfanın fotoğrafını çekin, işaretlediğiniz cümleleri kaydedin.
+• Her ay ne okuduğunuzu takvimde görün.
+
+GÜNLÜK
+• Tarihleri seçin, en çok 365 gün. Her güne bir sayfa.
+• Tarihe dokunun, sayfası açılsın.
+• Kapak, kâğıt ve yazı tipi seçin. Fotoğraf ve çizim ekleyin.
+• AirDrop ile günlük paylaşın. Kilitlidir: yalnızca iki kişi açabilir.
+
+GİZLİLİK
+• Her şey cihazınızda kalır. Hesap yok, reklam yok, sunucu yok.
+
+GÜNLÜK HAKKI
+• İlk günlük: 30 güne kadar ücretsiz
+• 100 gün: bir günlük
+• Sınırsız: istediğiniz kadar günlük, her biri en çok 365 gün
+Tek seferlik satın alma. Abonelik yok.

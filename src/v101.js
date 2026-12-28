@@ -18,14 +18,14 @@ const S={get rows(){return rows()},more,less,get canLess(){return rows()>least()
 // ---------- what stands under the case ----------
 const PLUS='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',MINUS=PLUS.replace('M12 5v14M5','M5');
 const bar=document.createElement('div');bar.className='shelf-bar';
-bar.innerHTML=`<button type="button" class="shelf-more" id="shelfMore">${PLUS}<span>칸 추가</span></button><button type="button" class="shelf-less" id="shelfLess" aria-label="맨 아래 단 빼기" hidden>${MINUS}</button>`;
+bar.innerHTML=`<button type="button" class="shelf-more" id="shelfMore">${PLUS}<span>칸 추가</span></button><button type="button" class="shelf-less" id="shelfLess" aria-label="맨 아래 단 삭제" hidden>${MINUS}</button>`;
 const foot=document.createElement('div'),crown=libraryEl.querySelector('.lib-crown');foot.className='shelf-foot';const plinth=libraryEl.querySelector('.lib-plinth');foot.append(plinth,bar,end);libraryEl.append(foot);const more$=bar.querySelector('#shelfMore'),less$=bar.querySelector('#shelfLess');
 // The wall under the case (src/v101.css) is as high as it has to be for the plinth to end, with the page at its end, where it stands at the
 // very start: just above the bar. So ＋ is always at the same place under the thumb, however many rows are added. (On a small iPhone, where
 // three rows are more than the screen holds, the page goes that far too.) The style knows the notch and the screen; it is told the rows.
 const ground=()=>end.style.setProperty('--case-h',least()*lib.H+'px');
 // a place marked out for the first book, while there is none
-const first=document.createElement('button');first.type='button';first.className='first-book';first.innerHTML='<i></i><span>첫 책을<br>꽂아 보세요</span>';first.setAttribute('aria-label','첫 책 꽂기');
+const first=document.createElement('button');first.type='button';first.className='first-book';first.innerHTML='<i></i><span>첫 책<br>꽂기</span>';first.setAttribute('aria-label','첫 책 꽂기');
 first.addEventListener('pointerdown',e=>e.stopPropagation());first.onclick=()=>$('navAdd').click();
 function mark(){ground();less$.hidden=!S.canLess;more$.setAttribute('aria-label',`한 단 더 놓기, ${nb()}칸`);
   const none=!liveBooks().length,bay=rowsEl.querySelector('.shelf-bay');if(none&&bay){if(first.parentElement!==bay)bay.append(first)}else first.remove()}
@@ -85,9 +85,9 @@ shelveNewBook=function(id,force=false){const d={id,source:bookButtons[id]},maxBa
   const bi=maxBay+1;if(bi>=lim)return -1;setDown(d,bi,bw0(id)/2+2,0,0,false);return bi};
 // a book for which there is no room: the case grows by itself
 const _pn=placeNew;placeNew=async function(b){let bi=shelveNewBook(b.id);
-  if(bi<0){more(true);bi=shelveNewBook(b.id);if(bi<0)return _pn.apply(this,arguments);setTimeout(()=>showToast('책장이 꽉 차서 한 단 늘렸어요',1800),400)}
+  if(bi<0){more(true);bi=shelveNewBook(b.id);if(bi<0)return _pn.apply(this,arguments);setTimeout(()=>showToast('한 단을 추가했습니다',1800),400)}
   // how a book is taken out and moved is said when there is one (it used to be said to an empty shelf at the first start)
-  try{if(!localStorage.getItem('sai-hint-v4')){localStorage.setItem('sai-hint-v4','1');setTimeout(()=>showToast('짧게 눌러 꺼내고, 길게 눌러 집어서 옮겨보세요',2800),3600)}}catch(e){}
+  try{if(!localStorage.getItem('sai-hint-v4')){localStorage.setItem('sai-hint-v4','1');setTimeout(()=>showToast('누르면 꺼내기, 길게 누르면 옮기기',2800),3600)}}catch(e){}
   return bi};
 // A book just added, or looked for from 기록: with two bays in a row it is large enough as it is, so the page goes to it and it stirs.
 // (The case was blown up to 1.4 times and stayed like that, with half of it and ＋ outside the screen.) With three or four it is still brought close.

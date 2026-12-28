@@ -33,7 +33,7 @@ const page=$('dePage'),layer=document.createElement('div');layer.className='de-s
 document.querySelector('#diaryEdit .de-foot').insertAdjacentHTML('beforebegin',`<div class="de-tools" id="deTools">
   <div class="de-trow"><button class="de-tool go" id="deStkAdd">사진 붙이기</button><input type="file" id="deStkFile" accept="image/*" hidden><span class="sp"></span><button class="de-tool" id="deStkF" hidden></button><button class="de-tool del" id="deStkDel" hidden>떼기</button></div>
   <div class="de-trow" id="deStkBar" hidden><label class="de-sl"><span>크기</span><input type="range" id="deStkW" min="${WMIN}" max="${WMAX}" step="1" aria-label="사진 크기"></label><label class="de-sl"><span>기울기</span><input type="range" id="deStkR" min="-90" max="90" step="1" aria-label="사진 기울기"></label></div>
-  <p class="de-thint" id="deStkHint" hidden>끌어서 옮겨요. 두 손가락으로 키우고 돌려요.</p></div>`);
+  <p class="de-thint" id="deStkHint" hidden>한 손가락으로 이동, 두 손가락으로 크기와 회전</p></div>`);
 const K=()=>page.getBoundingClientRect().width/DY.PW||1,maxY=()=>page.getBoundingClientRect().height/K();
 const el=s=>layer.querySelector(`[data-id="${s.id}"]`);
 function place(s){const n=el(s);if(!n)return;s.ye=clamp(s.ye,0,maxY());s.x=clamp(s.x,0,DY.PW);n.className=`dy-stk dy-stk-f${s.f}`+(ED.sel===s?' sel':'');n.style.cssText=css(s,K(),s.ye)+`;z-index:${3+ED.list.indexOf(s)}`}
@@ -53,12 +53,12 @@ async function shrink(file){const url=URL.createObjectURL(file);try{const im=awa
     const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height);
     let q=.82,src=c.toDataURL('image/jpeg',q);while(src.length>3.2e5&&q>.5){q-=.1;src=c.toDataURL('image/jpeg',q)}const a=c.height/c.width;c.width=c.height=0;return {src,a}}
   finally{URL.revokeObjectURL(url)}}
-async function add(file){if(ED.list.length>=MAX){showToast(`한 글에 사진은 ${MAX}장까지 붙일 수 있어요`,2200);return}
-  let pic;try{pic=await shrink(file)}catch(e){showToast('이 사진은 열지 못했어요',2000);return}
+async function add(file){if(ED.list.length>=MAX){showToast(`사진은 최대 ${MAX}장입니다`,2200);return}
+  let pic;try{pic=await shrink(file)}catch(e){showToast('사진을 열지 못했습니다',2000);return}
   const sc=document.querySelector('#diaryEdit .de-scroll').getBoundingClientRect(),pr=page.getBoundingClientRect(),k=K();
   const s={id:dyUid(),src:pic.src,a:clamp(pic.a,.2,5),f:1,w:120,r:ED.list.length%2?4:-4,x:DY.PW/2+(ED.list.length%3-1)*18,ye:clamp(((Math.max(sc.top,pr.top)+Math.min(sc.bottom,pr.bottom))/2-pr.top)/k,40,Math.max(40,maxY()-40))};
   ED.list.push(s);ED.sel=s;paint()}
-$('deStkAdd').onclick=()=>{$('deText').blur();if(ED.list.length>=MAX){showToast(`한 글에 사진은 ${MAX}장까지 붙일 수 있어요`,2200);return}$('deStkFile').click()};
+$('deStkAdd').onclick=()=>{$('deText').blur();if(ED.list.length>=MAX){showToast(`사진은 최대 ${MAX}장입니다`,2200);return}$('deStkFile').click()};
 $('deStkFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)add(f)};
 $('deStkW').oninput=e=>{const s=ED.sel;if(s){s.w=clamp(+e.target.value,WMIN,WMAX);place(s)}};
 $('deStkR').oninput=e=>{const s=ED.sel;if(s){let v=+e.target.value;if(Math.abs(v)<=2)v=0;s.r=v;place(s)}};

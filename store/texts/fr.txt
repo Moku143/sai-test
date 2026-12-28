@@ -1,0 +1,51 @@
+name: Journal de Livres : Lecture
+sub: Étagère, notes et journal
+key: lire,livre,bibliotheque,code-barres,isbn,citations,extraits,carnet,intime,couple,agenda,365,lu
+promo: Un journal avec vos propres dates. Choisissez jusqu’à 365 jours et écrivez une page par jour. Le premier est gratuit jusqu’à 30 jours.
+c1: Votre bibliothèque,/dans le téléphone
+c2: Un journal,/une page par jour
+c3: Scannez./Taille réelle sur l’étagère.
+c4: Touchez une date,/ouvrez la page
+c5: Surlignez/vos phrases préférées
+c6: Des notes/dans chaque livre
+c7: Couvertures, étagères :/à votre goût
+c8: Un journal/pour deux
+iap1n: Journal de 100 jours
+iap1d: Un journal de 100 jours maximum
+iap2n: Journaux illimités
+iap2d: Sans limite, 365 jours maximum chacun
+cam: Sert à photographier vos livres, scanner les codes-barres et copier des phrases d’une page. Les photos restent sur cet appareil.
+photos: Sert à choisir des photos déjà prises. Elles restent sur cet appareil.
+net: Sert uniquement à envoyer ou recevoir un journal directement avec un iPhone à proximité, sans serveur.
+doc: Journal
+shot: Photographier cette page
+none: La photo n’a pas été prise. Réessayez
+near: Directement vers un iPhone à proximité
+desc:
+Rangez vos livres sur une étagère et écrivez une page par jour.
+
+ÉTAGÈRE
+• Scannez le code-barres : le livre apparaît à sa taille réelle.
+• Photographiez la couverture, le dos prend sa couleur.
+• Sortez un livre, tournez-le, ouvrez-le.
+• Plus de 30 motifs et couleurs d’étagère.
+
+NOTES DE LECTURE
+• Écrivez des notes dans chaque livre, par date.
+• Photographiez une page et gardez les phrases surlignées.
+• Retrouvez vos lectures du mois dans le calendrier.
+
+JOURNAL
+• Choisissez les dates, 365 jours maximum. Une page par jour.
+• Touchez une date pour ouvrir sa page.
+• Choisissez la couverture, le papier et la police. Ajoutez photos et dessins.
+• Échangez un journal par AirDrop. Il est verrouillé : seules deux personnes peuvent l’ouvrir.
+
+CONFIDENTIALITÉ
+• Tout est stocké sur votre appareil. Sans compte, sans publicité, sans serveur.
+
+PASS JOURNAL
+• Premier journal : gratuit jusqu’à 30 jours
+• 100 jours : un journal
+• Illimité : autant de journaux que vous voulez, 365 jours maximum chacun
+Achats uniques. Sans abonnement.

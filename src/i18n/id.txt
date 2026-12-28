@@ -1,0 +1,710 @@
+#1
+Rak
+Kalender
+Catatan
+Gaya
+Tambah buku
+Pengaturan
+Tutup
+Batal
+OK
+Simpan
+#2
+Tersimpan
+Selesai
+Hapus
+Hapus
+Lanjut
+Lainnya
+Lihat
+Semua
+Menu aplikasi
+Rak saya
+#3
+Catatan saya
+2
+3
+4
+{1} sekat per baris
+Sekat per baris: {1}
+Sekat per baris
+Urutan buku tetap sama
+Ketuk untuk mengambil, tahan untuk memindahkan
+{1}, punggung buku
+#4
+Paling depan
+Paling belakang
+Tidak ada sekat kosong.
+Buku baru
+Buku baru {1}
+Buku ditambahkan
+Buku dihapus
+Foto buku
+Pindai barcode
+Ditambahkan dalam ukuran asli
+#5
+Ketik judul
+Tanpa barcode
+Foto punggungnya juga
+Atur sudut secara manual
+Buat diari
+Pilih sampul dan tanggal
+Buka diari yang diterima
+Berkas diari yang diterima (.saidiary)
+Hias dengan foto dan gambar sendiri
+Punggung, depan, lalu belakang
+#6
+Barcode
+Arahkan ke barcode
+Baca barcode di layar
+Ketik nomor
+Dari foto
+Ketik judul
+Lampu kilat
+Buku ditemukan
+Mencari
+Pembaca barcode tidak dapat dimulai
+#7
+Gunakan barcode buku yang diawali 978 atau 979
+Kamera tidak dapat dibuka. Ketik nomor atau pilih foto.
+Barcode tidak terbaca
+Dekatkan atau ketik nomornya.
+Coba lagi
+Tidak ada barcode di foto
+Foto tidak terbaca
+Ketik nomor barcode
+13 angka di bawah barcode (ISBN)
+Kembali ke kamera
+#8
+Ketik 13 angka yang diawali 978 atau 979
+Detail buku tidak dapat dimuat
+Buku tidak ditemukan
+Periksa koneksi internet
+Tidak ada di YES24. Barcode {1}
+Tidak terdaftar di mana pun. Barcode {1}
+Sampul dari {1}
+YES24
+{1} halaman
+{1} halaman, ukuran perkiraan
+#9
+Ukuran perkiraan
+{1} halaman, {2} × {3} × {4} mm
+Sampul tidak cocok dengan bentuk buku. Foto ulang
+Sudah ada di rak
+Punggung memakai warna sampul
+Foto sampulnya agar punggung serasi
+Taruh di rak
+Menambahkan
+Foto sampul
+Foto ulang sampul
+#10
+Foto sampul
+Depan, lalu belakang. Belakang opsional.
+Tambah tanpa sampul
+Buku lain
+Foto ulang
+oleh {1}
+oleh {1}, {2}
+Sampul belum difoto. Coba lagi?
+Tidak dapat ditambahkan: {1}
+Jumlah halaman menentukan ketebalan.
+#11
+Judul
+Tanpa judul
+Penulis
+Penulis (opsional)
+Halaman
+Halaman (opsional)
+Kamera
+Ambil foto
+Punggung
+Depan
+#12
+Belakang
+{1} {2}/{3}
+Sampul depan
+Sampul belakang
+Sampul belakang
+Punggung
+Sampul
+Foto seluruh punggung buku, tegak
+Foto seluruh sampul depan
+Foto seluruh sampul belakang
+#13
+Jika memantul, ubah sudutnya
+Ketuk X untuk melewati
+Sebentar
+Mencari buku
+Ditemukan
+Ketuk tanda centang atau buku yang benar.
+Ketuk tanda centang atau geser titik-titiknya.
+Geser titik ke sudut atau foto ulang.
+Sebagian buku terpotong. Foto ulang seluruh buku.
+Ada pantulan cahaya. Ubah sudut dan foto ulang.
+#14
+Foto gelap. Foto ulang di tempat yang lebih terang.
+Buku lain dipilih. Jika benar, ketuk tanda centang.
+Ditemukan lagi. Jika benar, ketuk tanda centang.
+Tidak ditemukan. Geser titik-titiknya.
+Meluruskan foto
+Foto tidak dapat diproses. Foto ulang
+Foto tidak terbaca. Foto ulang?
+Foto tidak terbaca. Pilih yang lain?
+Bisa difoto nanti dari halaman buku
+Pakai ini
+#15
+Urungkan
+Tersimpan
+Tidak dapat disimpan
+Sama besar dengan “{1}”
+Detail buku
+Semua opsional dan bisa diubah nanti.
+Judul (atau “Buku baru {1}”)
+Ukuran
+Sesuai foto
+Sesuai proporsi
+#16
+Saku
+Komik
+Novel
+Standar
+Besar
+Majalah
+Tinggi {1} mm, tebal sekitar {2} mm
+Sesuai foto
+Tutup buku
+Buka buku
+#17
+Kembali ke rak
+Favorit
+Status baca
+Ingin dibaca
+Sedang dibaca
+Selesai
+Mulai
+Selesai pada
+Mulai pada
+Ditambahkan
+#18
+Dibaca dalam {1} hari
+Hari ke-{1}
+Selesai. Ditandai pada {1}
+Catatan baca
+Tulis catatan baca
+Buka catatan baca
+Kalimat tersimpan
+Belum ada kalimat
+Kalimat
+Tambah kalimat
+#19
+Ketik kalimat
+{1} kalimat
+Hapus kalimat ini
+Hapus kalimat ini?
+Kalimat yang berkesan
+halaman
+Kalimat belum disimpan. Jika ditutup, akan hilang.
+Lanjut menulis
+Foto
+Sisi tanpa foto memakai warna punggung.
+#20
+Ketuk untuk foto ulang
+Belum ada foto ({1}), ketuk untuk memotret
+Sampul depan digambar oleh aplikasi. Ketuk untuk memotret.
+Punggung dibuat dari judul dan warna sampul. Ketuk untuk mengubah.
+Sampul dari YES24, punggung dibuat dari judul. Ketuk untuk foto sendiri.
+Foto dari YES24. Ketuk untuk foto sendiri.
+Sampul dari {1}. Ketuk untuk foto sendiri.
+Detail buku: {1}
+Sampul: {1}
+Satu jari memutar, dua jari memperbesar
+#21
+Penerbit
+Format
+Ubah judul
+Ganti nama
+Judul buku
+Dibuka ke
+Kiri
+Kanan
+Kanan (manga)
+Kini dibuka ke kanan
+#22
+Kini dibuka ke kiri
+Balik punggung
+Hapus buku
+Hanya diari yang dapat dikirim
+Tulis
+Otomatis
+Dua
+Satu
+Halaman sebelumnya
+Halaman berikutnya
+#23
+Kertas dan huruf
+Kertas
+Huruf
+Maru Buri
+Tulisan tangan
+Serif
+Piksel
+Krem
+Putih
+Merah muda
+#24
+Mint
+Biru langit
+Lavender
+Malam
+Layar hijau
+Layar kuning
+Hias sampul
+Kirim lewat AirDrop
+Kirim diari ini
+Hapus diari
+#25
+Matikan suara ketik
+Nyalakan suara ketik
+Suara ketik menyala
+Suara ketik mati
+{1} tulisan, {2}/{3} halaman
+{1}, lanjutan
+Belum ada tulisan
+Sejak {1}
+Diari dari {1}
+Tulis
+#26
+Tulis untuk hari ini
+Teks
+Ubah tanggal
+Hari ini
+Tambah gambar
+Edit gambar
+Hapus gambar
+Hapus gambar?
+Gambar saya
+Gambar
+#27
+Hapus tulisan
+Hapus tulisan ini?
+Teks belum disimpan. Jika ditutup, akan hilang.
+Gambar belum disimpan. Jika ditutup, akan hilang.
+Sampul belum disimpan. Jika ditutup, akan hilang.
+Lanjut menggambar
+Lanjut menghias
+Maksimal {1} halaman, lebih {2} halaman
+Memakai {1} halaman, sisa {2}
+Sisa {1} halaman
+#28
+Diari ini penuh. Buat yang baru
+Maksimal {1} halaman
+Tipis
+Sedang
+Tebal
+Penghapus
+Hapus semua
+Warna {1}
+Warna lain
+Tambah foto
+#29
+Ambil foto
+Lepas
+Ukuran
+Ukuran foto
+Kemiringan
+Kemiringan foto
+Tanpa tepi
+Tepi putih
+Lingkaran
+Foto instan
+#30
+Satu jari memindahkan, dua jari mengubah ukuran dan memutar
+Foto di halaman
+Maksimal {1} foto
+Foto tidak dapat dibuka
+{1}×
+Diari
+Diari baru
+Diari {1}
+Hias diari
+Nama diari
+#31
+Buat
+Depan
+Belakang
+Kosongkan
+Bahan
+Kulit
+Linen
+Kain
+Kraft
+Huruf sampul
+#32
+Emas
+Perak
+Timbul
+Cetak
+Tampilkan nama
+Label kertas
+Motif
+Tidak ada
+Warnai motif
+Warna dasar
+#33
+Warna dasar {1}
+Sampul {1}
+Hapus foto atau gambar di sisi ini?
+Gunakan hanya foto dan gambar sendiri. Sampul buku tidak diperbolehkan.
+Diari ditambahkan
+Diari dihapus
+Kirim
+Nama Anda
+mis. Sari
+Sertakan foto
+#34
+Mati: hanya teks dan gambar yang dikirim. Jangan kirim foto sampul buku atau karya orang lain.
+Dikirim langsung lewat AirDrop. Tidak ada yang disimpan di server.
+Bisa dikirim ke siapa saja.
+Menjadi diari bersama dengan orang pertama yang membalas. Setelah itu hanya kedua perangkat kalian yang dapat membukanya.
+Kirim ke {1}
+Diari bersama {1}.
+Dikirim terkunci. Hanya kedua perangkat kalian yang dapat membukanya.
+Terkunci untuk {1}. Orang lain menerimanya tanpa tulisan {2}.
+Kirim ke orang lain (tulisan saya: {1})
+Diterima dari {1}. Hanya dapat dikirim ke {2}.
+#35
+{1} tulisan Anda terkirim
+Diari disimpan sebagai berkas
+Berkas diari tidak dapat dibuka
+Ada diari masuk. Tutup layar ini untuk menaruhnya di rak
+“{1}”: {2} tulisan baru
+“{1}”: {2} baru, {3} diperbarui
+“{1}”: tidak ada yang baru
+{1} membalas di “{2}”
+“{2}” ditambahkan, diari bersama {1}
+Hanya {1} dan {2} yang dapat membuka diari ini
+#36
+Diari ini hanya berpindah di antara dua orang
+Diari yang dikirim dari perangkat lain tidak dapat dibuka
+Diari terkunci tidak dapat dibuka
+Ini diari yang Anda kirim
+Tulisan {1} tidak dapat diedit
+orang lain itu
+Teman
+pengirim
+pemilik
+penerima
+#37
+Buka diari yang diterima
+Hias rak
+Geser untuk memutar
+Gaya rak
+Gaya sebelumnya
+Gaya berikutnya
+Gaya saya
+Gaya saya {1}
+Gaya saya sebelumnya
+Gaya saya berikutnya
+#38
+Kayu dan batu
+Hewan
+Kain
+Serat kayu
+Kayu burl
+Tulang ikan
+Rotan
+Gabus
+Mutiara
+Marmer
+#39
+Terrazzo
+Papan catur
+Macan tutul
+Zebra
+Sapi
+Harimau
+Jerapah
+Dalmatian
+Piton
+Buaya
+#40
+Gingham
+Tartan
+Houndstooth
+Loreng
+Paisley
+Polkadot
+Bunga
+Denim
+Korduroi
+Beludru
+#41
+Motif
+Belakang
+Atur ulang
+Bawaan
+Kosong
+Ek
+Kenari
+Maple
+Hapus gaya {1}?
+Nama gaya
+#42
+Beri nama gaya ini
+Penyimpanan tidak cukup
+Tidak ada tempat lagi.
+Belum ada gaya tersimpan
+{1}
+Pilih rak
+Bisa diubah kapan saja di Gaya.
+Mulai
+Rak {1} diterapkan
+Bahasa
+#43
+Tampilan
+Terang
+Gelap
+Kayu
+Sekat per baris
+Efek suara
+Musik latar
+Cara pakai
+Ketentuan, privasi, lisensi
+Semua hanya disimpan di perangkat ini
+#44
+Menghapus aplikasi akan menghapus buku, foto, dan diari. Diari bisa disimpan sebagai berkas.
+Bulan sebelumnya
+Bulan berikutnya
+Tidak ada buku bulan ini
+Tidak ada buku di hari ini
+{1} ditambahkan
+{1} selesai
+{1} selesai, {2} ditambahkan
+{1} selesai · {2} ditambahkan
+{1}
+#45
+Cari judul
+Cari catatan
+{1} buku, {2} diari
+Belum ada apa pun di sini
+Tidak ada hasil
+{1} tulisan
+{1} tulisan, {2}/{3} halaman
+Cari {1} di rak
+{1}, cari di rak
+{1}, selesai, cari di rak
+#46
+{1}, sedang dibaca, cari di rak
+Pilih kalimat dari halaman
+Pilih kalimat
+Simpan kalimat
+Hapus semua tanda
+Halaman
+Warna stabilo
+Lemon neon
+Limau
+Merah muda
+#47
+Jeruk
+Lila
+Geser jari di atas kata-kata. Satu ketukan memilih seluruh kalimat.
+Maksimal {1} karakter
+Tidak ada teks. Foto ulang di tempat yang lebih terang.
+Membaca teks
+Foto tidak dapat dibuka. Foto ulang.
+Teks tidak terbaca. Foto ulang.
+Kalimat disalin. Periksa kesalahannya
+Foto halaman lalu tandai
+#48
+Salin kalimat dari halaman
+Foto tidak disimpan.
+Buku Anda di rak
+Pindai barcode, buku tampil dalam ukuran asli.
+Dengan sampulnya sendiri
+Foto sampulnya, punggung buku mengikuti warnanya.
+Catatan dan diari
+Catatan di buku, satu halaman sehari di diari.
+Di mana pun Anda mau
+Tahan buku untuk memindahkannya. Perbesar dengan dua jari.
+#49
+Setelah membaca
+Kalimat yang berkesan hari ini
+Lewati
+Mulai
+Maksimal {1} halaman
+Diari “{1}” ditambahkan
+(Gambar)
+Campur warna sendiri
+Hapus “{1}”? Foto dan catatannya juga dihapus.
+Hapus “{1}”? Semua tulisan di dalamnya juga dihapus.
+#50
+Disimpan sebagai {1}
+Sudah tersimpan sebagai {1}
+{1} diterapkan
+Buku
+Nanti
+Judul (opsional)
+Hanya kedua orangnya yang dapat membuka diari ini
+“{1}” diterima
+Atur sudut
+Atur sudutnya
+#51
+Geser titik ke sudut. Perbesar dengan dua jari.
+Jika salah, gambar kotak di sekeliling buku.
+Otomatis
+buku
+Buku tidak ditemukan. Geser titik ke sudut.
+Geser sudut ke buku
+Foto tetap di aplikasi ini.
+Nama
+Perbesaran
+Ambil {1}
+#52
+Atas
+Bawah
+{1}, {2} buku
+{1}, sedang dibaca {2}, cari di rak
+{1}, selesai {2}, cari di rak
+Pakai {1} untuk rak
+{1}
+{1}, sampul depan
+{1}, sampul belakang
+Tambah baris
+#53
+Hapus baris paling bawah
+Tambah satu baris berisi {1} sekat
+Tambahkan
+buku pertama
+Tambahkan buku pertama
+Baris ditambahkan
+Kirim sebagai berkas
+Untuk pesan atau email. Berkas dibuka dengan 책일기.
+Langsung ke iPhone di dekat Anda. iPhone itu juga perlu 책일기 versi terbaru. Tidak ada yang disimpan di server.
+Tidak terbuka di perangkat lain
+#54
+Pasang 책일기 versi terbaru di iPhone lain lalu kirim lagi.
+Kirim lewat AirDrop, Pesan, atau Mail. Tidak ada yang disimpan di server.
+Menyiapkan
+Mohon tunggu sebentar.
+Dikirim setelah orang lain menerima
+Dekatkan kedua iPhone dan biarkan layar ini terbuka.
+Kirim lagi
+Kali ini lewat Safari. Dikirim setelah orang lain mengetuk Buka.
+Mengirim
+Terkirim
+#55
+Jaringan Lokal mati
+Nyalakan Jaringan Lokal untuk 책일기 di Pengaturan. Diperlukan untuk menemukan iPhone di sebelah.
+Buka Pengaturan
+Koneksi terputus
+Dekatkan kedua iPhone lalu kirim lagi.
+Menerima diari
+Mencari iPhone lain. Dekatkan keduanya.
+Menerima “{1}”
+Dari {1}
+iPhone lain tidak ditemukan
+#56
+Dekatkan kedua iPhone dan buka 책일기 di iPhone pengirim.
+Cari lagi
+“{1}”
+Akan ada di rak setelah layar awal selesai.
+Tanggal
+Maksimal {1} hari
+{1} hari
+1 tahun
+Akhir
+Pilih {1} hari
+#57
+Hari ini
+{1} / {2}
+{1}, sudah ditulis
+Perpanjang
+Ubah tanggal
+Hari yang sudah ditulis tidak dapat dikeluarkan
+Tidak semua hari yang ditulis muat
+Paket diari
+Diari pertama
+Gratis
+#58
+Satu diari
+Dimiliki
+Tanpa batas
+Diari sebanyak apa pun, masing-masing hingga 365 hari
+Diari 100 hari yang dimiliki: {1}
+Hingga 365 hari, satu halaman sehari
+100 hari: {1}
+Diari pertama gratis
+Pembayaran diproses
+App Store tidak dapat dihubungi
+#59
+Bayar {1}
+Sekali bayar, tidak diperpanjang
+Pulihkan pembelian
+Ketentuan penggunaan
+Memeriksa pembelian
+Tidak ada yang dipulihkan
+Dibeli
+Menunggu persetujuan
+Pembayaran tidak berhasil
+Paket tanpa batas dipulihkan
+#60
+책일기
+Taruh buku di rak dan menulislah setiap hari
+Setuju semua dan mulai
+Hanya disimpan di perangkat ini
+Menghapus aplikasi akan menghapus data Anda.
+Foto buku hanya untuk Anda
+Foto hanya buku milik sendiri. Foto tidak keluar dari aplikasi.
+Diari bersama hanya untuk berdua
+Dikirim terkunci, hanya terbuka di kedua perangkat kalian.
+Kebijakan privasi
+#61
+Ikon aplikasi
+Toska
+Hitam
+Putih
+Merah
+Oranye
+Hijau
+Biru
+Biru tua
+Ungu
+#62
+Cokelat
+Pindai lagi
+Tidak ada data pribadi yang dikumpulkan. Foto buku, catatan, diari, dan pengaturan hanya disimpan di perangkat ini.
+Untuk mencari buku, hanya nomor barcode yang dikirim ke YES24, openBD, atau Open Library. Sampul dimuat dari sana setiap kali ditampilkan.
+Diari dikirim terenkripsi langsung di antara dua perangkat, tanpa server. Hanya jika tautan tidak terbuka, halaman web yang membuka aplikasi (GitHub Pages) digunakan; diari tidak pernah dikirim ke halaman itu.
+Pembayaran diproses oleh Apple. Aplikasi hanya memeriksa ada tidaknya pembelian dan tidak menerima data pembayaran.
+Kamera, foto, dan jaringan lokal hanya digunakan untuk fitur yang memerlukannya.
+Menghapus aplikasi akan menghapus semua data. Tidak ada cadangan atau sinkronisasi.
+책일기 adalah aplikasi untuk mencatat buku Anda dan menulis diari.
+Foto buku adalah salinan untuk penggunaan pribadi. Foto hanya buku yang Anda miliki, jangan bagikan karya orang lain, dan jangan gunakan untuk tujuan komersial.
+#63
+Diari yang Anda tulis sendiri bisa dikirim ke siapa saja. Tulisan yang saling dikirim hanya terbuka di kedua perangkat kalian, dan diari yang diterima hanya bisa dikirim kembali ke pengirimnya.
+Diari pertama gratis hingga 30 hari. Paket 100 hari berlaku untuk satu diari. Dengan paket tanpa batas, Anda bisa membuat diari sebanyak apa pun, masing-masing hingga 365 hari.
+Paket adalah pembelian sekali dan tidak diperpanjang. Pengembalian dana diajukan ke Apple sesuai kebijakan Apple.
+Data di perangkat tidak dapat dipulihkan. Simpan diari penting sebagai berkas.
+Cari
+Digunakan
+Sian
+Magenta
+Kuning
+Hitam
+#64
+Pratinjau rak, seret untuk memutar
+Sumber terbuka dan font
+Ketentuan dan privasi
+Info buku:
+Tidak dapat ditambahkan:
+, selesai dibaca
+, sedang dibaca
+Buka diari {1}
+Bahasa diubah
+Balikkan
+#65
+C Sian
+M Magenta
+Y Kuning
+K Hitam
+책일기 {1}

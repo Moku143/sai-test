@@ -1,0 +1,51 @@
+name: Boekdagboek: Boekenkast
+sub: Leesnotities en dagboek
+key: boeken,lezen,bibliotheek,streepjescode,isbn,citaten,zinnen,notities,stel,agenda,365,leeslijst
+promo: Een dagboek met je eigen periode. Kies tot 365 dagen en schrijf elke dag een pagina. Het eerste is gratis tot 30 dagen.
+c1: Jouw boekenkast,/op je telefoon
+c2: Een dagboek,/elke dag een pagina
+c3: Scan het./Ware grootte in de kast.
+c4: Tik op een datum/en open die pagina
+c5: Markeer/je favoriete zinnen
+c6: Leesnotities/in elk boek
+c7: Omslag en kast/naar jouw smaak
+c8: Eén dagboek/voor twee
+iap1n: Dagboek van 100 dagen
+iap1d: Eén dagboek tot 100 dagen
+iap2n: Onbeperkt dagboeken
+iap2d: Zoveel je wilt, elk tot 365 dagen
+cam: Om boeken te fotograferen, streepjescodes te scannen en zinnen van een pagina over te nemen. Foto’s blijven op dit apparaat.
+photos: Om foto’s te kiezen die je al hebt gemaakt. Ze blijven op dit apparaat.
+net: Alleen om een dagboek direct naar een iPhone in de buurt te sturen of te ontvangen, zonder server.
+doc: Dagboek
+shot: Deze pagina fotograferen
+none: Er is geen foto gemaakt. Probeer opnieuw
+near: Direct naar een iPhone in de buurt
+desc:
+Zet je boeken in de kast en schrijf elke dag een pagina.
+
+BOEKENKAST
+• Scan de streepjescode en het boek staat er op ware grootte.
+• Fotografeer de omslag en de rug krijgt dezelfde kleur.
+• Pak een boek, draai het en sla het open.
+• Meer dan 30 patronen en kleuren voor de kast.
+
+LEESNOTITIES
+• Schrijf notities in elk boek, op datum.
+• Fotografeer een pagina en bewaar de gemarkeerde zinnen.
+• Zie in de kalender wat je elke maand las.
+
+DAGBOEK
+• Kies zelf de periode, tot 365 dagen. Eén pagina per dag.
+• Tik op een datum om de pagina te openen.
+• Kies omslag, papier en lettertype. Voeg foto’s en tekeningen toe.
+• Wissel een dagboek uit met AirDrop. Het is vergrendeld: alleen twee personen kunnen het openen.
+
+PRIVACY
+• Alles blijft op je apparaat. Geen account, geen reclame, geen server.
+
+DAGBOEKPAS
+• Eerste dagboek: gratis tot 30 dagen
+• 100 dagen: één dagboek
+• Onbeperkt: zoveel dagboeken als je wilt, elk tot 365 dagen
+Eenmalige aankopen. Geen abonnement.

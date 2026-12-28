@@ -1,0 +1,710 @@
+#1
+Raf
+Takvim
+Notlar
+Tasarım
+Kitap ekle
+Ayarlar
+Kapat
+Vazgeç
+Tamam
+Kaydet
+#2
+Kaydedildi
+Bitti
+Sil
+Sil
+İleri
+Daha fazla
+Göster
+Tümü
+Uygulama menüsü
+Rafım
+#3
+Notlarım
+2
+3
+4
+Sıra başına bölme: {1}
+Sıra başına bölme: {1}
+Sıra başına bölme
+Kitapların sırası değişmez
+Çıkarmak için dokunun, taşımak için basılı tutun
+{1}, sırt
+#4
+En başa
+En sona
+Boş bölme yok.
+Yeni kitap
+Yeni kitap {1}
+Kitap eklendi
+Kitap silindi
+Kitap fotoğrafı çek
+Barkod tara
+Gerçek boyutuyla eklenir
+#5
+Kitap adı yaz
+Barkod yok
+Sırtın fotoğrafını da çek
+Köşeleri elle ayarla
+Günlük oluştur
+Kapağı ve tarihleri seçin
+Alınan günlüğü aç
+Size gelen günlük dosyası (.saidiary)
+Kendi fotoğraf ve çizimlerinizle
+Sırt, ön, ardından arka
+#6
+Barkod
+Barkoda doğrultun
+Ekrandaki barkodu oku
+Numara yaz
+Fotoğraftan
+Kitap adı yaz
+Flaş
+Bulunan kitap
+Aranıyor
+Barkod okuyucu başlatılamadı
+#7
+978 veya 979 ile başlayan kitap barkodunu kullanın
+Kamera açılamıyor. Numarayı yazın veya bir fotoğraf seçin.
+Barkod okunamadı
+Yaklaştırın veya numarayı yazın.
+Tekrar dene
+Fotoğrafta barkod yok
+Fotoğraf okunamadı
+Barkod numarasını yazın
+Barkodun altındaki 13 rakam (ISBN)
+Kameraya dön
+#8
+978 veya 979 ile başlayan 13 rakamı yazın
+Kitap bilgileri yüklenemedi
+Kitap bulunamadı
+İnternet bağlantınızı kontrol edin
+YES24’te yok. Barkod {1}
+Hiçbir yerde kayıtlı değil. Barkod {1}
+Kapak: {1}
+YES24
+{1} sayfa
+{1} sayfa, boyut tahmini
+#9
+Boyut tahmini
+{1} sayfa, {2} × {3} × {4} mm
+Kapak kitabın şekline uymuyor. Yeniden çekin
+Zaten rafınızda
+Sırt, kapağın rengini aldı
+Kapağın fotoğrafını çekin, sırt ona uysun
+Rafa koy
+Ekleniyor
+Kapağın fotoğrafını çek
+Kapağı yeniden çek
+#10
+Kapağın fotoğrafını çek
+Önce ön, sonra arka. Arka isteğe bağlı.
+Kapaksız ekle
+Başka kitap
+Yeniden çek
+{1}
+{1}, {2}
+Kapak çekilmedi. Tekrar denensin mi?
+Eklenemedi: {1}
+Kalınlığı sayfa sayısı belirler.
+#11
+Kitap adı
+Adsız
+Yazar
+Yazar (isteğe bağlı)
+Sayfa
+Sayfa (isteğe bağlı)
+Kamera
+Fotoğraf çek
+Sırt
+Ön
+#12
+Arka
+{1} {2}/{3}
+Ön kapak
+Arka kapak
+Arka kapak
+Sırt
+Kapak
+Sırtın tamamını dik olarak çekin
+Ön kapağın tamamını çekin
+Arka kapağın tamamını çekin
+#13
+Işık yansıyorsa açıyı değiştirin
+Atlamak için X’e dokunun
+Bir saniye
+Kitap aranıyor
+Bulundu
+Onay işaretine veya doğru kitaba dokunun.
+Onay işaretine dokunun veya noktaları yerine sürükleyin.
+Noktaları köşelere sürükleyin veya yeniden çekin.
+Kitabın bir kısmı dışarıda. Tamamı görünecek şekilde yeniden çekin.
+Yansıma var. Açıyı değiştirip yeniden çekin.
+#14
+Fotoğraf karanlık. Daha iyi ışıkta yeniden çekin.
+Başka kitap seçildi. Doğruysa onay işaretine dokunun.
+Yeniden bulundu. Doğruysa onay işaretine dokunun.
+Bulunamadı. Noktaları yerine sürükleyin.
+Fotoğraf düzeltiliyor
+Fotoğraf işlenemedi. Yeniden çekin
+Fotoğraf okunamadı. Yeniden çekilsin mi?
+Fotoğraf okunamadı. Başka seçilsin mi?
+Daha sonra kitabın sayfasından çekebilirsiniz
+Bunu kullan
+#15
+Geri al
+Kaydedildi
+Kaydedilemedi
+“{1}” ile aynı boyut
+Kitap bilgileri
+Hepsi isteğe bağlı, sonra değiştirilebilir.
+Kitap adı (veya “Yeni kitap {1}”)
+Boyut
+Fotoğraftaki gibi
+Orana göre
+#16
+Cep boy
+Çizgi roman
+Roman
+Standart
+Büyük
+Dergi
+Yükseklik {1} mm, kalınlık yaklaşık {2} mm
+Fotoğraftaki gibi
+Kitabı kapat
+Kitabı aç
+#17
+Rafa dön
+Favori
+Okuma durumu
+Okunacak
+Okunuyor
+Okundu
+Başlangıç
+Bitiş
+Başlangıç tarihi
+Eklenme tarihi
+#18
+{1} günde okundu
+{1}. gün
+Okundu. İşaretlenen gün: {1}
+Okuma notları
+Okuma notu yaz
+Okuma notlarını aç
+Kayıtlı cümleler
+Henüz cümle yok
+Cümle
+Cümle ekle
+#19
+Cümle yaz
+{1} cümle
+Bu cümleyi sil
+Bu cümle silinsin mi?
+Aklınızda kalan bir cümle
+sayfa
+Cümle kaydedilmedi. Kapatırsanız silinir.
+Yazmaya devam et
+Fotoğraflar
+Fotoğrafsız yüzler sırtın rengini alır.
+#20
+Yeniden çekmek için dokunun
+Fotoğraf yok ({1}), çekmek için dokunun
+Ön kapağı uygulama çizdi. Fotoğraf çekmek için dokunun.
+Sırt, kitap adı ve kapak rengiyle oluşturuldu. Değiştirmek için dokunun.
+Kapak YES24’ten, sırt kitap adıyla oluşturuldu. Kendiniz çekmek için dokunun.
+YES24 fotoğrafı. Kendiniz çekmek için dokunun.
+Kapak: {1}. Kendiniz çekmek için dokunun.
+Kitap bilgileri: {1}
+Kapak: {1}
+Tek parmak döndürür, iki parmak yakınlaştırır
+#21
+Yayınevi
+Format
+Adı değiştir
+Yeniden adlandır
+Kitap adı
+Açılış yönü
+Sola
+Sağa
+Sağa (manga)
+Artık sağa açılıyor
+#22
+Artık sola açılıyor
+Sırtı ters çevir
+Kitabı sil
+Yalnızca günlükler gönderilebilir
+Yaz
+Otomatik
+İki
+Bir
+Önceki sayfa
+Sonraki sayfa
+#23
+Kâğıt ve yazı tipi
+Kâğıt
+Yazı tipi
+Maru Buri
+El yazısı
+Serif
+Piksel
+Krem
+Beyaz
+Pembe
+#24
+Nane
+Gök mavisi
+Lavanta
+Gece
+Yeşil ekran
+Kehribar ekran
+Kapağı süsle
+AirDrop ile gönder
+Bu günlüğü gönder
+Günlüğü sil
+#25
+Yazma sesini kapat
+Yazma sesini aç
+Yazma sesi açık
+Yazma sesi kapalı
+{1} kayıt, {2}/{3} sayfa
+{1}, devamı
+Henüz bir şey yazılmadı
+{1} tarihinden beri
+Gönderen: {1}
+Kayıt yaz
+#26
+Bugünü yaz
+Metin
+Tarihi değiştir
+Bugün
+Çizim ekle
+Çizimi düzenle
+Çizimi sil
+Çizim silinsin mi?
+Çizimim
+Çiz
+#27
+Kaydı sil
+Bu kayıt silinsin mi?
+Yazı kaydedilmedi. Kapatırsanız silinir.
+Çizim kaydedilmedi. Kapatırsanız silinir.
+Kapak kaydedilmedi. Kapatırsanız silinir.
+Çizmeye devam et
+Süslemeye devam et
+En çok {1} sayfa, {2} sayfa fazla
+{1} sayfa tutar, {2} sayfa kalır
+{1} sayfa kaldı
+#28
+Bu günlük doldu. Yenisini oluşturun
+En çok {1} sayfa
+İnce
+Orta
+Kalın
+Silgi
+Tümünü temizle
+Renk {1}
+Başka renk
+Fotoğraf ekle
+#29
+Fotoğraf çek
+Kaldır
+Boyut
+Fotoğraf boyutu
+Eğim
+Fotoğraf eğimi
+Kenarsız
+Beyaz kenar
+Daire
+Şipşak fotoğraf
+#30
+Tek parmak taşır, iki parmak boyutu ve açıyı değiştirir
+Sayfadaki fotoğraf
+En çok {1} fotoğraf
+Fotoğraf açılamadı
+{1}×
+Günlük
+Yeni günlük
+Günlük {1}
+Günlüğü süsle
+Günlüğün adı
+#31
+Oluştur
+Ön
+Arka
+Temizle
+Malzeme
+Deri
+Keten
+Kumaş
+Kraft
+Yazı baskısı
+#32
+Altın
+Gümüş
+Kabartma
+Baskı
+Adı göster
+Kâğıt etiket
+Desen
+Yok
+Deseni renklendir
+Ana renk
+#33
+Ana renk {1}
+Kapak {1}
+Bu yüzdeki fotoğraf veya çizim silinsin mi?
+Yalnızca kendi fotoğraf ve çizimlerinizi kullanın. Kitap kapaklarına izin verilmez.
+Günlük eklendi
+Günlük silindi
+Gönder
+Adınız
+ör. Elif
+Fotoğrafları da gönder
+#34
+Kapalıyken yalnızca yazı ve çizimler gider. Kitap kapağı veya başkasının eserinin fotoğrafını göndermeyin.
+AirDrop ile doğrudan gönderilir. Sunucuda hiçbir şey saklanmaz.
+İstediğiniz kişiye gönderebilirsiniz.
+İlk yanıtlayan kişiyle ortak günlük olur. Bundan sonra yalnızca ikinizin cihazı açabilir.
+Gönder: {1}
+Ortak günlük: {1}.
+Kilitli gönderilir. Yalnızca ikinizin cihazı açabilir.
+Kilitli alıcı: {1}. Başkasına, {2} tarafından yazılanlar olmadan gider.
+Başkasına gönder (benim {1} kaydım)
+Gönderen: {1}. Yalnızca şu kişiye gönderilebilir: {2}.
+#35
+{1} kaydınız gönderildi
+Günlük dosya olarak kaydedildi
+Günlük dosyası açılamadı
+Bir günlük geldi. Rafa eklemek için bu ekranı kapatın
+“{1}”: {2} yeni kayıt
+“{1}”: {2} yeni, {3} güncellenen
+“{1}”: yeni bir şey yok
+{1}, “{2}” günlüğünde yanıtladı
+“{2}” eklendi, ortak günlük: {1}
+Bu günlüğü yalnızca {1} ve {2} açabilir
+#36
+Bu günlük yalnızca iki kişi arasında gidip gelir
+Başka cihazdan gönderilen günlük açılamaz
+Kilitli günlük açılamadı
+Bu günlüğü siz gönderdiniz
+{1} tarafından yazılanlar düzenlenemez
+diğer kişi
+Arkadaş
+gönderen
+sahibi
+alıcı
+#37
+Alınan günlüğü aç
+Rafı süsle
+Döndürmek için sürükleyin
+Raf tasarımları
+Önceki tasarım
+Sonraki tasarım
+Tasarımlarım
+Tasarımım {1}
+Önceki tasarımım
+Sonraki tasarımım
+#38
+Ahşap ve taş
+Hayvan
+Kumaş
+Ahşap damarı
+Kök kaplama
+Balıksırtı
+Hasır
+Mantar
+Sedef
+Mermer
+#39
+Terrazzo
+Dama
+Leopar
+Zebra
+İnek
+Kaplan
+Zürafa
+Dalmaçyalı
+Piton
+Timsah
+#40
+Pötikare
+Ekose
+Kazayağı
+Kamuflaj
+Şal deseni
+Puantiye
+Çiçekli
+Kot
+Fitilli kadife
+Kadife
+#41
+Desen
+Arka
+Sıfırla
+Varsayılan
+Boş
+Meşe
+Ceviz
+Akçaağaç
+{1} tasarımı silinsin mi?
+Tasarımın adı
+#42
+Bu tasarıma ad verin
+Yeterli depolama alanı yok
+Başka yer yok.
+Kayıtlı tasarım yok
+{1}
+Bir raf seçin
+İstediğiniz zaman Tasarım bölümünden değiştirebilirsiniz.
+Başla
+{1} rafı uygulandı
+Dil
+#43
+Görünüm
+Açık
+Koyu
+Ahşap
+Sıra başına bölme
+Ses efektleri
+Arka plan müziği
+Nasıl kullanılır
+Koşullar, gizlilik, lisanslar
+Her şey yalnızca bu cihazda saklanır
+#44
+Uygulamayı silerseniz kitaplar, fotoğraflar ve günlükler de silinir. Bir günlük dosya olarak saklanabilir.
+Önceki ay
+Sonraki ay
+Bu ay kitap yok
+Bu gün kitap yok
+{1} eklendi
+{1} okundu
+{1} okundu, {2} eklendi
+{1} okundu · {2} eklendi
+{1}
+#45
+Kitap adıyla ara
+Notlarda ara
+{1} kitap, {2} günlük
+Henüz bir şey yok
+Bir şey bulunamadı
+{1} kayıt
+{1} kayıt, {2}/{3} sayfa
+{1} kitabını rafta bul
+{1}, rafta bul
+{1}, okundu, rafta bul
+#46
+{1}, okunuyor, rafta bul
+Sayfadan cümle seç
+Cümle seç
+Cümleyi kaydet
+Tüm işaretleri temizle
+Sayfa
+Fosforlu kalem rengi
+Neon limon
+Misket limonu
+Pembe
+#47
+Mandalina
+Leylak
+Parmağınızı kelimelerin üzerinden geçirin. Bir dokunuş tüm cümleyi seçer.
+En çok {1} karakter
+Metin bulunamadı. Daha iyi ışıkta yeniden çekin.
+Metin okunuyor
+Fotoğraf açılamadı. Yeniden çekin.
+Metin okunamadı. Yeniden çekin.
+Cümle kopyalandı. Hata var mı bakın
+Bir sayfanın fotoğrafını çekip işaretleyin
+#48
+Sayfadan cümle kopyala
+Fotoğraf kaydedilmez.
+Kitaplarınız rafta
+Barkodu tarayın, kitap gerçek boyutuyla görünsün.
+Kendi kapağıyla
+Kapağın fotoğrafını çekin, sırt da rengini alsın.
+Notlar ve günlükler
+Kitaplara notlar, günlüğe her gün bir sayfa.
+İstediğiniz yere
+Taşımak için kitabı basılı tutun. İki parmakla yakınlaştırın.
+#49
+Okuduktan sonra
+Bugün aklımda kalan bir cümle
+Atla
+Başla
+En çok {1} sayfa
+“{1}” günlüğü eklendi
+(Çizim)
+Kendi rengim
+“{1}” silinsin mi? Fotoğrafları ve notları da silinir.
+“{1}” silinsin mi? İçinde yazılı her şey de silinir.
+#50
+{1} olarak kaydedildi
+Zaten {1} olarak kayıtlı
+{1} uygulandı
+Kitap
+Sonra
+Kitap adı (isteğe bağlı)
+Bu günlüğü yalnızca iki kişisi açabilir
+“{1}” alındı
+Köşeleri ayarla
+Köşeleri ayarlayın
+#51
+Noktaları köşelere sürükleyin. İki parmakla yakınlaştırın.
+Yanlışsa kitabın çevresine bir çerçeve çizin.
+Otomatik
+kitap
+Kitap bulunamadı. Noktaları köşelere sürükleyin.
+Köşeleri kitaba sürükleyin
+Fotoğraflar bu uygulamada kalır.
+Ad
+Yakınlaştırma
+{1} kitabını çıkar
+#52
+Üst
+Alt
+{1}, {2} kitap
+{1}, okunuyor {2}, rafta bul
+{1}, okundu {2}, rafta bul
+{1} tasarımını rafta kullan
+{1}
+{1}, ön kapak
+{1}, arka kapak
+Sıra ekle
+#53
+Alt sırayı kaldır
+{1} bölmeli bir sıra daha ekle
+İlk kitabınızı
+ekleyin
+İlk kitabınızı ekleyin
+Bir sıra eklendi
+Dosya olarak gönder
+Mesaj veya e-posta için. Dosya 책일기 ile açılır.
+Doğrudan yakındaki iPhone’a gider. Onda da 책일기 son sürümü olmalı. Sunucuda hiçbir şey saklanmaz.
+Diğer cihazda açılmadı
+#54
+Diğer iPhone’a 책일기 son sürümünü yükleyip yeniden gönderin.
+AirDrop, Mesajlar veya Mail ile gönderin. Sunucuda hiçbir şey saklanmaz.
+Hazırlanıyor
+Bir saniye lütfen.
+Diğer kişi kabul edince gönderilir
+İki iPhone’u yakın, bu ekranı açık tutun.
+Yeniden gönder
+Bu kez Safari üzerinden gider. Diğer kişi Aç’a dokununca gönderilir.
+Gönderiliyor
+Gönderildi
+#55
+Yerel Ağ kapalı
+Ayarlar’da 책일기 için Yerel Ağ’ı açın. Yanınızdaki iPhone’u bulmak için gerekir.
+Ayarlar’ı aç
+Bağlantı kesildi
+İki iPhone’u yaklaştırıp yeniden gönderin.
+Günlük alınıyor
+Diğer iPhone aranıyor. Birbirine yakın tutun.
+“{1}” alınıyor
+Gönderen: {1}
+Diğer iPhone bulunamadı
+#56
+İki iPhone’u yakın tutun, gönderende 책일기 açık olsun.
+Yeniden ara
+“{1}”
+İlk ekranlar bitince rafınızda olacak.
+Tarihler
+En çok {1} gün
+{1} gün
+1 yıl
+Bitiş
+{1} gün seç
+#57
+Bugün
+{1} / {2}
+{1}, yazıldı
+Uzat
+Tarihleri değiştir
+Yazılı günler dışarıda bırakılamaz
+Yazılı günlerin hepsi sığmıyor
+Günlük hakkı
+İlk günlük
+Ücretsiz
+#58
+Bir günlük
+Sizde var
+Sınırsız
+İstediğiniz kadar günlük, her biri en çok 365 gün
+100 günlük haklar: {1}
+En çok 365 gün, her güne bir sayfa
+100 gün: {1}
+İlk günlük ücretsiz
+Ödeme sürüyor
+App Store’a ulaşılamıyor
+#59
+{1} öde
+Tek seferlik ödeme, yenilenmez
+Satın alınanları geri yükle
+Kullanım koşulları
+Satın alımlar kontrol ediliyor
+Geri yüklenecek bir şey yok
+Satın alındı
+Onay bekleniyor
+Ödeme tamamlanamadı
+Sınırsız hak geri yüklendi
+#60
+책일기
+Kitaplarınızı rafa koyun, her gün yazın
+Hepsini kabul et ve başla
+Yalnızca bu cihazda saklanır
+Uygulamayı silerseniz kayıtlar da silinir.
+Kitap fotoğraflarını yalnızca siz görürsünüz
+Yalnızca kendi kitaplarınızı çekin. Fotoğraflar uygulamadan çıkmaz.
+Ortak günlük ikinizin arasında kalır
+Kilitli gönderilir, yalnızca ikinizin cihazında açılır.
+Gizlilik politikası
+#61
+Uygulama simgesi
+Turkuaz
+Siyah
+Beyaz
+Kırmızı
+Turuncu
+Yeşil
+Mavi
+Lacivert
+Mor
+#62
+Kahverengi
+Yeniden tara
+Kişisel veri toplanmaz. Kitap fotoğrafları, notlar, günlükler ve ayarlar yalnızca bu cihazda saklanır.
+Kitap aramak için YES24, openBD veya Open Library’ye yalnızca barkod numarası gönderilir. Kapaklar her gösterildiğinde oradan yüklenir.
+Günlükler şifrelenir ve sunucu olmadan doğrudan iki cihaz arasında gönderilir. Yalnızca bağlantı açılmazsa uygulamayı açan bir web sayfası (GitHub Pages) kullanılır; günlük o sayfaya hiç gönderilmez.
+Ödemeleri Apple işler. Uygulama yalnızca satın alma olup olmadığını denetler, ödeme bilgisi almaz.
+Kamera, fotoğraflar ve yerel ağ yalnızca gerektiren işlevler için kullanılır.
+Uygulamayı silerseniz tüm kayıtlar silinir. Yedekleme ve eşzamanlama yoktur.
+책일기, kendi kitaplarınızı kaydetmek ve günlük yazmak için bir uygulamadır.
+Kitap fotoğrafları kişisel kullanım için kopyalardır. Yalnızca sahip olduğunuz kitapları çekin, başkalarının eserlerini paylaşmayın ve ticari amaçla kullanmayın.
+#63
+Kendi yazdığınız günlüğü istediğiniz kişiye gönderebilirsiniz. Karşılıklı yazılanlar yalnızca ikinizin cihazında açılır; size gelen günlük yalnızca gönderene geri gönderilebilir.
+İlk günlük 30 güne kadar ücretsizdir. 100 günlük hak bir günlük için geçerlidir. Sınırsız hakla, her biri en çok 365 gün olmak üzere istediğiniz kadar günlük oluşturabilirsiniz.
+Haklar tek seferlik satın alımlardır, yenilenmez. İade, Apple’ın kurallarına göre Apple’dan istenir.
+Cihazda saklanan kayıtlar geri getirilemez. Önemli günlükleri dosya olarak saklayın.
+Ara
+Kullanımda
+Camgöbeği
+Macenta
+Sarı
+Siyah
+#64
+Raf önizlemesi, döndürmek için sürükleyin
+Açık kaynak ve yazı tipleri
+Koşullar ve gizlilik
+Kitap bilgisi:
+Eklenemedi:
+, okundu
+, okunuyor
+{1} günlüğünü aç
+Dil değiştirildi
+Baş aşağı çevir
+#65
+C Camgöbeği
+M Macenta
+Y Sarı
+K Siyah
+책일기 {1}

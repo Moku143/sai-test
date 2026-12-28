@@ -1,0 +1,51 @@
+name: Knižní deník: police a zápisky
+sub: Čtenářský i osobní deník
+key: čtení,knihy,knihovna,čárový kód,isbn,citáty,poznámky,pár,diář,365,číst,kniha,evidence,zápisník
+promo: Deník s vlastními daty. Vyberte až 365 dní a pište stránku denně. První je zdarma do 30 dní.
+c1: Vaše knihovna/v telefonu
+c2: Deník,/stránka denně
+c3: Naskenujte./Skutečná velikost v polici.
+c4: Klepněte na datum/a otevřete stránku
+c5: Zvýrazněte/oblíbené věty
+c6: Poznámky/v každé knize
+c7: Obálky i police/podle vás
+c8: Jeden deník/pro dva
+iap1n: Deník na 100 dní
+iap1d: Jeden deník, až 100 dní
+iap2n: Deníky bez omezení
+iap2d: Libovolný počet, každý až 365 dní
+cam: Slouží k focení knih, skenování čárových kódů a kopírování vět ze stránky. Fotky zůstávají v tomto zařízení.
+photos: Slouží k výběru už pořízených fotek. Zůstávají v tomto zařízení.
+net: Slouží jen k přímému odeslání nebo přijetí deníku s iPhonem poblízku, bez serveru.
+doc: Deník
+shot: Vyfotit tuto stránku
+none: Fotka nebyla pořízena. Zkuste to znovu
+near: Přímo do iPhonu poblízku
+desc:
+Dejte knihy do police a pište stránku denně.
+
+POLICE
+• Naskenujte čárový kód a kniha se objeví ve skutečné velikosti.
+• Vyfoťte obálku a hřbet převezme její barvu.
+• Knihu vyjměte, otočte a otevřete.
+• Více než 30 vzorů a barev police.
+
+POZNÁMKY KE ČTENÍ
+• Pište poznámky ke každé knize podle data.
+• Vyfoťte stránku a uložte zvýrazněné věty.
+• V kalendáři uvidíte, co jste každý měsíc četli.
+
+DENÍK
+• Vyberte data, až 365 dní. Stránka na každý den.
+• Klepnutím na datum otevřete jeho stránku.
+• Vyberte obálku, papír a písmo. Přidejte fotky a kresby.
+• Vyměňujte si deník přes AirDrop. Je zamčený: otevřou ho jen dva lidé.
+
+SOUKROMÍ
+• Vše zůstává ve vašem zařízení. Bez účtu, bez reklam, bez serveru.
+
+DENÍKOVÁ VSTUPENKA
+• První deník: zdarma do 30 dní
+• 100 dní: jeden deník
+• Bez omezení: libovolný počet deníků, každý až 365 dní
+Jednorázové nákupy. Bez předplatného.

@@ -80,7 +80,7 @@ function coverTurn(dir,to){
       if(fade)leaf.style.opacity=fade(p).toFixed(3)}};
   dvSetP(T,0);return T}
 {const _prep=dvPrepare;dvPrepare=function(dir){
-  if(DV.turning)return null;const to=DV.vi+dir;if(to<0||to>=DV.views.length)return null;
+  if(DV.turning)return null;const to=DV.leap??DV.vi+dir;if(to<0||to>=DV.views.length)return null;
   const a=isClosedView(DV.views[DV.vi]),b=isClosedView(DV.views[to]);
   if(DV.mode==='one'||a===b)return _prep.apply(this,arguments);       // pages sliding, or an ordinary page turn
   try{typeFinish();return coverTurn(dir,to)}catch(e){DV.turning=false;tidy();try{window.RWERR&&RWERR('cover',e)}catch(x){}dvRender(DV.vi);return _prep.apply(this,arguments)}}}
@@ -104,8 +104,8 @@ const BAND=new Map(),band=spine=>{let p=BAND.get(spine);if(p)return p;p=pic(spin
 // On entering: the shut book, front cover up, in the middle — then its cover opens the same way (asked by openDiary, patched
 // in src/build.py; it answers false to leave the old opening in place, which '한 장' still uses).
 function enter(b){try{dress(b)}catch(e){try{window.RWERR&&RWERR('dress',e)}catch(x){}}
-  try{if(DV.mode==='one'||DV.views.length<3)return false;typeFinish();DV.vi=0;dvRender(0);DV.turning=true;
-    setTimeout(()=>{if(DV.b!==b||DV.vi!==0){DV.turning=false;return}DV.turning=false;const T=dvPrepare(1);if(!T)return;
+  try{if(DV.mode==='one'||DV.views.length<3)return false;typeFinish();const v0=DV.vi;DV.vi=0;dvRender(0);DV.turning=true;
+    setTimeout(()=>{if(DV.b!==b||DV.vi!==0){DV.turning=false;return}DV.turning=false;DV.leap=v0>1?v0:null;let T;try{T=dvPrepare(1)}finally{DV.leap=null}if(!T)return;
       let t0=0;const dur=940,step=now=>{if(DV.b!==b){DV.turning=false;return}t0=t0||now;const k=Math.min(1,(now-t0)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;dvSetP(T,e);
         if(k<1){requestAnimationFrame(step);return}DV.turning=false;back.style.opacity='';dvShow(T.to)};requestAnimationFrame(()=>requestAnimationFrame(step))},300);   // (drawn first, then it moves: src/v98.js, play)
     return true}catch(e){DV.turning=false;try{window.RWERR&&RWERR('enter',e)}catch(x){}return false}}

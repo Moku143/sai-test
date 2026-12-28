@@ -1,0 +1,51 @@
+name: Diari de llibres: prestatge
+sub: Notes de lectura i diari
+key: llegir,llibre,biblioteca,codi de barres,isbn,cites,frases,parella,agenda,365,lector,registre
+promo: Un diari amb les teves dates. Tria fins a 365 dies i escriu una pàgina al dia. El primer és gratuït fins a 30 dies.
+c1: La teva biblioteca,/al mòbil
+c2: Un diari,/una pàgina al dia
+c3: Escaneja’l./Mida real al prestatge.
+c4: Toca una data/i obre la pàgina
+c5: Marca/les frases que t’agraden
+c6: Notes de lectura/a cada llibre
+c7: Cobertes i prestatge/al teu gust
+c8: Un diari/per a dos
+iap1n: Diari de 100 dies
+iap1d: Un diari de fins a 100 dies
+iap2n: Diaris il·limitats
+iap2d: Sense límit, fins a 365 dies cadascun
+cam: Es fa servir per fotografiar llibres, escanejar codis de barres i copiar frases d’una pàgina. Les fotos es queden en aquest dispositiu.
+photos: Es fa servir per triar fotos que ja has fet. Es queden en aquest dispositiu.
+net: Només es fa servir per enviar o rebre un diari directament amb un iPhone proper, sense servidor.
+doc: Diari
+shot: Fotografia la pàgina
+none: No s’ha fet cap foto. Torna-ho a provar
+near: Directament a un iPhone proper
+desc:
+Posa els llibres al prestatge i escriu una pàgina al dia.
+
+PRESTATGE
+• Escaneja el codi de barres i el llibre apareix a mida real.
+• Fotografia la coberta i el llom n’agafa el color.
+• Treu un llibre, gira’l i obre’l.
+• Més de 30 estampats i colors per al prestatge.
+
+NOTES DE LECTURA
+• Escriu notes a cada llibre, per data.
+• Fotografia una pàgina i desa les frases que marquis.
+• Mira al calendari què has llegit cada mes.
+
+DIARI
+• Tria les dates, fins a 365 dies. Una pàgina per a cada dia.
+• Toca una data per obrir-ne la pàgina.
+• Tria la coberta, el paper i la lletra. Afegeix-hi fotos i dibuixos.
+• Intercanvieu un diari per AirDrop. Està bloquejat: només el poden obrir dues persones.
+
+PRIVACITAT
+• Tot es queda al teu dispositiu. Sense compte, sense anuncis, sense servidor.
+
+PASSI DE DIARIS
+• Primer diari: gratuït fins a 30 dies
+• 100 dies: un diari
+• Il·limitat: tants diaris com vulguis, fins a 365 dies cadascun
+Compres úniques. Sense subscripció.

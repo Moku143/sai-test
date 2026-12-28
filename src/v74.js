@@ -40,7 +40,7 @@ new MutationObserver(bar).observe(document.body,{subtree:true,attributes:true,at
     const paint=()=>{for(const b of d.querySelectorAll('button')){const on=b.dataset.v===String(cur());b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}};
     for(const b of d.querySelectorAll('button'))b.onclick=()=>{pick(b.dataset.v);paint()};paint();return d};
   const theme=seg('setTheme','화면 색',[['auto','자동'],['light','라이트'],['dark','다크'],['brown','우드']],pref,v=>{try{v==='auto'?localStorage.removeItem('rw-theme'):localStorage.setItem('rw-theme',v)}catch(e){}apply()});
-  const grid=seg('setGrid','한 단에 놓는 칸',[['2','2칸'],['3','3칸'],['4','4칸']],()=>{try{return SAI_GRID}catch(e){return 4}},v=>{try{setGrid(+v)}catch(e){}});
+  const grid=seg('setGrid','한 단의 칸 수',[['2','2칸'],['3','3칸'],['4','4칸']],()=>{try{return SAI_GRID}catch(e){return 4}},v=>{try{setGrid(+v)}catch(e){}});
   lang.after(theme,grid);
   // gone: the test tools, and the experimental 45MB outline model (the phone's own scanner finds the edges now)
   card.querySelector('#setTest')?.closest('.set-group')?.remove();card.querySelector('#setSam')?.closest('.set-row')?.remove()}).observe(st,{childList:true,subtree:true})}

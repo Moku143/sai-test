@@ -1,0 +1,51 @@
+name: Dziennik książek: półka
+sub: Notatki z lektur i pamiętnik
+key: czytanie,książka,biblioteka,kod kreskowy,isbn,cytaty,para,kalendarz,365,lektury,czytelnik,zapiski
+promo: Dziennik z własnymi datami. Wybierz do 365 dni i pisz jedną stronę dziennie. Pierwszy jest darmowy do 30 dni.
+c1: Twoja półka/w telefonie
+c2: Dziennik,/strona dziennie
+c3: Zeskanuj./Prawdziwy rozmiar na półce.
+c4: Dotknij daty,/otwórz stronę
+c5: Zakreślaj/ulubione zdania
+c6: Notatki/w każdej książce
+c7: Okładki i półka/po twojemu
+c8: Jeden dziennik/dla dwojga
+iap1n: Dziennik na 100 dni
+iap1d: Jeden dziennik, do 100 dni
+iap2n: Dzienniki bez limitu
+iap2d: Dowolna liczba, każdy do 365 dni
+cam: Służy do fotografowania książek, skanowania kodów i kopiowania zdań ze stron. Zdjęcia zostają na tym urządzeniu.
+photos: Służy do wybierania zrobionych już zdjęć. Zostają one na tym urządzeniu.
+net: Służy tylko do bezpośredniego wysyłania i odbierania dziennika z iPhone’em w pobliżu, bez serwera.
+doc: Dziennik
+shot: Sfotografuj tę stronę
+none: Nie zrobiono zdjęcia. Spróbuj ponownie
+near: Prosto do iPhone’a w pobliżu
+desc:
+Ustaw książki na półce i pisz jedną stronę dziennie.
+
+PÓŁKA
+• Zeskanuj kod kreskowy, a książka pojawi się w prawdziwym rozmiarze.
+• Sfotografuj okładkę, a grzbiet przejmie jej kolor.
+• Wyjmij książkę, obróć ją i otwórz.
+• Ponad 30 wzorów i kolorów półki.
+
+NOTATKI Z LEKTUR
+• Pisz notatki do każdej książki, według dat.
+• Sfotografuj stronę i zapisz zakreślone zdania.
+• Zobacz w kalendarzu, co czytasz w każdym miesiącu.
+
+DZIENNIK
+• Wybierz daty, do 365 dni. Jedna strona na każdy dzień.
+• Dotknij daty, aby otworzyć jej stronę.
+• Wybierz okładkę, papier i czcionkę. Dodaj zdjęcia i rysunki.
+• Wymieniaj się dziennikiem przez AirDrop. Jest zablokowany: otworzą go tylko dwie osoby.
+
+PRYWATNOŚĆ
+• Wszystko zostaje na twoim urządzeniu. Bez konta, bez reklam, bez serwera.
+
+KARNET NA DZIENNIKI
+• Pierwszy dziennik: darmowy do 30 dni
+• 100 dni: jeden dziennik
+• Bez limitu: dowolna liczba dzienników, każdy do 365 dni
+Jednorazowe zakupy. Bez subskrypcji.

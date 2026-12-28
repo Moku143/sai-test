@@ -13,7 +13,7 @@ for(const ev of ['copy','cut'])document.addEventListener(ev,e=>{const s=getSelec
 try{localStorage.removeItem('sai-testlog');const r=indexedDB.deleteDatabase('sai-test');r.onerror=r.onblocked=()=>{}}catch(e){}
 // only a diary travels. A book, or the reading notes kept in a book, has no way out even if something calls for it.
 const diaryOnly=b=>!!b&&typeof isDiary==='function'&&isDiary(b)&&!(b.diary&&b.diary.journal);
-if(typeof sendDiary==='function'){const s0=sendDiary;sendDiary=function(b,w){if(!diaryOnly(b)){showToast('책은 보낼 수 없어요. 일기장만 보낼 수 있어요',2000);return Promise.resolve(false)}return s0.apply(this,arguments)}}
-if(typeof openSendSheet==='function'){const o0=openSendSheet;openSendSheet=function(b){if(!diaryOnly(b)){showToast('책은 보낼 수 없어요. 일기장만 보낼 수 있어요',2000);return}return o0.apply(this,arguments)}}
+if(typeof sendDiary==='function'){const s0=sendDiary;sendDiary=function(b,w){if(!diaryOnly(b)){showToast('일기장만 보낼 수 있습니다',2000);return Promise.resolve(false)}return s0.apply(this,arguments)}}
+if(typeof openSendSheet==='function'){const o0=openSendSheet;openSendSheet=function(b){if(!diaryOnly(b)){showToast('일기장만 보낼 수 있습니다',2000);return}return o0.apply(this,arguments)}}
 window.RWKEEP={diaryOnly};
 })();

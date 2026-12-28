@@ -1,6 +1,6 @@
 
 /* ===== v92 — free · reading status · collected sentences · calendar ===== */
-.set-pass,#unlock,#setRestore{display:none!important}
+.set-pass,#unlock{display:none!important}
 .shelf-bay .bay-plus{display:none!important}
 
 /* the open book: status, dates, heart */

@@ -1,0 +1,710 @@
+#1
+Hylle
+Kalender
+Notater
+Stil
+Legg til bok
+Innstillinger
+Lukk
+Avbryt
+OK
+Lagre
+#2
+Lagret
+Ferdig
+Slett
+Slett
+Neste
+Mer
+Vis
+Alle
+Appmeny
+Min hylle
+#3
+Mine notater
+2
+3
+4
+{1} rom per rad
+Rom per rad: {1}
+Rom per rad
+Rekkefølgen på bøkene beholdes
+Trykk for å ta ut, hold for å flytte
+{1}, rygg
+#4
+Først
+Sist
+Ingen ledige rom.
+Ny bok
+Ny bok {1}
+Bok lagt til
+Bok slettet
+Fotografer en bok
+Skann en strekkode
+Legges til i virkelig størrelse
+#5
+Skriv en tittel
+Ingen strekkode
+Fotografer ryggen også
+Still inn hjørnene for hånd
+Lag en dagbok
+Velg omslag og datoer
+Åpne en mottatt dagbok
+Mottatt dagbokfil (.saidiary)
+Med egne bilder og tegninger
+Rygg, forside, så bakside
+#6
+Strekkode
+Pek mot en strekkode
+Les strekkoden på skjermen
+Skriv nummer
+Fra et bilde
+Skriv tittel
+Blits
+Funnet bok
+Søker
+Strekkodeleseren kunne ikke starte
+#7
+Bruk bokens strekkode som begynner med 978 eller 979
+Kameraet kan ikke åpnes. Skriv nummeret eller velg et bilde.
+Strekkoden kunne ikke leses
+Gå nærmere eller skriv nummeret.
+Prøv igjen
+Ingen strekkode i bildet
+Bildet kunne ikke leses
+Skriv nummeret på strekkoden
+De 13 sifrene under strekkoden (ISBN)
+Tilbake til kameraet
+#8
+Skriv de 13 sifrene som begynner med 978 eller 979
+Bokopplysningene kunne ikke hentes
+Boken ble ikke funnet
+Sjekk internettforbindelsen
+Ikke på YES24. Strekkode {1}
+Ikke registrert noe sted. Strekkode {1}
+Omslag fra {1}
+YES24
+{1} {1|side|sider}
+{1} sider, anslått størrelse
+#9
+Anslått størrelse
+{1} {1|side|sider}, {2} × {3} × {4} mm
+Omslaget passer ikke til bokens form. Ta det på nytt
+Står allerede på hyllen din
+Ryggen har fått fargen til omslaget
+Fotografer omslaget, så passer ryggen
+Sett på hyllen
+Legger til
+Fotografer omslaget
+Ta omslaget på nytt
+#10
+Fotografer omslaget
+Forside, så bakside. Baksiden er valgfri.
+Legg til uten omslag
+En annen bok
+Ta på nytt
+av {1}
+av {1}, {2}
+Omslaget ble ikke fotografert. Prøve igjen?
+Kunne ikke legges til: {1}
+Sidetallet bestemmer tykkelsen.
+#11
+Tittel
+Uten tittel
+Forfatter
+Forfatter (valgfritt)
+Sider
+Sider (valgfritt)
+Kamera
+Ta bilde
+Rygg
+Forside
+#12
+Bakside
+{1} {2}/{3}
+Forside
+Bakside
+Bakside
+Rygg
+Omslag
+Ta hele ryggen, stående
+Ta hele forsiden
+Ta hele baksiden
+#13
+Bytt vinkel hvis det blinker
+Trykk på X for å hoppe over
+Et øyeblikk
+Finner boken
+Funnet
+Trykk på haken eller på riktig bok.
+Trykk på haken eller flytt punktene.
+Dra punktene til hjørnene eller ta bildet på nytt.
+Boken er beskåret. Ta bildet på nytt med hele boken.
+Det er gjenskinn. Bytt vinkel og ta bildet på nytt.
+#14
+Bildet er mørkt. Ta det på nytt i bedre lys.
+En annen bok er valgt. Trykk på haken hvis den er riktig.
+Funnet igjen. Trykk på haken hvis det stemmer.
+Ikke funnet. Flytt punktene på plass.
+Retter opp bildet
+Bildet kunne ikke behandles. Ta det på nytt
+Bildet kunne ikke leses. Ta det på nytt?
+Bildet kunne ikke leses. Velge et annet?
+Du kan ta det senere fra boken
+Bruk dette
+#15
+Angre
+Lagret
+Kunne ikke lagres
+Samme størrelse som «{1}»
+Bokopplysninger
+Alt er valgfritt og kan endres senere.
+Tittel (eller «Ny bok {1}»)
+Størrelse
+Som på bildet
+Etter proporsjoner
+#16
+Pocket
+Tegneserie
+Roman
+Standard
+Stor
+Blad
+{1} mm høy, ca. {2} mm tykk
+Som på bildet
+Lukk boken
+Åpne boken
+#17
+Tilbake til hyllen
+Favoritt
+Lesestatus
+Skal lese
+Leser
+Lest
+Start
+Slutt
+Begynte
+Lagt til
+#18
+Lest på {1} {1|dag|dager}
+Dag {1}
+Lest. Merket {1}
+Lesenotater
+Skriv lesenotater
+Åpne lesenotater
+Lagrede setninger
+Ingen setninger ennå
+Setning
+Legg til setning
+#19
+Skriv en setning
+{1} {1|setning|setninger}
+Slett denne setningen
+Slette denne setningen?
+En setning som ble med deg
+side
+Setningen er ikke lagret. Den forsvinner hvis du lukker.
+Skriv videre
+Bilder
+Sider uten bilde får fargen til ryggen.
+#20
+Trykk for å ta på nytt
+Ikke noe bilde ({1}), trykk for å ta et
+Forsiden er tegnet av appen. Trykk for å ta et bilde.
+Ryggen er laget av tittelen og fargen på omslaget. Trykk for å endre den.
+Omslaget er fra YES24, og ryggen er laget av tittelen. Trykk for å ta ditt eget.
+Bilde fra YES24. Trykk for å ta ditt eget.
+Omslag fra {1}. Trykk for å ta ditt eget.
+Bokopplysninger: {1}
+Omslag: {1}
+Én finger snur, to fingre zoomer
+#21
+Forlag
+Format
+Endre tittel
+Gi nytt navn
+Boktittel
+Åpnes mot
+Venstre
+Høyre
+Høyre (manga)
+Åpnes nå mot høyre
+#22
+Åpnes nå mot venstre
+Snu ryggen
+Slett bok
+Bare dagbøker kan sendes
+Skriv
+Auto
+To
+Én
+Forrige side
+Neste side
+#23
+Papir og skrift
+Papir
+Skrift
+Maru Buri
+Håndskrift
+Antikva
+Piksel
+Krem
+Hvit
+Rosa
+#24
+Mint
+Himmelblå
+Lavendel
+Natt
+Grønn skjerm
+Ravgul skjerm
+Pynt omslaget
+Send med AirDrop
+Send denne dagboken
+Slett dagbok
+#25
+Slå av skrivelyd
+Slå på skrivelyd
+Skrivelyd på
+Skrivelyd av
+{1} innlegg, {2}/{3} {3|side|sider}
+{1}, fortsatt
+Ingenting skrevet ennå
+Siden {1}
+En dagbok fra {1}
+Skriv et innlegg
+#26
+Skriv dagens innlegg
+Tekst
+Endre dato
+I dag
+Legg til tegning
+Rediger tegningen
+Slett tegning
+Slette tegningen?
+Min tegning
+Tegn
+#27
+Slett innlegg
+Slette dette innlegget?
+Teksten er ikke lagret. Den forsvinner hvis du lukker.
+Tegningen er ikke lagret. Den forsvinner hvis du lukker.
+Omslaget er ikke lagret. Det forsvinner hvis du lukker.
+Tegn videre
+Pynt videre
+Høyst {1} sider, {2} for mange
+Tar {1} sider, {2} igjen
+Sider igjen: {1}
+#28
+Dagboken er full. Lag en ny
+Høyst {1} sider
+Tynn
+Middels
+Tykk
+Viskelær
+Tøm alt
+Farge {1}
+Annen farge
+Legg til bilde
+#29
+Ta et bilde
+Fjern
+Størrelse
+Bildets størrelse
+Helling
+Bildets helling
+Ingen kant
+Hvit kant
+Sirkel
+Polaroidstil
+#30
+Én finger flytter, to fingre endrer størrelse og snur
+Bilde på siden
+Høyst {1} bilder
+Bildet kunne ikke åpnes
+{1}×
+Dagbok
+Ny dagbok
+Dagbok {1}
+Pynt dagboken
+Dagbokens navn
+#31
+Opprett
+Foran
+Bak
+Tøm
+Materiale
+Skinn
+Lin
+Stoff
+Kraft
+Tekst på omslaget
+#32
+Gull
+Sølv
+Preget
+Trykt
+Vis navnet
+Papiretikett
+Mønster
+Ingen
+Fargelegg mønsteret
+Grunnfarge
+#33
+Grunnfarge {1}
+Omslag {1}
+Slette bildet eller tegningen på denne siden?
+Bruk bare egne bilder og tegninger. Bokomslag er ikke tillatt.
+Dagbok lagt til
+Dagbok slettet
+Send
+Navnet ditt
+f.eks. Emma
+Ta med bilder
+#34
+Av: bare tekst og tegninger sendes. Ikke send bilder av bokomslag eller andres verk.
+Sendes direkte med AirDrop. Ingenting lagres på en server.
+Du kan sende den til hvem som helst.
+Den blir en felles dagbok med den første som svarer. Etter det kan bare deres to enheter åpne den.
+Send til {1}
+En felles dagbok med {1}.
+Sendes låst. Bare deres to enheter kan åpne den.
+Låst til {1}. Andre får den uten innlegg fra {2}.
+Send til en annen (mine innlegg: {1})
+Mottatt fra {1}. Den kan bare sendes til {2}.
+#35
+Sendte innlegg: {1}
+Dagboken er lagret som fil
+Dagbokfilen kunne ikke åpnes
+En dagbok har kommet. Lukk denne skjermen for å sette den på hyllen
+«{1}»: {2} {2|nytt innlegg|nye innlegg}
+«{1}»: {2} nye, {3} endret
+«{1}»: ingenting nytt
+{1} svarte i «{2}»
+La til «{2}», din felles dagbok med {1}
+Bare {1} og {2} kan åpne denne dagboken
+#36
+Denne dagboken kan bare gå mellom de to personene
+En dagbok fra en annen enhet kan ikke åpnes
+Den låste dagboken kunne ikke åpnes
+Dette er en dagbok du har sendt
+Innlegg fra {1} kan ikke redigeres
+den andre personen
+Venn
+avsenderen
+eieren
+mottakeren
+#37
+Åpne en mottatt dagbok
+Pynt hyllen
+Dra for å snu
+Hyllestiler
+Forrige stil
+Neste stil
+Mine stiler
+Min stil {1}
+Forrige av mine stiler
+Neste av mine stiler
+#38
+Tre og stein
+Dyr
+Stoff
+Treårer
+Rotfiner
+Fiskebein
+Rotting
+Kork
+Perlemor
+Marmor
+#39
+Terrazzo
+Sjakkmønster
+Leopard
+Sebra
+Ku
+Tiger
+Sjiraff
+Dalmatiner
+Pyton
+Krokodille
+#40
+Gingham
+Skotskrutet
+Hundetann
+Kamuflasje
+Paisley
+Prikker
+Blomster
+Denim
+Kordfløyel
+Fløyel
+#41
+Mønster
+Bakside
+Tilbakestill
+Standard
+Tom
+Eik
+Valnøtt
+Lønn
+Slette stilen {1}?
+Navn på stilen
+#42
+Gi stilen et navn
+Ikke nok lagringsplass
+Det er ikke plass til flere.
+Ingen lagrede stiler
+{1}
+Velg en hylle
+Du kan endre den når som helst under Stil.
+Start
+Hyllen {1} er valgt
+Språk
+#43
+Utseende
+Lyst
+Mørkt
+Tre
+Rom per rad
+Lydeffekter
+Bakgrunnsmusikk
+Slik bruker du den
+Vilkår, personvern, lisenser
+Alt lagres bare på denne enheten
+#44
+Hvis du sletter appen, slettes bøker, bilder og dagbøker. En dagbok kan lagres som fil.
+Forrige måned
+Neste måned
+Ingen bøker denne måneden
+Ingen bøker denne dagen
+{1} lagt til
+{1} lest
+{1} lest, {2} lagt til
+{1} lest · {2} lagt til
+{1}
+#45
+Søk etter tittel
+Søk i notater
+{1} {1|bok|bøker}, {2} {2|dagbok|dagbøker}
+Ingenting her ennå
+Ingenting funnet
+{1} innlegg
+{1} innlegg, {2}/{3} {3|side|sider}
+Finn {1} på hyllen
+{1}, finn på hyllen
+{1}, lest, finn på hyllen
+#46
+{1}, leser, finn på hyllen
+Velg setninger fra siden
+Velg setninger
+Lagre setning
+Fjern alle merker
+Siden
+Farge på markøren
+Neonsitron
+Lime
+Rosa
+#47
+Mandarin
+Lilla
+Dra en finger over ordene. Ett trykk velger hele setningen.
+Høyst {1} tegn
+Fant ingen tekst. Ta bildet på nytt i bedre lys.
+Leser teksten
+Bildet kunne ikke åpnes. Ta det på nytt.
+Teksten kunne ikke leses. Ta bildet på nytt.
+Setning kopiert. Se etter feil
+Fotografer en side og merk
+#48
+Kopier en setning fra en side
+Bildet lagres ikke.
+Bøkene dine på en hylle
+Skann strekkoden, så står boken der i virkelig størrelse.
+Med sitt eget omslag
+Fotografer omslaget, så får ryggen samme farge.
+Notater og dagbøker
+Notater i bøkene, en side om dagen i dagboken.
+Der du vil ha dem
+Hold på en bok for å flytte den. Zoom med to fingre.
+#49
+Etter lesing
+En setning som ble med meg i dag
+Hopp over
+Start
+Opptil {1} sider
+La til dagboken «{1}»
+(Tegning)
+Bland din egen
+Slette «{1}»? Bilder og notater slettes også.
+Slette «{1}»? Alt som er skrevet i den, slettes også.
+#50
+Lagret som {1}
+Allerede lagret som {1}
+{1} er tatt i bruk
+Bok
+Senere
+Tittel (valgfri)
+Bare de to personene kan åpne denne dagboken
+Mottok «{1}»
+Still inn hjørnene
+Still inn hjørnene
+#51
+Dra punktene til hjørnene. Zoom med to fingre.
+Hvis det er feil, tegn en ramme rundt boken.
+Automatisk
+bøker
+Boken ble ikke funnet. Dra punktene til hjørnene.
+Dra hjørnene til boken
+Bilder blir i denne appen.
+Navn
+Zoom
+Ta ut {1}
+#52
+Øverst
+Nederst
+{1}, {2} {2|bok|bøker}
+{1}, leser {2}, finn på hyllen
+{1}, lest {2}, finn på hyllen
+Bruk {1} på hyllen
+{1}
+{1}, forside
+{1}, bakside
+Legg til rad
+#53
+Fjern nederste rad
+Legg til en rad med {1} rom
+Legg til din
+første bok
+Legg til din første bok
+En rad er lagt til
+Send som fil
+For meldinger eller e-post. Filen åpnes med 책일기.
+Går rett til en iPhone i nærheten. Den trenger også nyeste versjon av 책일기. Ingenting lagres på en server.
+Den åpnet seg ikke på den andre enheten
+#54
+Installer nyeste versjon av 책일기 på den andre iPhonen og send igjen.
+Send med AirDrop, Meldinger eller Mail. Ingenting lagres på en server.
+Gjør klar
+Et øyeblikk.
+Sendes når den andre godtar
+Hold begge iPhonene nær hverandre og denne skjermen åpen.
+Send igjen
+Denne gangen går det via Safari. Den sendes når den andre trykker på Åpne.
+Sender
+Sendt
+#55
+Lokalt nettverk er av
+Slå på Lokalt nettverk for 책일기 i Innstillinger. Det trengs for å finne iPhonen ved siden av deg.
+Åpne Innstillinger
+Forbindelsen ble brutt
+Hold de to iPhonene nær hverandre og send igjen.
+Mottar en dagbok
+Leter etter den andre iPhonen. Hold dem nær hverandre.
+Mottar «{1}»
+Fra {1}
+Den andre iPhonen ble ikke funnet
+#56
+Hold begge iPhonene nær hverandre og 책일기 åpen på den som sender.
+Søk igjen
+«{1}»
+Den står på hyllen når de første skjermene er ferdige.
+Datoer
+Opptil {1} dager
+{1} dager
+1 år
+Slutt
+Velg {1} dager
+#57
+I dag
+{1} / {2}
+{1}, skrevet
+Forleng
+Endre datoer
+Dager med innlegg kan ikke utelates
+Det er ikke plass til alle dager med innlegg
+Dagbokpass
+Første dagbok
+Gratis
+#58
+Én dagbok
+Kjøpt
+Ubegrenset
+Så mange dagbøker du vil, hver opptil 365 dager
+100-dagers dagbøker: {1}
+Opptil 365 dager, en side om dagen
+100 dager: {1}
+Første dagbok er gratis
+Betaling pågår
+Får ikke kontakt med App Store
+#59
+Betal {1}
+Engangsbetaling, fornyes ikke
+Gjenopprett kjøp
+Vilkår for bruk
+Sjekker kjøp
+Ingenting å gjenopprette
+Kjøpt
+Venter på godkjenning
+Betalingen gikk ikke gjennom
+Ubegrenset pass gjenopprettet
+#60
+책일기
+Sett bøkene på hyllen og skriv hver dag
+Godta alt og start
+Lagres bare på denne enheten
+Hvis du sletter appen, slettes dataene dine.
+Bokbilder er bare for deg
+Fotografer bare dine egne bøker. Bildene forlater ikke appen.
+Felles dagbøker blir mellom to
+Sendes låst og åpnes bare på deres to enheter.
+Personvernerklæring
+#61
+Appsymbol
+Turkis
+Svart
+Hvit
+Rød
+Oransje
+Grønn
+Blå
+Marineblå
+Lilla
+#62
+Brun
+Skann på nytt
+Ingen personopplysninger samles inn. Bokbilder, notater, dagbøker og innstillinger lagres bare på denne enheten.
+For å slå opp en bok sendes bare nummeret på strekkoden til YES24, openBD eller Open Library. Omslag hentes derfra hver gang de vises.
+Dagbøker sendes kryptert direkte mellom de to enhetene, uten server. Bare hvis lenken ikke åpnes, brukes en nettside som åpner appen (GitHub Pages); dagboken sendes aldri til den siden.
+Betalinger håndteres av Apple. Appen sjekker bare om det finnes et kjøp og mottar ingen betalingsopplysninger.
+Kamera, bilder og lokalt nettverk brukes bare til funksjonene som trenger dem.
+Hvis du sletter appen, slettes alle data. Det finnes ingen sikkerhetskopi eller synkronisering.
+책일기 er en app for å holde oversikt over bøkene dine og skrive dagbøker.
+Bokbilder er kopier til privat bruk. Fotografer bare bøker du eier, ikke del andres verk, og ikke bruk dem kommersielt.
+#63
+En dagbok du selv har skrevet, kan sendes til hvem som helst. Utvekslede innlegg åpnes bare på deres to enheter, og en mottatt dagbok kan bare sendes tilbake til avsenderen.
+Den første dagboken er gratis i opptil 30 dager. Et 100-dagerspass gjelder for én dagbok. Med det ubegrensede passet kan du lage så mange dagbøker du vil, hver opptil 365 dager.
+Pass er engangskjøp og fornyes ikke. Refusjon søkes hos Apple etter Apples regler.
+Data på enheten kan ikke gjenopprettes. Lagre viktige dagbøker som filer.
+Søk
+I bruk
+Cyan
+Magenta
+Gul
+Svart
+#64
+Forhåndsvisning av hyllen, dra for å snu
+Åpen kildekode og skrifter
+Vilkår og personvern
+Bokopplysninger:
+Kunne ikke legges til:
+, lest
+, leser
+Åpne dagboken {1}
+Språket er endret
+Snu opp ned
+#65
+C Cyan
+M Magenta
+Y Gul
+K Svart
+책일기 {1}

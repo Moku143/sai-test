@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "বই ডায়েরি";
+"CFBundleName" = "বই ডায়েরি";
+"NSCameraUsageDescription" = "বইয়ের ছবি তোলা, বারকোড স্ক্যান ও পৃষ্ঠা থেকে বাক্য কপি করতে ব্যবহার হয়। ছবি এই ডিভাইসেই থাকে।";
+"NSLocalNetworkUsageDescription" = "শুধু কাছের iPhone-এর সঙ্গে সার্ভার ছাড়া সরাসরি ডায়েরি পাঠাতে বা নিতে ব্যবহার হয়।";
+"NSPhotoLibraryUsageDescription" = "আগে তোলা ছবি বাছতে ব্যবহার হয়। ছবি এই ডিভাইসেই থাকে।";
+"책일기 일기장" = "ডায়েরি";

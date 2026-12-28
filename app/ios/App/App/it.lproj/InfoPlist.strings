@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "Diario Libri";
+"CFBundleName" = "Diario Libri";
+"NSCameraUsageDescription" = "Serve per fotografare i libri, scansionare i codici a barre e copiare frasi da una pagina. Le foto restano su questo dispositivo.";
+"NSLocalNetworkUsageDescription" = "Serve solo per inviare o ricevere un diario direttamente con un iPhone vicino, senza server.";
+"NSPhotoLibraryUsageDescription" = "Serve per scegliere foto già scattate. Restano su questo dispositivo.";
+"책일기 일기장" = "Diario";

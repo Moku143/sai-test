@@ -1,0 +1,51 @@
+name: Diário de Livros: Estante
+sub: Notas de leitura e diário
+key: ler,livro,biblioteca,codigo de barras,isbn,frases,citações,excertos,casal,agenda,365,registo
+promo: Um diário com as suas datas. Escolha até 365 dias e escreva uma página por dia. O primeiro é grátis por até 30 dias.
+c1: A sua estante,/no telemóvel
+c2: Um diário,/uma página por dia
+c3: Digitalize./Tamanho real na estante.
+c4: Toque numa data/e abra a página
+c5: Destaque/as frases que adora
+c6: Notas de leitura/em cada livro
+c7: Capas e estante/do seu jeito
+c8: Um diário/para dois
+iap1n: Diário de 100 dias
+iap1d: Um diário de até 100 dias
+iap2n: Diários ilimitados
+iap2d: Sem limite, até 365 dias cada
+cam: Usada para fotografar livros, digitalizar códigos de barras e copiar excertos de uma página. As fotos ficam neste dispositivo.
+photos: Usado para escolher fotos já tiradas. Elas ficam neste dispositivo.
+net: Usada apenas para enviar ou receber um diário diretamente com um iPhone próximo, sem servidor.
+doc: Diário
+shot: Fotografar esta página
+none: A foto não foi tirada. Tente novamente
+near: Direto para um iPhone próximo
+desc:
+Coloque os seus livros na estante e escreva uma página por dia.
+
+ESTANTE
+• Digitalize o código de barras e o livro aparece em tamanho real.
+• Fotografe a capa e a lombada ganha a mesma cor.
+• Tire um livro, gire e abra.
+• Mais de 30 estampas e cores de estante.
+
+NOTAS DE LEITURA
+• Escreva notas em cada livro, por data.
+• Fotografe uma página e guarde os excertos destacados.
+• Veja no calendário o que leu em cada mês.
+
+DIÁRIO
+• Escolha as datas, até 365 dias. Uma página para cada dia.
+• Toque numa data para abrir a página.
+• Escolha capa, papel e letra. Adicione fotos e desenhos.
+• Troque um diário por AirDrop. Ele é bloqueado: só duas pessoas podem abrir.
+
+PRIVACIDADE
+• Tudo fica guardado no seu dispositivo. Sem conta, sem anúncios, sem servidor.
+
+PASSE DE DIÁRIO
+• Primeiro diário: grátis por até 30 dias
+• 100 dias: um diário
+• Ilimitado: quantos diários quiser, até 365 dias cada
+Compras únicas. Sem assinatura.

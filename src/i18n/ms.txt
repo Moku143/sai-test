@@ -1,0 +1,710 @@
+#1
+Rak
+Kalendar
+Nota
+Gaya
+Tambah buku
+Tetapan
+Tutup
+Batal
+OK
+Simpan
+#2
+Disimpan
+Selesai
+Padam
+Padam
+Seterusnya
+Lagi
+Lihat
+Semua
+Menu aplikasi
+Rak saya
+#3
+Nota saya
+2
+3
+4
+{1} petak sebaris
+Petak sebaris: {1}
+Petak sebaris
+Susunan buku kekal
+Ketik untuk ambil, tahan untuk alih
+{1}, tulang buku
+#4
+Paling depan
+Paling belakang
+Tiada petak kosong.
+Buku baharu
+Buku baharu {1}
+Buku ditambah
+Buku dipadam
+Ambil gambar buku
+Imbas kod bar
+Ditambah dalam saiz sebenar
+#5
+Taip tajuk
+Tiada kod bar
+Ambil gambar tulang buku juga
+Tetapkan sudut sendiri
+Buat diari
+Pilih kulit dan tarikh
+Buka diari yang diterima
+Fail diari yang diterima (.saidiary)
+Hias dengan foto dan lukisan sendiri
+Tulang, depan, kemudian belakang
+#6
+Kod bar
+Halakan pada kod bar
+Baca kod bar di skrin
+Taip nombor
+Daripada foto
+Taip tajuk
+Lampu denyar
+Buku dijumpai
+Mencari
+Pembaca kod bar tidak dapat dimulakan
+#7
+Gunakan kod bar buku yang bermula dengan 978 atau 979
+Kamera tidak dapat dibuka. Taip nombor atau pilih foto.
+Kod bar tidak dapat dibaca
+Dekatkan atau taip nombornya.
+Cuba lagi
+Tiada kod bar dalam foto
+Foto tidak dapat dibaca
+Taip nombor kod bar
+13 digit di bawah kod bar (ISBN)
+Kembali ke kamera
+#8
+Taip 13 digit yang bermula dengan 978 atau 979
+Butiran buku tidak dapat dimuatkan
+Buku tidak dijumpai
+Semak sambungan internet
+Tiada di YES24. Kod bar {1}
+Tidak tersenarai di mana-mana. Kod bar {1}
+Kulit daripada {1}
+YES24
+{1} halaman
+{1} halaman, saiz anggaran
+#9
+Saiz anggaran
+{1} halaman, {2} × {3} × {4} mm
+Kulit tidak sepadan dengan bentuk buku. Ambil semula
+Sudah ada di rak
+Tulang buku menggunakan warna kulit
+Ambil gambar kulit supaya tulang buku sepadan
+Letak di rak
+Menambah
+Ambil gambar kulit
+Ambil semula gambar kulit
+#10
+Ambil gambar kulit
+Depan, kemudian belakang. Belakang adalah pilihan.
+Tambah tanpa kulit
+Buku lain
+Ambil semula
+oleh {1}
+oleh {1}, {2}
+Gambar kulit belum diambil. Cuba lagi?
+Tidak dapat ditambah: {1}
+Bilangan halaman menentukan ketebalan.
+#11
+Tajuk
+Tanpa tajuk
+Penulis
+Penulis (pilihan)
+Halaman
+Halaman (pilihan)
+Kamera
+Ambil gambar
+Tulang
+Depan
+#12
+Belakang
+{1} {2}/{3}
+Kulit depan
+Kulit belakang
+Kulit belakang
+Tulang
+Kulit
+Ambil seluruh tulang buku, menegak
+Ambil seluruh kulit depan
+Ambil seluruh kulit belakang
+#13
+Jika memantul, ubah sudut
+Ketik X untuk langkau
+Sebentar
+Mencari buku
+Dijumpai
+Ketik tanda semak atau buku yang betul.
+Ketik tanda semak atau alihkan titik.
+Seret titik ke sudut atau ambil semula.
+Sebahagian buku terpotong. Ambil semula seluruh buku.
+Ada pantulan. Ubah sudut dan ambil semula.
+#14
+Foto gelap. Ambil semula di tempat lebih terang.
+Buku lain dipilih. Jika betul, ketik tanda semak.
+Dijumpai semula. Jika betul, ketik tanda semak.
+Tidak dijumpai. Alihkan titik.
+Meluruskan foto
+Foto tidak dapat diproses. Ambil semula
+Foto tidak dapat dibaca. Ambil semula?
+Foto tidak dapat dibaca. Pilih yang lain?
+Boleh diambil kemudian dari halaman buku
+Guna ini
+#15
+Buat asal
+Disimpan
+Tidak dapat disimpan
+Sama saiz dengan “{1}”
+Butiran buku
+Semuanya pilihan dan boleh diubah kemudian.
+Tajuk (atau “Buku baharu {1}”)
+Saiz
+Seperti dalam foto
+Ikut nisbah
+#16
+Poket
+Komik
+Novel
+Standard
+Besar
+Majalah
+Tinggi {1} mm, tebal kira-kira {2} mm
+Seperti dalam foto
+Tutup buku
+Buka buku
+#17
+Kembali ke rak
+Kegemaran
+Status bacaan
+Mahu dibaca
+Sedang dibaca
+Selesai
+Mula
+Selesai pada
+Mula pada
+Ditambah
+#18
+Dibaca dalam {1} hari
+Hari {1}
+Selesai. Ditanda pada {1}
+Nota bacaan
+Tulis nota bacaan
+Buka nota bacaan
+Ayat disimpan
+Belum ada ayat
+Ayat
+Tambah ayat
+#19
+Taip ayat
+{1} ayat
+Padam ayat ini
+Padam ayat ini?
+Ayat yang melekat di hati
+halaman
+Ayat belum disimpan. Jika ditutup, ia akan hilang.
+Terus menulis
+Foto
+Sisi tanpa foto menggunakan warna tulang buku.
+#20
+Ketik untuk ambil semula
+Tiada foto ({1}), ketik untuk ambil
+Kulit depan dilukis oleh aplikasi. Ketik untuk ambil gambar.
+Tulang dibuat daripada tajuk dan warna kulit. Ketik untuk ubah.
+Kulit daripada YES24, tulang dibuat daripada tajuk. Ketik untuk ambil sendiri.
+Foto daripada YES24. Ketik untuk ambil sendiri.
+Kulit daripada {1}. Ketik untuk ambil sendiri.
+Butiran buku: {1}
+Kulit: {1}
+Satu jari memusing, dua jari mengezum
+#21
+Penerbit
+Format
+Ubah tajuk
+Namakan semula
+Tajuk buku
+Dibuka ke
+Kiri
+Kanan
+Kanan (manga)
+Kini dibuka ke kanan
+#22
+Kini dibuka ke kiri
+Terbalikkan tulang buku
+Padam buku
+Hanya diari boleh dihantar
+Tulis
+Auto
+Dua
+Satu
+Halaman sebelumnya
+Halaman seterusnya
+#23
+Kertas dan fon
+Kertas
+Fon
+Maru Buri
+Tulisan tangan
+Serif
+Piksel
+Krim
+Putih
+Merah jambu
+#24
+Pudina
+Biru langit
+Lavender
+Malam
+Skrin hijau
+Skrin ambar
+Hias kulit
+Hantar melalui AirDrop
+Hantar diari ini
+Padam diari
+#25
+Matikan bunyi menaip
+Hidupkan bunyi menaip
+Bunyi menaip dihidupkan
+Bunyi menaip dimatikan
+{1} catatan, {2}/{3} halaman
+{1}, sambungan
+Belum ada catatan
+Sejak {1}
+Diari daripada {1}
+Tulis catatan
+#26
+Tulis untuk hari ini
+Teks
+Ubah tarikh
+Hari ini
+Tambah lukisan
+Edit lukisan
+Padam lukisan
+Padam lukisan?
+Lukisan saya
+Lukis
+#27
+Padam catatan
+Padam catatan ini?
+Teks belum disimpan. Jika ditutup, ia akan hilang.
+Lukisan belum disimpan. Jika ditutup, ia akan hilang.
+Kulit belum disimpan. Jika ditutup, ia akan hilang.
+Terus melukis
+Terus menghias
+Maksimum {1} halaman, lebih {2} halaman
+Mengambil {1} halaman, baki {2}
+Baki {1} halaman
+#28
+Diari ini penuh. Buat yang baharu
+Maksimum {1} halaman
+Nipis
+Sederhana
+Tebal
+Pemadam
+Kosongkan semua
+Warna {1}
+Warna lain
+Tambah foto
+#29
+Ambil foto
+Buang
+Saiz
+Saiz foto
+Kecondongan
+Kecondongan foto
+Tanpa tepi
+Tepi putih
+Bulatan
+Foto segera
+#30
+Satu jari mengalih, dua jari mengubah saiz dan memusing
+Foto di halaman
+Maksimum {1} foto
+Foto tidak dapat dibuka
+{1}×
+Diari
+Diari baharu
+Diari {1}
+Hias diari
+Nama diari
+#31
+Buat
+Depan
+Belakang
+Kosongkan
+Bahan
+Kulit asli
+Linen
+Kain
+Kraf
+Huruf kulit
+#32
+Emas
+Perak
+Timbul
+Cetak
+Tunjuk nama
+Label kertas
+Corak
+Tiada
+Warnakan corak
+Warna asas
+#33
+Warna asas {1}
+Kulit {1}
+Padam foto atau lukisan di sisi ini?
+Gunakan foto dan lukisan sendiri sahaja. Kulit buku tidak dibenarkan.
+Diari ditambah
+Diari dipadam
+Hantar
+Nama anda
+cth. Aina
+Sertakan foto
+#34
+Mati: hanya teks dan lukisan dihantar. Jangan hantar foto kulit buku atau karya orang lain.
+Dihantar terus melalui AirDrop. Tiada apa-apa disimpan di pelayan.
+Boleh dihantar kepada sesiapa sahaja.
+Menjadi diari bersama dengan orang pertama yang membalas. Selepas itu hanya dua peranti anda berdua boleh membukanya.
+Hantar kepada {1}
+Diari bersama {1}.
+Dihantar berkunci. Hanya dua peranti anda berdua boleh membukanya.
+Berkunci untuk {1}. Orang lain menerimanya tanpa catatan {2}.
+Hantar kepada orang lain (catatan saya: {1})
+Diterima daripada {1}. Hanya boleh dihantar kepada {2}.
+#35
+{1} catatan anda dihantar
+Diari disimpan sebagai fail
+Fail diari tidak dapat dibuka
+Diari telah tiba. Tutup skrin ini untuk meletakkannya di rak
+“{1}”: {2} catatan baharu
+“{1}”: {2} baharu, {3} dikemas kini
+“{1}”: tiada yang baharu
+{1} membalas dalam “{2}”
+“{2}” ditambah, diari bersama {1}
+Hanya {1} dan {2} boleh membuka diari ini
+#36
+Diari ini hanya bergerak antara dua orang
+Diari dari peranti lain tidak dapat dibuka
+Diari berkunci tidak dapat dibuka
+Ini diari yang anda hantar
+Catatan {1} tidak boleh diedit
+orang yang satu lagi
+Kawan
+penghantar
+pemilik
+penerima
+#37
+Buka diari yang diterima
+Hias rak
+Seret untuk memusing
+Gaya rak
+Gaya sebelumnya
+Gaya seterusnya
+Gaya saya
+Gaya saya {1}
+Gaya saya sebelumnya
+Gaya saya seterusnya
+#38
+Kayu dan batu
+Haiwan
+Fabrik
+Ira kayu
+Kayu burl
+Tulang ikan
+Rotan
+Gabus
+Mutiara
+Marmar
+#39
+Terrazzo
+Papan dam
+Harimau bintang
+Zebra
+Lembu
+Harimau
+Zirafah
+Dalmatian
+Ular sawa
+Buaya
+#40
+Gingham
+Tartan
+Houndstooth
+Celoreng
+Paisley
+Bintik
+Bunga
+Denim
+Korduroi
+Baldu
+#41
+Corak
+Belakang
+Tetapkan semula
+Lalai
+Kosong
+Oak
+Walnut
+Mapel
+Padam gaya {1}?
+Nama gaya
+#42
+Namakan gaya ini
+Storan tidak mencukupi
+Tiada ruang lagi.
+Tiada gaya disimpan
+{1}
+Pilih rak
+Boleh diubah bila-bila masa dalam Gaya.
+Mula
+Rak {1} digunakan
+Bahasa
+#43
+Paparan
+Cerah
+Gelap
+Kayu
+Petak sebaris
+Kesan bunyi
+Muzik latar
+Cara guna
+Terma, privasi, lesen
+Semuanya disimpan pada peranti ini sahaja
+#44
+Memadam aplikasi akan memadam buku, foto dan diari. Diari boleh disimpan sebagai fail.
+Bulan sebelumnya
+Bulan seterusnya
+Tiada buku bulan ini
+Tiada buku pada hari ini
+{1} ditambah
+{1} selesai
+{1} selesai, {2} ditambah
+{1} selesai · {2} ditambah
+{1}
+#45
+Cari tajuk
+Cari nota
+{1} buku, {2} diari
+Belum ada apa-apa di sini
+Tiada hasil
+{1} catatan
+{1} catatan, {2}/{3} halaman
+Cari {1} di rak
+{1}, cari di rak
+{1}, selesai, cari di rak
+#46
+{1}, sedang dibaca, cari di rak
+Pilih ayat daripada halaman
+Pilih ayat
+Simpan ayat
+Kosongkan semua tanda
+Halaman
+Warna penyerlah
+Lemon neon
+Limau nipis
+Merah jambu
+#47
+Limau mandarin
+Lila
+Leretkan jari pada perkataan. Satu ketikan memilih seluruh ayat.
+Maksimum {1} aksara
+Tiada teks dijumpai. Ambil semula di tempat lebih terang.
+Membaca teks
+Foto tidak dapat dibuka. Ambil semula.
+Teks tidak dapat dibaca. Ambil semula.
+Ayat disalin. Semak kesilapan
+Ambil gambar halaman dan serlahkan
+#48
+Salin ayat daripada halaman
+Foto tidak disimpan.
+Buku anda di rak
+Imbas kod bar, buku muncul dalam saiz sebenar.
+Dengan kulitnya sendiri
+Ambil gambar kulit, tulang buku mengikut warnanya.
+Nota dan diari
+Nota dalam buku, satu halaman sehari dalam diari.
+Di mana sahaja anda mahu
+Tahan buku untuk mengalihkannya. Zum dengan dua jari.
+#49
+Selepas membaca
+Ayat yang melekat di hati hari ini
+Langkau
+Mula
+Sehingga {1} halaman
+Diari “{1}” ditambah
+(Lukisan)
+Campur warna sendiri
+Padam “{1}”? Foto dan notanya juga dipadam.
+Padam “{1}”? Semua yang ditulis di dalamnya juga dipadam.
+#50
+Disimpan sebagai {1}
+Sudah disimpan sebagai {1}
+{1} digunakan
+Buku
+Kemudian
+Tajuk (pilihan)
+Hanya dua orangnya boleh membuka diari ini
+“{1}” diterima
+Tetapkan sudut
+Tetapkan sudut
+#51
+Seret titik ke sudut. Zum dengan dua jari.
+Jika salah, lukis kotak di sekeliling buku.
+Automatik
+buku
+Buku tidak dijumpai. Seret titik ke sudut.
+Seret sudut ke buku
+Foto kekal dalam aplikasi ini.
+Nama
+Zum
+Ambil {1}
+#52
+Atas
+Bawah
+{1}, {2} buku
+{1}, sedang dibaca {2}, cari di rak
+{1}, selesai {2}, cari di rak
+Guna {1} pada rak
+{1}
+{1}, kulit depan
+{1}, kulit belakang
+Tambah baris
+#53
+Buang baris paling bawah
+Tambah satu baris dengan {1} petak
+Tambah
+buku pertama
+Tambah buku pertama
+Baris ditambah
+Hantar sebagai fail
+Untuk mesej atau e-mel. Fail dibuka dengan 책일기.
+Terus ke iPhone berdekatan. iPhone itu juga perlukan 책일기 versi terkini. Tiada apa-apa disimpan di pelayan.
+Tidak terbuka pada peranti lain
+#54
+Pasang 책일기 versi terkini pada iPhone lain dan hantar semula.
+Hantar melalui AirDrop, Mesej atau Mail. Tiada apa-apa disimpan di pelayan.
+Menyediakan
+Sila tunggu sebentar.
+Dihantar apabila orang itu menerima
+Dekatkan kedua-dua iPhone dan biarkan skrin ini terbuka.
+Hantar semula
+Kali ini melalui Safari. Dihantar apabila orang itu mengetik Buka.
+Menghantar
+Dihantar
+#55
+Rangkaian Setempat dimatikan
+Hidupkan Rangkaian Setempat untuk 책일기 dalam Tetapan. Ia diperlukan untuk mencari iPhone di sebelah.
+Buka Tetapan
+Sambungan terputus
+Dekatkan kedua-dua iPhone dan hantar semula.
+Menerima diari
+Mencari iPhone lain. Dekatkan kedua-duanya.
+Menerima “{1}”
+Daripada {1}
+iPhone lain tidak dijumpai
+#56
+Dekatkan kedua-dua iPhone dan buka 책일기 pada iPhone penghantar.
+Cari lagi
+“{1}”
+Ia akan berada di rak selepas skrin pertama selesai.
+Tarikh
+Sehingga {1} hari
+{1} hari
+1 tahun
+Tamat
+Pilih {1} hari
+#57
+Hari ini
+{1} / {2}
+{1}, telah ditulis
+Lanjutkan
+Ubah tarikh
+Hari yang ada catatan tidak boleh ditinggalkan
+Tidak semua hari yang ditulis muat
+Pas diari
+Diari pertama
+Percuma
+#58
+Satu diari
+Dimiliki
+Tanpa had
+Seberapa banyak diari, setiap satu sehingga 365 hari
+Diari 100 hari yang dimiliki: {1}
+Sehingga 365 hari, satu halaman sehari
+100 hari: {1}
+Diari pertama percuma
+Pembayaran sedang dibuat
+App Store tidak dapat dihubungi
+#59
+Bayar {1}
+Bayar sekali, tiada pembaharuan
+Pulihkan pembelian
+Terma penggunaan
+Menyemak pembelian
+Tiada apa-apa untuk dipulihkan
+Dibeli
+Menunggu kelulusan
+Pembayaran tidak berjaya
+Pas tanpa had dipulihkan
+#60
+책일기
+Susun buku di rak dan tulis setiap hari
+Setuju semua dan mula
+Disimpan pada peranti ini sahaja
+Memadam aplikasi akan memadam data anda.
+Foto buku hanya untuk anda
+Ambil gambar buku sendiri sahaja. Foto tidak keluar dari aplikasi.
+Diari bersama hanya antara dua orang
+Dihantar berkunci, dibuka pada dua peranti anda berdua sahaja.
+Dasar privasi
+#61
+Ikon aplikasi
+Firus
+Hitam
+Putih
+Merah
+Jingga
+Hijau
+Biru
+Biru tua
+Ungu
+#62
+Coklat
+Imbas semula
+Tiada data peribadi dikumpul. Foto buku, nota, diari dan tetapan disimpan pada peranti ini sahaja.
+Untuk mencari buku, hanya nombor kod bar dihantar ke YES24, openBD atau Open Library. Kulit buku dimuatkan dari sana setiap kali dipaparkan.
+Diari dihantar secara disulitkan terus antara dua peranti, tanpa pelayan. Hanya jika pautan tidak terbuka, halaman web yang membuka aplikasi (GitHub Pages) digunakan; diari tidak pernah dihantar ke halaman itu.
+Pembayaran diproses oleh Apple. Aplikasi hanya menyemak sama ada pembelian wujud dan tidak menerima maklumat pembayaran.
+Kamera, foto dan rangkaian setempat hanya digunakan untuk fungsi yang memerlukannya.
+Memadam aplikasi akan memadam semua data. Tiada sandaran atau penyegerakan.
+책일기 ialah aplikasi untuk merekod buku anda dan menulis diari.
+Foto buku ialah salinan untuk kegunaan peribadi. Ambil gambar buku milik anda sahaja, jangan kongsi karya orang lain dan jangan gunakan untuk tujuan komersial.
+#63
+Diari yang anda tulis sendiri boleh dihantar kepada sesiapa sahaja. Catatan yang ditukar hanya dibuka pada dua peranti anda berdua, dan diari yang diterima hanya boleh dihantar balik kepada penghantarnya.
+Diari pertama percuma sehingga 30 hari. Pas 100 hari adalah untuk satu diari. Dengan pas tanpa had, anda boleh membuat seberapa banyak diari, setiap satu sehingga 365 hari.
+Pas ialah pembelian sekali dan tidak diperbaharui. Bayaran balik dipohon daripada Apple mengikut dasar Apple.
+Data pada peranti tidak dapat dipulihkan. Simpan diari penting sebagai fail.
+Cari
+Sedang digunakan
+Sian
+Magenta
+Kuning
+Hitam
+#64
+Pratonton rak, seret untuk memutar
+Sumber terbuka dan fon
+Terma dan privasi
+Maklumat buku:
+Tidak dapat ditambah:
+, habis dibaca
+, sedang dibaca
+Buka diari {1}
+Bahasa ditukar
+Terbalikkan
+#65
+C Sian
+M Magenta
+Y Kuning
+K Hitam
+책일기 {1}

@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "Könyvnapló";
+"CFBundleName" = "Könyvnapló";
+"NSCameraUsageDescription" = "Könyvek fényképezéséhez, vonalkódok beolvasásához és mondatok átmásolásához kell. A fotók ezen az eszközön maradnak.";
+"NSLocalNetworkUsageDescription" = "Csak ahhoz kell, hogy naplót küldjön vagy fogadjon közvetlenül egy közeli iPhone-nal, szerver nélkül.";
+"NSPhotoLibraryUsageDescription" = "A már elkészült fotók kiválasztásához kell. A fotók ezen az eszközön maradnak.";
+"책일기 일기장" = "Napló";

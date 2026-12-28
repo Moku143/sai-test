@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "書日記";
+"CFBundleName" = "書日記";
+"NSCameraUsageDescription" = "用於拍攝書籍、掃描條碼和擷取書頁上的句子。照片只儲存在此裝置上。";
+"NSLocalNetworkUsageDescription" = "僅用於與旁邊的iPhone直接收發日記本，不經過伺服器。";
+"NSPhotoLibraryUsageDescription" = "用於選擇已拍好的照片。照片只儲存在此裝置上。";
+"책일기 일기장" = "日記本";

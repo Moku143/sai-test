@@ -1,0 +1,710 @@
+#1
+Hylla
+Kalender
+Noterat
+Stil
+Lägg till bok
+Inställningar
+Stäng
+Avbryt
+OK
+Spara
+#2
+Sparat
+Klar
+Radera
+Radera
+Nästa
+Mer
+Visa
+Alla
+Appmeny
+Min hylla
+#3
+Mina anteckningar
+2
+3
+4
+{1} fack per rad
+Fack per rad: {1}
+Fack per rad
+Böckernas ordning behålls
+Tryck för att ta ut, håll för att flytta
+{1}, rygg
+#4
+Först
+Sist
+Inget ledigt fack.
+Ny bok
+Ny bok {1}
+Bok tillagd
+Bok raderad
+Fotografera en bok
+Skanna en streckkod
+Läggs till i verklig storlek
+#5
+Skriv en titel
+Ingen streckkod
+Fotografera även ryggen
+Ställ in hörnen för hand
+Skapa en dagbok
+Välj omslag och datum
+Öppna en mottagen dagbok
+Mottagen dagboksfil (.saidiary)
+Med dina egna foton och teckningar
+Rygg, framsida, sedan baksida
+#6
+Streckkod
+Rikta mot en streckkod
+Läs streckkoden på skärmen
+Skriv nummer
+Från ett foto
+Skriv titel
+Blixt
+Hittad bok
+Söker
+Streckkodsläsaren kunde inte starta
+#7
+Använd bokens streckkod som börjar med 978 eller 979
+Kameran kan inte öppnas. Skriv numret eller välj ett foto.
+Streckkoden kunde inte läsas
+Gå närmare eller skriv numret.
+Försök igen
+Ingen streckkod i fotot
+Fotot kunde inte läsas
+Skriv streckkodens nummer
+De 13 siffrorna under streckkoden (ISBN)
+Tillbaka till kameran
+#8
+Skriv de 13 siffrorna som börjar med 978 eller 979
+Bokens uppgifter kunde inte hämtas
+Boken hittades inte
+Kontrollera internetanslutningen
+Finns inte på YES24. Streckkod {1}
+Finns inte registrerad. Streckkod {1}
+Omslag från {1}
+YES24
+{1} {1|sida|sidor}
+{1} sidor, uppskattad storlek
+#9
+Uppskattad storlek
+{1} {1|sida|sidor}, {2} × {3} × {4} mm
+Omslaget passar inte bokens form. Ta om det
+Finns redan på din hylla
+Ryggen har fått omslagets färg
+Fotografera omslaget så matchar ryggen
+Ställ på hyllan
+Lägger till
+Fotografera omslaget
+Ta om omslaget
+#10
+Fotografera omslaget
+Framsida, sedan baksida. Baksidan är valfri.
+Lägg till utan omslag
+En annan bok
+Ta om
+av {1}
+av {1}, {2}
+Omslaget fotograferades inte. Försöka igen?
+Kunde inte läggas till: {1}
+Sidantalet avgör tjockleken.
+#11
+Titel
+Utan titel
+Författare
+Författare (valfritt)
+Sidor
+Sidor (valfritt)
+Kamera
+Ta foto
+Rygg
+Framsida
+#12
+Baksida
+{1} {2}/{3}
+Framsida
+Baksida
+Baksida
+Rygg
+Omslag
+Ta hela ryggen, stående
+Ta hela framsidan
+Ta hela baksidan
+#13
+Byt vinkel om det blänker
+Tryck på X för att hoppa över
+Ett ögonblick
+Letar efter boken
+Hittad
+Tryck på bocken eller på rätt bok.
+Tryck på bocken eller flytta punkterna.
+Dra punkterna till hörnen eller ta om fotot.
+Boken är beskuren. Ta om med hela boken i bild.
+Det blänker. Byt vinkel och ta om.
+#14
+Fotot är mörkt. Ta om i bättre ljus.
+En annan bok är vald. Tryck på bocken om den är rätt.
+Hittad igen. Tryck på bocken om det stämmer.
+Hittades inte. Flytta punkterna på plats.
+Rätar upp fotot
+Fotot kunde inte bearbetas. Ta om det
+Fotot kunde inte läsas. Ta om det?
+Fotot kunde inte läsas. Välja ett annat?
+Du kan ta det senare från boken
+Använd
+#15
+Ångra
+Sparat
+Kunde inte sparas
+Samma storlek som ”{1}”
+Bokuppgifter
+Allt är valfritt och kan ändras senare.
+Titel (eller ”Ny bok {1}”)
+Storlek
+Som på fotot
+Efter proportioner
+#16
+Pocket
+Serie
+Roman
+Standard
+Stor
+Tidskrift
+{1} mm hög, ca {2} mm tjock
+Som på fotot
+Stäng boken
+Öppna boken
+#17
+Tillbaka till hyllan
+Favorit
+Lässtatus
+Att läsa
+Läser
+Läst
+Början
+Slut
+Började
+Tillagd
+#18
+Läst på {1} {1|dag|dagar}
+Dag {1}
+Läst. Markerad {1}
+Läsanteckningar
+Skriv läsanteckningar
+Öppna läsanteckningar
+Sparade meningar
+Inga meningar än
+Mening
+Lägg till mening
+#19
+Skriv en mening
+{1} {1|mening|meningar}
+Radera meningen
+Radera den här meningen?
+En mening som stannade kvar
+sida
+Meningen är inte sparad. Den försvinner om du stänger.
+Fortsätt skriva
+Foton
+Sidor utan foto får ryggens färg.
+#20
+Tryck för att ta om
+Inget foto ({1}), tryck för att ta ett
+Framsidan är ritad av appen. Tryck för att ta ett foto.
+Ryggen är gjord av titeln och omslagets färg. Tryck för att ändra.
+Omslaget är från YES24 och ryggen är gjord av titeln. Tryck för att ta ett eget.
+Foto från YES24. Tryck för att ta ett eget.
+Omslag från {1}. Tryck för att ta ett eget.
+Bokuppgifter: {1}
+Omslag: {1}
+Ett finger vrider, två fingrar zoomar
+#21
+Förlag
+Format
+Ändra titel
+Byt namn
+Bokens titel
+Öppnas åt
+Vänster
+Höger
+Höger (manga)
+Öppnas nu åt höger
+#22
+Öppnas nu åt vänster
+Vänd på ryggen
+Radera bok
+Bara dagböcker kan skickas
+Skriv
+Auto
+Två
+En
+Föregående sida
+Nästa sida
+#23
+Papper och typsnitt
+Papper
+Typsnitt
+Maru Buri
+Handstil
+Antikva
+Pixel
+Kräm
+Vit
+Rosa
+#24
+Mint
+Himmelsblå
+Lavendel
+Natt
+Grön skärm
+Bärnstensskärm
+Dekorera omslaget
+Skicka med AirDrop
+Skicka dagboken
+Radera dagbok
+#25
+Stäng av skrivljud
+Slå på skrivljud
+Skrivljud på
+Skrivljud av
+{1} inlägg, {2}/{3} {3|sida|sidor}
+{1}, fortsättning
+Inget skrivet än
+Sedan {1}
+En dagbok från {1}
+Skriv ett inlägg
+#26
+Skriv dagens inlägg
+Text
+Ändra datum
+Idag
+Lägg till teckning
+Redigera teckning
+Radera teckning
+Radera teckningen?
+Min teckning
+Rita
+#27
+Radera inlägg
+Radera det här inlägget?
+Texten är inte sparad. Den försvinner om du stänger.
+Teckningen är inte sparad. Den försvinner om du stänger.
+Omslaget är inte sparat. Det försvinner om du stänger.
+Fortsätt rita
+Fortsätt dekorera
+Högst {1} sidor, {2} för många
+Tar {1} sidor, {2} kvar
+Sidor kvar: {1}
+#28
+Dagboken är full. Skapa en ny
+Högst {1} sidor
+Tunn
+Mellan
+Tjock
+Suddgummi
+Rensa allt
+Färg {1}
+Annan färg
+Lägg till foto
+#29
+Ta ett foto
+Ta bort
+Storlek
+Fotots storlek
+Lutning
+Fotots lutning
+Ingen kant
+Vit kant
+Cirkel
+Direktbild
+#30
+Ett finger flyttar, två fingrar ändrar storlek och vrider
+Foto på sidan
+Högst {1} foton
+Fotot kunde inte öppnas
+{1}×
+Dagbok
+Ny dagbok
+Dagbok {1}
+Dekorera dagboken
+Dagbokens namn
+#31
+Skapa
+Fram
+Bak
+Rensa
+Material
+Läder
+Linne
+Tyg
+Kraft
+Text på omslaget
+#32
+Guld
+Silver
+Präglad
+Tryckt
+Visa namnet
+Pappersetikett
+Mönster
+Inget
+Färga mönstret
+Grundfärg
+#33
+Grundfärg {1}
+Omslag {1}
+Radera fotot eller teckningen på den här sidan?
+Använd bara egna foton och teckningar. Bokomslag är inte tillåtna.
+Dagbok tillagd
+Dagbok raderad
+Skicka
+Ditt namn
+t.ex. Emma
+Ta med foton
+#34
+Av: bara text och teckningar skickas. Skicka inte foton av bokomslag eller andras verk.
+Skickas direkt med AirDrop. Inget sparas på en server.
+Du kan skicka den till vem som helst.
+Den blir en gemensam dagbok med den första som svarar. Därefter kan bara era två enheter öppna den.
+Skicka till {1}
+En gemensam dagbok med {1}.
+Skickas låst. Bara era två enheter kan öppna den.
+Låst till {1}. Andra får den utan inlägg från {2}.
+Skicka till någon annan (mina inlägg: {1})
+Mottagen från {1}. Den kan bara skickas till {2}.
+#35
+Skickade inlägg: {1}
+Dagboken sparad som fil
+Dagboksfilen kunde inte öppnas
+En dagbok har kommit. Stäng den här skärmen för att ställa den på hyllan
+”{1}”: {2} {2|nytt inlägg|nya inlägg}
+”{1}”: {2} nya, {3} ändrade
+”{1}”: inget nytt
+{1} svarade i ”{2}”
+Lade till ”{2}”, din gemensamma dagbok med {1}
+Bara {1} och {2} kan öppna den här dagboken
+#36
+Den här dagboken kan bara gå mellan sina två personer
+En dagbok från en annan enhet kan inte öppnas
+Den låsta dagboken kunde inte öppnas
+Det här är en dagbok som du skickat
+Inlägg från {1} kan inte redigeras
+den andra personen
+Vän
+avsändaren
+ägaren
+mottagaren
+#37
+Öppna en mottagen dagbok
+Dekorera hyllan
+Dra för att vrida
+Hyllstilar
+Föregående stil
+Nästa stil
+Mina stilar
+Min stil {1}
+Föregående av mina stilar
+Nästa av mina stilar
+#38
+Trä och sten
+Djur
+Tyg
+Träådring
+Masur
+Fiskben
+Rotting
+Kork
+Pärlemor
+Marmor
+#39
+Terrazzo
+Schackrutor
+Leopard
+Zebra
+Ko
+Tiger
+Giraff
+Dalmatiner
+Pyton
+Krokodil
+#40
+Gingham
+Skotskrutigt
+Hundtand
+Kamouflage
+Paisley
+Prickar
+Blommigt
+Denim
+Manchester
+Sammet
+#41
+Mönster
+Baksida
+Återställ
+Standard
+Tom
+Ek
+Valnöt
+Lönn
+Radera stilen {1}?
+Stilens namn
+#42
+Ge stilen ett namn
+För lite lagringsutrymme
+Det finns inte plats för fler.
+Inga sparade stilar
+{1}
+Välj en hylla
+Du kan ändra den när som helst under Stil.
+Börja
+Hyllan {1} används
+Språk
+#43
+Utseende
+Ljust
+Mörkt
+Trä
+Fack per rad
+Ljudeffekter
+Bakgrundsmusik
+Så fungerar det
+Villkor, integritet, licenser
+Allt sparas bara på den här enheten
+#44
+Om du raderar appen raderas böcker, foton och dagböcker. En dagbok kan sparas som fil.
+Föregående månad
+Nästa månad
+Inga böcker den här månaden
+Inga böcker den här dagen
+{1} tillagda
+{1} lästa
+{1} lästa, {2} tillagda
+{1} lästa · {2} tillagda
+{1}
+#45
+Sök efter titel
+Sök i anteckningar
+{1} {1|bok|böcker}, {2} {2|dagbok|dagböcker}
+Inget här än
+Inget hittades
+{1} inlägg
+{1} inlägg, {2}/{3} {3|sida|sidor}
+Hitta {1} på hyllan
+{1}, hitta på hyllan
+{1}, läst, hitta på hyllan
+#46
+{1}, läser, hitta på hyllan
+Välj meningar från sidan
+Välj meningar
+Spara mening
+Rensa alla markeringar
+Sidan
+Överstrykningsfärg
+Neoncitron
+Lime
+Rosa
+#47
+Mandarin
+Lila
+Dra ett finger över orden. Ett tryck väljer hela meningen.
+Högst {1} tecken
+Ingen text hittades. Ta om i bättre ljus.
+Läser texten
+Fotot kunde inte öppnas. Ta om det.
+Texten kunde inte läsas. Ta om fotot.
+Mening kopierad. Kontrollera att den stämmer
+Fotografera en sida och markera
+#48
+Kopiera en mening från en sida
+Fotot sparas inte.
+Dina böcker på en hylla
+Skanna streckkoden så står boken där i verklig storlek.
+Med sitt eget omslag
+Fotografera omslaget så får ryggen samma färg.
+Anteckningar och dagböcker
+Anteckningar i böckerna, en sida om dagen i dagboken.
+Där du vill ha dem
+Håll på en bok för att flytta den. Zooma med två fingrar.
+#49
+Efter läsningen
+En mening som stannade hos mig idag
+Hoppa över
+Början
+Upp till {1} sidor
+Lade till dagboken ”{1}”
+(Teckning)
+Blanda egen
+Radera ”{1}”? Foton och anteckningar raderas också.
+Radera ”{1}”? Allt som är skrivet i den raderas också.
+#50
+Sparad som {1}
+Redan sparad som {1}
+{1} används
+Bok
+Senare
+Titel (valfri)
+Bara de två personerna kan öppna den här dagboken
+Tog emot ”{1}”
+Ställ in hörnen
+Ställ in hörnen
+#51
+Dra punkterna till hörnen. Zooma med två fingrar.
+Om det är fel, rita en ram runt boken.
+Automatiskt
+böcker
+Boken hittades inte. Dra punkterna till hörnen.
+Dra hörnen till boken
+Foton stannar i den här appen.
+Namn
+Zoom
+Ta ut {1}
+#52
+Överst
+Nederst
+{1}, {2} {2|bok|böcker}
+{1}, läser {2}, hitta på hyllan
+{1}, läst {2}, hitta på hyllan
+Använd {1} på hyllan
+{1}
+{1}, framsida
+{1}, baksida
+Lägg till rad
+#53
+Ta bort nedersta raden
+Lägg till en rad med {1} fack
+Lägg till din
+första bok
+Lägg till din första bok
+En rad har lagts till
+Skicka som fil
+För meddelanden eller mejl. Filen öppnas med 책일기.
+Går direkt till en iPhone i närheten. Den behöver också senaste versionen av 책일기. Inget sparas på en server.
+Den öppnades inte på den andra enheten
+#54
+Installera senaste versionen av 책일기 på den andra iPhonen och skicka igen.
+Skicka med AirDrop, Meddelanden eller Mail. Inget sparas på en server.
+Förbereder
+Ett ögonblick.
+Skickas när den andra personen godkänner
+Håll båda iPhone-enheterna nära och den här skärmen öppen.
+Skicka igen
+Den här gången går det via Safari. Den skickas när den andra trycker på Öppna.
+Skickar
+Skickat
+#55
+Lokalt nätverk är avstängt
+Slå på Lokalt nätverk för 책일기 i Inställningar. Det behövs för att hitta iPhonen bredvid dig.
+Öppna Inställningar
+Anslutningen bröts
+Håll de två iPhone-enheterna nära och skicka igen.
+Tar emot en dagbok
+Letar efter den andra iPhonen. Håll dem nära.
+Tar emot ”{1}”
+Från {1}
+Den andra iPhonen hittades inte
+#56
+Håll båda iPhone-enheterna nära och 책일기 öppen på den som skickar.
+Sök igen
+”{1}”
+Den står på hyllan när de första skärmarna är klara.
+Datum
+Upp till {1} dagar
+{1} dagar
+1 år
+Slut
+Välj {1} dagar
+#57
+Idag
+{1} / {2}
+{1}, skrivet
+Förläng
+Ändra datum
+Dagar med inlägg kan inte uteslutas
+Alla dagar med inlägg får inte plats
+Dagbokspass
+Första dagboken
+Gratis
+#58
+En dagbok
+Köpt
+Obegränsat
+Så många dagböcker du vill, upp till 365 dagar var
+100-dagarsdagböcker: {1}
+Upp till 365 dagar, en sida om dagen
+100 dagar: {1}
+Första dagboken är gratis
+Betalning pågår
+App Store går inte att nå
+#59
+Betala {1}
+Engångsbetalning, förnyas inte
+Återställ köp
+Användarvillkor
+Kontrollerar köp
+Inget att återställa
+Köpt
+Väntar på godkännande
+Betalningen gick inte igenom
+Obegränsat pass återställt
+#60
+책일기
+Ställ dina böcker på hyllan och skriv varje dag
+Godkänn allt och börja
+Sparas bara på den här enheten
+Om du raderar appen raderas dina uppgifter.
+Bokfoton är bara för dig
+Fotografera bara dina egna böcker. Foton lämnar inte appen.
+Gemensamma dagböcker stannar mellan två
+Skickas låsta och öppnas bara på era två enheter.
+Integritetspolicy
+#61
+Appsymbol
+Turkos
+Svart
+Vit
+Röd
+Orange
+Grön
+Blå
+Marinblå
+Lila
+#62
+Brun
+Skanna igen
+Inga personuppgifter samlas in. Bokfoton, anteckningar, dagböcker och inställningar sparas bara på den här enheten.
+För att slå upp en bok skickas bara streckkodens nummer till YES24, openBD eller Open Library. Omslag hämtas därifrån varje gång de visas.
+Dagböcker skickas krypterade direkt mellan de två enheterna, utan server. Bara om länken inte öppnas används en webbsida som öppnar appen (GitHub Pages); dagboken skickas aldrig till den sidan.
+Betalningar hanteras av Apple. Appen kontrollerar bara om ett köp finns och tar inte emot några betalningsuppgifter.
+Kamera, foton och lokalt nätverk används bara för de funktioner som behöver dem.
+Om du raderar appen raderas allt. Det finns ingen säkerhetskopia eller synkronisering.
+책일기 är en app för att hålla ordning på dina böcker och skriva dagböcker.
+Bokfoton är kopior för eget bruk. Fotografera bara böcker du äger, dela inte andras verk och använd dem inte kommersiellt.
+#63
+En dagbok du själv skrivit kan skickas till vem som helst. Utväxlade inlägg öppnas bara på era två enheter, och en mottagen dagbok kan bara skickas tillbaka till avsändaren.
+Den första dagboken är gratis i upp till 30 dagar. Ett 100-dagarspass gäller för en dagbok. Med det obegränsade passet kan du skapa så många dagböcker du vill, upp till 365 dagar var.
+Pass är engångsköp och förnyas inte. Återbetalning begärs hos Apple enligt Apples regler.
+Uppgifter på enheten kan inte återställas. Spara viktiga dagböcker som filer.
+Sök
+Används
+Cyan
+Magenta
+Gul
+Svart
+#64
+Förhandsvisning av hyllan, dra för att vrida
+Öppen källkod och typsnitt
+Villkor och integritet
+Bokuppgifter:
+Kunde inte läggas till:
+, läst
+, läser
+Öppna dagboken {1}
+Språket har ändrats
+Vänd upp och ner
+#65
+C Cyan
+M Magenta
+Y Gul
+K Svart
+책일기 {1}

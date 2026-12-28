@@ -1,0 +1,51 @@
+name: Diario de Libros: Lecturas
+sub: Estantería, notas y diario
+key: leer,lectura,biblioteca,codigo de barras,isbn,citas,frases,pareja,agenda,365,registro,cuaderno
+promo: Un diario con tus propias fechas. Elige hasta 365 días y escribe una página al día. El primero es gratis hasta 30 días.
+c1: Tu estantería,/en el móvil
+c2: Un diario,/una página al día
+c3: Escanéalo./Tamaño real en la estantería.
+c4: Toca una fecha/y abre esa página
+c5: Subraya/tus frases favoritas
+c6: Notas de lectura/en cada libro
+c7: Portadas y estantes/a tu gusto
+c8: Un diario/para dos
+iap1n: Diario de 100 días
+iap1d: Un diario de hasta 100 días
+iap2n: Diarios ilimitados
+iap2d: Sin límite, hasta 365 días cada uno
+cam: Se usa para fotografiar libros, escanear códigos de barras y copiar frases de una página. Las fotos se quedan en este dispositivo.
+photos: Se usa para elegir fotos que ya has tomado. Se quedan en este dispositivo.
+net: Se usa solo para enviar o recibir un diario directamente con un iPhone cercano, sin servidor.
+doc: Diario
+shot: Fotografiar esta página
+none: No se tomó la foto. Inténtalo de nuevo
+near: Directo a un iPhone cercano
+desc:
+Coloca tus libros en una estantería y escribe una página al día.
+
+ESTANTERÍA
+• Escanea el código de barras y el libro aparece a tamaño real.
+• Fotografía la portada y el lomo toma su color.
+• Saca un libro, gíralo y ábrelo.
+• Más de 30 estampados y colores.
+
+NOTAS DE LECTURA
+• Escribe notas en cada libro, por fecha.
+• Fotografía una página y guarda las frases que subrayes.
+• Mira en el calendario lo que leíste cada mes.
+
+DIARIO
+• Elige las fechas, hasta 365 días. Una página para cada día.
+• Toca una fecha para abrir su página.
+• Elige portada, papel y letra. Añade fotos y dibujos.
+• Intercambia un diario por AirDrop. Está bloqueado: solo dos personas pueden abrirlo.
+
+PRIVACIDAD
+• Todo se guarda en tu dispositivo. Sin cuenta, sin anuncios, sin servidor.
+
+PASE DE DIARIO
+• Primer diario: gratis hasta 30 días
+• 100 días: un diario
+• Ilimitado: todos los diarios que quieras, hasta 365 días cada uno
+Compras únicas. Sin suscripción.

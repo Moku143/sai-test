@@ -17,7 +17,7 @@ function showLast(){try{const box=document.getElementById('settings');if(!box||b
       const p=document.createElement('div'),t=new Date(d.t);p.className='rw-lasterr';p.textContent=`${name} ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} ${d.v} · ${text(d)}`;foot.after(p)};
     line('rw-lastshot','최근 촬영',d=>d.m);                       // v137: how the last cover or spine was found (src/v86.js)
     line(LKEY,'최근 오류',d=>d.w+' · '+d.m)}catch(e){}}
-addEventListener('click',()=>setTimeout(showLast,350),true);
+if(typeof SAI_SHOWN==='undefined')addEventListener('click',()=>setTimeout(showLast,350),true);   // (v161: kept, no longer shown under the settings)
 
 if(typeof caseThumb!=='function')return;
 const TKEY='rw-thumbs1';let store={};try{store=JSON.parse(localStorage.getItem(TKEY)||'{}')||{}}catch(e){store={}}
