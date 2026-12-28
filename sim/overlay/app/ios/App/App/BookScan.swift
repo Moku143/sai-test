@@ -810,6 +810,9 @@ final class GlassBits: NSObject {
     private var pictures: [String: UIImage] = [:]
     // what each was last drawn from: one that has not changed is left alone
     private var last: [String: NSDictionary] = [:]
+    // The look each glass had come to by itself when it was taken away; it starts with that the next time. (New glass over dark wood came up white in the
+    // light theme and turned dark half a second later, at every return to the shelf.)
+    private var settled: [String: (dark: Bool, style: UIUserInterfaceStyle)] = [:]
 
     init(web: WKWebView) {
         self.web = web
@@ -858,7 +861,11 @@ final class GlassBits: NSObject {
             view.frame = place
             if looks[id] != dark {
                 looks[id] = dark
-                view.overrideUserInterfaceStyle = dark ? .dark : .light
+                // (over dark wood it is dark glass from the start, whatever the theme; the page says so)
+                let deep = (item["back"] as? NSNumber)?.boolValue ?? false
+                var style: UIUserInterfaceStyle = dark || deep ? .dark : .light
+                if fresh, !deep, let was = settled[id], was.dark == dark { style = was.style }
+                view.overrideUserInterfaceStyle = style
                 let effect = UIGlassEffect(style: .regular)
                 if fresh {
                     UIView.animate(withDuration: 0.18) { view.effect = effect }
@@ -917,7 +924,14 @@ final class GlassBits: NSObject {
         }
         let gone = views.keys.filter { !alive.contains($0) }
         for id in gone {
-            views[id]?.removeFromSuperview()
+            if let leaving = views[id] {
+                let now = leaving.contentView.traitCollection.userInterfaceStyle
+                if let dark = looks[id], now != .unspecified { settled[id] = (dark: dark, style: now) }
+                UIView.animate(withDuration: 0.12, delay: 0, options: [.curveEaseIn], animations: {
+                    leaving.effect = nil
+                    leaving.contentView.alpha = 0
+                }, completion: { _ in leaving.removeFromSuperview() })
+            }
             views[id] = nil
             last[id] = nil
             images[id] = nil
