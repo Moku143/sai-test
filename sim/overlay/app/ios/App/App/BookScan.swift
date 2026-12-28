@@ -635,6 +635,10 @@ final class GlassNav: NSObject {
     private var names: [String] = []
     private var lastTheme = ""
     private var drawn: [(off: UIImage?, on: UIImage?)] = []
+    // What each tab was last dressed for: a button is dressed again only when that changes (it was done anew for all of them each time the page
+    // reported, also while something was moving).
+    private var dressed: [Int: String] = [:]
+    private var iconRound = 0
     private var clear = UIGlassEffect(style: .regular)
     private var filled = UIGlassEffect(style: .regular)
     private var shown = false
@@ -669,6 +673,7 @@ final class GlassNav: NSObject {
             return UIImage(data: data, scale: 3)?.withRenderingMode(.alwaysTemplate)
         }
         drawn = list.map { (off: picture($0["off"]), on: picture($0["on"])) }
+        iconRound += 1
     }
 
     func update(show: Bool, theme: String, active: Int, bar barFrame: CGRect, add addFrame: CGRect, tabs: [[String: Any]]) {
@@ -691,15 +696,18 @@ final class GlassNav: NSObject {
             plus.tintColor = paper
             pill.backgroundColor = GlassInk.follow(ink.withAlphaComponent(0.1))
         }
-        bar.frame = barFrame
-        add.frame = addFrame
-        plus.frame = CGRect(origin: .zero, size: addFrame.size)
+        if bar.frame != barFrame { bar.frame = barFrame }
+        if add.frame != addFrame {
+            add.frame = addFrame
+            plus.frame = CGRect(origin: .zero, size: addFrame.size)
+        }
 
         let labels = tabs.map { ($0["label"] as? String) ?? "" }
         if labels != names {
             names = labels
             for old in buttons { old.removeFromSuperview() }
             buttons = []
+            dressed = [:]
             for (index, label) in labels.enumerated() {
                 let button = UIButton(type: .system)
                 var look = UIButton.Configuration.plain()
@@ -722,7 +730,11 @@ final class GlassNav: NSObject {
         for (index, tab) in tabs.enumerated() where index < buttons.count {
             let place = BookScanPlugin.frame(tab)
             let button = buttons[index]
-            button.frame = place.offsetBy(dx: -barFrame.minX, dy: -barFrame.minY)
+            let spot = place.offsetBy(dx: -barFrame.minX, dy: -barFrame.minY)
+            if button.frame != spot { button.frame = spot }
+            let dress = "\(theme) \(index == active) \(iconRound)"
+            if dressed[index] == dress { continue }
+            dressed[index] = dress
             var look = button.configuration
             look?.baseForegroundColor = GlassInk.follow(index == active ? amber : ink.withAlphaComponent(0.82))
             if index < drawn.count, let own = (index == active ? drawn[index].on : drawn[index].off) ?? drawn[index].off {
@@ -796,6 +808,8 @@ final class GlassBits: NSObject {
     private var labels: [String: UILabel] = [:]
     private var looks: [String: Bool] = [:]
     private var pictures: [String: UIImage] = [:]
+    // what each was last drawn from: one that has not changed is left alone
+    private var last: [String: NSDictionary] = [:]
 
     init(web: WKWebView) {
         self.web = web
@@ -825,6 +839,8 @@ final class GlassBits: NSObject {
             let place = BookScanPlugin.frame(item)
             if place.width < 20 || place.height < 20 { continue }
             alive.insert(id)
+            if views[id] != nil, let was = last[id], was.isEqual(to: item) { continue }
+            last[id] = item as NSDictionary
             let dark = (item["dark"] as? Bool) ?? true
             let view: UIVisualEffectView
             var fresh = false
@@ -903,6 +919,7 @@ final class GlassBits: NSObject {
         for id in gone {
             views[id]?.removeFromSuperview()
             views[id] = nil
+            last[id] = nil
             images[id] = nil
             labels[id] = nil
             looks[id] = nil
