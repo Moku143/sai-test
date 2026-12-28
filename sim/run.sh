@@ -1,5 +1,6 @@
 #!/bin/bash
 # LAB: how long the page and the app stand still after each press, with a shelf like a real one: the released page beside the new one
+[ -f lab/sim/leafpages ] && exec bash lab/sim/leaf.sh   # (only the cost of a leaf)
 ( sleep 1500; echo "WATCHDOG"; kill -9 $$ ) &
 . lab/sim/lib.sh; setup
 cp lab/sim/scen.js "$PUB/scen.js"
