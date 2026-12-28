@@ -1,3 +1,3 @@
 #!/bin/bash
-# 1
-node store/look.mjs
+# 1798473482
+node store/info.mjs

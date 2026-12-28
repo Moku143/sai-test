@@ -1,0 +1,1502 @@
+{
+"ko": {
+"lang": "ko",
+"name": "책일기 - 책장·독서 기록·교환일기",
+"sub": "내 책을 꽂고 매일 쓰는 일기장",
+"key": "독서,독후감,다이어리,서재,책꽂이,바코드,필사,문장수집,독서노트,책등,커플,기록장,메모,도서관리,독서달력,일기쓰기,다꾸,하루한장,완독,독서목록",
+"promo": "날짜를 정해 쓰는 일기장. 최대 365일, 하루 한 장씩 씁니다. 첫 일기장은 30일까지 무료입니다.",
+"desc": "책을 책장에 꽂고, 매일 한 장씩 일기를 씁니다.\n\n[책장]\n• 바코드를 찍으면 책이 실제 크기로 꽂힙니다.\n• 표지를 찍으면 책등 색도 맞춰집니다.\n• 책을 꺼내 돌려 보고 펼칩니다.\n• 책장 무늬와 색 30여 가지.\n\n[독서 기록]\n• 책마다 날짜별로 독후감을 씁니다.\n• 페이지를 찍고 형광펜으로 그은 문장을 저장합니다.\n• 읽은 책을 달력에서 봅니다.\n\n[일기장]\n• 기간을 직접 정합니다. 최대 365일, 하루 한 장.\n• 날짜를 누르면 그날의 장이 열립니다.\n• 표지, 속지, 글씨체를 고르고 사진과 그림을 넣습니다.\n• 에어드롭으로 교환일기를 씁니다. 두 사람만 열 수 있습니다.\n\n[개인정보]\n• 모든 기록은 기기에만 저장됩니다. 계정, 광고, 서버가 없습니다.\n\n[일기장 이용권]\n• 첫 일기장: 30일까지 무료\n• 100일: 일기장 1권\n• 무제한: 권수 제한 없음, 권당 최대 365일\n모두 1회 결제이며 구독이 아닙니다.",
+"caps": [
+"내 책장을/폰 안에",
+"매일 한 장/일기장",
+"바코드로/실제 크기 그대로",
+"날짜를 누르면/그날로",
+"좋아하는 문장은/형광펜으로",
+"책마다/독후감",
+"표지도 책장도/내 마음대로",
+"둘이 쓰는/교환일기"
+],
+"iap": [
+[
+"100일 일기장",
+"일기장 1권, 최대 100일"
+],
+[
+"무제한 일기장",
+"권수 제한 없음, 권당 최대 365일"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=ko",
+"support": "https://moku143.github.io/sai-test/support/?l=ko"
+},
+"en-US": {
+"lang": "en",
+"name": "Book Diary: Shelf & Journal",
+"sub": "Reading log and daily diary",
+"key": "bookshelf,tracker,library,barcode,isbn,quotes,notes,couple,shared,365,planner,notebook,read,tbr,list",
+"promo": "A diary with your own dates. Choose up to 365 days and write a page a day. The first one is free for up to 30 days.",
+"desc": "Put your books on a shelf and write a page a day.\n\nBOOKSHELF\n• Scan a barcode and the book appears at its real size.\n• Photograph the cover and the spine matches its color.\n• Take a book out, turn it and open it.\n• More than 30 shelf patterns and colors.\n\nREADING NOTES\n• Write notes in every book, by date.\n• Photograph a page and save the lines you highlight.\n• See what you read each month on the calendar.\n\nDIARY\n• Choose the dates, up to 365 days. One page for each day.\n• Tap a date to open its page.\n• Choose the cover, paper and lettering. Add photos and drawings.\n• Exchange a diary by AirDrop. It is locked so that only two people can open it.\n\nPRIVACY\n• Everything is stored on your device. No account, no ads, no server.\n\nDIARY PASS\n• First diary: free for up to 30 days\n• 100 days: one diary\n• Unlimited: any number of diaries, up to 365 days each\nOne-time purchases. No subscription.",
+"caps": [
+"Your bookshelf,/on your phone",
+"A diary,/a page a day",
+"Scan it./Real size on the shelf.",
+"Tap a date,/open that page",
+"Highlight/the lines you love",
+"Reading notes/in every book",
+"Covers and shelves,/your way",
+"One diary/for two"
+],
+"iap": [
+[
+"100-Day Diary",
+"One diary of up to 100 days"
+],
+[
+"Unlimited Diaries",
+"Any number of diaries, up to 365 days"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=en",
+"support": "https://moku143.github.io/sai-test/support/?l=en"
+},
+"en-GB": {
+"lang": "en",
+"name": "Book Diary: Shelf & Journal",
+"sub": "Reading log and daily diary",
+"key": "bookshelf,tracker,library,barcode,isbn,quotes,notes,couple,shared,365,planner,notebook,read,tbr,list",
+"promo": "A diary with your own dates. Choose up to 365 days and write a page a day. The first one is free for up to 30 days.",
+"desc": "Put your books on a shelf and write a page a day.\n\nBOOKSHELF\n• Scan a barcode and the book appears at its real size.\n• Photograph the cover and the spine matches its color.\n• Take a book out, turn it and open it.\n• More than 30 shelf patterns and colors.\n\nREADING NOTES\n• Write notes in every book, by date.\n• Photograph a page and save the lines you highlight.\n• See what you read each month on the calendar.\n\nDIARY\n• Choose the dates, up to 365 days. One page for each day.\n• Tap a date to open its page.\n• Choose the cover, paper and lettering. Add photos and drawings.\n• Exchange a diary by AirDrop. It is locked so that only two people can open it.\n\nPRIVACY\n• Everything is stored on your device. No account, no ads, no server.\n\nDIARY PASS\n• First diary: free for up to 30 days\n• 100 days: one diary\n• Unlimited: any number of diaries, up to 365 days each\nOne-time purchases. No subscription.",
+"caps": [
+"Your bookshelf,/on your phone",
+"A diary,/a page a day",
+"Scan it./Real size on the shelf.",
+"Tap a date,/open that page",
+"Highlight/the lines you love",
+"Reading notes/in every book",
+"Covers and shelves,/your way",
+"One diary/for two"
+],
+"iap": [
+[
+"100-Day Diary",
+"One diary of up to 100 days"
+],
+[
+"Unlimited Diaries",
+"Any number of diaries, up to 365 days"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=en",
+"support": "https://moku143.github.io/sai-test/support/?l=en"
+},
+"en-AU": {
+"lang": "en",
+"name": "Book Diary: Shelf & Journal",
+"sub": "Reading log and daily diary",
+"key": "bookshelf,tracker,library,barcode,isbn,quotes,notes,couple,shared,365,planner,notebook,read,tbr,list",
+"promo": "A diary with your own dates. Choose up to 365 days and write a page a day. The first one is free for up to 30 days.",
+"desc": "Put your books on a shelf and write a page a day.\n\nBOOKSHELF\n• Scan a barcode and the book appears at its real size.\n• Photograph the cover and the spine matches its color.\n• Take a book out, turn it and open it.\n• More than 30 shelf patterns and colors.\n\nREADING NOTES\n• Write notes in every book, by date.\n• Photograph a page and save the lines you highlight.\n• See what you read each month on the calendar.\n\nDIARY\n• Choose the dates, up to 365 days. One page for each day.\n• Tap a date to open its page.\n• Choose the cover, paper and lettering. Add photos and drawings.\n• Exchange a diary by AirDrop. It is locked so that only two people can open it.\n\nPRIVACY\n• Everything is stored on your device. No account, no ads, no server.\n\nDIARY PASS\n• First diary: free for up to 30 days\n• 100 days: one diary\n• Unlimited: any number of diaries, up to 365 days each\nOne-time purchases. No subscription.",
+"caps": [
+"Your bookshelf,/on your phone",
+"A diary,/a page a day",
+"Scan it./Real size on the shelf.",
+"Tap a date,/open that page",
+"Highlight/the lines you love",
+"Reading notes/in every book",
+"Covers and shelves,/your way",
+"One diary/for two"
+],
+"iap": [
+[
+"100-Day Diary",
+"One diary of up to 100 days"
+],
+[
+"Unlimited Diaries",
+"Any number of diaries, up to 365 days"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=en",
+"support": "https://moku143.github.io/sai-test/support/?l=en"
+},
+"en-CA": {
+"lang": "en",
+"name": "Book Diary: Shelf & Journal",
+"sub": "Reading log and daily diary",
+"key": "bookshelf,tracker,library,barcode,isbn,quotes,notes,couple,shared,365,planner,notebook,read,tbr,list",
+"promo": "A diary with your own dates. Choose up to 365 days and write a page a day. The first one is free for up to 30 days.",
+"desc": "Put your books on a shelf and write a page a day.\n\nBOOKSHELF\n• Scan a barcode and the book appears at its real size.\n• Photograph the cover and the spine matches its color.\n• Take a book out, turn it and open it.\n• More than 30 shelf patterns and colors.\n\nREADING NOTES\n• Write notes in every book, by date.\n• Photograph a page and save the lines you highlight.\n• See what you read each month on the calendar.\n\nDIARY\n• Choose the dates, up to 365 days. One page for each day.\n• Tap a date to open its page.\n• Choose the cover, paper and lettering. Add photos and drawings.\n• Exchange a diary by AirDrop. It is locked so that only two people can open it.\n\nPRIVACY\n• Everything is stored on your device. No account, no ads, no server.\n\nDIARY PASS\n• First diary: free for up to 30 days\n• 100 days: one diary\n• Unlimited: any number of diaries, up to 365 days each\nOne-time purchases. No subscription.",
+"caps": [
+"Your bookshelf,/on your phone",
+"A diary,/a page a day",
+"Scan it./Real size on the shelf.",
+"Tap a date,/open that page",
+"Highlight/the lines you love",
+"Reading notes/in every book",
+"Covers and shelves,/your way",
+"One diary/for two"
+],
+"iap": [
+[
+"100-Day Diary",
+"One diary of up to 100 days"
+],
+[
+"Unlimited Diaries",
+"Any number of diaries, up to 365 days"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=en",
+"support": "https://moku143.github.io/sai-test/support/?l=en"
+},
+"ja": {
+"lang": "ja",
+"name": "本の日記 - 本棚・読書記録・交換日記",
+"sub": "本を並べて、毎日1ページ書く日記帳",
+"key": "読書,読書ノート,日記帳,読書管理,蔵書,バーコード,名言,メモ,手帳,カップル,365日,背表紙,積読,感想,ダイアリー,読書感想文,本屋,読了,書斎,共有",
+"promo": "期間を自分で決める日記帳。最大365日、1日1ページ。最初の1冊は30日まで無料です。",
+"desc": "本を本棚に並べて、毎日1ページずつ日記を書きます。\n\n【本棚】\n・バーコードを読み取ると、本が実物の大きさで並びます。\n・表紙を撮ると、背表紙の色も合わせます。\n・本を取り出して、回して、開けます。\n・本棚の柄と色は30種類以上。\n\n【読書ノート】\n・本ごとに、日付をつけて書けます。\n・ページを撮って、蛍光ペンで引いた文章を保存できます。\n・読んだ本を月ごとにカレンダーで見られます。\n\n【日記帳】\n・期間を自分で決めます。最大365日、1日1ページ。\n・日付をタップすると、その日のページが開きます。\n・表紙、紙、書体を選べます。写真や絵も入れられます。\n・AirDropで交換日記ができます。ロックされ、二人だけが開けます。\n\n【プライバシー】\n・記録はすべて端末にだけ保存されます。アカウント、広告、サーバーはありません。\n\n【日記帳パス】\n・最初の日記帳：30日まで無料\n・100日：日記帳1冊\n・無制限：冊数制限なし、1冊最大365日\nすべて買い切りです。定期購読はありません。",
+"caps": [
+"自分の本棚を/スマホの中に",
+"1日1ページの/日記帳",
+"バーコードで/実物の大きさのまま",
+"日付をタップして/その日のページへ",
+"好きな文章に/蛍光ペン",
+"本ごとに/読書ノート",
+"表紙も本棚も/自分好みに",
+"二人で書く/交換日記"
+],
+"iap": [
+[
+"100日の日記帳",
+"日記帳1冊、最大100日"
+],
+[
+"日記帳 無制限",
+"冊数制限なし、1冊最大365日"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=ja",
+"support": "https://moku143.github.io/sai-test/support/?l=ja"
+},
+"zh-Hans": {
+"lang": "zh-Hans",
+"name": "书日记 - 书架·读书笔记·日记本",
+"sub": "摆放自己的书，每天写一页日记",
+"key": "读书,阅读,记录,书架,日记,手账,交换日记,情侣,书摘,摘抄,条形码,藏书,图书管理,笔记,365天,写日记,打卡,书单,书脊,心情",
+"promo": "自己选日期的日记本。最多365天，每天一页。第一本30天免费。",
+"desc": "把书放上书架，每天写一页日记。\n\n【书架】\n• 扫描条形码，图书会以实际大小摆放。\n• 拍摄封面后，书脊颜色也会一致。\n• 可以取出图书，旋转并翻开。\n• 30多种书架花纹和颜色。\n\n【读书笔记】\n• 在每本书里按日期写笔记。\n• 拍下书页，用荧光笔划出句子并保存。\n• 在日历上查看每月读过的书。\n\n【日记本】\n• 自己选择日期，最多365天，每天一页。\n• 点一下日期即可翻到那一页。\n• 封面、纸张和字体都可以选择，还能贴照片和绘画。\n• 通过隔空投送交换日记，内容加锁，只有两个人能打开。\n\n【隐私】\n• 所有记录只保存在设备上。没有账号，没有广告，没有服务器。\n\n【日记本通行证】\n• 第一本日记本：30天以内免费\n• 100天：1本日记本\n• 无限：数量不限，每本最多365天\n均为一次性付款，没有订阅。",
+"caps": [
+"我的书架/放进手机",
+"每天一页/日记本",
+"扫描条形码/实际大小上架",
+"点一下日期/翻到那一天",
+"喜欢的句子/用荧光笔划下",
+"每本书/都有读书笔记",
+"封面和书架/随心装饰",
+"两个人的/交换日记"
+],
+"iap": [
+[
+"100天日记本",
+"1本日记本，最多100天"
+],
+[
+"无限日记本",
+"数量不限，每本最多365天"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=zh-Hans",
+"support": "https://moku143.github.io/sai-test/support/?l=zh-Hans"
+},
+"zh-Hant": {
+"lang": "zh-Hant",
+"name": "書日記 - 書架·讀書筆記·日記本",
+"sub": "排列自己的書，每天寫一頁日記",
+"key": "讀書,閱讀,紀錄,書架,日記,手帳,交換日記,情侶,書摘,摘錄,條碼,藏書,圖書管理,筆記,365天,寫日記,書單,書背,心情,文具",
+"promo": "自己選日期的日記本。最多365天，每天一頁。第一本30天免費。",
+"desc": "把書放上書架，每天寫一頁日記。\n\n【書架】\n• 掃描條碼，書籍會以實際大小排列。\n• 拍攝封面後，書背顏色也會一致。\n• 可以取出書籍，旋轉並翻開。\n• 30多種書架花紋和顏色。\n\n【讀書筆記】\n• 在每本書裡依日期寫筆記。\n• 拍下書頁，用螢光筆劃出句子並儲存。\n• 在日曆上檢視每月讀過的書。\n\n【日記本】\n• 自己選擇日期，最多365天，每天一頁。\n• 點一下日期即可翻到那一頁。\n• 封面、紙張和字體都可以選擇，還能貼照片和繪畫。\n• 透過AirDrop交換日記，內容加鎖，只有兩個人能打開。\n\n【隱私】\n• 所有紀錄只儲存在裝置上。沒有帳號，沒有廣告，沒有伺服器。\n\n【日記本通行證】\n• 第一本日記本：30天以內免費\n• 100天：1本日記本\n• 無限：數量不限，每本最多365天\n皆為一次性付款，沒有訂閱。",
+"caps": [
+"我的書架/放進手機",
+"每天一頁/日記本",
+"掃描條碼/實際大小上架",
+"點一下日期/翻到那一天",
+"喜歡的句子/用螢光筆劃下",
+"每本書/都有讀書筆記",
+"封面和書架/隨心裝飾",
+"兩個人的/交換日記"
+],
+"iap": [
+[
+"100天日記本",
+"1本日記本，最多100天"
+],
+[
+"無限日記本",
+"數量不限，每本最多365天"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=zh-Hant",
+"support": "https://moku143.github.io/sai-test/support/?l=zh-Hant"
+},
+"es-MX": {
+"lang": "es",
+"name": "Diario de Libros: Lecturas",
+"sub": "Estantería, notas y diario",
+"key": "leer,lectura,biblioteca,codigo de barras,isbn,citas,frases,pareja,agenda,365,registro,cuaderno",
+"promo": "Un diario con tus propias fechas. Elige hasta 365 días y escribe una página al día. El primero es gratis hasta 30 días.",
+"desc": "Coloca tus libros en una estantería y escribe una página al día.\n\nESTANTERÍA\n• Escanea el código de barras y el libro aparece a tamaño real.\n• Fotografía la portada y el lomo toma su color.\n• Saca un libro, gíralo y ábrelo.\n• Más de 30 estampados y colores.\n\nNOTAS DE LECTURA\n• Escribe notas en cada libro, por fecha.\n• Fotografía una página y guarda las frases que subrayes.\n• Mira en el calendario lo que leíste cada mes.\n\nDIARIO\n• Elige las fechas, hasta 365 días. Una página para cada día.\n• Toca una fecha para abrir su página.\n• Elige portada, papel y letra. Añade fotos y dibujos.\n• Intercambia un diario por AirDrop. Está bloqueado: solo dos personas pueden abrirlo.\n\nPRIVACIDAD\n• Todo se guarda en tu dispositivo. Sin cuenta, sin anuncios, sin servidor.\n\nPASE DE DIARIO\n• Primer diario: gratis hasta 30 días\n• 100 días: un diario\n• Ilimitado: todos los diarios que quieras, hasta 365 días cada uno\nCompras únicas. Sin suscripción.",
+"caps": [
+"Tu estantería,/en el móvil",
+"Un diario,/una página al día",
+"Escanéalo./Tamaño real en la estantería.",
+"Toca una fecha/y abre esa página",
+"Subraya/tus frases favoritas",
+"Notas de lectura/en cada libro",
+"Portadas y estantes/a tu gusto",
+"Un diario/para dos"
+],
+"iap": [
+[
+"Diario de 100 días",
+"Un diario de hasta 100 días"
+],
+[
+"Diarios ilimitados",
+"Sin límite, hasta 365 días cada uno"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=es",
+"support": "https://moku143.github.io/sai-test/support/?l=es"
+},
+"es-ES": {
+"lang": "es",
+"name": "Diario de Libros: Lecturas",
+"sub": "Estantería, notas y diario",
+"key": "leer,lectura,biblioteca,codigo de barras,isbn,citas,frases,pareja,agenda,365,registro,cuaderno",
+"promo": "Un diario con tus propias fechas. Elige hasta 365 días y escribe una página al día. El primero es gratis hasta 30 días.",
+"desc": "Coloca tus libros en una estantería y escribe una página al día.\n\nESTANTERÍA\n• Escanea el código de barras y el libro aparece a tamaño real.\n• Fotografía la portada y el lomo toma su color.\n• Saca un libro, gíralo y ábrelo.\n• Más de 30 estampados y colores.\n\nNOTAS DE LECTURA\n• Escribe notas en cada libro, por fecha.\n• Fotografía una página y guarda las frases que subrayes.\n• Mira en el calendario lo que leíste cada mes.\n\nDIARIO\n• Elige las fechas, hasta 365 días. Una página para cada día.\n• Toca una fecha para abrir su página.\n• Elige portada, papel y letra. Añade fotos y dibujos.\n• Intercambia un diario por AirDrop. Está bloqueado: solo dos personas pueden abrirlo.\n\nPRIVACIDAD\n• Todo se guarda en tu dispositivo. Sin cuenta, sin anuncios, sin servidor.\n\nPASE DE DIARIO\n• Primer diario: gratis hasta 30 días\n• 100 días: un diario\n• Ilimitado: todos los diarios que quieras, hasta 365 días cada uno\nCompras únicas. Sin suscripción.",
+"caps": [
+"Tu estantería,/en el móvil",
+"Un diario,/una página al día",
+"Escanéalo./Tamaño real en la estantería.",
+"Toca una fecha/y abre esa página",
+"Subraya/tus frases favoritas",
+"Notas de lectura/en cada libro",
+"Portadas y estantes/a tu gusto",
+"Un diario/para dos"
+],
+"iap": [
+[
+"Diario de 100 días",
+"Un diario de hasta 100 días"
+],
+[
+"Diarios ilimitados",
+"Sin límite, hasta 365 días cada uno"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=es",
+"support": "https://moku143.github.io/sai-test/support/?l=es"
+},
+"fr-FR": {
+"lang": "fr",
+"name": "Journal de Livres : Lecture",
+"sub": "Étagère, notes et journal",
+"key": "lire,livre,bibliotheque,code-barres,isbn,citations,extraits,carnet,intime,couple,agenda,365,lu",
+"promo": "Un journal avec vos propres dates. Choisissez jusqu’à 365 jours et écrivez une page par jour. Le premier est gratuit jusqu’à 30 jours.",
+"desc": "Rangez vos livres sur une étagère et écrivez une page par jour.\n\nÉTAGÈRE\n• Scannez le code-barres : le livre apparaît à sa taille réelle.\n• Photographiez la couverture, le dos prend sa couleur.\n• Sortez un livre, tournez-le, ouvrez-le.\n• Plus de 30 motifs et couleurs d’étagère.\n\nNOTES DE LECTURE\n• Écrivez des notes dans chaque livre, par date.\n• Photographiez une page et gardez les phrases surlignées.\n• Retrouvez vos lectures du mois dans le calendrier.\n\nJOURNAL\n• Choisissez les dates, 365 jours maximum. Une page par jour.\n• Touchez une date pour ouvrir sa page.\n• Choisissez la couverture, le papier et la police. Ajoutez photos et dessins.\n• Échangez un journal par AirDrop. Il est verrouillé : seules deux personnes peuvent l’ouvrir.\n\nCONFIDENTIALITÉ\n• Tout est stocké sur votre appareil. Sans compte, sans publicité, sans serveur.\n\nPASS JOURNAL\n• Premier journal : gratuit jusqu’à 30 jours\n• 100 jours : un journal\n• Illimité : autant de journaux que vous voulez, 365 jours maximum chacun\nAchats uniques. Sans abonnement.",
+"caps": [
+"Votre bibliothèque,/dans le téléphone",
+"Un journal,/une page par jour",
+"Scannez./Taille réelle sur l’étagère.",
+"Touchez une date,/ouvrez la page",
+"Surlignez/vos phrases préférées",
+"Des notes/dans chaque livre",
+"Couvertures, étagères :/à votre goût",
+"Un journal/pour deux"
+],
+"iap": [
+[
+"Journal de 100 jours",
+"Un journal de 100 jours maximum"
+],
+[
+"Journaux illimités",
+"Sans limite, 365 jours maximum chacun"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=fr",
+"support": "https://moku143.github.io/sai-test/support/?l=fr"
+},
+"fr-CA": {
+"lang": "fr",
+"name": "Journal de Livres : Lecture",
+"sub": "Étagère, notes et journal",
+"key": "lire,livre,bibliotheque,code-barres,isbn,citations,extraits,carnet,intime,couple,agenda,365,lu",
+"promo": "Un journal avec vos propres dates. Choisissez jusqu’à 365 jours et écrivez une page par jour. Le premier est gratuit jusqu’à 30 jours.",
+"desc": "Rangez vos livres sur une étagère et écrivez une page par jour.\n\nÉTAGÈRE\n• Scannez le code-barres : le livre apparaît à sa taille réelle.\n• Photographiez la couverture, le dos prend sa couleur.\n• Sortez un livre, tournez-le, ouvrez-le.\n• Plus de 30 motifs et couleurs d’étagère.\n\nNOTES DE LECTURE\n• Écrivez des notes dans chaque livre, par date.\n• Photographiez une page et gardez les phrases surlignées.\n• Retrouvez vos lectures du mois dans le calendrier.\n\nJOURNAL\n• Choisissez les dates, 365 jours maximum. Une page par jour.\n• Touchez une date pour ouvrir sa page.\n• Choisissez la couverture, le papier et la police. Ajoutez photos et dessins.\n• Échangez un journal par AirDrop. Il est verrouillé : seules deux personnes peuvent l’ouvrir.\n\nCONFIDENTIALITÉ\n• Tout est stocké sur votre appareil. Sans compte, sans publicité, sans serveur.\n\nPASS JOURNAL\n• Premier journal : gratuit jusqu’à 30 jours\n• 100 jours : un journal\n• Illimité : autant de journaux que vous voulez, 365 jours maximum chacun\nAchats uniques. Sans abonnement.",
+"caps": [
+"Votre bibliothèque,/dans le téléphone",
+"Un journal,/une page par jour",
+"Scannez./Taille réelle sur l’étagère.",
+"Touchez une date,/ouvrez la page",
+"Surlignez/vos phrases préférées",
+"Des notes/dans chaque livre",
+"Couvertures, étagères :/à votre goût",
+"Un journal/pour deux"
+],
+"iap": [
+[
+"Journal de 100 jours",
+"Un journal de 100 jours maximum"
+],
+[
+"Journaux illimités",
+"Sans limite, 365 jours maximum chacun"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=fr",
+"support": "https://moku143.github.io/sai-test/support/?l=fr"
+},
+"de-DE": {
+"lang": "de",
+"name": "Buchtagebuch: Lesen & Regal",
+"sub": "Lesenotizen und Tagebuch",
+"key": "bücher,bücherregal,lesetagebuch,bibliothek,barcode,isbn,zitate,paar,kalender,365,journal,leseliste",
+"promo": "Ein Tagebuch mit eigenem Zeitraum. Bis zu 365 Tage, jeden Tag eine Seite. Das erste ist bis zu 30 Tage gratis.",
+"desc": "Stell deine Bücher ins Regal und schreib jeden Tag eine Seite.\n\nREGAL\n• Barcode scannen, und das Buch steht in echter Größe da.\n• Cover fotografieren, der Rücken übernimmt die Farbe.\n• Buch herausnehmen, drehen, aufschlagen.\n• Über 30 Muster und Farben für das Regal.\n\nLESENOTIZEN\n• Notizen zu jedem Buch, nach Datum.\n• Seite fotografieren und markierte Sätze sichern.\n• Im Kalender sehen, was du in jedem Monat gelesen hast.\n\nTAGEBUCH\n• Zeitraum selbst wählen, bis zu 365 Tage. Eine Seite pro Tag.\n• Datum antippen, und die Seite öffnet sich.\n• Einband, Papier und Schrift wählen. Fotos und Zeichnungen einkleben.\n• Per AirDrop austauschen. Verschlossen: Nur zwei Personen können es öffnen.\n\nDATENSCHUTZ\n• Alles bleibt auf deinem Gerät. Kein Konto, keine Werbung, kein Server.\n\nTAGEBUCH-PASS\n• Erstes Tagebuch: bis zu 30 Tage gratis\n• 100 Tage: ein Tagebuch\n• Unbegrenzt: beliebig viele Tagebücher, je bis zu 365 Tage\nEinmalige Käufe. Kein Abo.",
+"caps": [
+"Dein Bücherregal/auf dem Handy",
+"Ein Tagebuch,/jeden Tag eine Seite",
+"Scannen./In echter Größe im Regal.",
+"Datum antippen,/Seite öffnen",
+"Lieblingssätze/markieren",
+"Lesenotizen/in jedem Buch",
+"Einband und Regal/nach deinem Geschmack",
+"Ein Tagebuch/für zwei"
+],
+"iap": [
+[
+"100-Tage-Tagebuch",
+"Ein Tagebuch mit bis zu 100 Tagen"
+],
+[
+"Unbegrenzte Tagebücher",
+"Beliebig viele, je bis zu 365 Tage"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=de",
+"support": "https://moku143.github.io/sai-test/support/?l=de"
+},
+"it": {
+"lang": "it",
+"name": "Diario dei Libri: Libreria",
+"sub": "Note di lettura e diario",
+"key": "leggere,libro,scaffale,codice a barre,isbn,citazioni,frasi,coppia,agenda,365,segreto,biblioteca",
+"promo": "Un diario con le tue date. Scegli fino a 365 giorni e scrivi una pagina al giorno. Il primo è gratis fino a 30 giorni.",
+"desc": "Metti i tuoi libri in libreria e scrivi una pagina al giorno.\n\nLIBRERIA\n• Scansiona il codice a barre e il libro appare a grandezza reale.\n• Fotografa la copertina e il dorso prende il suo colore.\n• Estrai un libro, ruotalo, aprilo.\n• Oltre 30 motivi e colori per la libreria.\n\nNOTE DI LETTURA\n• Scrivi note in ogni libro, per data.\n• Fotografa una pagina e salva le frasi evidenziate.\n• Guarda nel calendario cosa hai letto ogni mese.\n\nDIARIO\n• Scegli le date, fino a 365 giorni. Una pagina per ogni giorno.\n• Tocca una data per aprire la sua pagina.\n• Scegli copertina, carta e carattere. Aggiungi foto e disegni.\n• Scambia un diario con AirDrop. È bloccato: possono aprirlo solo due persone.\n\nPRIVACY\n• Tutto è salvato sul tuo dispositivo. Nessun account, nessuna pubblicità, nessun server.\n\nPASS DIARIO\n• Primo diario: gratis fino a 30 giorni\n• 100 giorni: un diario\n• Illimitato: tutti i diari che vuoi, fino a 365 giorni ciascuno\nAcquisti unici. Nessun abbonamento.",
+"caps": [
+"La tua libreria,/sul telefono",
+"Un diario,/una pagina al giorno",
+"Scansiona./Grandezza reale in libreria.",
+"Tocca una data,/apri quella pagina",
+"Evidenzia/le frasi che ami",
+"Note di lettura/in ogni libro",
+"Copertine e libreria/a modo tuo",
+"Un diario/per due"
+],
+"iap": [
+[
+"Diario da 100 giorni",
+"Un diario fino a 100 giorni"
+],
+[
+"Diari illimitati",
+"Senza limiti, fino a 365 giorni ciascuno"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=it",
+"support": "https://moku143.github.io/sai-test/support/?l=it"
+},
+"pt-BR": {
+"lang": "pt-BR",
+"name": "Diário de Livros: Estante",
+"sub": "Notas de leitura e diário",
+"key": "ler,livro,biblioteca,codigo de barras,isbn,frases,citações,trechos,casal,agenda,365,registro",
+"promo": "Um diário com as suas datas. Escolha até 365 dias e escreva uma página por dia. O primeiro é grátis por até 30 dias.",
+"desc": "Coloque seus livros na estante e escreva uma página por dia.\n\nESTANTE\n• Escaneie o código de barras e o livro aparece em tamanho real.\n• Fotografe a capa e a lombada ganha a mesma cor.\n• Tire um livro, gire e abra.\n• Mais de 30 estampas e cores de estante.\n\nNOTAS DE LEITURA\n• Escreva notas em cada livro, por data.\n• Fotografe uma página e salve os trechos destacados.\n• Veja no calendário o que você leu em cada mês.\n\nDIÁRIO\n• Escolha as datas, até 365 dias. Uma página para cada dia.\n• Toque em uma data para abrir a página.\n• Escolha capa, papel e letra. Adicione fotos e desenhos.\n• Troque um diário por AirDrop. Ele é bloqueado: só duas pessoas podem abrir.\n\nPRIVACIDADE\n• Tudo fica salvo no seu aparelho. Sem conta, sem anúncios, sem servidor.\n\nPASSE DE DIÁRIO\n• Primeiro diário: grátis por até 30 dias\n• 100 dias: um diário\n• Ilimitado: quantos diários quiser, até 365 dias cada\nCompras únicas. Sem assinatura.",
+"caps": [
+"Sua estante,/no celular",
+"Um diário,/uma página por dia",
+"Escaneie./Tamanho real na estante.",
+"Toque em uma data/e abra a página",
+"Destaque/as frases que você ama",
+"Notas de leitura/em cada livro",
+"Capas e estante/do seu jeito",
+"Um diário/para dois"
+],
+"iap": [
+[
+"Diário de 100 dias",
+"Um diário de até 100 dias"
+],
+[
+"Diários ilimitados",
+"Sem limite, até 365 dias cada"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=pt-BR",
+"support": "https://moku143.github.io/sai-test/support/?l=pt-BR"
+},
+"pt-PT": {
+"lang": "pt-PT",
+"name": "Diário de Livros: Estante",
+"sub": "Notas de leitura e diário",
+"key": "ler,livro,biblioteca,codigo de barras,isbn,frases,citações,excertos,casal,agenda,365,registo",
+"promo": "Um diário com as suas datas. Escolha até 365 dias e escreva uma página por dia. O primeiro é grátis por até 30 dias.",
+"desc": "Coloque os seus livros na estante e escreva uma página por dia.\n\nESTANTE\n• Digitalize o código de barras e o livro aparece em tamanho real.\n• Fotografe a capa e a lombada ganha a mesma cor.\n• Tire um livro, gire e abra.\n• Mais de 30 estampas e cores de estante.\n\nNOTAS DE LEITURA\n• Escreva notas em cada livro, por data.\n• Fotografe uma página e guarde os excertos destacados.\n• Veja no calendário o que leu em cada mês.\n\nDIÁRIO\n• Escolha as datas, até 365 dias. Uma página para cada dia.\n• Toque numa data para abrir a página.\n• Escolha capa, papel e letra. Adicione fotos e desenhos.\n• Troque um diário por AirDrop. Ele é bloqueado: só duas pessoas podem abrir.\n\nPRIVACIDADE\n• Tudo fica guardado no seu dispositivo. Sem conta, sem anúncios, sem servidor.\n\nPASSE DE DIÁRIO\n• Primeiro diário: grátis por até 30 dias\n• 100 dias: um diário\n• Ilimitado: quantos diários quiser, até 365 dias cada\nCompras únicas. Sem assinatura.",
+"caps": [
+"A sua estante,/no telemóvel",
+"Um diário,/uma página por dia",
+"Digitalize./Tamanho real na estante.",
+"Toque numa data/e abra a página",
+"Destaque/as frases que adora",
+"Notas de leitura/em cada livro",
+"Capas e estante/do seu jeito",
+"Um diário/para dois"
+],
+"iap": [
+[
+"Diário de 100 dias",
+"Um diário de até 100 dias"
+],
+[
+"Diários ilimitados",
+"Sem limite, até 365 dias cada"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=pt-PT",
+"support": "https://moku143.github.io/sai-test/support/?l=pt-PT"
+},
+"nl-NL": {
+"lang": "nl",
+"name": "Boekdagboek: Boekenkast",
+"sub": "Leesnotities en dagboek",
+"key": "boeken,lezen,bibliotheek,streepjescode,isbn,citaten,zinnen,notities,stel,agenda,365,leeslijst",
+"promo": "Een dagboek met je eigen periode. Kies tot 365 dagen en schrijf elke dag een pagina. Het eerste is gratis tot 30 dagen.",
+"desc": "Zet je boeken in de kast en schrijf elke dag een pagina.\n\nBOEKENKAST\n• Scan de streepjescode en het boek staat er op ware grootte.\n• Fotografeer de omslag en de rug krijgt dezelfde kleur.\n• Pak een boek, draai het en sla het open.\n• Meer dan 30 patronen en kleuren voor de kast.\n\nLEESNOTITIES\n• Schrijf notities in elk boek, op datum.\n• Fotografeer een pagina en bewaar de gemarkeerde zinnen.\n• Zie in de kalender wat je elke maand las.\n\nDAGBOEK\n• Kies zelf de periode, tot 365 dagen. Eén pagina per dag.\n• Tik op een datum om de pagina te openen.\n• Kies omslag, papier en lettertype. Voeg foto’s en tekeningen toe.\n• Wissel een dagboek uit met AirDrop. Het is vergrendeld: alleen twee personen kunnen het openen.\n\nPRIVACY\n• Alles blijft op je apparaat. Geen account, geen reclame, geen server.\n\nDAGBOEKPAS\n• Eerste dagboek: gratis tot 30 dagen\n• 100 dagen: één dagboek\n• Onbeperkt: zoveel dagboeken als je wilt, elk tot 365 dagen\nEenmalige aankopen. Geen abonnement.",
+"caps": [
+"Jouw boekenkast,/op je telefoon",
+"Een dagboek,/elke dag een pagina",
+"Scan het./Ware grootte in de kast.",
+"Tik op een datum/en open die pagina",
+"Markeer/je favoriete zinnen",
+"Leesnotities/in elk boek",
+"Omslag en kast/naar jouw smaak",
+"Eén dagboek/voor twee"
+],
+"iap": [
+[
+"Dagboek van 100 dagen",
+"Eén dagboek tot 100 dagen"
+],
+[
+"Onbeperkt dagboeken",
+"Zoveel je wilt, elk tot 365 dagen"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=nl",
+"support": "https://moku143.github.io/sai-test/support/?l=nl"
+},
+"ru": {
+"lang": "ru",
+"name": "Дневник книг: полка и заметки",
+"sub": "Читательский и личный дневник",
+"key": "чтение,книги,библиотека,штрихкод,isbn,цитаты,ежедневник,пара,блокнот,365,учёт,читать,журнал",
+"promo": "Дневник с вашими датами. Выберите до 365 дней и пишите по странице в день. Первый бесплатен до 30 дней.",
+"desc": "Расставьте книги на полке и пишите по странице в день.\n\nПОЛКА\n• Отсканируйте штрихкод, и книга встанет в реальном размере.\n• Снимите обложку, и корешок возьмёт её цвет.\n• Достаньте книгу, поверните и откройте её.\n• Более 30 узоров и цветов для полки.\n\nЗАМЕТКИ О КНИГАХ\n• Пишите заметки к каждой книге, по датам.\n• Сфотографируйте страницу и сохраните выделенные фразы.\n• Смотрите в календаре, что прочитали за месяц.\n\nДНЕВНИК\n• Выберите даты, до 365 дней. По странице на каждый день.\n• Нажмите дату, чтобы открыть её страницу.\n• Выберите обложку, бумагу и шрифт. Добавляйте фото и рисунки.\n• Обменивайтесь дневником по AirDrop. Он под замком: открыть могут только двое.\n\nКОНФИДЕНЦИАЛЬНОСТЬ\n• Всё хранится на вашем устройстве. Без аккаунта, рекламы и сервера.\n\nДНЕВНИКИ\n• Первый дневник: бесплатно до 30 дней\n• 100 дней: один дневник\n• Без ограничений: сколько угодно дневников, до 365 дней каждый\nРазовые покупки. Без подписки.",
+"caps": [
+"Ваша книжная полка/в телефоне",
+"Дневник:/страница в день",
+"Сканируйте./Реальный размер на полке.",
+"Нажмите дату,/откройте страницу",
+"Выделяйте/любимые фразы",
+"Заметки/в каждой книге",
+"Обложки и полка/на ваш вкус",
+"Один дневник/на двоих"
+],
+"iap": [
+[
+"Дневник на 100 дней",
+"Один дневник до 100 дней"
+],
+[
+"Дневники без ограничений",
+"Сколько угодно, до 365 дней каждый"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=ru",
+"support": "https://moku143.github.io/sai-test/support/?l=ru"
+},
+"uk": {
+"lang": "uk",
+"name": "Щоденник книг: полиця, нотатки",
+"sub": "Читацький і особистий щоденник",
+"key": "читання,книги,бібліотека,штрихкод,isbn,цитати,пара,блокнот,365,облік,читати,журнал,записи",
+"promo": "Щоденник із вашими датами. Виберіть до 365 днів і пишіть по сторінці на день. Перший безплатний до 30 днів.",
+"desc": "Розставте книги на полиці й пишіть по сторінці на день.\n\nПОЛИЦЯ\n• Відскануйте штрихкод, і книга стане в реальному розмірі.\n• Зніміть обкладинку, і корінець візьме її колір.\n• Дістаньте книгу, поверніть і відкрийте її.\n• Понад 30 візерунків і кольорів для полиці.\n\nНОТАТКИ ПРО КНИГИ\n• Пишіть нотатки до кожної книги, за датами.\n• Сфотографуйте сторінку й збережіть виділені фрази.\n• Дивіться в календарі, що прочитали за місяць.\n\nЩОДЕННИК\n• Виберіть дати, до 365 днів. По сторінці на кожен день.\n• Торкніться дати, щоб відкрити її сторінку.\n• Виберіть обкладинку, папір і шрифт. Додавайте фото й малюнки.\n• Обмінюйтеся щоденником через AirDrop. Він під замком: відкрити можуть лише двоє.\n\nКОНФІДЕНЦІЙНІСТЬ\n• Усе зберігається на вашому пристрої. Без акаунта, реклами та сервера.\n\nЩОДЕННИКИ\n• Перший щоденник: безплатно до 30 днів\n• 100 днів: один щоденник\n• Без обмежень: скільки завгодно щоденників, до 365 днів кожен\nРазові покупки. Без підписки.",
+"caps": [
+"Ваша книжкова полиця/в телефоні",
+"Щоденник:/сторінка на день",
+"Скануйте./Реальний розмір на полиці.",
+"Торкніться дати,/відкрийте сторінку",
+"Виділяйте/улюблені фрази",
+"Нотатки/в кожній книзі",
+"Обкладинки й полиця/на ваш смак",
+"Один щоденник/на двох"
+],
+"iap": [
+[
+"Щоденник на 100 днів",
+"Один щоденник до 100 днів"
+],
+[
+"Щоденники без обмежень",
+"Скільки завгодно, до 365 днів кожен"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=uk",
+"support": "https://moku143.github.io/sai-test/support/?l=uk"
+},
+"pl": {
+"lang": "pl",
+"name": "Dziennik książek: półka",
+"sub": "Notatki z lektur i pamiętnik",
+"key": "czytanie,książka,biblioteka,kod kreskowy,isbn,cytaty,para,kalendarz,365,lektury,czytelnik,zapiski",
+"promo": "Dziennik z własnymi datami. Wybierz do 365 dni i pisz jedną stronę dziennie. Pierwszy jest darmowy do 30 dni.",
+"desc": "Ustaw książki na półce i pisz jedną stronę dziennie.\n\nPÓŁKA\n• Zeskanuj kod kreskowy, a książka pojawi się w prawdziwym rozmiarze.\n• Sfotografuj okładkę, a grzbiet przejmie jej kolor.\n• Wyjmij książkę, obróć ją i otwórz.\n• Ponad 30 wzorów i kolorów półki.\n\nNOTATKI Z LEKTUR\n• Pisz notatki do każdej książki, według dat.\n• Sfotografuj stronę i zapisz zakreślone zdania.\n• Zobacz w kalendarzu, co czytasz w każdym miesiącu.\n\nDZIENNIK\n• Wybierz daty, do 365 dni. Jedna strona na każdy dzień.\n• Dotknij daty, aby otworzyć jej stronę.\n• Wybierz okładkę, papier i czcionkę. Dodaj zdjęcia i rysunki.\n• Wymieniaj się dziennikiem przez AirDrop. Jest zablokowany: otworzą go tylko dwie osoby.\n\nPRYWATNOŚĆ\n• Wszystko zostaje na twoim urządzeniu. Bez konta, bez reklam, bez serwera.\n\nKARNET NA DZIENNIKI\n• Pierwszy dziennik: darmowy do 30 dni\n• 100 dni: jeden dziennik\n• Bez limitu: dowolna liczba dzienników, każdy do 365 dni\nJednorazowe zakupy. Bez subskrypcji.",
+"caps": [
+"Twoja półka/w telefonie",
+"Dziennik,/strona dziennie",
+"Zeskanuj./Prawdziwy rozmiar na półce.",
+"Dotknij daty,/otwórz stronę",
+"Zakreślaj/ulubione zdania",
+"Notatki/w każdej książce",
+"Okładki i półka/po twojemu",
+"Jeden dziennik/dla dwojga"
+],
+"iap": [
+[
+"Dziennik na 100 dni",
+"Jeden dziennik, do 100 dni"
+],
+[
+"Dzienniki bez limitu",
+"Dowolna liczba, każdy do 365 dni"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=pl",
+"support": "https://moku143.github.io/sai-test/support/?l=pl"
+},
+"cs": {
+"lang": "cs",
+"name": "Knižní deník: police a zápisky",
+"sub": "Čtenářský i osobní deník",
+"key": "čtení,knihy,knihovna,čárový kód,isbn,citáty,poznámky,pár,diář,365,číst,kniha,evidence,zápisník",
+"promo": "Deník s vlastními daty. Vyberte až 365 dní a pište stránku denně. První je zdarma do 30 dní.",
+"desc": "Dejte knihy do police a pište stránku denně.\n\nPOLICE\n• Naskenujte čárový kód a kniha se objeví ve skutečné velikosti.\n• Vyfoťte obálku a hřbet převezme její barvu.\n• Knihu vyjměte, otočte a otevřete.\n• Více než 30 vzorů a barev police.\n\nPOZNÁMKY KE ČTENÍ\n• Pište poznámky ke každé knize podle data.\n• Vyfoťte stránku a uložte zvýrazněné věty.\n• V kalendáři uvidíte, co jste každý měsíc četli.\n\nDENÍK\n• Vyberte data, až 365 dní. Stránka na každý den.\n• Klepnutím na datum otevřete jeho stránku.\n• Vyberte obálku, papír a písmo. Přidejte fotky a kresby.\n• Vyměňujte si deník přes AirDrop. Je zamčený: otevřou ho jen dva lidé.\n\nSOUKROMÍ\n• Vše zůstává ve vašem zařízení. Bez účtu, bez reklam, bez serveru.\n\nDENÍKOVÁ VSTUPENKA\n• První deník: zdarma do 30 dní\n• 100 dní: jeden deník\n• Bez omezení: libovolný počet deníků, každý až 365 dní\nJednorázové nákupy. Bez předplatného.",
+"caps": [
+"Vaše knihovna/v telefonu",
+"Deník,/stránka denně",
+"Naskenujte./Skutečná velikost v polici.",
+"Klepněte na datum/a otevřete stránku",
+"Zvýrazněte/oblíbené věty",
+"Poznámky/v každé knize",
+"Obálky i police/podle vás",
+"Jeden deník/pro dva"
+],
+"iap": [
+[
+"Deník na 100 dní",
+"Jeden deník, až 100 dní"
+],
+[
+"Deníky bez omezení",
+"Libovolný počet, každý až 365 dní"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=cs",
+"support": "https://moku143.github.io/sai-test/support/?l=cs"
+},
+"sk": {
+"lang": "sk",
+"name": "Knižný denník: polica, zápisky",
+"sub": "Čitateľský aj osobný denník",
+"key": "čítanie,knihy,knižnica,čiarový kód,isbn,citáty,poznámky,pár,diár,365,čítať,kniha,evidencia",
+"promo": "Denník s vlastnými dátumami. Vyberte až 365 dní a píšte stránku denne. Prvý je zadarmo do 30 dní.",
+"desc": "Dajte knihy do police a píšte stránku denne.\n\nPOLICA\n• Naskenujte čiarový kód a kniha sa objaví v skutočnej veľkosti.\n• Odfoťte obálku a chrbát prevezme jej farbu.\n• Knihu vyberte, otočte a otvorte.\n• Viac ako 30 vzorov a farieb police.\n\nPOZNÁMKY Z ČÍTANIA\n• Píšte poznámky ku každej knihe podľa dátumu.\n• Odfoťte stránku a uložte zvýraznené vety.\n• V kalendári uvidíte, čo ste každý mesiac čítali.\n\nDENNÍK\n• Vyberte dátumy, až 365 dní. Stránka na každý deň.\n• Ťuknutím na dátum otvoríte jeho stránku.\n• Vyberte obálku, papier a písmo. Pridajte fotky a kresby.\n• Vymieňajte si denník cez AirDrop. Je zamknutý: otvoria ho len dvaja ľudia.\n\nSÚKROMIE\n• Všetko zostáva vo vašom zariadení. Bez účtu, bez reklám, bez servera.\n\nDENNÍKOVÝ BALÍK\n• Prvý denník: zadarmo do 30 dní\n• 100 dní: jeden denník\n• Bez obmedzenia: ľubovoľný počet denníkov, každý až 365 dní\nJednorazové nákupy. Bez predplatného.",
+"caps": [
+"Vaša knižnica/v telefóne",
+"Denník,/stránka denne",
+"Naskenujte./Skutočná veľkosť v polici.",
+"Ťuknite na dátum/a otvorte stránku",
+"Zvýraznite/obľúbené vety",
+"Poznámky/v každej knihe",
+"Obálky aj polica/podľa vás",
+"Jeden denník/pre dvoch"
+],
+"iap": [
+[
+"Denník na 100 dní",
+"Jeden denník, až 100 dní"
+],
+[
+"Denníky bez obmedzenia",
+"Ľubovoľný počet, každý až 365 dní"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=sk",
+"support": "https://moku143.github.io/sai-test/support/?l=sk"
+},
+"hu": {
+"lang": "hu",
+"name": "Könyvnapló: polc és jegyzetek",
+"sub": "Olvasónapló és személyes napló",
+"key": "olvasás,könyv,könyvtár,vonalkód,isbn,idézet,páros,határidőnapló,365,könyvespolc,olvasó,mondat",
+"promo": "Napló a saját dátumaival. Válasszon legfeljebb 365 napot, és írjon napi egy oldalt. Az első 30 napig ingyenes.",
+"desc": "Tegye polcra könyveit, és írjon napi egy oldalt.\n\nPOLC\n• Olvassa be a vonalkódot, és a könyv valódi méretben jelenik meg.\n• Fényképezze le a borítót, és a gerinc átveszi a színét.\n• Vegye le a könyvet, forgassa meg és nyissa ki.\n• Több mint 30 minta és szín a polchoz.\n\nOLVASÓNAPLÓ\n• Írjon jegyzetet minden könyvhöz, dátum szerint.\n• Fényképezzen le egy oldalt, és mentse a kiemelt mondatokat.\n• A naptárban látja, mit olvasott az adott hónapban.\n\nNAPLÓ\n• Válasszon dátumokat, legfeljebb 365 napot. Minden napra egy oldal jut.\n• Koppintson egy dátumra, és megnyílik az oldala.\n• Válasszon borítót, papírt és betűtípust. Tegyen bele fotókat és rajzokat.\n• Cseréljen naplót AirDroppal. Zárolva van: csak két ember nyithatja meg.\n\nADATVÉDELEM\n• Minden az eszközén marad. Nincs fiók, nincs reklám, nincs szerver.\n\nNAPLÓBÉRLET\n• Első napló: 30 napig ingyenes\n• 100 nap: egy napló\n• Korlátlan: bármennyi napló, egyenként legfeljebb 365 nap\nEgyszeri vásárlások. Nincs előfizetés.",
+"caps": [
+"Könyvespolca/a telefonján",
+"Napló,/napi egy oldal",
+"Olvassa be./Valódi méret a polcon.",
+"Koppintson egy dátumra,/és nyílik az oldal",
+"Emelje ki/kedvenc mondatait",
+"Jegyzetek/minden könyvhöz",
+"Borító és polc/ízlése szerint",
+"Egy napló/kettejüknek"
+],
+"iap": [
+[
+"100 napos napló",
+"Egy napló, legfeljebb 100 nap"
+],
+[
+"Korlátlan napló",
+"Bármennyi, egyenként legfeljebb 365 nap"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=hu",
+"support": "https://moku143.github.io/sai-test/support/?l=hu"
+},
+"ro": {
+"lang": "ro",
+"name": "Jurnal de cărți: raft și note",
+"sub": "Note de lectură și jurnal",
+"key": "citit,carte,bibliotecă,cod de bare,isbn,citate,cuplu,agendă,365,cititor,fraze,evidență,listă",
+"promo": "Un jurnal cu datele tale. Alege până la 365 de zile și scrie o pagină pe zi. Primul este gratuit până la 30 de zile.",
+"desc": "Pune-ți cărțile pe raft și scrie o pagină pe zi.\n\nRAFT\n• Scanează codul de bare și cartea apare la mărimea reală.\n• Fotografiază coperta și cotorul îi ia culoarea.\n• Scoate o carte, rotește-o și deschide-o.\n• Peste 30 de modele și culori pentru raft.\n\nNOTE DE LECTURĂ\n• Scrie note în fiecare carte, după dată.\n• Fotografiază o pagină și salvează frazele subliniate.\n• Vezi în calendar ce ai citit în fiecare lună.\n\nJURNAL\n• Alege datele, până la 365 de zile. O pagină pentru fiecare zi.\n• Atinge o dată pentru a-i deschide pagina.\n• Alege coperta, hârtia și fontul. Adaugă fotografii și desene.\n• Faceți schimb de jurnal prin AirDrop. Este blocat: doar două persoane îl pot deschide.\n\nCONFIDENȚIALITATE\n• Totul rămâne pe dispozitivul tău. Fără cont, fără reclame, fără server.\n\nPACHET PENTRU JURNALE\n• Primul jurnal: gratuit până la 30 de zile\n• 100 de zile: un jurnal\n• Nelimitat: oricâte jurnale, fiecare până la 365 de zile\nAchiziții unice. Fără abonament.",
+"caps": [
+"Biblioteca ta,/în telefon",
+"Un jurnal,/o pagină pe zi",
+"Scanează./Mărime reală pe raft.",
+"Atinge o dată/și deschide pagina",
+"Subliniază/frazele preferate",
+"Note de lectură/în fiecare carte",
+"Coperte și raft/pe gustul tău",
+"Un jurnal/pentru doi"
+],
+"iap": [
+[
+"Jurnal de 100 de zile",
+"Un jurnal de până la 100 de zile"
+],
+[
+"Jurnale nelimitate",
+"Oricâte, fiecare până la 365 de zile"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=ro",
+"support": "https://moku143.github.io/sai-test/support/?l=ro"
+},
+"hr": {
+"lang": "hr",
+"name": "Dnevnik knjiga: polica",
+"sub": "Bilješke o čitanju i dnevnik",
+"key": "čitanje,knjige,knjižnica,crtični kod,isbn,citati,par,rokovnik,365,čitatelj,rečenice,lektira,popis",
+"promo": "Dnevnik s vlastitim datumima. Odaberite do 365 dana i pišite stranicu na dan. Prvi je besplatan do 30 dana.",
+"desc": "Složite knjige na policu i pišite stranicu na dan.\n\nPOLICA\n• Skenirajte crtični kod i knjiga se pojavi u stvarnoj veličini.\n• Fotografirajte korice i hrbat preuzima njihovu boju.\n• Izvadite knjigu, okrenite je i otvorite.\n• Više od 30 uzoraka i boja za policu.\n\nBILJEŠKE O ČITANJU\n• Pišite bilješke uz svaku knjigu, po datumu.\n• Fotografirajte stranicu i spremite označene rečenice.\n• U kalendaru vidite što ste čitali svaki mjesec.\n\nDNEVNIK\n• Odaberite datume, do 365 dana. Stranica za svaki dan.\n• Dodirnite datum da otvorite njegovu stranicu.\n• Odaberite korice, papir i font. Dodajte fotografije i crteže.\n• Razmjenjujte dnevnik AirDropom. Zaključan je: otvaraju ga samo dvije osobe.\n\nPRIVATNOST\n• Sve ostaje na vašem uređaju. Bez računa, bez oglasa, bez poslužitelja.\n\nPAKET ZA DNEVNIKE\n• Prvi dnevnik: besplatno do 30 dana\n• 100 dana: jedan dnevnik\n• Neograničeno: koliko god dnevnika, svaki do 365 dana\nJednokratne kupnje. Bez pretplate.",
+"caps": [
+"Vaša polica/u telefonu",
+"Dnevnik,/stranica na dan",
+"Skenirajte./Stvarna veličina na polici.",
+"Dodirnite datum/i otvorite stranicu",
+"Označite/omiljene rečenice",
+"Bilješke/u svakoj knjizi",
+"Korice i polica/po vašem ukusu",
+"Jedan dnevnik/za dvoje"
+],
+"iap": [
+[
+"Dnevnik za 100 dana",
+"Jedan dnevnik do 100 dana"
+],
+[
+"Neograničeni dnevnici",
+"Koliko god želite, svaki do 365 dana"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=hr",
+"support": "https://moku143.github.io/sai-test/support/?l=hr"
+},
+"sl-SI": {
+"lang": "sl",
+"name": "Knjižni dnevnik: polica",
+"sub": "Bralni zapiski in dnevnik",
+"key": "branje,knjiga,knjižnica,črtna koda,isbn,citati,par,rokovnik,365,bralec,povedi,knjige,beležka",
+"promo": "Dnevnik z vašimi datumi. Izberite do 365 dni in pišite stran na dan. Prvi je brezplačen do 30 dni.",
+"desc": "Postavite knjige na polico in pišite stran na dan.\n\nPOLICA\n• Preberite črtno kodo in knjiga se pojavi v pravi velikosti.\n• Fotografirajte platnico in hrbet prevzame njeno barvo.\n• Vzemite knjigo, jo obrnite in odprite.\n• Več kot 30 vzorcev in barv za polico.\n\nBRALNI ZAPISKI\n• Pišite zapiske v vsako knjigo, po datumih.\n• Fotografirajte stran in shranite označene povedi.\n• V koledarju vidite, kaj ste brali vsak mesec.\n\nDNEVNIK\n• Izberite datume, do 365 dni. Stran za vsak dan.\n• Tapnite datum, da odprete njegovo stran.\n• Izberite platnice, papir in pisavo. Dodajte fotografije in risbe.\n• Izmenjujte dnevnik z AirDropom. Zaklenjen je: odpreta ga samo dve osebi.\n\nZASEBNOST\n• Vse ostane v vaši napravi. Brez računa, brez oglasov, brez strežnika.\n\nPAKET ZA DNEVNIKE\n• Prvi dnevnik: brezplačno do 30 dni\n• 100 dni: en dnevnik\n• Neomejeno: poljubno število dnevnikov, vsak do 365 dni\nEnkratni nakupi. Brez naročnine.",
+"caps": [
+"Vaša knjižna polica/v telefonu",
+"Dnevnik,/stran na dan",
+"Preberite kodo./Prava velikost na polici.",
+"Tapnite datum/in odprite stran",
+"Označite/najljubše povedi",
+"Zapiski/v vsaki knjigi",
+"Platnice in polica/po vašem okusu",
+"En dnevnik/za dva"
+],
+"iap": [
+[
+"Dnevnik za 100 dni",
+"En dnevnik do 100 dni"
+],
+[
+"Neomejeni dnevniki",
+"Poljubno število, vsak do 365 dni"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=sl",
+"support": "https://moku143.github.io/sai-test/support/?l=sl"
+},
+"el": {
+"lang": "el",
+"name": "Ημερολόγιο βιβλίων: ράφι",
+"sub": "Σημειώσεις και ημερολόγιο",
+"key": "διάβασμα,βιβλίο,βιβλιοθήκη,barcode,isbn,αποσπάσματα,φράσεις,ζευγάρι,ατζέντα,365,αναγνώστης",
+"promo": "Ημερολόγιο με δικές σας ημερομηνίες. Επιλέξτε έως 365 ημέρες και γράψτε μια σελίδα τη μέρα. Το πρώτο δωρεάν έως 30 ημέρες.",
+"desc": "Βάλτε τα βιβλία σας στο ράφι και γράψτε μια σελίδα τη μέρα.\n\nΡΑΦΙ\n• Σαρώστε το barcode και το βιβλίο εμφανίζεται στο πραγματικό του μέγεθος.\n• Φωτογραφίστε το εξώφυλλο και η ράχη παίρνει το χρώμα του.\n• Βγάλτε ένα βιβλίο, γυρίστε το και ανοίξτε το.\n• Πάνω από 30 μοτίβα και χρώματα για το ράφι.\n\nΣΗΜΕΙΩΣΕΙΣ ΑΝΑΓΝΩΣΗΣ\n• Γράψτε σημειώσεις σε κάθε βιβλίο, με ημερομηνία.\n• Φωτογραφίστε μια σελίδα και κρατήστε τις φράσεις που επισημάνατε.\n• Δείτε στο ημερολόγιο τι διαβάσατε κάθε μήνα.\n\nΗΜΕΡΟΛΟΓΙΟ\n• Επιλέξτε ημερομηνίες, έως 365 ημέρες. Μια σελίδα για κάθε μέρα.\n• Αγγίξτε μια ημερομηνία για να ανοίξει η σελίδα της.\n• Επιλέξτε εξώφυλλο, χαρτί και γραμματοσειρά. Προσθέστε φωτογραφίες και σχέδια.\n• Ανταλλάξτε ημερολόγιο με AirDrop. Είναι κλειδωμένο: το ανοίγουν μόνο δύο άτομα.\n\nΑΠΟΡΡΗΤΟ\n• Όλα μένουν στη συσκευή σας. Χωρίς λογαριασμό, χωρίς διαφημίσεις, χωρίς διακομιστή.\n\nΠΑΚΕΤΟ ΗΜΕΡΟΛΟΓΙΩΝ\n• Πρώτο ημερολόγιο: δωρεάν έως 30 ημέρες\n• 100 ημέρες: ένα ημερολόγιο\n• Απεριόριστα: όσα ημερολόγια θέλετε, έως 365 ημέρες το καθένα\nΕφάπαξ αγορές. Χωρίς συνδρομή.",
+"caps": [
+"Η βιβλιοθήκη σας/στο κινητό",
+"Ημερολόγιο,/μια σελίδα τη μέρα",
+"Σαρώστε./Πραγματικό μέγεθος στο ράφι.",
+"Αγγίξτε ημερομηνία,/ανοίγει η σελίδα",
+"Επισημάνετε/φράσεις που αγαπάτε",
+"Σημειώσεις/σε κάθε βιβλίο",
+"Εξώφυλλα και ράφι/στα μέτρα σας",
+"Ένα ημερολόγιο/για δύο"
+],
+"iap": [
+[
+"Ημερολόγιο 100 ημερών",
+"Ένα ημερολόγιο έως 100 ημέρες"
+],
+[
+"Απεριόριστα ημερολόγια",
+"Όσα θέλετε, έως 365 ημέρες το καθένα"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=el",
+"support": "https://moku143.github.io/sai-test/support/?l=el"
+},
+"tr": {
+"lang": "tr",
+"name": "Kitap Günlüğü: Kitaplık",
+"sub": "Okuma notları ve günlük",
+"key": "kütüphane,barkod,isbn,alıntı,cümle,çift,ajanda,365,okur,defter,takip,roman,okumak,liste,kitaplar",
+"promo": "Tarihlerini sizin seçtiğiniz bir günlük. En çok 365 gün seçin, her gün bir sayfa yazın. İlki 30 güne kadar ücretsiz.",
+"desc": "Kitaplarınızı rafa koyun ve her gün bir sayfa yazın.\n\nRAF\n• Barkodu tarayın, kitap gerçek boyutuyla görünsün.\n• Kapağın fotoğrafını çekin, sırt da rengini alsın.\n• Kitabı çıkarın, döndürün ve açın.\n• Raf için 30’dan fazla desen ve renk.\n\nOKUMA NOTLARI\n• Her kitaba tarihe göre not yazın.\n• Bir sayfanın fotoğrafını çekin, işaretlediğiniz cümleleri kaydedin.\n• Her ay ne okuduğunuzu takvimde görün.\n\nGÜNLÜK\n• Tarihleri seçin, en çok 365 gün. Her güne bir sayfa.\n• Tarihe dokunun, sayfası açılsın.\n• Kapak, kâğıt ve yazı tipi seçin. Fotoğraf ve çizim ekleyin.\n• AirDrop ile günlük paylaşın. Kilitlidir: yalnızca iki kişi açabilir.\n\nGİZLİLİK\n• Her şey cihazınızda kalır. Hesap yok, reklam yok, sunucu yok.\n\nGÜNLÜK HAKKI\n• İlk günlük: 30 güne kadar ücretsiz\n• 100 gün: bir günlük\n• Sınırsız: istediğiniz kadar günlük, her biri en çok 365 gün\nTek seferlik satın alma. Abonelik yok.",
+"caps": [
+"Kitaplığınız/telefonunuzda",
+"Günlük:/her gün bir sayfa",
+"Tarayın./Rafta gerçek boyut.",
+"Tarihe dokunun,/o sayfa açılsın",
+"Sevdiğiniz cümleleri/işaretleyin",
+"Her kitaba/okuma notları",
+"Kapak ve raf/size göre",
+"Bir günlük,/iki kişi"
+],
+"iap": [
+[
+"100 günlük günlük",
+"Bir günlük, en çok 100 gün"
+],
+[
+"Sınırsız günlük",
+"İstediğiniz kadar, her biri 365 güne dek"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=tr",
+"support": "https://moku143.github.io/sai-test/support/?l=tr"
+},
+"da": {
+"lang": "da",
+"name": "Bogdagbog: Reol og noter",
+"sub": "Læsenoter og dagbog",
+"key": "læsning,bøger,bibliotek,stregkode,isbn,citater,par,kalender,365,læse,sætninger,journal,læseliste",
+"promo": "En dagbog med dine egne datoer. Vælg op til 365 dage, og skriv en side om dagen. Den første er gratis i op til 30 dage.",
+"desc": "Stil dine bøger på reolen, og skriv en side om dagen.\n\nREOL\n• Scan stregkoden, og bogen står der i rigtig størrelse.\n• Fotografer omslaget, og ryggen får samme farve.\n• Tag en bog ud, drej den, og åbn den.\n• Over 30 mønstre og farver til reolen.\n\nLÆSENOTER\n• Skriv noter i hver bog efter dato.\n• Fotografer en side, og gem de sætninger, du markerer.\n• Se i kalenderen, hvad du læste hver måned.\n\nDAGBOG\n• Vælg datoerne, op til 365 dage. En side til hver dag.\n• Tryk på en dato for at åbne siden.\n• Vælg omslag, papir og skrift. Tilføj fotos og tegninger.\n• Udveksl en dagbog med AirDrop. Den er låst: kun to personer kan åbne den.\n\nPRIVATLIV\n• Alt bliver på din enhed. Ingen konto, ingen reklamer, ingen server.\n\nDAGBOGSPAS\n• Første dagbog: gratis i op til 30 dage\n• 100 dage: én dagbog\n• Ubegrænset: så mange dagbøger du vil, hver op til 365 dage\nEngangskøb. Intet abonnement.",
+"caps": [
+"Din bogreol/på telefonen",
+"En dagbog,/en side om dagen",
+"Scan den./Rigtig størrelse på reolen.",
+"Tryk på en dato,/og siden åbner",
+"Markér/dine yndlingssætninger",
+"Læsenoter/i hver bog",
+"Omslag og reol/på din måde",
+"Én dagbog/til to"
+],
+"iap": [
+[
+"Dagbog på 100 dage",
+"Én dagbog på op til 100 dage"
+],
+[
+"Ubegrænsede dagbøger",
+"Så mange du vil, op til 365 dage hver"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=da",
+"support": "https://moku143.github.io/sai-test/support/?l=da"
+},
+"sv": {
+"lang": "sv",
+"name": "Bokdagbok: Hylla & läsning",
+"sub": "Läsanteckningar och dagbok",
+"key": "böcker,bibliotek,streckkod,isbn,citat,par,kalender,365,läsa,meningar,journal,läslista,bokhylla",
+"promo": "En dagbok med dina egna datum. Välj upp till 365 dagar och skriv en sida om dagen. Den första är gratis i upp till 30 dagar.",
+"desc": "Ställ dina böcker på hyllan och skriv en sida om dagen.\n\nHYLLA\n• Skanna streckkoden så står boken där i verklig storlek.\n• Fotografera omslaget så får ryggen samma färg.\n• Ta ut en bok, vrid på den och öppna den.\n• Över 30 mönster och färger till hyllan.\n\nLÄSANTECKNINGAR\n• Skriv anteckningar i varje bok, efter datum.\n• Fotografera en sida och spara meningarna du markerar.\n• Se i kalendern vad du läste varje månad.\n\nDAGBOK\n• Välj datum, upp till 365 dagar. En sida för varje dag.\n• Tryck på ett datum för att öppna sidan.\n• Välj omslag, papper och typsnitt. Lägg till foton och teckningar.\n• Byt dagbok med AirDrop. Den är låst: bara två personer kan öppna den.\n\nINTEGRITET\n• Allt stannar på din enhet. Inget konto, ingen reklam, ingen server.\n\nDAGBOKSPASS\n• Första dagboken: gratis i upp till 30 dagar\n• 100 dagar: en dagbok\n• Obegränsat: så många dagböcker du vill, upp till 365 dagar var\nEngångsköp. Ingen prenumeration.",
+"caps": [
+"Din bokhylla/i mobilen",
+"En dagbok,/en sida om dagen",
+"Skanna den./Verklig storlek på hyllan.",
+"Tryck på ett datum/så öppnas sidan",
+"Markera/meningar du gillar",
+"Läsanteckningar/i varje bok",
+"Omslag och hylla/på ditt sätt",
+"En dagbok/för två"
+],
+"iap": [
+[
+"Dagbok för 100 dagar",
+"En dagbok på upp till 100 dagar"
+],
+[
+"Obegränsade dagböcker",
+"Så många du vill, upp till 365 dagar var"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=sv",
+"support": "https://moku143.github.io/sai-test/support/?l=sv"
+},
+"no": {
+"lang": "nb",
+"name": "Bokdagbok: Hylle og lesing",
+"sub": "Lesenotater og dagbok",
+"key": "bøker,bibliotek,strekkode,isbn,sitater,par,kalender,365,lese,setninger,journal,leseliste,bokhylle",
+"promo": "En dagbok med dine egne datoer. Velg opptil 365 dager og skriv en side om dagen. Den første er gratis i opptil 30 dager.",
+"desc": "Sett bøkene på hyllen og skriv en side om dagen.\n\nHYLLE\n• Skann strekkoden, så står boken der i virkelig størrelse.\n• Fotografer omslaget, så får ryggen samme farge.\n• Ta ut en bok, snu den og åpne den.\n• Over 30 mønstre og farger til hyllen.\n\nLESENOTATER\n• Skriv notater i hver bok, etter dato.\n• Fotografer en side og lagre setningene du merker.\n• Se i kalenderen hva du leste hver måned.\n\nDAGBOK\n• Velg datoene, opptil 365 dager. En side for hver dag.\n• Trykk på en dato for å åpne siden.\n• Velg omslag, papir og skrift. Legg til bilder og tegninger.\n• Bytt dagbok med AirDrop. Den er låst: bare to personer kan åpne den.\n\nPERSONVERN\n• Alt blir på enheten din. Ingen konto, ingen reklame, ingen server.\n\nDAGBOKPASS\n• Første dagbok: gratis i opptil 30 dager\n• 100 dager: én dagbok\n• Ubegrenset: så mange dagbøker du vil, hver opptil 365 dager\nEngangskjøp. Ikke noe abonnement.",
+"caps": [
+"Bokhyllen din/på telefonen",
+"En dagbok,/en side om dagen",
+"Skann den./Virkelig størrelse på hyllen.",
+"Trykk på en dato,/og siden åpnes",
+"Merk/setningene du liker",
+"Lesenotater/i hver bok",
+"Omslag og hylle/på din måte",
+"Én dagbok/for to"
+],
+"iap": [
+[
+"Dagbok på 100 dager",
+"Én dagbok på opptil 100 dager"
+],
+[
+"Ubegrensede dagbøker",
+"Så mange du vil, opptil 365 dager hver"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=nb",
+"support": "https://moku143.github.io/sai-test/support/?l=nb"
+},
+"fi": {
+"lang": "fi",
+"name": "Kirjapäiväkirja: hylly",
+"sub": "Lukumuistiinpanot, päiväkirja",
+"key": "lukeminen,kirja,kirjasto,viivakoodi,isbn,lainaukset,pari,kalenteri,365,lukija,kirjahylly,luettu",
+"promo": "Päiväkirja omilla päivilläsi. Valitse enintään 365 päivää ja kirjoita sivu päivässä. Ensimmäinen on ilmainen 30 päivään asti.",
+"desc": "Laita kirjasi hyllyyn ja kirjoita sivu päivässä.\n\nHYLLY\n• Skannaa viivakoodi, niin kirja ilmestyy oikeassa koossa.\n• Kuvaa kansi, niin selkä saa sen värin.\n• Ota kirja, käännä sitä ja avaa se.\n• Yli 30 kuviota ja väriä hyllyyn.\n\nLUKUMUISTIINPANOT\n• Kirjoita muistiinpanoja joka kirjaan päivän mukaan.\n• Kuvaa sivu ja tallenna korostamasi lauseet.\n• Näe kalenterista, mitä luit kunakin kuukautena.\n\nPÄIVÄKIRJA\n• Valitse päivät, enintään 365. Sivu joka päivälle.\n• Avaa sivu napauttamalla päivää.\n• Valitse kansi, paperi ja fontti. Lisää kuvia ja piirroksia.\n• Vaihda päiväkirjaa AirDropilla. Se on lukittu: vain kaksi henkilöä voi avata sen.\n\nTIETOSUOJA\n• Kaikki pysyy laitteellasi. Ei tiliä, ei mainoksia, ei palvelinta.\n\nPÄIVÄKIRJAPASSI\n• Ensimmäinen päiväkirja: ilmainen 30 päivään asti\n• 100 päivää: yksi päiväkirja\n• Rajaton: niin monta päiväkirjaa kuin haluat, kukin enintään 365 päivää\nKertaostoksia. Ei tilausta.",
+"caps": [
+"Kirjahyllysi/puhelimessa",
+"Päiväkirja,/sivu päivässä",
+"Skannaa./Oikea koko hyllyssä.",
+"Napauta päivää,/niin sivu avautuu",
+"Korosta/lempilauseesi",
+"Muistiinpanot/joka kirjaan",
+"Kannet ja hylly/omaan makuusi",
+"Yksi päiväkirja/kahdelle"
+],
+"iap": [
+[
+"100 päivän päiväkirja",
+"Yksi päiväkirja, enintään 100 päivää"
+],
+[
+"Rajattomasti päiväkirjoja",
+"Ilman ylärajaa, kukin enintään 365 päivää"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=fi",
+"support": "https://moku143.github.io/sai-test/support/?l=fi"
+},
+"ca": {
+"lang": "ca",
+"name": "Diari de llibres: prestatge",
+"sub": "Notes de lectura i diari",
+"key": "llegir,llibre,biblioteca,codi de barres,isbn,cites,frases,parella,agenda,365,lector,registre",
+"promo": "Un diari amb les teves dates. Tria fins a 365 dies i escriu una pàgina al dia. El primer és gratuït fins a 30 dies.",
+"desc": "Posa els llibres al prestatge i escriu una pàgina al dia.\n\nPRESTATGE\n• Escaneja el codi de barres i el llibre apareix a mida real.\n• Fotografia la coberta i el llom n’agafa el color.\n• Treu un llibre, gira’l i obre’l.\n• Més de 30 estampats i colors per al prestatge.\n\nNOTES DE LECTURA\n• Escriu notes a cada llibre, per data.\n• Fotografia una pàgina i desa les frases que marquis.\n• Mira al calendari què has llegit cada mes.\n\nDIARI\n• Tria les dates, fins a 365 dies. Una pàgina per a cada dia.\n• Toca una data per obrir-ne la pàgina.\n• Tria la coberta, el paper i la lletra. Afegeix-hi fotos i dibuixos.\n• Intercanvieu un diari per AirDrop. Està bloquejat: només el poden obrir dues persones.\n\nPRIVACITAT\n• Tot es queda al teu dispositiu. Sense compte, sense anuncis, sense servidor.\n\nPASSI DE DIARIS\n• Primer diari: gratuït fins a 30 dies\n• 100 dies: un diari\n• Il·limitat: tants diaris com vulguis, fins a 365 dies cadascun\nCompres úniques. Sense subscripció.",
+"caps": [
+"La teva biblioteca,/al mòbil",
+"Un diari,/una pàgina al dia",
+"Escaneja’l./Mida real al prestatge.",
+"Toca una data/i obre la pàgina",
+"Marca/les frases que t’agraden",
+"Notes de lectura/a cada llibre",
+"Cobertes i prestatge/al teu gust",
+"Un diari/per a dos"
+],
+"iap": [
+[
+"Diari de 100 dies",
+"Un diari de fins a 100 dies"
+],
+[
+"Diaris il·limitats",
+"Sense límit, fins a 365 dies cadascun"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=ca",
+"support": "https://moku143.github.io/sai-test/support/?l=ca"
+},
+"ar-SA": {
+"lang": "ar",
+"name": "يوميات الكتب: رف ومفكرة",
+"sub": "ملاحظات القراءة ويومياتك",
+"key": "قراءة,كتاب,مكتبة,باركود,isbn,اقتباسات,جمل,روايات,مذكرات,أزواج,365,قارئ,قائمة",
+"promo": "يوميات بتواريخ تختارها. اختر حتى 365 يومًا واكتب صفحة كل يوم. الأولى مجانية حتى 30 يومًا.",
+"desc": "ضع كتبك على الرف واكتب صفحة كل يوم.\n\nالرف\n• امسح الباركود ليظهر الكتاب بحجمه الحقيقي.\n• صوّر الغلاف ليأخذ الكعب لونه.\n• أخرج كتابًا ودوّره وافتحه.\n• أكثر من 30 نقشًا ولونًا للرف.\n\nملاحظات القراءة\n• اكتب ملاحظاتك في كل كتاب حسب التاريخ.\n• صوّر صفحة واحفظ الجمل التي تحددها.\n• اعرف من التقويم ما قرأته كل شهر.\n\nاليوميات\n• اختر التواريخ حتى 365 يومًا. صفحة لكل يوم.\n• انقر تاريخًا لتفتح صفحته.\n• اختر الغلاف والورق والخط. أضف صورًا ورسومات.\n• تبادلا اليوميات عبر AirDrop. إنها مقفلة: لا يفتحها إلا شخصان.\n\nالخصوصية\n• كل شيء يبقى على جهازك. بلا حساب ولا إعلانات ولا خادم.\n\nباقة اليوميات\n• اليوميات الأولى: مجانية حتى 30 يومًا\n• 100 يوم: يوميات واحدة\n• غير محدود: أي عدد من اليوميات، حتى 365 يومًا لكل منها\nمشتريات لمرة واحدة. بلا اشتراك.",
+"caps": [
+"مكتبتك/في هاتفك",
+"يوميات،/صفحة كل يوم",
+"امسح الباركود./الحجم الحقيقي على الرف.",
+"انقر التاريخ/لتفتح صفحته",
+"حدد/الجمل التي تحبها",
+"ملاحظات/في كل كتاب",
+"الأغلفة والرف/على ذوقك",
+"يوميات واحدة/لشخصين"
+],
+"iap": [
+[
+"يوميات 100 يوم",
+"يوميات واحدة حتى 100 يوم"
+],
+[
+"يوميات غير محدودة",
+"أي عدد، حتى 365 يومًا لكل منها"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=ar",
+"support": "https://moku143.github.io/sai-test/support/?l=ar"
+},
+"he": {
+"lang": "he",
+"name": "יומן ספרים: מדף והערות",
+"sub": "הערות קריאה ויומן אישי",
+"key": "ספר,ספרייה,ברקוד,isbn,ציטוטים,משפטים,זוגות,לוח שנה,365,קורא,פנקס,רשימה,ספרות,לקרוא",
+"promo": "יומן בתאריכים שלכם. בחרו עד 365 ימים וכתבו עמוד ביום. הראשון חינם עד 30 ימים.",
+"desc": "הניחו את הספרים על המדף וכתבו עמוד ביום.\n\nמדף\n• סרקו את הברקוד והספר מופיע בגודלו האמיתי.\n• צלמו את הכריכה והשדרה תקבל את צבעה.\n• הוציאו ספר, סובבו ופתחו אותו.\n• יותר מ-30 דוגמאות וצבעים למדף.\n\nהערות קריאה\n• כתבו הערות בכל ספר לפי תאריך.\n• צלמו עמוד ושמרו את המשפטים שסימנתם.\n• ראו בלוח השנה מה קראתם בכל חודש.\n\nיומן\n• בחרו תאריכים, עד 365 ימים. עמוד לכל יום.\n• הקישו על תאריך כדי לפתוח את העמוד שלו.\n• בחרו כריכה, נייר וגופן. הוסיפו תמונות וציורים.\n• החליפו יומן ב-AirDrop. הוא נעול: רק שני אנשים יכולים לפתוח אותו.\n\nפרטיות\n• הכול נשאר במכשיר שלכם. בלי חשבון, בלי פרסומות, בלי שרת.\n\nרכישת יומנים\n• יומן ראשון: חינם עד 30 ימים\n• 100 ימים: יומן אחד\n• ללא הגבלה: כמה יומנים שתרצו, עד 365 ימים כל אחד\nרכישות חד-פעמיות. בלי מינוי.",
+"caps": [
+"מדף הספרים שלכם/בטלפון",
+"יומן,/עמוד ביום",
+"סורקים ברקוד./גודל אמיתי על המדף.",
+"מקישים על תאריך/והעמוד נפתח",
+"מסמנים/משפטים אהובים",
+"הערות קריאה/בכל ספר",
+"כריכות ומדף/לטעמכם",
+"יומן אחד/לשניים"
+],
+"iap": [
+[
+"יומן ל-100 ימים",
+"יומן אחד, עד 100 ימים"
+],
+[
+"יומנים ללא הגבלה",
+"כמה שתרצו, עד 365 ימים כל אחד"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=he",
+"support": "https://moku143.github.io/sai-test/support/?l=he"
+},
+"ur-PK": {
+"lang": "ur",
+"name": "کتاب ڈائری: شیلف اور نوٹس",
+"sub": "مطالعے کے نوٹس اور ڈائری",
+"key": "مطالعہ,کتابیں,لائبریری,بارکوڈ,isbn,اقتباس,جملے,ناول,جوڑے,کیلنڈر,365,قاری,فہرست",
+"promo": "اپنی تاریخوں والی ڈائری۔ 365 دن تک منتخب کریں اور روز ایک صفحہ لکھیں۔ پہلی ڈائری 30 دن تک مفت۔",
+"desc": "اپنی کتابیں شیلف پر رکھیں اور روز ایک صفحہ لکھیں۔\n\nشیلف\n• بارکوڈ اسکین کریں، کتاب اصل سائز میں آ جاتی ہے۔\n• سرورق کی تصویر لیں، پشتہ وہی رنگ لے لیتا ہے۔\n• کتاب نکالیں، گھمائیں اور کھولیں۔\n• شیلف کے 30 سے زیادہ نقش اور رنگ۔\n\nمطالعے کے نوٹس\n• ہر کتاب میں تاریخ کے ساتھ نوٹس لکھیں۔\n• صفحے کی تصویر لے کر نشان زد جملے محفوظ کریں۔\n• کیلنڈر میں دیکھیں کہ ہر مہینے کیا پڑھا۔\n\nڈائری\n• 365 دن تک کی تاریخیں منتخب کریں۔ ہر دن کا ایک صفحہ۔\n• تاریخ چھوئیں، اس کا صفحہ کھل جاتا ہے۔\n• سرورق، کاغذ اور فونٹ منتخب کریں۔ تصویریں اور خاکے شامل کریں۔\n• AirDrop سے ڈائری کا تبادلہ کریں۔ یہ مقفل ہے: صرف دو لوگ کھول سکتے ہیں۔\n\nرازداری\n• سب کچھ آپ کے آلے پر رہتا ہے۔ اکاؤنٹ نہیں، اشتہار نہیں، سرور نہیں۔\n\nڈائری پاس\n• پہلی ڈائری: 30 دن تک مفت\n• 100 دن: ایک ڈائری\n• لامحدود: جتنی چاہیں ڈائریاں، ہر ایک 365 دن تک\nایک بار کی خریداری۔ سبسکرپشن نہیں۔",
+"caps": [
+"آپ کا کتاب شیلف/فون میں",
+"ڈائری،/روز ایک صفحہ",
+"بارکوڈ اسکین کریں۔/شیلف پر اصل سائز۔",
+"تاریخ چھوئیں،/صفحہ کھل جائے",
+"پسندیدہ جملے/نشان زد کریں",
+"ہر کتاب میں/مطالعے کے نوٹس",
+"سرورق اور شیلف/آپ کی پسند کے",
+"ایک ڈائری/دو لوگوں کے لیے"
+],
+"iap": [
+[
+"100 دن کی ڈائری",
+"ایک ڈائری، 100 دن تک"
+],
+[
+"لامحدود ڈائریاں",
+"جتنی چاہیں، ہر ایک 365 دن تک"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=ur",
+"support": "https://moku143.github.io/sai-test/support/?l=ur"
+},
+"hi": {
+"lang": "hi",
+"name": "किताब डायरी: शेल्फ़ और नोट्स",
+"sub": "पढ़ने के नोट्स और डायरी",
+"key": "पुस्तक,रीडिंग,लाइब्रेरी,बारकोड,isbn,उद्धरण,वाक्य,उपन्यास,कपल,365,पाठक,सूची,रोज़,लेखन",
+"promo": "अपनी तारीखों वाली डायरी। 365 दिन तक चुनें और रोज़ एक पेज लिखें। पहली डायरी 30 दिन तक मुफ़्त।",
+"desc": "अपनी किताबें शेल्फ़ पर रखें और रोज़ एक पेज लिखें।\n\nशेल्फ़\n• बारकोड स्कैन करें, किताब असली आकार में दिखती है।\n• कवर की फ़ोटो लें, स्पाइन उसी रंग की हो जाती है।\n• किताब निकालें, घुमाएँ और खोलें।\n• शेल्फ़ के 30 से ज़्यादा पैटर्न और रंग।\n\nपढ़ने के नोट्स\n• हर किताब में तारीख के अनुसार नोट्स लिखें।\n• पेज की फ़ोटो लें और हाइलाइट किए वाक्य सहेजें।\n• कैलेंडर में देखें कि हर महीने क्या पढ़ा।\n\nडायरी\n• 365 दिन तक की तारीखें चुनें। हर दिन का एक पेज।\n• तारीख पर टैप करें, उसका पेज खुल जाता है।\n• कवर, काग़ज़ और फ़ॉन्ट चुनें। फ़ोटो और चित्र जोड़ें।\n• AirDrop से डायरी बदलें। यह लॉक रहती है: सिर्फ़ दो लोग खोल सकते हैं।\n\nगोपनीयता\n• सब कुछ आपके डिवाइस पर रहता है। न खाता, न विज्ञापन, न सर्वर।\n\nडायरी पास\n• पहली डायरी: 30 दिन तक मुफ़्त\n• 100 दिन: एक डायरी\n• असीमित: जितनी चाहें डायरियाँ, हर एक 365 दिन तक\nएक बार की ख़रीदारी। सदस्यता नहीं।",
+"caps": [
+"आपकी बुकशेल्फ़/फ़ोन में",
+"डायरी,/रोज़ एक पेज",
+"बारकोड स्कैन करें।/शेल्फ़ पर असली आकार।",
+"तारीख पर टैप करें,/पेज खुल जाए",
+"पसंदीदा वाक्य/हाइलाइट करें",
+"हर किताब में/पढ़ने के नोट्स",
+"कवर और शेल्फ़/आपकी पसंद के",
+"एक डायरी/दो लोगों के लिए"
+],
+"iap": [
+[
+"100 दिन की डायरी",
+"एक डायरी, 100 दिन तक"
+],
+[
+"असीमित डायरी",
+"जितनी चाहें, हर एक 365 दिन तक"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=hi",
+"support": "https://moku143.github.io/sai-test/support/?l=hi"
+},
+"bn-BD": {
+"lang": "bn",
+"name": "বই ডায়েরি: বুকশেলফ ও নোট",
+"sub": "পড়ার নোট ও দিনলিপি",
+"key": "লাইব্রেরি,বারকোড,isbn,উক্তি,বাক্য,উপন্যাস,যুগল,365,পাঠক,তালিকা,রোজনামচা,লেখা,বইপড়া,গল্প",
+"promo": "নিজের তারিখের ডায়েরি। 365 দিন পর্যন্ত বেছে নিন, দিনে এক পৃষ্ঠা লিখুন। প্রথম ডায়েরি 30 দিন পর্যন্ত বিনামূল্যে।",
+"desc": "বই শেলফে রাখুন, দিনে এক পৃষ্ঠা লিখুন।\n\nশেলফ\n• বারকোড স্ক্যান করুন, বই আসল আকারে দেখা যায়।\n• কভারের ছবি তুলুন, স্পাইন সেই রং নেয়।\n• বই বের করুন, ঘোরান ও খুলুন।\n• শেলফের 30টির বেশি নকশা ও রং।\n\nপড়ার নোট\n• প্রতিটি বইয়ে তারিখ অনুযায়ী নোট লিখুন।\n• পৃষ্ঠার ছবি তুলে হাইলাইট করা বাক্য সেভ করুন।\n• প্রতি মাসে কী পড়েছেন তা ক্যালেন্ডারে দেখুন।\n\nডায়েরি\n• 365 দিন পর্যন্ত তারিখ বেছে নিন। প্রতিদিনের এক পৃষ্ঠা।\n• তারিখে ট্যাপ করলে সেই পৃষ্ঠা খোলে।\n• কভার, কাগজ ও ফন্ট বাছুন। ছবি ও আঁকা যোগ করুন।\n• AirDrop দিয়ে ডায়েরি বিনিময় করুন। এটি লক করা: শুধু দুজন খুলতে পারেন।\n\nগোপনীয়তা\n• সবকিছু আপনার ডিভাইসে থাকে। অ্যাকাউন্ট নেই, বিজ্ঞাপন নেই, সার্ভার নেই।\n\nডায়েরি পাস\n• প্রথম ডায়েরি: 30 দিন পর্যন্ত বিনামূল্যে\n• 100 দিন: একটি ডায়েরি\n• সীমাহীন: যত খুশি ডায়েরি, প্রতিটি 365 দিন পর্যন্ত\nএকবারের কেনাকাটা। সাবস্ক্রিপশন নেই।",
+"caps": [
+"আপনার বইয়ের শেলফ/ফোনে",
+"ডায়েরি,/দিনে এক পৃষ্ঠা",
+"বারকোড স্ক্যান করুন।/শেলফে আসল আকার।",
+"তারিখে ট্যাপ করুন,/পৃষ্ঠা খুলবে",
+"প্রিয় বাক্য/হাইলাইট করুন",
+"প্রতিটি বইয়ে/পড়ার নোট",
+"কভার ও শেলফ/আপনার মতো করে",
+"এক ডায়েরি/দুজনের"
+],
+"iap": [
+[
+"100 দিনের ডায়েরি",
+"একটি ডায়েরি, 100 দিন পর্যন্ত"
+],
+[
+"সীমাহীন ডায়েরি",
+"যত খুশি, প্রতিটি 365 দিন পর্যন্ত"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=bn",
+"support": "https://moku143.github.io/sai-test/support/?l=bn"
+},
+"gu-IN": {
+"lang": "gu",
+"name": "પુસ્તક ડાયરી: શેલ્ફ અને નોંધ",
+"sub": "વાંચન નોંધ અને ડાયરી",
+"key": "પુસ્તકો,લાઇબ્રેરી,બારકોડ,isbn,વાક્ય,નવલકથા,યુગલ,365,વાચક,યાદી,રોજનીશી,લેખન,બુક,વાંચવું",
+"promo": "તમારી તારીખોની ડાયરી. 365 દિવસ સુધી પસંદ કરો અને રોજ એક પાનું લખો. પહેલી ડાયરી 30 દિવસ સુધી મફત.",
+"desc": "પુસ્તકો શેલ્ફ પર મૂકો અને રોજ એક પાનું લખો.\n\nશેલ્ફ\n• બારકોડ સ્કૅન કરો, પુસ્તક સાચા કદમાં દેખાય છે.\n• કવરનો ફોટો લો, સ્પાઇન એ જ રંગની થાય છે.\n• પુસ્તક કાઢો, ફેરવો અને ખોલો.\n• શેલ્ફ માટે 30 થી વધુ પૅટર્ન અને રંગ.\n\nવાંચન નોંધ\n• દરેક પુસ્તકમાં તારીખ પ્રમાણે નોંધ લખો.\n• પાનાનો ફોટો લઈને હાઇલાઇટ કરેલાં વાક્યો સાચવો.\n• દર મહિને શું વાંચ્યું તે કૅલેન્ડરમાં જુઓ.\n\nડાયરી\n• 365 દિવસ સુધીની તારીખો પસંદ કરો. દરેક દિવસનું એક પાનું.\n• તારીખ પર ટૅપ કરો, તેનું પાનું ખૂલે છે.\n• કવર, કાગળ અને ફૉન્ટ પસંદ કરો. ફોટા અને ચિત્રો ઉમેરો.\n• AirDrop થી ડાયરીની આપ-લે કરો. તે લૉક રહે છે: ફક્ત બે વ્યક્તિ ખોલી શકે છે.\n\nગોપનીયતા\n• બધું તમારા ઉપકરણ પર રહે છે. ખાતું નહીં, જાહેરાત નહીં, સર્વર નહીં.\n\nડાયરી પાસ\n• પહેલી ડાયરી: 30 દિવસ સુધી મફત\n• 100 દિવસ: એક ડાયરી\n• અમર્યાદિત: જોઈએ તેટલી ડાયરી, દરેક 365 દિવસ સુધી\nએક વખતની ખરીદી. સબ્સ્ક્રિપ્શન નહીં.",
+"caps": [
+"તમારી બુકશેલ્ફ/ફોનમાં",
+"ડાયરી,/રોજ એક પાનું",
+"બારકોડ સ્કૅન કરો./શેલ્ફ પર સાચું કદ.",
+"તારીખ પર ટૅપ કરો,/પાનું ખૂલે",
+"ગમતાં વાક્યો/હાઇલાઇટ કરો",
+"દરેક પુસ્તકમાં/વાંચન નોંધ",
+"કવર અને શેલ્ફ/તમારી પસંદનાં",
+"એક ડાયરી/બે માટે"
+],
+"iap": [
+[
+"100 દિવસની ડાયરી",
+"એક ડાયરી, 100 દિવસ સુધી"
+],
+[
+"અમર્યાદિત ડાયરી",
+"જોઈએ તેટલી, દરેક 365 દિવસ સુધી"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=gu",
+"support": "https://moku143.github.io/sai-test/support/?l=gu"
+},
+"kn-IN": {
+"lang": "kn",
+"name": "ಪುಸ್ತಕ ಡೈರಿ: ಶೆಲ್ಫ್, ಟಿಪ್ಪಣಿ",
+"sub": "ಓದಿನ ಟಿಪ್ಪಣಿ ಮತ್ತು ಡೈರಿ",
+"key": "ಓದು,ಪುಸ್ತಕಗಳು,ಗ್ರಂಥಾಲಯ,ಬಾರ್‌ಕೋಡ್,isbn,ವಾಕ್ಯ,ಕಾದಂಬರಿ,ಜೋಡಿ,365,ಓದುಗ,ಪಟ್ಟಿ,ದಿನಚರಿ,ಬರಹ,ಬುಕ್",
+"promo": "ನಿಮ್ಮ ದಿನಾಂಕಗಳ ಡೈರಿ. 365 ದಿನಗಳವರೆಗೆ ಆಯ್ಕೆಮಾಡಿ, ದಿನಕ್ಕೊಂದು ಪುಟ ಬರೆಯಿರಿ. ಮೊದಲ ಡೈರಿ 30 ದಿನಗಳವರೆಗೆ ಉಚಿತ.",
+"desc": "ಪುಸ್ತಕಗಳನ್ನು ಶೆಲ್ಫ್‌ನಲ್ಲಿ ಇಟ್ಟು, ದಿನಕ್ಕೊಂದು ಪುಟ ಬರೆಯಿರಿ.\n\nಶೆಲ್ಫ್\n• ಬಾರ್‌ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿದರೆ ಪುಸ್ತಕ ನಿಜವಾದ ಗಾತ್ರದಲ್ಲಿ ಕಾಣುತ್ತದೆ.\n• ಕವರ್ ಫೋಟೋ ತೆಗೆದರೆ ಬೆನ್ನು ಅದೇ ಬಣ್ಣ ಪಡೆಯುತ್ತದೆ.\n• ಪುಸ್ತಕ ತೆಗೆದು, ತಿರುಗಿಸಿ, ತೆರೆಯಿರಿ.\n• ಶೆಲ್ಫ್‌ಗೆ 30 ಕ್ಕೂ ಹೆಚ್ಚು ಮಾದರಿ ಮತ್ತು ಬಣ್ಣಗಳು.\n\nಓದಿನ ಟಿಪ್ಪಣಿಗಳು\n• ಪ್ರತಿ ಪುಸ್ತಕದಲ್ಲಿ ದಿನಾಂಕವಾರು ಟಿಪ್ಪಣಿ ಬರೆಯಿರಿ.\n• ಪುಟದ ಫೋಟೋ ತೆಗೆದು ಹೈಲೈಟ್ ಮಾಡಿದ ವಾಕ್ಯ ಉಳಿಸಿ.\n• ಪ್ರತಿ ತಿಂಗಳು ಏನು ಓದಿದಿರಿ ಎಂದು ಕ್ಯಾಲೆಂಡರ್‌ನಲ್ಲಿ ನೋಡಿ.\n\nಡೈರಿ\n• 365 ದಿನಗಳವರೆಗೆ ದಿನಾಂಕ ಆಯ್ಕೆಮಾಡಿ. ಪ್ರತಿ ದಿನಕ್ಕೆ ಒಂದು ಪುಟ.\n• ದಿನಾಂಕ ಟ್ಯಾಪ್ ಮಾಡಿದರೆ ಅದರ ಪುಟ ತೆರೆಯುತ್ತದೆ.\n• ಕವರ್, ಕಾಗದ ಮತ್ತು ಫಾಂಟ್ ಆಯ್ಕೆಮಾಡಿ. ಫೋಟೋ ಮತ್ತು ಚಿತ್ರ ಸೇರಿಸಿ.\n• AirDrop ಮೂಲಕ ಡೈರಿ ವಿನಿಮಯ ಮಾಡಿ. ಇದು ಲಾಕ್ ಆಗಿರುತ್ತದೆ: ಇಬ್ಬರು ಮಾತ್ರ ತೆರೆಯಬಲ್ಲರು.\n\nಗೌಪ್ಯತೆ\n• ಎಲ್ಲವೂ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ. ಖಾತೆ ಇಲ್ಲ, ಜಾಹೀರಾತು ಇಲ್ಲ, ಸರ್ವರ್ ಇಲ್ಲ.\n\nಡೈರಿ ಪಾಸ್\n• ಮೊದಲ ಡೈರಿ: 30 ದಿನಗಳವರೆಗೆ ಉಚಿತ\n• 100 ದಿನ: ಒಂದು ಡೈರಿ\n• ಅನಿಯಮಿತ: ಎಷ್ಟು ಡೈರಿಗಳಾದರೂ, ಪ್ರತಿಯೊಂದೂ 365 ದಿನಗಳವರೆಗೆ\nಒಮ್ಮೆ ಖರೀದಿ. ಚಂದಾದಾರಿಕೆ ಇಲ್ಲ.",
+"caps": [
+"ನಿಮ್ಮ ಪುಸ್ತಕದ ಶೆಲ್ಫ್/ಫೋನ್‌ನಲ್ಲಿ",
+"ಡೈರಿ,/ದಿನಕ್ಕೊಂದು ಪುಟ",
+"ಬಾರ್‌ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ./ಶೆಲ್ಫ್‌ನಲ್ಲಿ ನಿಜ ಗಾತ್ರ.",
+"ದಿನಾಂಕ ಟ್ಯಾಪ್ ಮಾಡಿ,/ಪುಟ ತೆರೆಯುತ್ತದೆ",
+"ಇಷ್ಟದ ವಾಕ್ಯಗಳನ್ನು/ಹೈಲೈಟ್ ಮಾಡಿ",
+"ಪ್ರತಿ ಪುಸ್ತಕದಲ್ಲೂ/ಓದಿನ ಟಿಪ್ಪಣಿ",
+"ಕವರ್ ಮತ್ತು ಶೆಲ್ಫ್/ನಿಮ್ಮಿಷ್ಟದಂತೆ",
+"ಒಂದು ಡೈರಿ/ಇಬ್ಬರಿಗೆ"
+],
+"iap": [
+[
+"100 ದಿನಗಳ ಡೈರಿ",
+"ಒಂದು ಡೈರಿ, 100 ದಿನಗಳವರೆಗೆ"
+],
+[
+"ಅನಿಯಮಿತ ಡೈರಿಗಳು",
+"ಎಷ್ಟಾದರೂ, ತಲಾ 365 ದಿನಗಳವರೆಗೆ"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=kn",
+"support": "https://moku143.github.io/sai-test/support/?l=kn"
+},
+"ml-IN": {
+"lang": "ml",
+"name": "പുസ്തക ഡയറി: ഷെൽഫ്",
+"sub": "വായനക്കുറിപ്പും ഡയറിയും",
+"key": "വായന,പുസ്തകങ്ങൾ,ലൈബ്രറി,ബാർകോഡ്,isbn,വാചകം,നോവൽ,ജോഡി,365,വായനക്കാരൻ,പട്ടിക,ദിനക്കുറിപ്പ്",
+"promo": "നിങ്ങളുടെ തീയതികളുള്ള ഡയറി. 365 ദിവസം വരെ തിരഞ്ഞെടുക്കൂ, ദിവസം ഒരു പേജ് എഴുതൂ. ആദ്യ ഡയറി 30 ദിവസം വരെ സൗജന്യം.",
+"desc": "പുസ്തകങ്ങൾ ഷെൽഫിൽ വയ്ക്കൂ, ദിവസം ഒരു പേജ് എഴുതൂ.\n\nഷെൽഫ്\n• ബാർകോഡ് സ്കാൻ ചെയ്താൽ പുസ്തകം യഥാർഥ വലുപ്പത്തിൽ കാണാം.\n• കവറിന്റെ ഫോട്ടോ എടുത്താൽ സ്പൈനും അതേ നിറമാകും.\n• പുസ്തകം എടുത്ത് തിരിച്ച് തുറക്കൂ.\n• ഷെൽഫിന് 30 ലധികം പാറ്റേണുകളും നിറങ്ങളും.\n\nവായനക്കുറിപ്പുകൾ\n• ഓരോ പുസ്തകത്തിലും തീയതി പ്രകാരം കുറിപ്പ് എഴുതൂ.\n• പേജിന്റെ ഫോട്ടോ എടുത്ത് ഹൈലൈറ്റ് ചെയ്ത വാചകം സേവ് ചെയ്യൂ.\n• ഓരോ മാസവും വായിച്ചത് കലണ്ടറിൽ കാണൂ.\n\nഡയറി\n• 365 ദിവസം വരെ തീയതി തിരഞ്ഞെടുക്കൂ. ഓരോ ദിവസത്തിനും ഒരു പേജ്.\n• തീയതി ടാപ്പ് ചെയ്താൽ ആ പേജ് തുറക്കും.\n• കവറും കടലാസും ഫോണ്ടും തിരഞ്ഞെടുക്കൂ. ഫോട്ടോയും ചിത്രവും ചേർക്കൂ.\n• AirDrop വഴി ഡയറി കൈമാറൂ. ഇത് പൂട്ടിയതാണ്: രണ്ടുപേർക്ക് മാത്രമേ തുറക്കാനാകൂ.\n\nസ്വകാര്യത\n• എല്ലാം നിങ്ങളുടെ ഉപകരണത്തിൽ മാത്രം. അക്കൗണ്ടില്ല, പരസ്യമില്ല, സെർവറില്ല.\n\nഡയറി പാസ്\n• ആദ്യ ഡയറി: 30 ദിവസം വരെ സൗജന്യം\n• 100 ദിവസം: ഒരു ഡയറി\n• പരിധിയില്ല: എത്ര ഡയറിയും, ഓരോന്നും 365 ദിവസം വരെ\nഒറ്റത്തവണ വാങ്ങൽ. സബ്സ്ക്രിപ്ഷൻ ഇല്ല.",
+"caps": [
+"നിങ്ങളുടെ പുസ്തക ഷെൽഫ്/ഫോണിൽ",
+"ഡയറി,/ദിവസം ഒരു പേജ്",
+"ബാർകോഡ് സ്കാൻ ചെയ്യൂ./ഷെൽഫിൽ യഥാർഥ വലുപ്പം.",
+"തീയതി ടാപ്പ് ചെയ്താൽ/പേജ് തുറക്കും",
+"ഇഷ്ട വാചകങ്ങൾ/ഹൈലൈറ്റ് ചെയ്യൂ",
+"ഓരോ പുസ്തകത്തിലും/വായനക്കുറിപ്പ്",
+"കവറും ഷെൽഫും/ഇഷ്ടം പോലെ",
+"ഒരു ഡയറി/രണ്ടുപേർക്ക്"
+],
+"iap": [
+[
+"100 ദിവസത്തെ ഡയറി",
+"ഒരു ഡയറി, 100 ദിവസം വരെ"
+],
+[
+"പരിധിയില്ലാത്ത ഡയറികൾ",
+"എത്രയും, ഓരോന്നും 365 ദിവസം വരെ"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=ml",
+"support": "https://moku143.github.io/sai-test/support/?l=ml"
+},
+"mr-IN": {
+"lang": "mr",
+"name": "पुस्तक डायरी: शेल्फ आणि नोंदी",
+"sub": "वाचन नोंदी आणि डायरी",
+"key": "पुस्तके,लायब्ररी,बारकोड,isbn,वाक्ये,कादंबरी,जोडपे,365,वाचक,यादी,रोजनिशी,लेखन,बुक,वाचणे",
+"promo": "तुमच्या तारखांची डायरी. 365 दिवसांपर्यंत निवडा आणि रोज एक पान लिहा. पहिली डायरी 30 दिवसांपर्यंत मोफत.",
+"desc": "पुस्तके शेल्फवर ठेवा आणि रोज एक पान लिहा.\n\nशेल्फ\n• बारकोड स्कॅन करा, पुस्तक खऱ्या आकारात दिसते.\n• कव्हरचा फोटो घ्या, कणा त्याच रंगाचा होतो.\n• पुस्तक काढा, फिरवा आणि उघडा.\n• शेल्फसाठी 30 पेक्षा जास्त नक्षी आणि रंग.\n\nवाचन नोंदी\n• प्रत्येक पुस्तकात तारखेनुसार नोंदी लिहा.\n• पानाचा फोटो घ्या आणि हायलाइट केलेली वाक्ये जतन करा.\n• दर महिन्यात काय वाचले ते कॅलेंडरमध्ये पाहा.\n\nडायरी\n• 365 दिवसांपर्यंतच्या तारखा निवडा. प्रत्येक दिवसाचे एक पान.\n• तारखेवर टॅप करा, तिचे पान उघडते.\n• कव्हर, कागद आणि फॉन्ट निवडा. फोटो आणि चित्रे जोडा.\n• AirDrop ने डायरीची देवाणघेवाण करा. ती लॉक असते: फक्त दोघे उघडू शकतात.\n\nगोपनीयता\n• सर्व काही तुमच्या उपकरणावर राहते. खाते नाही, जाहिराती नाहीत, सर्व्हर नाही.\n\nडायरी पास\n• पहिली डायरी: 30 दिवसांपर्यंत मोफत\n• 100 दिवस: एक डायरी\n• अमर्याद: हव्या तितक्या डायरी, प्रत्येकी 365 दिवसांपर्यंत\nएकदाच खरेदी. सदस्यता नाही.",
+"caps": [
+"तुमचा बुकशेल्फ/फोनमध्ये",
+"डायरी,/रोज एक पान",
+"बारकोड स्कॅन करा./शेल्फवर खरा आकार.",
+"तारखेवर टॅप करा,/पान उघडते",
+"आवडती वाक्ये/हायलाइट करा",
+"प्रत्येक पुस्तकात/वाचन नोंदी",
+"कव्हर आणि शेल्फ/तुमच्या आवडीचे",
+"एक डायरी/दोघांसाठी"
+],
+"iap": [
+[
+"100 दिवसांची डायरी",
+"एक डायरी, 100 दिवसांपर्यंत"
+],
+[
+"अमर्याद डायरी",
+"हव्या तितक्या, प्रत्येकी 365 दिवस"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=mr",
+"support": "https://moku143.github.io/sai-test/support/?l=mr"
+},
+"or-IN": {
+"lang": "or",
+"name": "ବହି ଡାଏରୀ: ସେଲ୍ଫ ଓ ଟିପ୍ପଣୀ",
+"sub": "ପଢ଼ିବା ଟିପ୍ପଣୀ ଓ ଡାଏରୀ",
+"key": "ପୁସ୍ତକ,ଲାଇବ୍ରେରୀ,ବାରକୋଡ୍,isbn,ବାକ୍ୟ,ଉପନ୍ୟାସ,ଯୋଡ଼ି,365,ପାଠକ,ତାଲିକା,ଦିନଲିପି,ଲେଖା",
+"promo": "ନିଜ ତାରିଖର ଡାଏରୀ। 365 ଦିନ ପର୍ଯ୍ୟନ୍ତ ବାଛନ୍ତୁ ଓ ଦିନକୁ ଗୋଟିଏ ପୃଷ୍ଠା ଲେଖନ୍ତୁ। ପ୍ରଥମ ଡାଏରୀ 30 ଦିନ ପର୍ଯ୍ୟନ୍ତ ମାଗଣା।",
+"desc": "ବହି ସେଲ୍ଫରେ ରଖନ୍ତୁ ଓ ଦିନକୁ ଗୋଟିଏ ପୃଷ୍ଠା ଲେଖନ୍ତୁ।\n\nସେଲ୍ଫ\n• ବାରକୋଡ୍ ସ୍କାନ୍ କରନ୍ତୁ, ବହି ପ୍ରକୃତ ଆକାରରେ ଦେଖାଯାଏ।\n• କଭର୍‌ର ଫଟୋ ନିଅନ୍ତୁ, ସ୍ପାଇନ୍ ସେହି ରଙ୍ଗ ନିଏ।\n• ବହି ବାହାର କରନ୍ତୁ, ଘୂରାନ୍ତୁ ଓ ଖୋଲନ୍ତୁ।\n• ସେଲ୍ଫ ପାଇଁ 30 ରୁ ଅଧିକ ନକ୍ସା ଓ ରଙ୍ଗ।\n\nପଢ଼ିବା ଟିପ୍ପଣୀ\n• ପ୍ରତି ବହିରେ ତାରିଖ ଅନୁସାରେ ଟିପ୍ପଣୀ ଲେଖନ୍ତୁ।\n• ପୃଷ୍ଠାର ଫଟୋ ନେଇ ହାଇଲାଇଟ୍ ବାକ୍ୟ ସେଭ୍ କରନ୍ତୁ।\n• ପ୍ରତି ମାସରେ କ’ଣ ପଢ଼ିଲେ କ୍ୟାଲେଣ୍ଡରରେ ଦେଖନ୍ତୁ।\n\nଡାଏରୀ\n• 365 ଦିନ ପର୍ଯ୍ୟନ୍ତ ତାରିଖ ବାଛନ୍ତୁ। ପ୍ରତି ଦିନର ଗୋଟିଏ ପୃଷ୍ଠା।\n• ତାରିଖ ଟାପ୍ କଲେ ସେହି ପୃଷ୍ଠା ଖୋଲେ।\n• କଭର୍, କାଗଜ ଓ ଫଣ୍ଟ ବାଛନ୍ତୁ। ଫଟୋ ଓ ଚିତ୍ର ଯୋଡ଼ନ୍ତୁ।\n• AirDrop ରେ ଡାଏରୀ ଅଦଳବଦଳ କରନ୍ତୁ। ଏହା ଲକ୍ ଥାଏ: କେବଳ ଦୁଇ ଜଣ ଖୋଲିପାରିବେ।\n\nଗୋପନୀୟତା\n• ସବୁ କିଛି ଆପଣଙ୍କ ଡିଭାଇସ୍‌ରେ ରହେ। ଆକାଉଣ୍ଟ ନାହିଁ, ବିଜ୍ଞାପନ ନାହିଁ, ସର୍ଭର ନାହିଁ।\n\nଡାଏରୀ ପାସ୍\n• ପ୍ରଥମ ଡାଏରୀ: 30 ଦିନ ପର୍ଯ୍ୟନ୍ତ ମାଗଣା\n• 100 ଦିନ: ଗୋଟିଏ ଡାଏରୀ\n• ଅସୀମିତ: ଯେତେ ଇଚ୍ଛା ଡାଏରୀ, ପ୍ରତ୍ୟେକ 365 ଦିନ ପର୍ଯ୍ୟନ୍ତ\nଥରେ କିଣନ୍ତୁ। ସବସ୍କ୍ରିପସନ୍ ନାହିଁ।",
+"caps": [
+"ଆପଣଙ୍କ ବହି ସେଲ୍ଫ/ଫୋନ୍‌ରେ",
+"ଡାଏରୀ,/ଦିନକୁ ଗୋଟିଏ ପୃଷ୍ଠା",
+"ବାରକୋଡ୍ ସ୍କାନ୍ କରନ୍ତୁ।/ସେଲ୍ଫରେ ପ୍ରକୃତ ଆକାର।",
+"ତାରିଖ ଟାପ୍ କରନ୍ତୁ,/ପୃଷ୍ଠା ଖୋଲେ",
+"ପ୍ରିୟ ବାକ୍ୟ/ହାଇଲାଇଟ୍ କରନ୍ତୁ",
+"ପ୍ରତି ବହିରେ/ପଢ଼ିବା ଟିପ୍ପଣୀ",
+"କଭର୍ ଓ ସେଲ୍ଫ/ଆପଣଙ୍କ ପସନ୍ଦର",
+"ଗୋଟିଏ ଡାଏରୀ/ଦୁଇ ଜଣଙ୍କର"
+],
+"iap": [
+[
+"100 ଦିନର ଡାଏରୀ",
+"ଗୋଟିଏ ଡାଏରୀ, 100 ଦିନ ପର୍ଯ୍ୟନ୍ତ"
+],
+[
+"ଅସୀମିତ ଡାଏରୀ",
+"ଯେତେ ଇଚ୍ଛା, ପ୍ରତ୍ୟେକ 365 ଦିନ ଯାଏ"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=or",
+"support": "https://moku143.github.io/sai-test/support/?l=or"
+},
+"pa-IN": {
+"lang": "pa",
+"name": "ਕਿਤਾਬ ਡਾਇਰੀ: ਸ਼ੈਲਫ਼ ਤੇ ਨੋਟਸ",
+"sub": "ਪੜ੍ਹਨ ਦੇ ਨੋਟਸ ਅਤੇ ਡਾਇਰੀ",
+"key": "ਪੜ੍ਹਨਾ,ਪੁਸਤਕ,ਲਾਇਬ੍ਰੇਰੀ,ਬਾਰਕੋਡ,isbn,ਵਾਕ,ਨਾਵਲ,ਜੋੜਾ,365,ਪਾਠਕ,ਸੂਚੀ,ਰੋਜ਼ਨਾਮਚਾ,ਲਿਖਣਾ,ਬੁੱਕ",
+"promo": "ਆਪਣੀਆਂ ਤਾਰੀਖਾਂ ਵਾਲੀ ਡਾਇਰੀ। 365 ਦਿਨਾਂ ਤੱਕ ਚੁਣੋ ਅਤੇ ਰੋਜ਼ ਇੱਕ ਪੰਨਾ ਲਿਖੋ। ਪਹਿਲੀ ਡਾਇਰੀ 30 ਦਿਨਾਂ ਤੱਕ ਮੁਫ਼ਤ।",
+"desc": "ਕਿਤਾਬਾਂ ਸ਼ੈਲਫ਼ ਤੇ ਰੱਖੋ ਅਤੇ ਰੋਜ਼ ਇੱਕ ਪੰਨਾ ਲਿਖੋ।\n\nਸ਼ੈਲਫ਼\n• ਬਾਰਕੋਡ ਸਕੈਨ ਕਰੋ, ਕਿਤਾਬ ਅਸਲ ਆਕਾਰ ਵਿੱਚ ਦਿਸਦੀ ਹੈ।\n• ਕਵਰ ਦੀ ਫ਼ੋਟੋ ਲਓ, ਸਪਾਈਨ ਉਸੇ ਰੰਗ ਦੀ ਹੋ ਜਾਂਦੀ ਹੈ।\n• ਕਿਤਾਬ ਕੱਢੋ, ਘੁਮਾਓ ਅਤੇ ਖੋਲ੍ਹੋ।\n• ਸ਼ੈਲਫ਼ ਲਈ 30 ਤੋਂ ਵੱਧ ਪੈਟਰਨ ਅਤੇ ਰੰਗ।\n\nਪੜ੍ਹਨ ਦੇ ਨੋਟਸ\n• ਹਰ ਕਿਤਾਬ ਵਿੱਚ ਤਾਰੀਖ ਅਨੁਸਾਰ ਨੋਟਸ ਲਿਖੋ।\n• ਪੰਨੇ ਦੀ ਫ਼ੋਟੋ ਲੈ ਕੇ ਹਾਈਲਾਈਟ ਕੀਤੇ ਵਾਕ ਸਾਂਭੋ।\n• ਕੈਲੰਡਰ ਵਿੱਚ ਵੇਖੋ ਕਿ ਹਰ ਮਹੀਨੇ ਕੀ ਪੜ੍ਹਿਆ।\n\nਡਾਇਰੀ\n• 365 ਦਿਨਾਂ ਤੱਕ ਦੀਆਂ ਤਾਰੀਖਾਂ ਚੁਣੋ। ਹਰ ਦਿਨ ਦਾ ਇੱਕ ਪੰਨਾ।\n• ਤਾਰੀਖ ਤੇ ਟੈਪ ਕਰੋ, ਉਸਦਾ ਪੰਨਾ ਖੁੱਲ੍ਹ ਜਾਂਦਾ ਹੈ।\n• ਕਵਰ, ਕਾਗਜ਼ ਅਤੇ ਫ਼ੌਂਟ ਚੁਣੋ। ਫ਼ੋਟੋਆਂ ਅਤੇ ਤਸਵੀਰਾਂ ਜੋੜੋ।\n• AirDrop ਨਾਲ ਡਾਇਰੀ ਬਦਲੋ। ਇਹ ਲੌਕ ਰਹਿੰਦੀ ਹੈ: ਸਿਰਫ਼ ਦੋ ਜਣੇ ਖੋਲ੍ਹ ਸਕਦੇ ਹਨ।\n\nਪਰਦੇਦਾਰੀ\n• ਸਭ ਕੁਝ ਤੁਹਾਡੇ ਡਿਵਾਈਸ ਤੇ ਰਹਿੰਦਾ ਹੈ। ਨਾ ਖਾਤਾ, ਨਾ ਇਸ਼ਤਿਹਾਰ, ਨਾ ਸਰਵਰ।\n\nਡਾਇਰੀ ਪਾਸ\n• ਪਹਿਲੀ ਡਾਇਰੀ: 30 ਦਿਨਾਂ ਤੱਕ ਮੁਫ਼ਤ\n• 100 ਦਿਨ: ਇੱਕ ਡਾਇਰੀ\n• ਅਸੀਮਤ: ਜਿੰਨੀਆਂ ਚਾਹੋ ਡਾਇਰੀਆਂ, ਹਰ ਇੱਕ 365 ਦਿਨਾਂ ਤੱਕ\nਇੱਕ ਵਾਰ ਦੀ ਖਰੀਦ। ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਨਹੀਂ।",
+"caps": [
+"ਤੁਹਾਡੀ ਬੁੱਕਸ਼ੈਲਫ਼/ਫ਼ੋਨ ਵਿੱਚ",
+"ਡਾਇਰੀ,/ਰੋਜ਼ ਇੱਕ ਪੰਨਾ",
+"ਬਾਰਕੋਡ ਸਕੈਨ ਕਰੋ।/ਸ਼ੈਲਫ਼ ਤੇ ਅਸਲ ਆਕਾਰ।",
+"ਤਾਰੀਖ ਤੇ ਟੈਪ ਕਰੋ,/ਪੰਨਾ ਖੁੱਲ੍ਹੇ",
+"ਮਨਪਸੰਦ ਵਾਕ/ਹਾਈਲਾਈਟ ਕਰੋ",
+"ਹਰ ਕਿਤਾਬ ਵਿੱਚ/ਪੜ੍ਹਨ ਦੇ ਨੋਟਸ",
+"ਕਵਰ ਅਤੇ ਸ਼ੈਲਫ਼/ਤੁਹਾਡੀ ਪਸੰਦ ਦੇ",
+"ਇੱਕ ਡਾਇਰੀ/ਦੋ ਜਣਿਆਂ ਲਈ"
+],
+"iap": [
+[
+"100 ਦਿਨਾਂ ਦੀ ਡਾਇਰੀ",
+"ਇੱਕ ਡਾਇਰੀ, 100 ਦਿਨਾਂ ਤੱਕ"
+],
+[
+"ਅਸੀਮਤ ਡਾਇਰੀਆਂ",
+"ਜਿੰਨੀਆਂ ਚਾਹੋ, ਹਰ ਇੱਕ 365 ਦਿਨਾਂ ਤੱਕ"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=pa",
+"support": "https://moku143.github.io/sai-test/support/?l=pa"
+},
+"ta-IN": {
+"lang": "ta",
+"name": "புத்தக டைரி: அலமாரி",
+"sub": "வாசிப்புக் குறிப்பு, டைரி",
+"key": "வாசிப்பு,நூல்,நூலகம்,பார்கோடு,isbn,மேற்கோள்,நாவல்,ஜோடி,365,வாசகர்,பட்டியல்,நாட்குறிப்பு",
+"promo": "உங்கள் தேதிகளுடன் ஒரு டைரி. 365 நாட்கள் வரை தேர்வு செய்து தினம் ஒரு பக்கம் எழுதுங்கள். முதல் டைரி 30 நாட்கள் வரை இலவசம்.",
+"desc": "புத்தகங்களை அலமாரியில் வைத்து, தினம் ஒரு பக்கம் எழுதுங்கள்.\n\nஅலமாரி\n• பார்கோடை ஸ்கேன் செய்தால் புத்தகம் உண்மையான அளவில் தோன்றும்.\n• அட்டையைப் படம் எடுத்தால் முதுகும் அதே நிறமாகும்.\n• புத்தகத்தை எடுத்து, சுழற்றி, திறந்து பாருங்கள்.\n• அலமாரிக்கு 30 க்கும் மேற்பட்ட வடிவங்களும் நிறங்களும்.\n\nவாசிப்புக் குறிப்புகள்\n• ஒவ்வொரு புத்தகத்திலும் தேதி வாரியாகக் குறிப்பு எழுதுங்கள்.\n• பக்கத்தைப் படம் எடுத்து ஹைலைட் செய்த வரிகளைச் சேமியுங்கள்.\n• ஒவ்வொரு மாதமும் படித்ததைக் காலண்டரில் பாருங்கள்.\n\nடைரி\n• 365 நாட்கள் வரை தேதிகளைத் தேர்வு செய்யுங்கள். ஒவ்வொரு நாளுக்கும் ஒரு பக்கம்.\n• தேதியைத் தட்டினால் அதன் பக்கம் திறக்கும்.\n• அட்டை, தாள், எழுத்துருவைத் தேர்வு செய்யுங்கள். படங்களும் ஓவியங்களும் சேர்க்கலாம்.\n• AirDrop மூலம் டைரியைப் பரிமாறுங்கள். அது பூட்டப்பட்டது: இருவர் மட்டுமே திறக்க முடியும்.\n\nதனியுரிமை\n• அனைத்தும் உங்கள் சாதனத்திலேயே இருக்கும். கணக்கு இல்லை, விளம்பரம் இல்லை, சர்வர் இல்லை.\n\nடைரி பாஸ்\n• முதல் டைரி: 30 நாட்கள் வரை இலவசம்\n• 100 நாட்கள்: ஒரு டைரி\n• வரம்பற்றது: எத்தனை டைரிகளும், ஒவ்வொன்றும் 365 நாட்கள் வரை\nஒருமுறை வாங்கினால் போதும். சந்தா இல்லை.",
+"caps": [
+"உங்கள் புத்தக அலமாரி/ஃபோனில்",
+"டைரி,/தினம் ஒரு பக்கம்",
+"ஸ்கேன் செய்யுங்கள்./உண்மையான அளவில்.",
+"தேதியைத் தட்டினால்/பக்கம் திறக்கும்",
+"பிடித்த வரிகளை/ஹைலைட் செய்யுங்கள்",
+"ஒவ்வொரு புத்தகத்திலும்/குறிப்புகள்",
+"அட்டையும் அலமாரியும்/உங்கள் விருப்பப்படி",
+"ஒரே டைரி/இருவருக்கு"
+],
+"iap": [
+[
+"100 நாள் டைரி",
+"ஒரு டைரி, 100 நாட்கள் வரை"
+],
+[
+"வரம்பற்ற டைரிகள்",
+"எத்தனையும், தலா 365 நாட்கள் வரை"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=ta",
+"support": "https://moku143.github.io/sai-test/support/?l=ta"
+},
+"te-IN": {
+"lang": "te",
+"name": "పుస్తక డైరీ: షెల్ఫ్, నోట్స్",
+"sub": "పఠన నోట్స్, రోజువారీ డైరీ",
+"key": "చదవడం,పుస్తకాలు,లైబ్రరీ,బార్‌కోడ్,isbn,వాక్యం,నవల,జంట,365,పాఠకుడు,జాబితా,దినచర్య,రాత,బుక్",
+"promo": "మీ తేదీలతో డైరీ. 365 రోజుల వరకు ఎంచుకుని రోజుకో పేజీ రాయండి. మొదటి డైరీ 30 రోజుల వరకు ఉచితం.",
+"desc": "పుస్తకాలను షెల్ఫ్‌లో పెట్టి, రోజుకో పేజీ రాయండి.\n\nషెల్ఫ్\n• బార్‌కోడ్ స్కాన్ చేస్తే పుస్తకం అసలు పరిమాణంలో కనిపిస్తుంది.\n• కవర్ ఫోటో తీస్తే వెన్ను అదే రంగు తీసుకుంటుంది.\n• పుస్తకాన్ని తీసి, తిప్పి, తెరవండి.\n• షెల్ఫ్ కోసం 30 కు పైగా నమూనాలు, రంగులు.\n\nపఠన నోట్స్\n• ప్రతి పుస్తకంలో తేదీల వారీగా నోట్స్ రాయండి.\n• పేజీ ఫోటో తీసి హైలైట్ చేసిన వాక్యాలు సేవ్ చేయండి.\n• ప్రతి నెల ఏం చదివారో క్యాలెండర్‌లో చూడండి.\n\nడైరీ\n• 365 రోజుల వరకు తేదీలు ఎంచుకోండి. ప్రతి రోజుకు ఒక పేజీ.\n• తేదీ ట్యాప్ చేస్తే దాని పేజీ తెరుచుకుంటుంది.\n• కవర్, కాగితం, ఫాంట్ ఎంచుకోండి. ఫోటోలు, బొమ్మలు జోడించండి.\n• AirDrop తో డైరీ ఇచ్చిపుచ్చుకోండి. ఇది లాక్ అయి ఉంటుంది: ఇద్దరు మాత్రమే తెరవగలరు.\n\nగోప్యత\n• అన్నీ మీ పరికరంలోనే ఉంటాయి. ఖాతా లేదు, ప్రకటనలు లేవు, సర్వర్ లేదు.\n\nడైరీ పాస్\n• మొదటి డైరీ: 30 రోజుల వరకు ఉచితం\n• 100 రోజులు: ఒక డైరీ\n• అపరిమితం: ఎన్ని డైరీలైనా, ఒక్కొక్కటి 365 రోజుల వరకు\nఒకసారి కొనుగోలు. సబ్‌స్క్రిప్షన్ లేదు.",
+"caps": [
+"మీ బుక్‌షెల్ఫ్/ఫోన్‌లో",
+"డైరీ,/రోజుకో పేజీ",
+"బార్‌కోడ్ స్కాన్ చేయండి./షెల్ఫ్‌లో అసలు పరిమాణం.",
+"తేదీ ట్యాప్ చేస్తే/పేజీ తెరుచుకుంటుంది",
+"నచ్చిన వాక్యాలు/హైలైట్ చేయండి",
+"ప్రతి పుస్తకంలో/పఠన నోట్స్",
+"కవర్, షెల్ఫ్/మీకు నచ్చినట్లు",
+"ఒక డైరీ/ఇద్దరికి"
+],
+"iap": [
+[
+"100 రోజుల డైరీ",
+"ఒక డైరీ, 100 రోజుల వరకు"
+],
+[
+"అపరిమిత డైరీలు",
+"ఎన్నైనా, ఒక్కొక్కటి 365 రోజుల వరకు"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=te",
+"support": "https://moku143.github.io/sai-test/support/?l=te"
+},
+"th": {
+"lang": "th",
+"name": "ไดอารี่หนังสือ: ชั้นหนังสือ",
+"sub": "บันทึกการอ่านและไดอารี่",
+"key": "อ่านหนังสือ,นิยาย,ห้องสมุด,บาร์โค้ด,isbn,คำคม,ประโยค,คู่รัก,สมุดบันทึก,365,การ์ตูน,นักอ่าน",
+"promo": "ไดอารี่ที่คุณเลือกช่วงวันที่เอง เลือกได้สูงสุด 365 วัน เขียนวันละหน้า เล่มแรกฟรีไม่เกิน 30 วัน",
+"desc": "วางหนังสือบนชั้น แล้วเขียนวันละหน้า\n\nชั้นหนังสือ\n• สแกนบาร์โค้ด หนังสือจะปรากฏในขนาดจริง\n• ถ่ายปก สันจะเปลี่ยนเป็นสีเดียวกัน\n• หยิบหนังสือออกมา หมุน และเปิดอ่าน\n• ลายและสีของชั้นมากกว่า 30 แบบ\n\nบันทึกการอ่าน\n• เขียนบันทึกในแต่ละเล่มตามวันที่\n• ถ่ายหน้าหนังสือแล้วบันทึกประโยคที่ไฮไลต์\n• ดูในปฏิทินว่าแต่ละเดือนอ่านอะไร\n\nไดอารี่\n• เลือกช่วงวันที่ได้สูงสุด 365 วัน วันละหนึ่งหน้า\n• แตะวันที่เพื่อเปิดหน้านั้น\n• เลือกปก กระดาษ และแบบอักษร เพิ่มรูปและภาพวาดได้\n• แลกไดอารี่กันด้วย AirDrop ไดอารี่ถูกล็อก เปิดได้เฉพาะสองคน\n\nความเป็นส่วนตัว\n• ทุกอย่างอยู่ในเครื่องของคุณ ไม่มีบัญชี ไม่มีโฆษณา ไม่มีเซิร์ฟเวอร์\n\nสิทธิ์ไดอารี่\n• ไดอารี่เล่มแรก: ฟรีไม่เกิน 30 วัน\n• 100 วัน: หนึ่งเล่ม\n• ไม่จำกัด: กี่เล่มก็ได้ เล่มละไม่เกิน 365 วัน\nจ่ายครั้งเดียว ไม่ใช่การสมัครสมาชิก",
+"caps": [
+"ชั้นหนังสือของคุณ/ในมือถือ",
+"ไดอารี่/วันละหน้า",
+"สแกนบาร์โค้ด/ขนาดจริงบนชั้น",
+"แตะวันที่/แล้วเปิดหน้านั้น",
+"ไฮไลต์/ประโยคที่ชอบ",
+"บันทึกการอ่าน/ในทุกเล่ม",
+"ปกและชั้น/ตามใจคุณ",
+"ไดอารี่เล่มเดียว/ของคนสองคน"
+],
+"iap": [
+[
+"ไดอารี่ 100 วัน",
+"ไดอารี่หนึ่งเล่ม ไม่เกิน 100 วัน"
+],
+[
+"ไดอารี่ไม่จำกัด",
+"กี่เล่มก็ได้ เล่มละไม่เกิน 365 วัน"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=th",
+"support": "https://moku143.github.io/sai-test/support/?l=th"
+},
+"vi": {
+"lang": "vi",
+"name": "Nhật Ký Sách: Kệ Sách",
+"sub": "Ghi chép đọc sách và nhật ký",
+"key": "đọc sách,thư viện,mã vạch,isbn,trích dẫn,câu hay,cặp đôi,sổ tay,365,tủ sách,ghi chú,theo dõi",
+"promo": "Nhật ký với thời gian do bạn chọn. Chọn tối đa 365 ngày, mỗi ngày viết một trang. Cuốn đầu tiên miễn phí tối đa 30 ngày.",
+"desc": "Xếp sách lên kệ và mỗi ngày viết một trang.\n\nKỆ SÁCH\n• Quét mã vạch, sách hiện ra đúng kích thước thật.\n• Chụp bìa, gáy sách sẽ mang màu ấy.\n• Lấy sách ra, xoay và mở.\n• Hơn 30 họa tiết và màu cho kệ.\n\nGHI CHÉP ĐỌC SÁCH\n• Viết ghi chép cho từng cuốn, theo ngày.\n• Chụp một trang và lưu những câu bạn đánh dấu.\n• Xem trên lịch mỗi tháng đã đọc gì.\n\nNHẬT KÝ\n• Chọn thời gian, tối đa 365 ngày. Mỗi ngày một trang.\n• Chạm vào ngày để mở trang của ngày đó.\n• Chọn bìa, giấy và phông chữ. Thêm ảnh và hình vẽ.\n• Trao đổi nhật ký bằng AirDrop. Nhật ký được khóa: chỉ hai người mở được.\n\nQUYỀN RIÊNG TƯ\n• Mọi thứ ở trên thiết bị của bạn. Không tài khoản, không quảng cáo, không máy chủ.\n\nGÓI NHẬT KÝ\n• Nhật ký đầu tiên: miễn phí tối đa 30 ngày\n• 100 ngày: một cuốn\n• Không giới hạn: bao nhiêu nhật ký tùy ý, mỗi cuốn tối đa 365 ngày\nMua một lần. Không đăng ký.",
+"caps": [
+"Kệ sách của bạn/trên điện thoại",
+"Nhật ký,/mỗi ngày một trang",
+"Quét mã vạch./Đúng kích thước thật.",
+"Chạm vào ngày,/trang ấy mở ra",
+"Đánh dấu/câu bạn thích",
+"Ghi chép/cho từng cuốn sách",
+"Bìa và kệ/theo ý bạn",
+"Một nhật ký/cho hai người"
+],
+"iap": [
+[
+"Nhật ký 100 ngày",
+"Một nhật ký tối đa 100 ngày"
+],
+[
+"Nhật ký không giới hạn",
+"Bao nhiêu tùy ý, mỗi cuốn đến 365 ngày"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=vi",
+"support": "https://moku143.github.io/sai-test/support/?l=vi"
+},
+"id": {
+"lang": "id",
+"name": "Diari Buku: Rak & Jurnal Baca",
+"sub": "Catatan baca dan buku harian",
+"key": "membaca,perpustakaan,barcode,isbn,kutipan,kalimat,pasangan,agenda,365,novel,koleksi,bacaan",
+"promo": "Diari dengan tanggal pilihan Anda. Pilih hingga 365 hari dan tulis satu halaman sehari. Diari pertama gratis hingga 30 hari.",
+"desc": "Taruh buku di rak dan tulis satu halaman sehari.\n\nRAK\n• Pindai barcode, buku tampil dalam ukuran asli.\n• Foto sampulnya, punggung buku mengikuti warnanya.\n• Ambil buku, putar, dan buka.\n• Lebih dari 30 motif dan warna rak.\n\nCATATAN BACA\n• Tulis catatan di setiap buku menurut tanggal.\n• Foto halaman dan simpan kalimat yang ditandai.\n• Lihat di kalender apa yang dibaca setiap bulan.\n\nDIARI\n• Pilih tanggal, hingga 365 hari. Satu halaman untuk setiap hari.\n• Ketuk tanggal untuk membuka halamannya.\n• Pilih sampul, kertas, dan huruf. Tambahkan foto dan gambar.\n• Bertukar diari lewat AirDrop. Diari terkunci: hanya dua orang yang dapat membukanya.\n\nPRIVASI\n• Semua tetap di perangkat Anda. Tanpa akun, tanpa iklan, tanpa server.\n\nPAKET DIARI\n• Diari pertama: gratis hingga 30 hari\n• 100 hari: satu diari\n• Tanpa batas: diari sebanyak apa pun, masing-masing hingga 365 hari\nSekali bayar. Tanpa langganan.",
+"caps": [
+"Rak buku Anda/di ponsel",
+"Diari,/satu halaman sehari",
+"Pindai barcode./Ukuran asli di rak.",
+"Ketuk tanggal,/halamannya terbuka",
+"Tandai/kalimat favorit",
+"Catatan baca/di setiap buku",
+"Sampul dan rak/sesuai selera",
+"Satu diari/untuk berdua"
+],
+"iap": [
+[
+"Diari 100 hari",
+"Satu diari hingga 100 hari"
+],
+[
+"Diari tanpa batas",
+"Berapa pun, masing-masing s.d. 365 hari"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=id",
+"support": "https://moku143.github.io/sai-test/support/?l=id"
+},
+"ms": {
+"lang": "ms",
+"name": "Diari Buku: Rak & Catatan Baca",
+"sub": "Nota bacaan dan diari harian",
+"key": "membaca,perpustakaan,kod bar,isbn,petikan,ayat,pasangan,365,novel,koleksi,pembaca,catatan",
+"promo": "Diari dengan tarikh pilihan anda. Pilih sehingga 365 hari dan tulis satu halaman sehari. Diari pertama percuma sehingga 30 hari.",
+"desc": "Susun buku di rak dan tulis satu halaman sehari.\n\nRAK\n• Imbas kod bar, buku muncul dalam saiz sebenar.\n• Ambil gambar kulit, tulang buku mengikut warnanya.\n• Ambil buku, pusingkan dan buka.\n• Lebih 30 corak dan warna rak.\n\nNOTA BACAAN\n• Tulis nota dalam setiap buku mengikut tarikh.\n• Ambil gambar halaman dan simpan ayat yang diserlahkan.\n• Lihat dalam kalendar apa yang dibaca setiap bulan.\n\nDIARI\n• Pilih tarikh, sehingga 365 hari. Satu halaman untuk setiap hari.\n• Ketik tarikh untuk membuka halamannya.\n• Pilih kulit, kertas dan fon. Tambah foto dan lukisan.\n• Bertukar diari melalui AirDrop. Diari berkunci: hanya dua orang boleh membukanya.\n\nPRIVASI\n• Semuanya kekal pada peranti anda. Tiada akaun, tiada iklan, tiada pelayan.\n\nPAS DIARI\n• Diari pertama: percuma sehingga 30 hari\n• 100 hari: satu diari\n• Tanpa had: seberapa banyak diari, setiap satu sehingga 365 hari\nBayar sekali. Tiada langganan.",
+"caps": [
+"Rak buku anda/di telefon",
+"Diari,/satu halaman sehari",
+"Imbas kod bar./Saiz sebenar di rak.",
+"Ketik tarikh,/halamannya terbuka",
+"Serlahkan/ayat kegemaran",
+"Nota bacaan/dalam setiap buku",
+"Kulit dan rak/ikut cita rasa",
+"Satu diari/untuk berdua"
+],
+"iap": [
+[
+"Diari 100 hari",
+"Satu diari sehingga 100 hari"
+],
+[
+"Diari tanpa had",
+"Seberapa banyak, setiap satu 365 hari"
+]
+],
+"privacy": "https://moku143.github.io/sai-test/privacy/?l=ms",
+"support": "https://moku143.github.io/sai-test/support/?l=ms"
+}
+}
