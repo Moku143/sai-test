@@ -1,0 +1,16 @@
+// what the reviewer is told. The contact (name, telephone, e-mail) is left for the owner to fill in on the page.
+import {api,theApp} from './asc.mjs';
+const app=await theApp(),r=await api('GET',`/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&include=appStoreReviewDetail`,null,true),v=r.j.data.find(x=>/PREPARE|REJECT/.test(x.attributes.appStoreState||''));
+const notes=`The app has no account and no server. Everything the user writes or photographs stays on the device.
+
+Try it: tap + and "Add by barcode", then scan any book, or type an ISBN such as 9780141439761. Book details and covers are looked up by ISBN at YES24, openBD and Open Library; the source is named on the screen, and covers are loaded each time they are shown, not stored.
+
+Diary and purchases: tap + and "Make a diary". The first diary (up to 30 days) is free. For a longer one, tap the dates, choose 100 days or one year, and tap Make: the two in-app purchases appear (100-day diary: consumable, one diary; unlimited: non-consumable). Restore is on the same sheet and in Settings.
+
+Shared diary: a diary can be sent to an iPhone nearby with AirDrop. It opens only on the two devices.
+
+The camera is used for barcodes, covers and lines of text in a book; the local network only for sending a diary to the iPhone nearby.`;
+const old=await api('GET',`/v1/appStoreVersions/${v.id}/appStoreReviewDetail`,null,true);
+if(old.j?.data)await api('PATCH','/v1/appStoreReviewDetails/'+old.j.data.id,{data:{type:'appStoreReviewDetails',id:old.j.data.id,attributes:{notes,demoAccountRequired:false}}});
+else await api('POST','/v1/appStoreReviewDetails',{data:{type:'appStoreReviewDetails',attributes:{notes,demoAccountRequired:false},relationships:{appStoreVersion:{data:{type:'appStoreVersions',id:v.id}}}}});
+console.log('version',v.attributes.versionString,v.attributes.appStoreState,v.attributes.releaseType);

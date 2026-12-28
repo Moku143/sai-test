@@ -1,3 +1,3 @@
 #!/bin/bash
-# 1798474386
-node store/rest.mjs
+# 1798477311
+node store/notes.mjs
