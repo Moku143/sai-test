@@ -116,7 +116,7 @@ S.near=(L,ms)=>Promise.race([Promise.all(L.filter(u=>u&&!plain(u)).map(u=>pic(RW
 
 // ---------- the little bookcase of 꾸미기 ----------
 // It was made of 210 faces, and every one is a layer of its own for the phone: 0.7 s to set them up when the sheet opened (iPhone simulator), and all of them
-// to be sorted by depth for every picture while it turns. It cannot be turned further than 80 degrees, so no back is ever seen, nor what stands against
+// to be sorted by depth for every picture while it turns. Of the back only one board is ever seen, and nothing of what stands against
 // something else; and faces that lie in one plane (the front of the case, the spines of a bay) are one layer with flat pieces on it. That leaves about 80.
 if(typeof buildCaseModel==='function')buildCaseModel=function(){const R=$i('case3d');if(!R||R.childElementCount)return;const {W,H,D,t}=CASE,B=caseBoxes(),L=[];
   const look=(f,cls,w,h,sh,color)=>{f.className='cf '+cls;f.style.width=w+'px';f.style.height=h+'px';f.style.setProperty('--sh',sh>0?`rgba(10,5,2,${sh})`:`rgba(255,250,240,${-sh})`);if(color)f.style.backgroundColor=color;return f};
@@ -130,7 +130,10 @@ if(typeof buildCaseModel==='function')buildCaseModel=function(){const R=$i('case
   const bays=new Map();books.forEach((b,i)=>{const p=books[i-1],n=books[i+1],by=(q,gap)=>q&&Math.abs(q.y+q.h-b.y-b.h)<.01&&gap<1.2&&q.h>=b.h-.3;   // (a neighbour that hides this side)
     const k=Math.round(b.y+b.h)+(b.x<W/2?'l':'r');(bays.get(k)||bays.set(k,[]).get(k)).push(b);side.top(b);if(!by(n,n?n.x-b.x-b.w:9))side.right(b);if(p&&p.x<b.x&&Math.abs(p.y+p.h-b.y-b.h)<.01&&(p.x<W/2)===(b.x<W/2)&&!by(p,b.x-p.x-p.w))side.left(b)});
   for(const P of bays.values()){const x=P[0].x,y=Math.min(...P.map(b=>b.y)),e=P[P.length-1];sheet(P,x,y,e.x+e.w-x,e.y+e.h-y,P[0].z+P[0].d)}
-  sheet(wood,0,0,W,H,D);R.append(...L)};
+  sheet(wood,0,0,W,H,D);
+  // (v157: and it can be turned all the way round now: the back of it, one board over all)
+  {const f=look(document.createElement('i'),'frame',W,H,.34);f.style.marginLeft=-W/2+'px';f.style.marginTop=-H/2+'px';f.style.transform=`rotateY(180deg) translateZ(${D/2}px)`;L.push(f)}
+  R.append(...L)};
 
 // ---------- small covers for 달력 and 기록 (they unpacked every cover at its full size) ----------
 const TH=new Map(),thKey=(b,id='front')=>b.id+':'+id+':'+b[id].length;

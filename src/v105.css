@@ -1,0 +1,17 @@
+/* ===== v157 — sheets that bend (src/v105.js) ===== */
+.dy-bs{position:absolute;top:0;height:100%;transform-style:preserve-3d}
+.dy-bs .dy-face{overflow:hidden;opacity:.999}   /* (.999: the iPhone then makes one picture of a strip and its shade. Without it the strips, the pages and the shades were sorted by depth one by one, and where
+   a strip runs on under the next its shade came to lie on that one: a dark line at every seam of a page that is turned back) */
+.dy-bs .dy-in{position:absolute;top:0;width:300px;height:428px}
+.dy-lit{position:absolute;left:-3px;top:-3px;width:calc(100% + 6px);height:calc(100% + 6px);max-width:none;opacity:0;pointer-events:none;will-change:opacity}   /* (past the strip's edges: its own soft edge would leave a light line there) */
+i.dy-lit{background:#1a0f06}
+/* what is held to be turned is not text to be marked (a finger that rested on a page for half a second got the phone's own marking instead of the page) */
+#dvStage,#stage,#dmStage,#caseStage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.dy-lift{will-change:transform}
+.dy-lit.dy-film{left:0;top:0;width:100%;height:100%;border-radius:4px}
+/* light and shade that change on every picture lie on films of their own: without that the whole cover, or the whole page, was painted anew each time */
+.dy-leaf .dy-gloss,.dy-shade{will-change:opacity}
+.dy-lift .dy-under{box-shadow:inset 0 0 0 .5px #0000001f}
+/* 사용자(캡처: 왼쪽 분홍, 오른쪽 크림색): "이거 색상도 바뀌도록 좌우 맞춰서" — the inside of the back cover, and a leaf's bare back, are of the diary's own paper */
+.dy-pg.dy-endpaper.dy-endpaper{box-shadow:inset -18px 0 22px -14px #5a432c55}
+:is(.dy-r,.dy-slot.dy-r) .dy-pg.dy-endpaper.dy-endpaper{box-shadow:inset 18px 0 22px -14px #5a432c55}

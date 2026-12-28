@@ -42,7 +42,7 @@ const face=(f,html,inside)=>`<div class="dy-face ${f}${inside?'':html.includes('
 //  book: an element of its own, laid before the page. 'dy-hr' = the spine is at this face's right, 'dy-hl' = at its left.
 //  Without it the rim vanished as the leaf lifted.)
 const slot=(cls,p,blank)=>`<div class="dy-slot ${cls}">${pageHTML(p,blank)}</div>`;
-const END='<div class="dy-pg dy-endpaper"></div>';
+const END=()=>`<div class="dy-pg dy-endpaper${dyPgClass()}"></div>`;   // (v157: of the diary's own paper)
 function coverTurn(dir,to){
   const cur=DV.views[DV.vi],nxt=DV.views[to],opening=isClosedView(cur),sv=opening?nxt:cur,svi=opening?to:DV.vi,cv=opening?cur:nxt;
   const front=isFrontView(cv),g=viewGeom(sv),P=DV.pages,C=P[cv[0]],h=DY.PW*g.s/2;
@@ -60,7 +60,7 @@ function coverTurn(dir,to){
     else{half='dy-half-l';
       if(opening){under=slot('dy-l',L,unwritten(L));leaf.className='dy-leaf dy-l dy-board';leaf.innerHTML=face('dy-f',pageHTML(C))+face('dy-b',pageHTML(R,unwritten(R)),'dy-hl');end=180;x0=h}
       else{leaf.className='dy-leaf dy-r dy-board';leaf.innerHTML=face('dy-f',pageHTML(R),'dy-hl')+face('dy-b',pageHTML(C));end=-180;x1=h}}}
-  else{const O=P[sv[0]];leaf.className='dy-leaf '+(front?'dy-one':'dy-l')+' dy-board';leaf.innerHTML=face('dy-f',pageHTML(C))+face('dy-b',END);
+  else{const O=P[sv[0]];leaf.className='dy-leaf '+(front?'dy-one':'dy-l')+' dy-board';leaf.innerHTML=face('dy-f',pageHTML(C))+face('dy-b',END());
     const out=front?-180:180;                       // off its own side: the front cover to the left, the back cover to the right
     if(opening){under=slot('dy-one',O,unwritten(O));end=out;fade=p=>p<.5?1:Math.max(0,1-(p-.5)/.42)}
     else{start=out;fade=p=>p>.5?1:Math.max(0,(p-.08)/.42)}}

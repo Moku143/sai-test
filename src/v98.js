@@ -55,9 +55,13 @@ const tick=kind=>{try{const C=window.Capacitor;if(SAI_APP&&C&&C.nativePromise)C.
 Object.assign(A,{Spring,run,play,project,rubber,Trail,tick,calm});
 
 // ================= pages =================
-// A leaf is held where the finger took it: the point of the paper under the finger stays under it, seen in the same
-// perspective the page is drawn in. Let go, it goes on at the finger's speed and lands on the side its flick would reach.
-// It can be caught at any moment, pulled back, or passed by the next flick; nothing waits for it to land.
+// A leaf goes as far as the hand goes, and at the hand's own speed; let go, it goes on at that speed and comes down on the side
+// its flick would reach. It can be caught at any moment, pulled back, or passed by the next flick; nothing waits for it to land.
+// (v157, 사용자: "책 표지 잡고 넘길때 앞 표지 속도가 너무 빠른데 이 누르는 사람의 속도에 맞춰서 관성 맞춰줘 지금은 혼자 빠르다". Until then the point of the
+//  paper under the finger was kept under it. That sounds right and is not: a board lying flat has to swing up a long way before its edge comes
+//  any nearer to the hinge, and coming nearer to the eye it even grows outward first. After 5 px of the finger the front cover stood at 38 degrees,
+//  after 40 at 68. The angle now follows the way the finger has gone, evenly from the first pixel to the last; at both ends and
+//  half way over, the finger is on the very spot of the paper it took.)
 const st=$i('dvStage'),book=$i('dvBook'),back=$i('dvBack');if(!st||!book||!back||typeof dvPrepare!=='function')return;
 const P=2200;let T=null,go=null,sp=null,H=null,B=null;
 function place(T,p,L){                                  // screen x of a point of the leaf, L (page units) from its hinge
@@ -65,22 +69,31 @@ function place(T,p,L){                                  // screen x of a point o
   const z=L*Math.abs(Math.sin(a))+1.5+(T.cover?0:9*Math.sin(p*Math.PI)),x=hinge+(left?-1:1)*L*Math.cos(a);return (T.slide?T.slide(p):0)+s*x*P/(P-z)}
 const flatX=(T,p)=>-T.dir*p*T.w;
 const at=(T,p,L)=>T.flat?flatX(T,p):place(T,p,L);
-function solve(T,L,X){const N=60,x0=at(T,0,L),dn=at(T,1,L)<x0;let q=x0;for(let i=1;i<=N;i++){const x=at(T,i/N,L);if(dn?x<=X:x>=X){const k=(X-q)/((x-q)||1e-6);return Math.max(0,Math.min(1,(i-1+Math.max(0,Math.min(1,k)))/N))}q=x}return 1}
-const slope=(T,p,L)=>{const a=Math.max(0,p-.01),b=Math.min(1,p+.01);return (at(T,b,L)-at(T,a,L))/(b-a)};
+// how far the finger goes for the whole turn: as far as the spot it holds travels over the screen, but never less than two thirds of the screen
+const reach=(T,L)=>T.flat?T.w:Math.max(innerWidth*.66,Math.abs(at(T,1,L)-at(T,0,L)));
+// What a board or a sheet does once it is let go: it starts at the very speed the hand gave it, is carried on at about that speed (not slower than
+// it would sink by itself, not faster than the air lets a sheet go), and comes down softly. (A spring drew it over at up to 720 degrees a
+// second, however slowly it had been moved.) x 0…1 through the turn, v in turns a second.
+class Fall{constructor(x,to,v,go,o={}){this.x=x;this.v=v||0;this.to=to;this.go=go;this.ease=.16;this.soft=.1;this.t=now();Object.assign(this,o)}
+  at(t=now()){let d=Math.min(.6,Math.max(0,(t-this.t)/1000));if(t>this.t)this.t=t;
+    while(d>1e-5){const h=Math.min(.004,d),y=this.to-this.x,s=y<0?-1:1,cap=Math.abs(y)/this.soft+.04;d-=h;this.v+=(s*Math.min(this.go,cap)-this.v)*(1-Math.exp(-h/this.ease));if(this.v*s>cap)this.v=s*cap;
+      this.x+=this.v*h;if((this.to-this.x)*s<=0){this.x=this.to;this.v=0;break}}
+    return {x:this.x,v:this.v}}}
+A.Fall=Fall;
 function take(dir){const t=dvPrepare(dir);if(!t)return null;if(t.flat)t.w=book.getBoundingClientRect().width||300;T=t;return t}
 function land(yes){const t=T;if(!t)return;go&&go.stop();go=sp=null;T=null;DV.turning=false;back.style.opacity='';
   if(!yes){DV.keepWritten=true;dvRender(DV.vi);DV.keepWritten=false;return}
   dvShow(t.to);if(!t.same)book.animate([{opacity:.2,transform:`scale(${t.gn.s*.96})`},{opacity:1,transform:`scale(${t.gn.s})`}],{duration:240,easing:'ease-out'})}
-function settle(to,v,o){const t=T;if(!t)return;go&&go.stop();sp=new Spring(t.p,{z:1,r:.42,...o});sp.aim(to,v||0);let said=false;
+function settle(to,v,o){const t=T;if(!t)return;go&&go.stop();v=v||0;if(t.flat){sp=new Spring(t.p,{z:1,r:.42,...o});sp.aim(to,v)}else sp=new Fall(t.p,to,v,o&&o.go||(t.cover?Math.max(.72,Math.min(1.9,Math.abs(v))):Math.max(.85,Math.min(2.5,Math.abs(v)))));let said=false;
   if(to===1&&t.p<.97){try{pageSfx(!!t.flat)}catch(e){}}
   go=run(sp,x=>{if(T!==t)return false;dvSetP(t,Math.max(0,Math.min(1,x)));
     if(!said&&(to===1?x>.96:x<.04)){said=true;if(to===1)tick('page')}
-    if(to===1?x>=.9985:x<=.0015){land(to===1);return false}},()=>{if(T===t)land(to===1)},.0012)}
+    if(to===1?x>=.997:x<=.003){land(to===1);return false}},()=>{if(T===t)land(to===1)},.0012)}
 // the book gives way a little when there is no page left on that side
 const shift=x=>{const v=Math.abs(x)>.05?`${x.toFixed(2)}px 0`:'';book.style.translate=back.style.translate=v};
 function give(){const b=B;if(!b)return;B=null;const s=new Spring(b.x,{z:Math.abs(b.v||0)>250?.8:1,r:.36});s.aim(0,b.v||0);b.go=run(s,x=>{if(T||B&&B!==b)return false;shift(x)},()=>shift(0));idle=b.go}
 let idle=null;
-A.turn=dir=>{if(T)land(sp?sp.to===1:T.p>.5);const t=take(dir);if(t)settle(1,0,{r:.62});else if(!H){B={x:0,v:-dir*420};give()}};
+A.turn=dir=>{if(T)land(sp?sp.to===1:T.p>.5);const t=take(dir);if(t)settle(1,0,{r:.62,go:t.cover?1.4:1.8});else if(!H){B={x:0,v:-dir*420};give()}};
 {const _t=dvTurn;dvTurn=function(dir){if(!A.on||calm())return _t.apply(this,arguments);A.turn(dir)};$i('dvPrev').onclick=()=>dvTurn(-1);$i('dvNext').onclick=()=>dvTurn(1)}
 // From the hand onto the table: the 3D book lays itself flat where the closed book is going to lie, and opens there.
 let LAY=null;function lay(b,open){try{
@@ -88,13 +101,13 @@ let LAY=null;function lay(b,open){try{
   const el=document.createElement('div');el.className='ap-flight ap-lay';el.setAttribute('aria-hidden','true');Object.assign(el.style,{left:S.left+'px',top:S.top+'px',width:S.width+'px',height:S.height+'px',perspective:getComputedStyle($i('stage')).perspective});
   const obj=object.cloneNode(true);{const a=[...object.querySelectorAll('img')],c=[...obj.querySelectorAll('img')];a.forEach((im,i)=>{const t=c[i];if(!t)return;const m=document.createComment('');im.replaceWith(m);t.replaceWith(im);m.replaceWith(t)})}
   obj.classList.remove('opened');Object.assign(obj.style,{opacity:1,transition:'none',visibility:'visible',transform:'rotateX(0deg) rotateY(0deg)'});el.append(obj);document.body.append(el);
-  const f=obj.querySelector('#front'),r=f.getBoundingClientRect(),k=to.height/(r.height||1),w=to.width/(r.width||1),cx=S.left+S.width/2,cy=S.top+S.height/2,dx=to.left+to.width/2-cx-(r.left+r.width/2-cx)*w,dy=to.top+to.height/2-cy-(r.top+r.height/2-cy)*k,x0=rx,y0=ry,z0=zoom,y1=360*Math.round(ry/360);
+  const f=obj.querySelector('#front'),r=f.getBoundingClientRect(),k=to.height/(r.height||1),w=to.width/(r.width||1),cx=S.left+S.width/2,cy=S.top+S.height/2,dx=to.left+to.width/2-cx-(r.left+r.width/2-cx)*w,dy=to.top+to.height/2-cy-(r.top+r.height/2-cy)*k,x0=rx-360*Math.round(rx/360),y0=ry,z0=zoom,y1=360*Math.round(ry/360);
   const A1=q=>({transform:`translate(${(dx*q).toFixed(1)}px,${(dy*q).toFixed(1)}px) scale(${(1+(w-1)*q).toFixed(4)},${(1+(k-1)*q).toFixed(4)})`}),A2=q=>({transform:`rotateX(${(x0*(1-q)).toFixed(2)}deg) rotateY(${(y0+(y1-y0)*q).toFixed(2)}deg) scale(${(z0+(1-z0)*q).toFixed(4)})`});
   Object.assign(el.style,A1(0));Object.assign(obj.style,A2(0));st.style.opacity='0';modal.classList.add('ap-fly');const s=new Spring(0,{r:.46});s.aim(1,0);const me=LAY={end(go2){if(LAY!==me)return;LAY=null;run1.stop();st.style.opacity='';modal.classList.remove('ap-fly');if(!go2){el.remove();return}el.style.transition='opacity .12s linear';el.style.opacity='0';setTimeout(()=>el.remove(),130);open()}};
   const run1=play(s,[[el,A1],[obj,A2],[st,q=>({opacity:Math.max(0,Math.min(1,(q-.7)/.3)).toFixed(3)})]],()=>me.end(true),.006);return true}catch(e){console.warn('lay',e);document.querySelector('.ap-lay')?.remove();st.style.opacity='';modal.classList.remove('ap-fly');LAY=null;return false}}
 // entering: the cover opens by the same spring, and can be caught while it does
 if(window.RWCV){const e0=RWCV.enter;RWCV.enter=function(b){if(!A.on)return e0.apply(this,arguments);try{RWCV.dress(b)}catch(e){}
-  if(DV.mode==='one'||DV.views.length<3)return false;typeFinish();T=null;DV.vi=0;dvRender(0);const open=()=>{if(DV.b!==b||DV.vi!==0||T||H)return;if(take(1))settle(1,0,{r:.95})};if(!lay(b,open))setTimeout(open,140);return true}}
+  if(DV.mode==='one'||DV.views.length<3)return false;typeFinish();T=null;DV.vi=0;dvRender(0);const open=()=>{if(DV.b!==b||DV.vi!==0||T||H)return;if(take(1))settle(1,0,{r:.95,go:1.25})};if(!lay(b,open))setTimeout(open,140);return true}}
 {const c0=closeDiary;closeDiary=function(){LAY&&LAY.end(false);go&&go.stop();go=sp=T=H=null;if(A.on){shift(0);DV.turning=false}return c0.apply(this,arguments)}}
 $i('dvClose').onclick=()=>closeDiary();
 
@@ -102,27 +115,26 @@ const free=e=>!A.on||calm()||H||(e.button||0)>0;
 st.addEventListener('pointerdown',e=>{if(free(e))return;if(LAY)LAY.end(true);const t=now();H={id:e.pointerId,x:e.clientX,y:e.clientY,t,tr:new Trail(),tgt:e.target};H.tr.add(e.clientX,e.clientY,t);
   if(idle){idle.stop();idle=null;const m=/^(-?[\d.]+)px/.exec(book.style.translate||'');if(!T&&m)B={x:+m[1],from:+m[1]}}
   if(T&&go){const c=go.stop();go=null;H.was=sp.to;H.caught=true;H.pc=T.p}});
-function hold(e){                                       // the leaf from now on follows the finger, without a jump
+function hold(e){                                       // the leaf from now on goes with the finger, from where both are, without a jump
   const r=book.getBoundingClientRect(),mid=r.left+r.width/2-(T.slide?T.slide(T.p):0);let L=1;
   if(!T.flat){const W=T.cover?DY.PW+10:DY.PW,s=T.gc.s,two=T.gc.two,left=T.leaf.classList.contains('dy-l'),hinge=two?0:(left?1:-1)*DY.PW/2*s;L=Math.max(W*.6,Math.min(W,Math.abs((H.caught?e.clientX:H.x)-mid-hinge)/s))}
-  H.L=L;H.off=e.clientX-at(T,T.p,L);H.drag=true;try{st.setPointerCapture(e.pointerId)}catch(err){}}
+  H.D=reach(T,L);H.p0=T.p;H.hx=e.clientX;H.drag=true;try{st.setPointerCapture(e.pointerId)}catch(err){}}
 st.addEventListener('pointermove',e=>{if(!H||e.pointerId!==H.id)return;const t=now();H.tr.add(e.clientX,e.clientY,t);const dx=e.clientX-H.x,dy=e.clientY-H.y;
   if(!H.drag&&!H.band&&!H.none){if(Math.hypot(dx,dy)<(H.caught?4:8))return;if(!H.caught&&Math.abs(dy)>Math.abs(dx)*1.15){H.none=true;return}
     const dir=dx<0?1:-1;
     if(T){                                              // a caught page: onward past the middle means the next page is wanted
-      const on=Math.sign(at(T,1,1)-at(T,0,1))===Math.sign(dx);if(on&&H.pc>.5&&H.was===1){land(true);if(!take(dir))H.band=true}
+      const on=T.dir===dir;if(on&&H.pc>.5&&H.was===1){land(true);if(!take(dir))H.band=true}
       else if(!on&&H.pc<.5&&H.was===0){land(false);if(!take(dir))H.band=true}}
     else if(!take(dir))H.band=true;
     if(H.band){H.x0=e.clientX;B=B||{x:0,from:0};H.dir=dir}else{H.x=H.caught?H.x:H.x;hold(e)}}
-  if(H.drag&&T){e.preventDefault();const p=solve(T,H.L,e.clientX-H.off);dvSetP(T,p);
+  if(H.drag&&T){e.preventDefault();let p=H.p0+(H.hx-e.clientX)*T.dir/H.D;if(p>1){p=H.p0=1;H.hx=e.clientX}const over=-p*H.D;dvSetP(T,Math.max(0,p));
     // pulled back past flat and on: the other way is meant
-    const X=e.clientX-H.off,x0=at(T,0,H.L),over=(X-x0)*Math.sign(x0-at(T,1,H.L));if(p<=0&&over>14){const d=-T.dir;land(false);if(take(d))hold(e);else{H.drag=false;H.band=true;H.x0=e.clientX;H.dir=d;B={x:0,from:0}}}}
+    if(over>(H.caught?90:24)){const d=-T.dir;land(false);if(take(d))hold(e);else{H.drag=false;H.band=true;H.x0=e.clientX;H.dir=d;B={x:0,from:0}}}}
   if(H.band){e.preventDefault();const o=e.clientX-H.x0,back1=Math.sign(o)===H.dir&&Math.abs(o)>10;
     if(back1){const d=o<0?1:-1;H.band=false;shift(0);B=null;if(take(d))hold(e);else{H.band=true;H.x0=e.clientX;H.dir=d;B={x:0,from:0}}}
     else shift(B.x=(B.from||0)+rubber(o,st.clientWidth))}});
 function up(e,cancel){if(!H||e.pointerId!==H.id)return;const h=H,t=now(),[vx]=cancel?[0]:h.tr.speed(t);H=null;
-  if(h.drag&&T){const X=at(T,T.p,h.L),a=at(T,0,h.L),b=at(T,1,h.L),end=X+project(vx),yes=!cancel&&Math.abs(end-b)<Math.abs(end-a);
-    const m=slope(T,T.p,h.L),v=Math.abs(m)<20?0:Math.max(-14,Math.min(14,vx/m));settle(yes?1:0,v,{r:Math.abs(vx)>900?.34:.42,z:Math.abs(vx)>300?.86:1});return}
+  if(h.drag&&T){const v=Math.max(-9,Math.min(9,-vx*T.dir/h.D));settle(!cancel&&T.p+v*.4>.5?1:0,v,{r:Math.abs(vx)>900?.34:.42,z:Math.abs(vx)>300?.86:1});return}
   if(h.band){if(B)B.v=vx*.25;give();return}
   if(T&&!go){                                           // held a moment and let go without moving: it goes on; a quick tap at the side asks for one more
     const r=st.getBoundingClientRect(),side=e.clientX>r.left+r.width*.6?1:e.clientX<r.left+r.width*.4?-1:0;if(!cancel&&side&&t-h.t<260&&h.was===1&&side===T.dir){A.turn(side);return}settle(h.was,0);return}
@@ -132,19 +144,13 @@ function up(e,cancel){if(!H||e.pointerId!==H.id)return;const h=H,t=now(),[vx]=ca
   const pg=e.target.closest('[data-entry]');if(pg&&!DV.b.diary.received){openEditor(DV.b.diary.entries.find(x=>x.id===pg.dataset.entry));return}
   const r=st.getBoundingClientRect();if(e.clientX>r.left+r.width*.6)dvTurn(1);else if(e.clientX<r.left+r.width*.4)dvTurn(-1)}
 st.addEventListener('pointerup',e=>up(e,false));st.addEventListener('pointercancel',e=>up(e,true));
-A.page={get T(){return T},get sp(){return sp},get H(){return H},solve,at,land};
+A.page={get T(){return T},get sp(){return sp},get H(){return H},at,land,reach};
 
 // ================= the 3D book =================
-// Let go, it turns on by its own weight and comes to rest (it used to stop dead); tipped too far up or down it gives way
-// and comes back to where a book can be looked at.
-{let tr=null,g1=null,g2=null;const s3=$i('stage'),halt=()=>{g1&&g1.stop();g2&&g2.stop();g1=g2=null};A.halt3=halt;
-  const put=()=>{object.style.transition='none';transform()};
-  s3.addEventListener('pointerdown',e=>{if(!A.on)return;halt();tr=new Trail();tr.add(e.clientX,e.clientY,now())});
-  s3.addEventListener('pointermove',e=>{if(tr)tr.add(e.clientX,e.clientY,now())});
-  const off=()=>{const t=tr;tr=null;if(!t||!A.on||!current||calm())return;const [vx,vy]=t.speed(now()),a=new Spring(ry,{r:.85}),b=new Spring(rx,{r:.5});
-    if(Math.abs(vx)<40&&rx>-46&&rx<38)return;a.aim(ry+project(vx*.55,.9965),vx*.55);b.aim(Math.max(-34,Math.min(22,rx-project(vy*.55,.992))),-vy*.55);
-    const c=current;g1=run(a,x=>{if(current!==c||drag)return false;ry=x;put()},null,.05);g2=run(b,x=>{if(current!==c||drag)return false;rx=x;put()},null,.05)};
-  s3.addEventListener('pointerup',off);s3.addEventListener('pointercancel',()=>{tr=null})}
+// Let go, it turns on at the finger's speed and runs down, wherever that takes it. (v157; it used to be brought back upright, and turned half as far as the finger went.)
+{let h=null,go=null;const s3=$i('stage'),halt=()=>{go&&go.stop();go=null};A.halt3=halt;const put=()=>{object.style.transition='none';transform()};
+  s3.addEventListener('pointerdown',()=>{halt();h=drag&&drag.hold});
+  s3.addEventListener('pointerup',()=>{const k=h,c=current;h=null;if(!k||!k.moved||!c||!A.on)return;go=RWSPIN.run(rx,ry,k.off(),(x,y)=>{if(current!==c||drag)return false;rx=x;ry=y;put()})});s3.addEventListener('pointercancel',()=>{h=null})}
 
 // A book leaves its place on the shelf and goes back to it the same way. The journey is one number, 1 at home on the
 // shelf and 0 in the hand, on a spring: closing a book that is still on its way out turns it round where it is.
@@ -173,7 +179,7 @@ function makeFly(b,btn,at0){const S=$i('stage').getBoundingClientRect(),el=docum
   // the pictures already drawn go on the journey; their copies, which have yet to be decoded, wait on the stage
   {const a=[...object.querySelectorAll('img')],c=[...obj.querySelectorAll('img')];a.forEach((im,i)=>{const t=c[i];if(!t)return;const m=document.createComment('');im.replaceWith(m);t.replaceWith(im);m.replaceWith(t)})}
   obj.classList.remove('opened');obj.style.opacity=1;obj.style.transition='none';obj.style.visibility='visible';el.append(obj);document.body.append(el);
-  const f={b,btn,el,obj,rx,ry,zoom,ry1:90+360*Math.round((ry-90)/360),dx:0,dy:0,k:1,home:homeOf(btn)};
+  rx-=360*Math.round(rx/360);const f={b,btn,el,obj,rx,ry,zoom,ry1:90+360*Math.round((ry-90)/360),dx:0,dy:0,k:1,home:homeOf(btn)};
   // where the spine is drawn when it faces us, so that it lands on the book's own place at its own size
   obj.style.transform='rotateX(0deg) rotateY(90deg)';const sp=obj.querySelector('.left')||obj.querySelector('#left'),r=sp?sp.getBoundingClientRect():S;f.k=f.home.h/(r.height||S.height*.7);
   f.cx=S.left+S.width/2;f.cy=S.top+S.height/2;f.ox=(r.left+r.width/2-f.cx)*f.k;f.oy=(r.top+r.height/2-f.cy)*f.k;goal(f);f.sp=new Spring(at0,{r:.46});Object.assign(el.style,flyEl(f)(at0));Object.assign(obj.style,flyObj(f)(at0));
