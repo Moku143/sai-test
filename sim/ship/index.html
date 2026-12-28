@@ -10608,7 +10608,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   queueMicrotask(()=>requestAnimationFrame(()=>{const n=box.isConnected&&box.querySelector('button.on');if(!n||n===old)return;const z=n.getBoundingClientRect(),r0=box.getBoundingClientRect(),t=document.createElement('i');t.className='ap-thumb';t.setAttribute('aria-hidden','true');
     Object.assign(t.style,look,{left:(z.left-r0.left-box.clientLeft+box.scrollLeft)+'px',top:(z.top-r0.top-box.clientTop+box.scrollTop)+'px',width:z.width+'px',height:z.height+'px'});if(getComputedStyle(box).position==='static')box.style.position='relative';
     box.querySelectorAll('.ap-thumb').forEach(x=>x.remove());box.append(t);box.classList.add('ap-slide');const dx=a.left-z.left-(R.left-r0.left),k=a.width/z.width,s=new Spring(0,{r:.32});s.aim(1,0);
-    play(s,[[t,q=>({transform:`translateX(${(dx*(1-q)+(a.width-z.width)/2*(1-q)).toFixed(1)}px) scaleX(${(k+(1-k)*q).toFixed(4)})`})]],()=>{t.remove();if(!box.querySelector('.ap-thumb'))box.classList.remove('ap-slide')},.004)}))},true);
+    play(s,[[t,q=>({transform:`translateX(${(dx*(1-q)+(a.width-z.width)/2*(1-q)).toFixed(1)}px) scaleX(${(k+(1-k)*q).toFixed(4)})`})]],()=>{t.remove();if(box.querySelector('.ap-thumb'))return;/* (the button takes the mark over at once: it used to fade in from nothing, a blink at the end of every slide) */const n=box.querySelector('button.on');if(n)n.style.setProperty('transition','none','important');box.classList.remove('ap-slide');if(n){void n.offsetWidth;requestAnimationFrame(()=>n.style.removeProperty('transition'))}},.004)}))},true);
 
 // ================= menus =================
 // A menu grows out of the button that called it, and goes back into it.
@@ -11186,7 +11186,12 @@ const sheets={},sheet=(id,label)=>{let S=sheets[id];if(S)return S;const d=docume
   d.onclick=()=>S.shut();if(window.RWAP&&RWAP.sheet)RWAP.sheet({el:()=>s,dim:()=>d,shut:()=>S.shut()});return S};
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;const S=Object.values(sheets).reverse().find(S=>!S.s.hidden);if(S){e.stopImmediatePropagation();S.shut()}},true);
 // words that are longer in another language: the letters grow a little smaller before anything is cut (the translator has spoken by the next frame)
-const one=e=>{const min=+e.dataset.fit||12,s=e.style;s.fontSize='';s.whiteSpace='';s.textOverflow='clip';/* (while words are cut with an ellipsis WebKit gives the width of what is left of them: on every iPhone the English dates stood there as “Dec 29, 2026 – Jan 27, 20…”) */const w=e.clientWidth;if(w>20){for(let k=0,n;k<5&&(n=e.scrollWidth)>w;k++){const f=parseFloat(getComputedStyle(e).fontSize),g=Math.max(min,Math.floor((f*w/n-k*.1)*10)/10);if(g>=f)break;s.fontSize=g+'px'}if(e.scrollWidth>w+1)s.whiteSpace='normal'}s.textOverflow=''};
+// How wide the words are is asked of a copy beside them that nothing holds back: of words that are cut with an ellipsis the iPhone gives the width of what is
+// left of them, so the English dates of the maker were never made smaller there ("Dec 28, 2026 – Jan 26, 20…").
+const one=e=>{const min=+e.dataset.fit||12,s=e.style;s.fontSize='';s.whiteSpace='';const w=e.clientWidth;if(w<21||!e.parentElement)return;
+  const g=e.cloneNode(true);g.removeAttribute('data-fit');g.setAttribute('aria-hidden','true');Object.assign(g.style,{position:'absolute',left:'0',top:'0',visibility:'hidden',width:'max-content',minWidth:'0',maxWidth:'none',flex:'none',overflow:'visible',textOverflow:'clip',whiteSpace:'nowrap'});e.after(g);
+  const f=parseFloat(getComputedStyle(e).fontSize);let z=f;for(let k=0,n;k<6&&z>min&&(n=g.offsetWidth)>w;k++){z=Math.max(min,Math.floor((z*w/n-(k?.1:0))*10)/10);g.style.fontSize=z+'px'}
+  const two=g.offsetWidth>w+1;g.remove();if(z<f)s.fontSize=z+'px';if(two)s.whiteSpace='normal'};
 // (looked at again whenever its room changes: on a slow iPhone the sheet was not there yet when it was measured, and an English date stayed cut)
 const room=window.ResizeObserver?new ResizeObserver(L=>{for(const x of L)one(x.target)}):null,fit=(root,q,min=12)=>{for(const e of root.querySelectorAll(q)){e.dataset.fit=min;requestAnimationFrame(()=>{one(e);room?.observe(e)})}};
 const grid=(y,m,cell)=>{let h='';const f=new Date(y,m,1),n=new Date(y,m+1,0).getDate();for(let i=0;i<f.getDay();i++)h+='<span></span>';for(let i=1;i<=n;i++)h+=cell(iso(new Date(y,m,i)),i,(f.getDay()+i-1)%7,i===1,i===n);return h};

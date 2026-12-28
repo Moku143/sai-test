@@ -9,7 +9,7 @@ U=$(xcrun simctl create rw com.apple.CoreSimulator.SimDeviceType.iPhone-16 "$RT"
 rm -rf proj/app/ios/App; mkdir -p proj/app/ios; cp -R lab/sim/ship/ios proj/app/ios/App; cp lab/sim/ship/index.html proj/index.html
 (cd proj/app && npm ci --no-audit --no-fund && npm run www && npx cap sync ios) > $OUT/sync.log 2>&1 || { tail -20 $OUT/sync.log; exit 1; }
 gem list xcodeproj | grep -q xcodeproj || sudo gem install xcodeproj --no-document >/dev/null 2>&1
-[ "$SHARD" = 0 ] && sed -i '' 's/^window.__few=1;$//' lab/sim/tour/tour.js; cp lab/sim/scen.js lab/sim/tour/scen.js; if [ "$SHARD" = 0 ]; then echo 'ko en'; else cat lab/sim/tongues.txt; fi | tr -s ' \n' '\n' | awk NF > lab/sim/tour/tongues.txt; say "languages: $(paste -sd' ' lab/sim/tour/tongues.txt)"
+[ -f lab/sim/whole ] || [ "$SHARD" = 0 ] && sed -i '' 's/^window.__few=1;$//' lab/sim/tour/tour.js; cp lab/sim/scen.js lab/sim/tour/scen.js; if [ "$SHARD" = 0 ]; then cat lab/sim/tongues.txt; else cat lab/sim/tongues.txt; fi | tr -s ' \n' '\n' | awk NF > lab/sim/tour/tongues.txt; say "languages: $(paste -sd' ' lab/sim/tour/tongues.txt)"
 ruby lab/sim/tour/target.rb proj/app/ios/App/App.xcodeproj "$PWD/lab/sim/tour" 2>&1 | tee -a $OUT/info.txt
 ( while sleep 25; do xcrun simctl io $U screenshot --type=jpeg $OUT/live-$(date +%H%M%S).jpg >/dev/null 2>&1; done ) & L=$!
 say building; xcodebuild test -project proj/app/ios/App/App.xcodeproj -scheme Tongues -destination "id=$U" -derivedDataPath dd CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM="" > $OUT/test.log 2>&1; st=$?; kill $L
