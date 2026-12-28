@@ -2411,7 +2411,8 @@ html[lang=ja],html[lang=ja].ap{--rw-sans:-apple-system,BlinkMacSystemFont,'Hirag
 html[lang=ja] body{font-family:var(--rw-sans)}
 /* Japanese may break between any two letters, but no line starts with 、。ー or っ (the app keeps Korean words whole, which there left
    short ragged lines) */
-html:is([lang=ja],[lang^=zh]) body,html:is([lang=ja],[lang^=zh]) body *{word-break:normal!important;line-break:strict}
+/* (and Thai, written without spaces, is broken between its words: with keep-all an iPhone cut them in the middle) */
+html:is([lang=ja],[lang^=zh],[lang=th]) body,html:is([lang=ja],[lang^=zh],[lang=th]) body *{word-break:normal!important;line-break:strict}
 html:not([lang=ko]) .style-opt{font-size:11px!important;letter-spacing:-.01em;white-space:nowrap;word-break:normal;overflow-wrap:normal}
 /* ===== v148 — the classics of the explanation (src/v100.js) ===== */
 .t3d.drawn .t3d-spine{background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.1) 28%,rgba(0,0,0,0) 62%,rgba(0,0,0,.2)),var(--spine) center/100% 100%,var(--c)}
