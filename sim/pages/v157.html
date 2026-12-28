@@ -10832,9 +10832,10 @@ const film=(()=>{let u='';return ()=>{if(!u){const c=document.createElement('can
   const a=document.createElement('i'),b=document.createElement('img');a.className=b.className='dy-lit';b.alt='';b.decoding='sync';b.src=u;return [a,b]}})();
 function bend(T){const W=DY.PW,w=W/N,leaf=T.leaf,left=leaf.classList.contains('dy-l'),src=[T.fF,T.fB].map(f=>f&&f.querySelector('.dy-pg,.dy-closed'));if(!src[0]||!src[1])return;
   for(const im of leaf.querySelectorAll('img')){const s=im.getAttribute('src')||'';if(s.length>1500)im.src=RWU(s)}   // (seven copies of a page share its pictures)
-  const S=[];for(let i=0;i<N;i++){const e=document.createElement('div');e.className='dy-bs';e.style.width=w+'px';e.style.left=(left?W-w:0)+'px';e.style.transformOrigin=(left?'100%':'0')+' 50%';
+  const S=[];for(let i=0;i<N;i++){   // (the shadow at the seam reaches 26 px: only the strip there has to draw it)
+    const e=document.createElement('div');e.className='dy-bs';e.style.width=w+'px';e.style.left=(left?W-w:0)+'px';e.style.transformOrigin=(left?'100%':'0')+' 50%';
     const from=[left?W-(i+1)*w:i*w,left?i*w:W-(i+1)*w],F=src.map((pg,k)=>{const f=document.createElement('div');f.className='dy-face '+(k?'dy-b':'dy-f');f.style[left?'left':'right']=-LAP+'px';   // (it runs on a little under the next one, or the page behind would shine through the seams)
-      const n=document.createElement('div'),lit=film();n.className='dy-in';n.style.left=((k===1)!==left?LAP:0)-from[k]+'px';n.append(i===N-1?pg:pg.cloneNode(true));f.append(n,...lit);e.append(f);return {f,lit}});S.push({e,f:F[0],b:F[1],vis:null})}
+      const n=document.createElement('div'),lit=film();n.className='dy-in';n.style.left=((k===1)!==left?LAP:0)-from[k]+'px';const g=i===N-1?pg:pg.cloneNode(true);if(i)g.style.boxShadow='none';n.append(g);f.append(n,...lit);e.append(f);return {f,lit}});S.push({e,f:F[0],b:F[1],vis:null})}
   leaf.classList.add('dy-bend');leaf.replaceChildren(...S.map(s=>s.e));T.bend={S,left,w,x:0,v:0,t:now(),p:T.p,vp:0}}
 // where each strip stands. m: degrees from flat, counted from the side the leaf lies on at the start of its own turn
 function draw(T){const B=T.bend,p=T.p,s=Math.sin(p*Math.PI),dir=T.end>T.start?1:-1,sg=B.left?1:-1,m0=Math.abs(T.start),b=B.x*s*(m0?-1:1);
