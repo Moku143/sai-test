@@ -8896,7 +8896,7 @@ const under=(L,x,y)=>L.some(({r})=>x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)
 function navState(){const tabs=TABS.map(id=>document.getElementById(id)).filter(Boolean),add=document.getElementById('navAdd');if(tabs.length<2||!add)return null;
   const n=nav.getBoundingClientRect(),a=add.getBoundingClientRect(),bar={left:n.left,top:n.top,width:Math.max(0,a.left-10-n.left),height:n.height};
   const top=document.elementFromPoint(bar.left+bar.width/2,bar.top+bar.height/2);
-  const show=!!top&&nav.contains(top)&&!under(leaving(),bar.left+bar.width/2,bar.top+bar.height/2)&&n.width>60&&getComputedStyle(nav).display!=='none'&&getComputedStyle(nav).visibility!=='hidden';
+  const show=!window.RWHOLD&&!!top&&nav.contains(top)&&!under(leaving(),bar.left+bar.width/2,bar.top+bar.height/2)&&n.width>60&&getComputedStyle(nav).display!=='none'&&getComputedStyle(nav).visibility!=='hidden';
   // the style sheet lights 꾸미기 as well as the page under it: the page's own tab is the one that counts
   let active=tabs.findIndex(t=>t.classList.contains('active')&&t.id!=='navStyle');if(active<0)active=tabs.findIndex(t=>t.classList.contains('active'));
   if(tabs.some(t=>t.id==='navStyle'&&t.classList.contains('active')))active=tabs.findIndex(t=>t.id==='navStyle');
@@ -8924,7 +8924,7 @@ const BITS='.grid-btn,.set-btn,#close,.rw-more,.rw-fav,#dvClose,#dvStyle,#dvMore
 let seen=new Map(),uid=0;const marked=new Set(),names=new WeakMap(),nameOf=el=>names.get(el)||(names.set(el,'g'+(++uid)),names.get(el));   // (the same name for a control each time it comes back)
 const textNode=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);for(let n=w.nextNode();n;n=w.nextNode())if(n.nodeValue.trim()&&!n.parentElement.closest('svg'))return n;return null};
 const rgba=c=>{const m=String(c).match(/[\d.]+/g)||[];return m.length>=3?[+m[0],+m[1],+m[2],m.length>3?+m[3]:1]:[128,128,128,1]};
-function bitsState(){const items=[],els=[],now=performance.now(),next=new Map(),L=leaving();let wait=L.length>0;
+function bitsState(){const items=[],els=[],now=performance.now(),next=new Map(),L=leaving();let wait=L.length>0;if(window.RWHOLD)return {items,els,wait:false};
   for(const el of document.querySelectorAll(BITS)){const r=el.getBoundingClientRect();if(r.width<30||r.height<30||r.height>76||r.width>170)continue;
     const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')continue;const own=parseFloat(cs.opacity);if(!(own>.25))continue;
     if((parseFloat(cs.borderTopLeftRadius)||0)<Math.min(r.width,r.height)/2-1.5)continue;
@@ -10420,11 +10420,15 @@ function mark(){ground();less$.hidden=!S.canLess;more$.setAttribute('aria-label'
   const none=!liveBooks().length,bay=rowsEl.querySelector('.shelf-bay');if(none&&bay){if(first.parentElement!==bay)bay.append(first)}else first.remove()}
 // The case, the two buttons at the top and the bar come up together, when there are rows. (v149: the plinth stood at the top of an empty screen;
 // v151: so did the two buttons, for a moment even under the clock, and the bar came last.) Should the rows ever fail to come, the buttons do.
-const up=()=>{const c=document.documentElement.classList;if(c.contains('rw-up'))return;c.add('rw-up');setTimeout(()=>c.add('rw-was'),700);for(const t of [0,60,140])setTimeout(()=>{try{window.RWNAV&&RWNAV.sync()}catch(e){}},t)};setTimeout(up,7000);
+const up=()=>{const c=document.documentElement.classList;if(c.contains('rw-up'))return;c.add('rw-up');setTimeout(()=>c.add('rw-was'),700);
+  // v154: the phone's own glass (the bar, the buttons) comes when the case has been drawn; it was there a quarter of a second before the case on a slow phone
+  let there=false;window.RWHOLD=true;const show=()=>{if(there)return;there=true;window.RWHOLD=false;for(const t of [0,60,140])setTimeout(()=>{try{window.RWNAV&&RWNAV.sync()}catch(e){}},t)};setTimeout(show,450);if(window.RWAP&&RWAP.caught)RWAP.caught(show);else show()};setTimeout(up,7000);
 // v152: and with their wood. (On the iPhone simulator the case stood there for a moment in plain colours: its pictures were made, but not unpacked.)
 let rising=false;const rise=()=>{if(rising)return;rising=true;const n=Math.ceil(innerHeight/lib.H),U=lib.tiles?[lib.tiles.crown,lib.tiles.plinth,...Array.from({length:Math.min(n,rowsEl.children.length)},(_,i)=>rowTile(i))]:[];
   const one=u=>new Promise(r=>{if(!u)return r();const i=new Image();i.onload=()=>i.decode?i.decode().then(r,r):r();i.onerror=r;i.src=RWU(u)});
-  Promise.race([Promise.all(U.map(one)),new Promise(r=>setTimeout(r,700))]).then(up,up)};
+  // (v154: and the spines in sight; they stood there in plain colours and got their photographs a moment later)
+  const S=[...rowsEl.querySelectorAll('.spine-photo')].filter(i=>i.getBoundingClientRect().top<innerHeight).slice(0,60).map(i=>i.decode?i.decode().catch(()=>{}):0);
+  Promise.race([Promise.all([...U.map(one),...S]),new Promise(r=>setTimeout(r,700))]).then(up,up)};
 const _pd=placeDom;placeDom=function(){const r=_pd.apply(this,arguments);mark();if(rowsEl.firstChild)rise();return r};
 const _sp=savePlaces;savePlaces=function(){const r=_sp.apply(this,arguments);mark();return r};             // (a book carried out of the last row leaves it empty)
 
