@@ -11,6 +11,8 @@ Shared diary: a diary can be sent to an iPhone nearby with AirDrop. It opens onl
 
 The camera is used for barcodes, covers and lines of text in a book; the local network only for sending a diary to the iPhone nearby.`;
 const old=await api('GET',`/v1/appStoreVersions/${v.id}/appStoreReviewDetail`,null,true);
-if(old.j?.data)await api('PATCH','/v1/appStoreReviewDetails/'+old.j.data.id,{data:{type:'appStoreReviewDetails',id:old.j.data.id,attributes:{notes,demoAccountRequired:false}}});
+const c=old.j?.data?.attributes||{},who={contactFirstName:c.contactFirstName,contactLastName:c.contactLastName,contactEmail:c.contactEmail,contactPhone:c.contactPhone};   // Apple wants them with every change; they are never printed
+if(old.j?.data&&!Object.values(who).every(Boolean))console.log('the notes stay as they are until the contact is filled in on the page');
+else if(old.j?.data)await api('PATCH','/v1/appStoreReviewDetails/'+old.j.data.id,{data:{type:'appStoreReviewDetails',id:old.j.data.id,attributes:{notes,demoAccountRequired:false,...who}}});
 else await api('POST','/v1/appStoreReviewDetails',{data:{type:'appStoreReviewDetails',attributes:{notes,demoAccountRequired:false},relationships:{appStoreVersion:{data:{type:'appStoreVersions',id:v.id}}}}});
 console.log('version',v.attributes.versionString,v.attributes.appStoreState,v.attributes.releaseType);
