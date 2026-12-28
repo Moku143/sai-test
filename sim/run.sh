@@ -15,4 +15,7 @@ K=0; for P in $PP; do K=$((K+1)); cp lab/sim/pages/$P.html "$PUB/index.html"; st
   step scen$K "(window.__rows=[],__scen({tag:'$K $P '}).then(()=>console.log('SCEN $K over')),1)" 1; hear "SCEN $K over" 160; kill -INT $VP; sleep 2; say "$K $P scenario over"; quit; done
 # where the time of the first opening goes
 [ "$(uname -m)" = x86_64 ] || { start; step books9 "(fetch('/scen.js').then(r=>r.text()).then(t=>{(0,eval)(t);return __scen({only:'open,style',xray:1,tag:'x '})}).then(()=>console.log('SCEN 9 over')),1)" 1; hear "SCEN 9 over" 120; quit; }
-grep -E "PERF|HITCH" $OUT/console.txt > $OUT/perf.txt; say done
+grep -E "PERF|HITCH" $OUT/console.txt > $OUT/perf.txt
+# the start of the app, filmed
+xcrun simctl io $U recordVideo --codec h264 --force $OUT/v_start.mp4 >/dev/null 2>&1 & VP=$!; sleep 2; start; sleep 3; kill -INT $VP; sleep 2; quit
+say done
