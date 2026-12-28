@@ -15,3 +15,4 @@ for K in style tab grid book diary idle; do
   for p in $(ps -axo pid,comm | grep -E "WebContent|WebKit.GPU|backboardd|App.app/App" | grep -v grep | awk '{print $1}'); do n=$(ps -o comm= -p $p | sed 's#.*/##' | tr -c 'A-Za-z0-9\n' '_'); sudo sample $p 6 2 -mayDie -file $OUT/s_${K}_${n}_$p.txt >/dev/null 2>&1 & done
   hear "LOOP $K over" 40; wait $(jobs -p | tail -n +2) 2>/dev/null; sleep 1; say "$K"; done
 grep -E "PERF|HITCH|LOOP" $OUT/console.txt > $OUT/perf.txt; quit; gzip $OUT/s_*.txt; say done
+# (first run: 28 Dec, v154)
