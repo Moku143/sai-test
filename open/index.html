@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <title>책일기</title>
 <style>
-:root{--bg:#f4f4f6;--t1:#1c1c1e;--t2:#55555b;--on:#1c1c1e;--ink:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#131315;--t1:#f2f2f4;--t2:#a9a9b0;--on:#f2f2f4;--ink:#1c1c1e}}
+:root{--box:#e9e9ec;--bg:#f4f4f6;--t1:#1c1c1e;--t2:#55555b;--on:#1c1c1e;--ink:#fff}
+@media (prefers-color-scheme:dark){:root{--box:#222225;--bg:#131315;--t1:#f2f2f4;--t2:#a9a9b0;--on:#f2f2f4;--ink:#1c1c1e}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100dvh;display:grid;place-items:center;background:var(--bg);color:var(--t1);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans",sans-serif;word-break:keep-all}
 main{width:100%;max-width:420px;padding:32px max(24px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));text-align:center}
@@ -17,7 +17,9 @@ p{margin:0;color:var(--t2)}
 a{display:block;margin:28px 0 16px;padding:15px 20px;border-radius:999px;background:var(--on);color:var(--ink);font-weight:600;text-decoration:none}
 a:active{opacity:.8}
 a[hidden]{display:none}
-.s{font-size:14px}
+.n{margin-top:36px;padding:16px 18px;border-radius:18px;background:var(--box);text-align:left;font-size:15px;line-height:1.5}
+.n b{display:block;margin-bottom:4px}
+.n[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -25,18 +27,19 @@ a[hidden]{display:none}
 <h1 id="h"></h1>
 <p id="p"></p>
 <a id="go" hidden></a>
-<p class="s" id="s"></p>
+<div class="n" id="n" hidden><b id="q"></b><p id="s"></p></div>
 </main>
 <script>
 // Opens 책일기 with a diary that waits on the iPhone beside this one. What stands after the # is only read here, on the phone.
 (()=>{
 const L=(navigator.language||'ko').slice(0,2),T={
- ko:['일기장이 기다리고 있어요','두 아이폰을 가까이 두고 아래를 눌러 주세요.','책일기로 열기','책일기 앱이 있어야 열 수 있어요.','열 수 없는 주소예요','보낸 분에게 다시 보내 달라고 해 주세요.'],
- ja:['日記帳が待っています','2台のiPhoneを近づけて、下を押してください。','책일기で開く','책일기アプリが必要です。','開けないアドレスです','送った方にもう一度送ってもらってください。'],
- en:['A diary is waiting for you','Keep the two iPhones close and tap below.','Open in 책일기','You need the 책일기 app to open it.','This link cannot be opened','Please ask the sender to send it again.']}[L]||null,W=T||['A diary is waiting for you','Keep the two iPhones close and tap below.','Open in 책일기','You need the 책일기 app to open it.','This link cannot be opened','Please ask the sender to send it again.'];
-document.documentElement.lang=T?L:'en';const $=i=>document.getElementById(i),m=/^#([0-9a-z]{16})\.([A-Za-z0-9_-]{43})$/.exec(location.hash);
-if(!m){$('h').textContent=W[4];$('p').textContent=W[5];return}
-const to='chaekilgi://diary/'+m[1]+'?k='+m[2];$('h').textContent=W[0];$('p').textContent=W[1];$('go').textContent=W[2];$('go').href=to;$('go').hidden=false;$('s').textContent=W[3];
+ // (Safari says "the address is invalid" when no app on the phone knows such links: 책일기 is not there, or is older than 0.9.60.)
+ ko:['일기장이 기다리고 있어요','두 아이폰을 가까이 두고 아래를 눌러 주세요.','책일기로 열기','‘주소가 유효하지 않다’고 나오나요?','이 아이폰에 책일기가 없거나 옛 버전이에요. 책일기를 설치하거나 업데이트한 뒤, 이 화면으로 돌아와 다시 눌러 주세요.','열 수 없는 주소예요','보낸 분에게 다시 보내 달라고 해 주세요.'],
+ ja:['日記帳が待っています','2台のiPhoneを近づけて、下を押してください。','책일기で開く','「アドレスが無効です」と表示されましたか?','このiPhoneに책일기がないか、古いバージョンです。インストールまたはアップデートしてから、この画面に戻ってもう一度押してください。','開けないアドレスです','送った方にもう一度送ってもらってください。'],
+ en:['A diary is waiting for you','Keep the two iPhones close and tap below.','Open in 책일기','Does it say “the address is invalid”?','책일기 is not on this iPhone, or it is an older version. Install or update it, then come back here and tap again.','This link cannot be opened','Please ask the sender to send it again.']},W=T[L]||T.en;
+document.documentElement.lang=T[L]?L:'en';const $=i=>document.getElementById(i),m=/^#([0-9a-z]{16})\.([A-Za-z0-9_-]{43})$/.exec(location.hash);
+if(!m){$('h').textContent=W[5];$('p').textContent=W[6];return}
+const to='chaekilgi://diary/'+m[1]+'?k='+m[2];$('h').textContent=W[0];$('p').textContent=W[1];$('go').textContent=W[2];$('go').href=to;$('go').hidden=false;$('q').textContent=W[3];$('s').textContent=W[4];$('n').hidden=false;
 try{history.replaceState(null,'',location.pathname)}catch(e){}   // the key is not left behind in the history
 location.href=to;
 })();
