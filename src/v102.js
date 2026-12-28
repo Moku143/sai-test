@@ -30,8 +30,12 @@ const stop=()=>{ask({op:'stop'}).catch(()=>{});const j=job;job=null;hide();if(j)
 const asFile=()=>{const j=job;ask({op:'stop'}).catch(()=>{});job=null;hide();if(j)j.file().then(j.done,()=>j.done(false))};
 const again=()=>{const j=job;if(j)start(j)};
 const near=()=>show('near','상대가 받기를 누르면 바로 가요','두 아이폰을 가까이 두고 이 화면을 켜 두세요.',{alt:['다시 보내기',more],no:['그만두기',stop]});
+// v152. 사용자: "사파리 주소가 유효하지 않다는데?" That is what Safari says on a phone where no app knows such a link: 책일기 is not there, or is older
+// than 0.9.60. The link has gone over and nobody comes for the diary: then the app has not opened there, and the card says what that means.
+const LATE=12000,late=()=>show('near','상대 폰에서 안 열렸나요?','상대 아이폰에 최신 책일기가 있어야 열려요. 설치하거나 업데이트한 뒤 다시 보내 주세요.',{go:['다시 보내기',more],alt:['파일로 보내기',asFile],no:['그만두기',stop]});
+const soon=j=>{clearTimeout(j.slow);j.slow=setTimeout(()=>{if(job===j&&art.dataset.is==='near'&&!box.hidden)late()},LATE)};
 // once more: if nothing opened over there, the link now goes by way of a web page that only opens the app (open/index.html)
-const more=()=>ask({op:'show'}).then(r=>{if(art.dataset.is==='near')$('dcText').textContent=r&&r.web?'이번에는 사파리를 거쳐 열려요. 상대가 열기를 누르면 바로 가요.':'두 아이폰을 가까이 두고 이 화면을 켜 두세요.'}).catch(()=>{});
+const more=()=>ask({op:'show'}).then(r=>{if(job)clearTimeout(job.slow);if(art.dataset.is!=='near')return;near();$('dcText').textContent=r&&r.web?'이번에는 사파리를 거쳐 열려요. 상대가 열기를 누르면 바로 가요.':'두 아이폰을 가까이 두고 이 화면을 켜 두세요.'}).catch(()=>{});
 const cut=()=>show('cut','보내다가 끊겼어요','두 아이폰을 가까이 두고 다시 보내 주세요.',{p:far,go:['다시 보내기',again],alt:['파일로 보내기',asFile],no:['닫기',stop]});
 async function start(j){job=j;cover(j.cover);show('prep','보낼 준비를 하고 있어요','잠깐만 기다려 주세요.',{no:['그만두기',stop]});
   try{// plain letters only: the text goes over in parts, and none may be cut in two
@@ -47,8 +51,8 @@ let mine=false,what='';const starting=()=>{const o=$('ob');return !!o&&!o.hidden
   if(m.side==='send'){const j=job;if(!j)return;
     if(m.is==='ready'||m.is==='wait'){if(!j.idle)near()}
     // put away without choosing anyone: the card goes, too. (The phone stays there a little longer, in case the link did go out.)
-    else if(m.is==='closed'){if(!m.sent&&!m.air&&art.dataset.is==='near'){hide();clearTimeout(j.idle);j.idle=setTimeout(()=>{if(job===j)stop()},20000)}}
-    else if(m.is==='go'){clearTimeout(j.idle);j.idle=0;if(art.dataset.is!=='go'||box.hidden)show('go','보내고 있어요',`'${j.title}'`,{no:['그만두기',stop]});move(m.part||0)}
+    else if(m.is==='closed'){if(!m.sent&&!m.air&&art.dataset.is==='near'){hide();clearTimeout(j.idle);j.idle=setTimeout(()=>{if(job===j)stop()},20000)}else if(m.sent||m.air)soon(j)}
+    else if(m.is==='go'){clearTimeout(j.idle);clearTimeout(j.slow);j.idle=0;if(art.dataset.is!=='go'||box.hidden)show('go','보내고 있어요',`'${j.title}'`,{no:['그만두기',stop]});move(m.part||0)}
     else if(m.is==='done'){job=null;show('done','상대 책장에 꽂혔어요',`'${j.title}'`,{p:1,no:['닫기',hide]});window.RWAP&&RWAP.tick&&RWAP.tick('shelf');back=setTimeout(hide,2200);j.done(true)}
     else if(m.is==='barred')show('cut','로컬 네트워크가 꺼져 있어요','옆에 있는 아이폰을 찾으려면 필요해요. 설정에서 책일기의 로컬 네트워크를 켜고 돌아오세요.',{go:['설정 열기',settings],alt:['파일로 보내기',asFile],no:['닫기',stop]});
     else if(m.is==='lost')cut();
@@ -66,6 +70,6 @@ ask({op:'state'}).then(r=>{can=!!(r&&r.native);if(r&&r.coming&&r.coming.is)windo
 // ---------- 일기장 보내기: straight to the phone beside this one, or as a file ----------
 const info=document.querySelector('#sendSheet .ss-info');
 $('ssLock').insertAdjacentHTML('beforebegin','<label class="ss-tog" id="ssFar"><span><b>파일로 보내기</b><span>멀리 있는 사람에게 메시지나 메일로 보낼 때 켜세요. 받은 사람은 파일을 눌러 책일기로 열어요.</span></span><input type="checkbox" id="ssFile" role="switch"></label>');
-const how=()=>{info.textContent=window.RWNEAR.on?'옆에 있는 아이폰으로 바로 가요. 상대가 받기를 누르면 책일기가 열리면서 책장에 꽂혀요. 서버에는 올라가지 않아요.':can?'에어드롭, 메시지, 메일로 보낼 수 있어요. 서버에는 올라가지 않아요.':'에어드롭으로 상대 기기에 바로 보내요. 서버에는 올라가지 않아요.'};
+const how=()=>{info.textContent=window.RWNEAR.on?'옆에 있는 아이폰으로 바로 가요. 상대가 받기를 누르면 책일기가 열리면서 책장에 꽂혀요. 상대 폰에도 최신 책일기가 있어야 해요. 서버에는 올라가지 않아요.':can?'에어드롭, 메시지, 메일로 보낼 수 있어요. 서버에는 올라가지 않아요.':'에어드롭으로 상대 기기에 바로 보내요. 서버에는 올라가지 않아요.'};
 $('ssFile').onchange=how;const _os=openSendSheet;openSendSheet=function(){const r=_os.apply(this,arguments);$('ssFile').checked=false;$('ssFar').hidden=!can;how();return r};
 })();

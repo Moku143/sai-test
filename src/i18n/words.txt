@@ -858,7 +858,9 @@ K 블랙‖K black‖K ブラック
 # ---- 옆에 있는 아이폰으로 바로 (v150)
 파일로 보내기‖Send as a file‖ファイルで送る
 멀리 있는 사람에게 메시지나 메일로 보낼 때 켜세요. 받은 사람은 파일을 눌러 책일기로 열어요.‖For someone who is far away, by message or mail. They tap the file and open it in 책일기.‖離れた人にメッセージやメールで送るときはオンにします。受け取った人はファイルを押して책일기で開きます。
-옆에 있는 아이폰으로 바로 가요. 상대가 받기를 누르면 책일기가 열리면서 책장에 꽂혀요. 서버에는 올라가지 않아요.‖It goes straight to the iPhone beside you. When they accept, 책일기 opens and puts it on their shelf. Nothing goes to a server.‖近くのiPhoneへ直接届きます。相手が受け取ると책일기が開いて本棚に入ります。サーバーには送られません。
+옆에 있는 아이폰으로 바로 가요. 상대가 받기를 누르면 책일기가 열리면서 책장에 꽂혀요. 상대 폰에도 최신 책일기가 있어야 해요. 서버에는 올라가지 않아요.‖It goes straight to the iPhone beside you. When they accept, 책일기 opens and puts it on their shelf. They need the latest 책일기, too. Nothing goes to a server.‖近くのiPhoneへ直接届きます。相手が受け取ると책일기が開いて本棚に入ります。相手にも最新の책일기が必要です。サーバーには送られません。
+상대 폰에서 안 열렸나요?‖Didn’t it open over there?‖相手のiPhoneで開きませんでしたか？
+상대 아이폰에 최신 책일기가 있어야 열려요. 설치하거나 업데이트한 뒤 다시 보내 주세요.‖The other iPhone needs the latest 책일기. Install or update it there, then send again.‖相手のiPhoneに最新の책일기が必要です。インストールまたはアップデートしてから、もう一度送ってください。
 에어드롭, 메시지, 메일로 보낼 수 있어요. 서버에는 올라가지 않아요.‖By AirDrop, message or mail. Nothing goes to a server.‖AirDrop、メッセージ、メールで送れます。サーバーには送られません。
 보낼 준비를 하고 있어요‖Getting it ready‖送る準備をしています
 잠깐만 기다려 주세요.‖Just a moment.‖少しお待ちください。

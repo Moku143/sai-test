@@ -32,7 +32,11 @@ function mark(){ground();less$.hidden=!S.canLess;more$.setAttribute('aria-label'
 // The case, the two buttons at the top and the bar come up together, when there are rows. (v149: the plinth stood at the top of an empty screen;
 // v151: so did the two buttons, for a moment even under the clock, and the bar came last.) Should the rows ever fail to come, the buttons do.
 const up=()=>{const c=document.documentElement.classList;if(c.contains('rw-up'))return;c.add('rw-up');for(const t of [0,60,140])setTimeout(()=>{try{window.RWNAV&&RWNAV.sync()}catch(e){}},t)};setTimeout(up,7000);
-const _pd=placeDom;placeDom=function(){const r=_pd.apply(this,arguments);mark();if(rowsEl.firstChild)up();return r};
+// v152: and with their wood. (On the iPhone simulator the case stood there for a moment in plain colours: its pictures were made, but not unpacked.)
+let rising=false;const rise=()=>{if(rising)return;rising=true;const n=Math.ceil(innerHeight/lib.H),U=lib.tiles?[lib.tiles.crown,lib.tiles.plinth,...Array.from({length:Math.min(n,rowsEl.children.length)},(_,i)=>rowTile(i))]:[];
+  const one=u=>new Promise(r=>{if(!u)return r();const i=new Image();i.onload=()=>i.decode?i.decode().then(r,r):r();i.onerror=r;i.src=u});
+  Promise.race([Promise.all(U.map(one)),new Promise(r=>setTimeout(r,700))]).then(up,up)};
+const _pd=placeDom;placeDom=function(){const r=_pd.apply(this,arguments);mark();if(rowsEl.firstChild)rise();return r};
 const _sp=savePlaces;savePlaces=function(){const r=_sp.apply(this,arguments);mark();return r};             // (a book carried out of the last row leaves it empty)
 
 // One more row comes out from under the plinth, and goes back in behind it. All that is under the rows (the plinth, the wall, the
