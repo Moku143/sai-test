@@ -2524,7 +2524,9 @@ i.dy-lit{background:#1a0f06}
 /* what is held to be turned is not text to be marked (a finger that rested on a page for half a second got the phone's own marking instead of the page) */
 #dvStage,#stage,#dmStage,#caseStage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .dy-lift{will-change:transform}
-.dy-lift::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:4px;background:#1a0f06;opacity:calc(var(--li,0)*.5)}
+.dy-lit.dy-film{left:0;top:0;width:100%;height:100%;border-radius:4px}
+/* light and shade that change on every picture lie on films of their own: without that the whole cover, or the whole page, was painted anew each time */
+.dy-leaf .dy-gloss,.dy-shade{will-change:opacity}
 .dy-lift .dy-under{box-shadow:inset 0 0 0 .5px #0000001f}
 /* 사용자(캡처: 왼쪽 분홍, 오른쪽 크림색): "이거 색상도 바뀌도록 좌우 맞춰서" — the inside of the back cover, and a leaf's bare back, are of the diary's own paper */
 .dy-pg.dy-endpaper.dy-endpaper{box-shadow:inset -18px 0 22px -14px #5a432c55}
@@ -10855,9 +10857,9 @@ function live(T){const B=T.bend,t=now(),d=Math.min(.05,(t-B.t)/1000);if(d<=0)ret
 function follow(T,opening){const left=T.leaf.classList.contains('dy-l'),own=book.querySelector(T.gc.two?(left?'.dy-slot.dy-l':'.dy-slot.dy-r'):'.dy-slot.dy-one');if(!own||T.cover&&!opening||!T.cover&&!T.gc.two&&T.dir<0)return;
   const mk=()=>{const e=document.createElement('div');e.className=own.className;e.innerHTML=paper();return e},L=T.cover?[mk(),mk(),mk()]:[mk()];own.before(...L);
   // [the sheet, how closely it clings to what lifts it, how far it comes up, from where on it sinks back]
-  T.fol=T.cover?[[L[1],.5,9,.2,.72],[L[2],.68,19,.26,.84],[own,.84,31,.32,.95]]:[[own,.5,8,.24,.86]];T.fs=left?1:-1;for(const f of T.fol){f[0].classList.add('dy-lift');f[0].style.transformOrigin=(left?'100%':'0')+' 50%'}}
+  T.fol=T.cover?[[L[1],.5,9,.2,.72],[L[2],.68,19,.26,.84],[own,.84,31,.32,.95]]:[[own,.5,8,.24,.86]];T.fs=left?1:-1;for(const f of T.fol){f[0].classList.add('dy-lift');f[0].style.transformOrigin=(left?'100%':'0')+' 50%';const l=f[5]=document.createElement('i');l.className='dy-lit dy-film';f[0].append(l)}}   // (its shade is a film of its own, so a sheet that moves is never painted anew)
 const smooth=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
-function lift(T){T.fol.forEach(([e,k,max,a,b],i)=>{const m=Math.min(180*T.p*k,max*(1-smooth(a,b,T.p)));e.style.transform=`translateZ(${(.3*(i+1)).toFixed(1)}px) rotateY(${(T.fs*m).toFixed(2)}deg)`;e.style.setProperty('--li',(m/90).toFixed(3))})}
+function lift(T){T.fol.forEach(([e,k,max,a,b,l],i)=>{const m=Math.min(180*T.p*k,max*(1-smooth(a,b,T.p)));e.style.transform=`translateZ(${(.3*(i+1)).toFixed(1)}px) rotateY(${(T.fs*m).toFixed(2)}deg)`;l.style.opacity=(m/180).toFixed(3)})}
 {const _prep=dvPrepare;dvPrepare=function(dir){const shut=DV.b&&DV.views[DV.vi]&&isClosedView(DV.views[DV.vi]),T=_prep.apply(this,arguments);if(!T||T.flat||calm())return T;
   try{if(T.cover||T.same)follow(T,shut);if(!T.cover){bend(T);if(T.bend){const run=()=>{if(!T.leaf.isConnected)return;live(T);draw(T);requestAnimationFrame(run)};requestAnimationFrame(run)}}dvSetP(T,T.p)}catch(e){console.warn('sheet',e);try{window.RWERR&&RWERR('sheet',e)}catch(x){}}
   return T}}
