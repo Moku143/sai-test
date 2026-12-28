@@ -31,3 +31,14 @@ window.__scen=async(opt={})=>{const N=opt.n||16,wait=ms=>new Promise(r=>setTimeo
   await act('일기장 열기',()=>tap(slot(liveBooks().length-1)),1800,()=>slot(liveBooks().length-1));await act('일기장 넘기기',()=>tap(q('#dvNext')),1200);await act('일기장 닫기',()=>tap(q('#dvClose')),1400)}
  if(on('row')){await act('칸 추가',()=>tap(q('#shelfMore')),1300);await act('칸 빼기',()=>tap(q('#shelfLess')),1300)}
  live=false;log('끝');return window.__rows};
+// the same thing over and over, for a sampler to look at
+window.__loop=async(kind,ms)=>{const wait=t=>new Promise(r=>setTimeout(r,t)),t0=performance.now(),q=s=>document.querySelector(s),slot=i=>bookButtons[liveBooks()[i].id];let i=0;
+ let l=performance.now(),live=true;const T=[];const f=()=>{const n=performance.now();T.push(n-l);l=n;if(live)requestAnimationFrame(f)};requestAnimationFrame(f);
+ while(performance.now()-t0<ms){i++;
+  if(kind==='style'){q('#navStyle').click();await wait(800);q('#styleClose').click();await wait(700)}
+  else if(kind==='tab'){for(const t of ['navCal','navNotes','navShelf']){q('#'+t).click();await wait(650)}}
+  else if(kind==='grid'){setGrid([4,2,3][i%3]);await wait(900)}
+  else if(kind==='book'){const b=slot([2,5,7][i%3]);b.click();await wait(1000);q('#close').click();await wait(900)}
+  else if(kind==='diary'){slot(liveBooks().length-1).click();await wait(1700);q('#dvClose').click();await wait(900)}
+  else await wait(500)}
+ live=false;console.log('PERF loop '+kind+' '+i+' rounds, longest '+T.sort((a,b)=>b-a).slice(0,8).map(Math.round).join(' '));if(kind==='grid')setGrid(3)};

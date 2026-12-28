@@ -1,0 +1,26 @@
+# LAB (side branch only): what everything is busy with while the app stands still
+name: prof
+on:
+  push:
+    branches: [icon-lab]
+    paths: ['sim/prof.sh', '.github/workflows/prof.yml']
+jobs:
+  prof:
+    strategy: { fail-fast: false, matrix: { os: [macos-26, macos-15] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: icon-lab, path: lab, fetch-depth: 1 }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: proj, fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: bash lab/sim/prof.sh
+        timeout-minutes: 27
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prof-${{ matrix.os }}
+          path: out
+          if-no-files-found: ignore
