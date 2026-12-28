@@ -25,7 +25,12 @@ const sheets={},sheet=(id,label)=>{let S=sheets[id];if(S)return S;const d=docume
   d.onclick=()=>S.shut();if(window.RWAP&&RWAP.sheet)RWAP.sheet({el:()=>s,dim:()=>d,shut:()=>S.shut()});return S};
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;const S=Object.values(sheets).reverse().find(S=>!S.s.hidden);if(S){e.stopImmediatePropagation();S.shut()}},true);
 // words that are longer in another language: the letters grow a little smaller before anything is cut (the translator has spoken by the next frame)
-const one=e=>{const min=+e.dataset.fit||12;e.style.fontSize='';e.style.whiteSpace='';const w=e.clientWidth,n=e.scrollWidth;if(w>20&&n>w){e.style.fontSize=Math.max(min,Math.floor(parseFloat(getComputedStyle(e).fontSize)*w/n*10)/10)+'px';if(e.scrollWidth>e.clientWidth+1)e.style.whiteSpace='normal'}};
+// How wide the words are is asked of a copy beside them that nothing holds back: of words that are cut with an ellipsis the iPhone gives the width of what is
+// left of them, so the English dates of the maker were never made smaller there ("Dec 28, 2026 – Jan 26, 20…").
+const one=e=>{const min=+e.dataset.fit||12,s=e.style;s.fontSize='';s.whiteSpace='';const w=e.clientWidth-1.5;/* (both are said in whole points: a third of one too many was enough for the ellipsis) */if(w<20||!e.parentElement)return;
+  const g=e.cloneNode(true);g.removeAttribute('data-fit');g.setAttribute('aria-hidden','true');Object.assign(g.style,{position:'absolute',left:'0',top:'0',visibility:'hidden',width:'max-content',minWidth:'0',maxWidth:'none',flex:'none',overflow:'visible',textOverflow:'clip',whiteSpace:'nowrap'});e.after(g);
+  const f=parseFloat(getComputedStyle(e).fontSize);let z=f;for(let k=0,n;k<6&&z>min&&(n=g.offsetWidth)>w;k++){z=Math.max(min,Math.floor((z*w/n-(k?.1:0))*10)/10);g.style.fontSize=z+'px'}
+  const two=g.offsetWidth>w+.5;g.remove();if(z<f)s.fontSize=z+'px';if(two)s.whiteSpace='normal'};
 // (looked at again whenever its room changes: on a slow iPhone the sheet was not there yet when it was measured, and an English date stayed cut)
 const room=window.ResizeObserver?new ResizeObserver(L=>{for(const x of L)one(x.target)}):null,fit=(root,q,min=12)=>{for(const e of root.querySelectorAll(q)){e.dataset.fit=min;requestAnimationFrame(()=>{one(e);room?.observe(e)})}};
 const grid=(y,m,cell)=>{let h='';const f=new Date(y,m,1),n=new Date(y,m+1,0).getDate();for(let i=0;i<f.getDay();i++)h+='<span></span>';for(let i=1;i<=n;i++)h+=cell(iso(new Date(y,m,i)),i,(f.getDay()+i-1)%7,i===1,i===n);return h};
@@ -131,5 +136,7 @@ async function stretch(){const b=DV.b,T=b&&dated(b);if(!T||!mine(b))return;const
 // ---------- on its way to someone else: the period goes along ----------
 if(typeof v38Entries==='function'){const o=v38Entries;v38Entries=function(list){const r=o.apply(this,arguments),D=new Map((Array.isArray(list)?list:[]).filter(e=>e&&e.id&&isDay(e.day)).map(e=>[e.id,e.day]));for(const e of r)if(D.has(e.id))e.day=D.get(e.id);return r}}
 
+// nobody draws with the keyboard up: what was being written in lets go before the drawing sheet comes
+{const _d=drawPad;drawPad=function(){try{const a=document.activeElement;a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.blur()}catch(e){}return _d.apply(this,arguments)}}
 window.RWDATED={long1,pages,first,jump,goDay,pickTerm,month,stretch,dated,dayOf,cleanTerm,days,plus,last,today,dot,span,sheet,MAX,rowDraw};
 })();

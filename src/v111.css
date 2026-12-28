@@ -52,4 +52,10 @@ html:is([data-theme=dark],[data-theme=brown]) body #dvStyleSheet .dv-fonts butto
 html.rw-rtl .tint-hex{direction:ltr;unicode-bidi:isolate}
 /* what is chosen wears a ring of the theme's own letters: two were still the first prototype's cream, which white glass swallows */
 #dvStyleSheet .dv-paper.on i{outline-color:var(--rw-t1)}#dvStyleSheet .dv-paper.on span{font-weight:700}
-#diaryMaker .dm-color.on{box-shadow:0 0 0 2px var(--rw-ground),0 0 0 4px var(--rw-t1)}
+/* (the ring is a border of its own: iOS 18 draws a spread shadow around these as a square; and they are round, not 31 by 34) */
+#diaryMaker .dm-color{height:auto;aspect-ratio:1;align-self:center;background-origin:border-box}
+#diaryMaker .dm-color.on{border-color:transparent;box-shadow:none}#diaryMaker .dm-color.on::before{content:'';position:absolute;inset:-6px;border:2px solid var(--rw-t1);border-radius:50%;pointer-events:none}
+/* a book written in by hand has no camera behind its sheet: the ground of the app lies there instead of a black room (the light glass was grey on it) */
+html[data-theme=light] body .bc-cam.nocam.typed{background:#f5f5f6!important}html[data-theme=light] body .bc-cam.nocam.typed::before,html[data-theme=light] body .bc-cam.nocam.typed::after{display:none!important}
+html[data-theme=light] body .bc-cam.nocam.typed #bcX{background:rgba(118,118,128,.12)!important;color:#141415!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-theme=light] body:has(.bc-cam.nocam.typed:not([hidden])) #bcSheet.bc-sheet{box-shadow:0 -1px 28px rgba(0,0,0,.1)!important}

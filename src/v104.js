@@ -23,5 +23,5 @@ const I=window.RWIDLE;if(!I)return;
 {const _nf=newFaces;let next=null;const ahead=()=>I.add('maker',async()=>{next=next||_nf();const f=next,t=RWNEW(`일기장 ${books.filter(x=>isDiary(x)&&!x.gone).length+1}`);for(const k of ['front','spine','back']){RWU(await composeFace(k,f[k],t));await new Promise(r=>setTimeout(r,20))}});
  newFaces=function(){const f=next||_nf();next=null;setTimeout(ahead,3000);return f};ahead()}
 // the letters shown in Aa: the first look at them unpacked the fonts, 0.26 s
-for(const f of ['NanumHandGrandpa','Galmuri11','BookMyeongjo'])I.add('font'+f,()=>f==='BookMyeongjo'&&RWLANG!=='ko'?null:document.fonts.load(`20px ${f}`,'가힣 Aa漢'));
+for(const f of ['NanumHandGrandpa','Galmuri11','BookMyeongjo'])I.add('font'+f,()=>f==='BookMyeongjo'&&RWLANG!=='ko'?null:document.fonts.load(`20px ${f}`,'가힣 Aa漢').catch(()=>window.RWLETTERS&&RWLETTERS.again(f)));
 })();

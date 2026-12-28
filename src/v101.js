@@ -107,5 +107,5 @@ const css=(c,k=1)=>`rgb(${c.slice(0,3).map(v=>Math.round(255*Math.max(0,Math.min
 // was nothing: with the light wall behind it, a white band stood over the case for two frames when the last row went back in (seen on the
 // iPhone simulator). The top board and the plinth have the colour of the wood under their picture, the rows that of the back behind them.
 {const _b=buildTiles;buildTiles=function(){const r=_b.apply(this,arguments);try{const l=currentLook(),st=SHELF_STYLES[shelfStyle]||SHELF_STYLES.oak,w=l.fb||baseColor(st,'base');rowsEl.style.backgroundColor=css(l.bc||baseColor(st,'back'),.9);
-  for(const [e,k] of [[crown,.93],[plinth,.64]]){const u=e.style.backgroundImage;if(/^url\(/.test(u)&&!u.includes('gradient')){const c=css(w,k);e.style.backgroundImage=`${u},linear-gradient(${c},${c})`}}}catch(e){}return r}}
+  for(const [e,k] of [[crown,.93],[plinth,.64]]){const u=e.style.backgroundImage;if(/^url\(/.test(u)&&!u.includes('gradient')){const c=css(w,k);e.style.backgroundImage=`${u},linear-gradient(${c},${c})`;e.style.backgroundClip='padding-box,border-box'}}}catch(e){}return r}}
 })();

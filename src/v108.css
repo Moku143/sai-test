@@ -104,3 +104,4 @@ html body #dvWrite.ico{width:44px;padding:0!important;justify-content:center;gap
 @media (max-height:600px){.obp-start .obp-vis{min-height:64px;margin-top:52px}.obp-start .obp-text h2{font-size:24px!important;margin-top:0!important}.obp-start .obp-text p{font-size:14px;line-height:1.35}.st-list{gap:7px;margin-top:8px}.st-list b{font-size:14px;line-height:1.25}.st-list small{font-size:12px;line-height:1.3}.st-list .i,.st-list .i svg{width:20px;height:20px}.st-list li{gap:10px}.obp-start .obp-foot{gap:0;padding-top:0}.obp-start .st-law .ob-link{height:34px}}
 /* the page inside a book: its small heading and its number can be read */
 .inside-page .page-label{font-size:11px;color:#6b6555}.t3d-page small{color:#6b6555}html body #diaryMaker #dmTitle{min-height:44px}.page-number{color:#6f6858}
+[data-fit]{text-wrap:balance}

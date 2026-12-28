@@ -269,7 +269,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   queueMicrotask(()=>requestAnimationFrame(()=>{const n=box.isConnected&&box.querySelector('button.on');if(!n||n===old)return;const z=n.getBoundingClientRect(),r0=box.getBoundingClientRect(),t=document.createElement('i');t.className='ap-thumb';t.setAttribute('aria-hidden','true');
     Object.assign(t.style,look,{left:(z.left-r0.left-box.clientLeft+box.scrollLeft)+'px',top:(z.top-r0.top-box.clientTop+box.scrollTop)+'px',width:z.width+'px',height:z.height+'px'});if(getComputedStyle(box).position==='static')box.style.position='relative';
     box.querySelectorAll('.ap-thumb').forEach(x=>x.remove());box.append(t);box.classList.add('ap-slide');const dx=a.left-z.left-(R.left-r0.left),k=a.width/z.width,s=new Spring(0,{r:.32});s.aim(1,0);
-    play(s,[[t,q=>({transform:`translateX(${(dx*(1-q)+(a.width-z.width)/2*(1-q)).toFixed(1)}px) scaleX(${(k+(1-k)*q).toFixed(4)})`})]],()=>{t.remove();if(!box.querySelector('.ap-thumb'))box.classList.remove('ap-slide')},.004)}))},true);
+    play(s,[[t,q=>({transform:`translateX(${(dx*(1-q)+(a.width-z.width)/2*(1-q)).toFixed(1)}px) scaleX(${(k+(1-k)*q).toFixed(4)})`})]],()=>{t.remove();if(box.querySelector('.ap-thumb'))return;/* (the button takes the mark over at once: it used to fade in from nothing, a blink at the end of every slide) */const n=box.querySelector('button.on');if(n)n.style.setProperty('transition','none','important');box.classList.remove('ap-slide');if(n){void n.offsetWidth;requestAnimationFrame(()=>n.style.removeProperty('transition'))}},.004)}))},true);
 
 // ================= menus =================
 // A menu grows out of the button that called it, and goes back into it.

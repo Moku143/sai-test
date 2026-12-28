@@ -31,6 +31,8 @@ html{--sh-tile:rgba(38,25,16,.5);--sh-rim:inset 0 0 0 .5px rgba(255,255,255,.2),
 /* (with three and four in a row the button at the top left lay over these words) */
 :is([data-grid="3"],[data-grid="4"]) .first-book span{align-self:flex-end;padding-bottom:12%}
 @media (prefers-reduced-motion:reduce){.first-book i{animation:none}}
+/* (iOS 18 left the colour out all the same while the picture was being unpacked, and the boards were glass: a layer whose clip is another than the one below it is not taken to cover it) */
+.case3d :is(.cf.frame,.cf.back){background-clip:border-box,padding-box,border-box}
 .case3d .cf.frame{background-image:linear-gradient(var(--sh),var(--sh)),var(--frame,none),linear-gradient(var(--frame-c,#9a6436),var(--frame-c,#9a6436))}
 .case3d .cf.back{background-image:linear-gradient(var(--sh),var(--sh)),var(--back,none),linear-gradient(var(--back-c,#2f1c10),var(--back-c,#2f1c10))}
 /* a short message stands clear of the bar (its lower edge lay behind the bar by 4 points, which shows on the light wall) */
