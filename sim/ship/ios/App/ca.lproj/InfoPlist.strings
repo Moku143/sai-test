@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "Diari Llibres";
+"CFBundleName" = "Diari Llibres";
+"NSCameraUsageDescription" = "Es fa servir per fotografiar llibres, escanejar codis de barres i copiar frases d’una pàgina. Les fotos es queden en aquest dispositiu.";
+"NSLocalNetworkUsageDescription" = "Només es fa servir per enviar o rebre un diari directament amb un iPhone proper, sense servidor.";
+"NSPhotoLibraryUsageDescription" = "Es fa servir per triar fotos que ja has fet. Es queden en aquest dispositiu.";
+"책일기 일기장" = "Diari";

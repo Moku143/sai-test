@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "יומן ספרים";
+"CFBundleName" = "יומן ספרים";
+"NSCameraUsageDescription" = "לצילום ספרים, לסריקת ברקודים ולהעתקת משפטים מעמודים. התמונות נשארות במכשיר הזה.";
+"NSLocalNetworkUsageDescription" = "רק לשליחה או לקבלה של יומן ישירות עם iPhone קרוב, בלי שרת.";
+"NSPhotoLibraryUsageDescription" = "לבחירת תמונות שכבר צילמתם. הן נשארות במכשיר הזה.";
+"책일기 일기장" = "יומן";

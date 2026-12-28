@@ -3,7 +3,7 @@ name: sim
 on:
   push:
     branches: [icon-lab]
-    paths: ['sim/**', '!sim/prof.sh', '.github/workflows/sim.yml']
+    paths: ['sim/**', '!sim/prof.sh', '!sim/tongues.txt', '!sim/tongues.sh', '!sim/tour/**', '!sim/ship/**', '.github/workflows/sim.yml']
 jobs:
   sim:
     strategy: { fail-fast: false, matrix: { os: [macos-26, macos-15, macos-15-intel] } }

@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "Diário Livros";
+"CFBundleName" = "Diário Livros";
+"NSCameraUsageDescription" = "Usada para fotografar livros, escanear códigos de barras e copiar trechos de uma página. As fotos ficam neste aparelho.";
+"NSLocalNetworkUsageDescription" = "Usada apenas para enviar ou receber um diário diretamente com um iPhone próximo, sem servidor.";
+"NSPhotoLibraryUsageDescription" = "Usado para escolher fotos já tiradas. Elas ficam neste aparelho.";
+"책일기 일기장" = "Diário";

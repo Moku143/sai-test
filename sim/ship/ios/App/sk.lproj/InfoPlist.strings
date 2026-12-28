@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "Knižný denník";
+"CFBundleName" = "Knižný denník";
+"NSCameraUsageDescription" = "Slúži na fotenie kníh, skenovanie čiarových kódov a kopírovanie viet zo stránky. Fotky zostávajú v tomto zariadení.";
+"NSLocalNetworkUsageDescription" = "Slúži len na priame odoslanie alebo prijatie denníka s iPhonom v blízkosti, bez servera.";
+"NSPhotoLibraryUsageDescription" = "Slúži na výber už odfotených fotiek. Zostávajú v tomto zariadení.";
+"책일기 일기장" = "Denník";

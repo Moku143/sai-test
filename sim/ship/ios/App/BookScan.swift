@@ -25,7 +25,8 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
         CAPPluginMethod(name: "tap", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "drop", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "shop", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "icon", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "icon", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "tongue", returnType: CAPPluginReturnPromise)
     ]
     private var glassNav: AnyObject?
     private var glassBits: AnyObject?
@@ -100,6 +101,13 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
             default: call.resolve(await Shop.shared.state())
             }
         }
+    }
+
+    // The language chosen in the app (src/v110.js): the few words of the camera and of the share sheet follow it (Words.swift).
+    @objc func tongue(_ call: CAPPluginCall) {
+        let name = call.getString("name") ?? ""
+        UserDefaults.standard.set(Words.langs.contains(name) ? name : nil, forKey: "rw.lang")
+        call.resolve(["name": Words.now])
     }
 
     // The app's picture on the Home Screen: the same sign on another colour (AppIcon.icon and the Icon-*.icon beside it, src/v110.js).
@@ -454,7 +462,7 @@ final class PageTextController: UIViewController {
         let glass = UIColor(red: 0.165, green: 0.165, blue: 0.157, alpha: 0.5)
         let edge = UIColor(white: 1, alpha: 0.14).cgColor
 
-        hint.text = say("문장", "Lines", "文章")
+        hint.text = say("line")
         hint.textColor = cream
         if let serif = UIFont.systemFont(ofSize: 17, weight: .semibold).fontDescriptor.withDesign(.serif) {
             hint.font = UIFont(descriptor: serif, size: 17)
@@ -471,7 +479,7 @@ final class PageTextController: UIViewController {
         view.addSubview(hint)
 
         let symbol = UIImage.SymbolConfiguration(pointSize: 17, weight: .semibold)
-        for (button, name, label) in [(lamp, "bolt.fill", say("플래시", "Flash", "フラッシュ")), (close, "xmark", say("닫기", "Close", "閉じる"))] {
+        for (button, name, label) in [(lamp, "bolt.fill", say("flash")), (close, "xmark", say("close"))] {
             button.setImage(UIImage(systemName: name, withConfiguration: symbol), for: .normal)
             button.tintColor = cream
             button.backgroundColor = glass
@@ -491,7 +499,7 @@ final class PageTextController: UIViewController {
             button.titleLabel?.font = .systemFont(ofSize: 15, weight: .medium)
             button.layer.cornerRadius = 19
             button.layer.borderColor = edge
-            button.accessibilityLabel = say("\(factor)배", "\(factor)×", "\(factor)倍")
+            button.accessibilityLabel = say("times").replacingOccurrences(of: "{1}", with: "\(factor)")
             button.addTarget(self, action: #selector(pickZoom(_:)), for: .touchUpInside)
             button.translatesAutoresizingMaskIntoConstraints = false
             view.addSubview(button)
@@ -502,7 +510,7 @@ final class PageTextController: UIViewController {
         shutter.layer.cornerRadius = 40
         shutter.layer.borderWidth = 3
         shutter.layer.borderColor = cream.withAlphaComponent(0.8).cgColor
-        shutter.accessibilityLabel = say("이 페이지 찍기", "Photograph this page", "このページを撮る")
+        shutter.accessibilityLabel = say("shot")
         shutter.addTarget(self, action: #selector(holdStill), for: .touchUpInside)
         shutter.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(shutter)
@@ -620,11 +628,11 @@ final class PageTextController: UIViewController {
                 self.near.isHidden = true
                 self.far.isHidden = true
                 self.waiting.startAnimating()
-                self.hint.text = say("글자를 읽는 중이에요…", "Reading the words…", "文字を読んでいます…")
+                self.hint.text = say("reading")
                 self.finish(photo)
             } catch {
                 self.shutter.isEnabled = true
-                self.hint.text = say("찍지 못했어요. 한 번 더 눌러 주세요", "No photo was taken. Please try again", "撮れませんでした。もう一度押してください")
+                self.hint.text = say("none")
             }
         }
     }
@@ -667,6 +675,7 @@ final class GlassNav: NSObject {
     private let plus = UIButton(type: .system)
     private var buttons: [UIButton] = []
     private var names: [String] = []
+    private var letters: [CGFloat] = []
     private var lastTheme = ""
     private var drawn: [(off: UIImage?, on: UIImage?)] = []
     // What each tab was last dressed for: a button is dressed again only when that changes (it was done anew for all of them each time the page
@@ -694,7 +703,7 @@ final class GlassNav: NSObject {
         pill.isUserInteractionEnabled = false
         bar.contentView.addSubview(pill)
         plus.setImage(UIImage(systemName: "plus", withConfiguration: UIImage.SymbolConfiguration(pointSize: 22, weight: .semibold)), for: .normal)
-        plus.accessibilityLabel = say("책 추가", "Add a book", "本を追加")
+        plus.accessibilityLabel = say("add")
         plus.tag = 4
         plus.addTarget(self, action: #selector(pressed(_:)), for: .touchUpInside)
         add.contentView.addSubview(plus)
@@ -737,8 +746,10 @@ final class GlassNav: NSObject {
         }
 
         let labels = tabs.map { ($0["label"] as? String) ?? "" }
-        if labels != names {
+        let sizes = tabs.map { CGFloat((($0["fs"] as? NSNumber)?.doubleValue) ?? 11) }
+        if labels != names || sizes != letters {
             names = labels
+            letters = sizes
             for old in buttons { old.removeFromSuperview() }
             buttons = []
             dressed = [:]
@@ -751,7 +762,7 @@ final class GlassNav: NSObject {
                 look.imagePadding = 3
                 look.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0)
                 var title = AttributedString(label)
-                title.font = UIFont.systemFont(ofSize: 11, weight: .semibold)
+                title.font = UIFont.systemFont(ofSize: min(11, max(8, index < sizes.count ? sizes[index] : 11)), weight: .semibold)
                 look.attributedTitle = title
                 button.configuration = look
                 button.tag = index
@@ -1018,11 +1029,3 @@ final class KeyRoom: NSObject {
     }
 }
 
-/// The few words this side says by itself, in the phone's language. (The page has its own words: src/i18n/words.txt.)
-func say(_ ko: String, _ en: String, _ ja: String) -> String {
-    switch Bundle.main.preferredLocalizations.first?.prefix(2) {
-    case "ko": return ko
-    case "ja": return ja
-    default: return en
-    }
-}

@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "Buchtagebuch";
+"CFBundleName" = "Buchtagebuch";
+"NSCameraUsageDescription" = "Zum Fotografieren von Büchern, Scannen von Barcodes und Übernehmen von Sätzen einer Seite. Fotos bleiben auf diesem Gerät.";
+"NSLocalNetworkUsageDescription" = "Nur um ein Tagebuch direkt an ein iPhone in der Nähe zu senden oder von dort zu empfangen. Ohne Server.";
+"NSPhotoLibraryUsageDescription" = "Zum Auswählen bereits aufgenommener Fotos. Sie bleiben auf diesem Gerät.";
+"책일기 일기장" = "Tagebuch";

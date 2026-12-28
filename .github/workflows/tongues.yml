@@ -1,0 +1,27 @@
+# LAB (side branch only): every screen in every language in the iPhone simulator
+name: tongues
+on:
+  push:
+    branches: [icon-lab]
+    paths: ['sim/tongues.txt']
+jobs:
+  tongues:
+    strategy: { fail-fast: false, matrix: { shard: [0, 1, 2, 3, 4, 5] } }
+    runs-on: ${{ matrix.shard < 2 && 'macos-26' || matrix.shard < 4 && 'macos-15' || 'macos-15-intel' }}
+    timeout-minutes: 60
+    env: { SHARD: '${{ matrix.shard }}', SHARDS: '6' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: icon-lab, path: lab, fetch-depth: 1 }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: proj, fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: bash lab/sim/tongues.sh
+        timeout-minutes: 52
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tongues-${{ matrix.shard }}
+          path: out
+          if-no-files-found: ignore
