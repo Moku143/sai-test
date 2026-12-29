@@ -1,16 +1,25 @@
 #!/bin/bash
-# LAB: v164 on the virtual iPhone: books through our own server, and the small letters of other languages
+# LAB: v165 on the virtual iPhone: kept in a folder outside the app that stands in for iCloud, the app deleted, installed again, brought back
 ( sleep 1700; echo "WATCHDOG"; kill -9 $$ ) &
-. lab/sim/lib.sh; setup
-again(){ echo "" > "$PUB/step.txt"; xcrun simctl terminate $U app.readwood.ios; sleep 2; start; step "h$n" "$(cat lab/sim/look.js);1" 1; }
-start
-lang(){ step "l$1" "(()=>{const s=localStorage;s.setItem('sai-lang','$1');s.setItem('sai-consent',JSON.stringify({v:3,lang:'$1',at:new Date().toISOString()}));for(const k of ['sai-tutorial-v1','sai-tutorial-v2','sai-guide-spine','sai-guide-cover','sai-hint-v4','rw-shelf149'])s.setItem(k,'1');s.setItem('sai-shelf-saved',JSON.stringify([{style:'oak',base:true,tint:{},name:'오크'}]));return 1})()" 1; again; }
-lang ko
-step ver "[SAI_VER,SAI_APP,!!window.Capacitor]" 1
-for b in 9788936434120 9788932917245 9784101010014 9781649374042 9780141439761 9791191114225 9788900000008; do step "k$b" "__look('$b')" 9; done
-step s1 "__scan('9788932917245')" 12; step s2 "__scan('9788900000008')" 14
-step days "['ko','en','ja','zh-Hans','zh-Hant','es','fr','de','it','pt-BR','pt-PT','nl','ru','uk','pl','cs','sk','hu','ro','hr','sl','el'].map(__day).join(' / ')" 1.5
-step days2 "['tr','da','sv','nb','fi','ca','ar','he','ur','hi','bn','gu','kn','ml','mr','or','pa','ta','te','th','vi','id','ms'].map(__day).join(' / ')" 1.5
-Q="(async(t)=>{const a=addUserBook({uid:'q'+Date.now(),title:'Alice',color:'#7a4a2c',ink:'#fff',width:24,height:205,spine:null,front:null,back:null,added:Date.now(),note:'',pages:300,src:'own',read:'reading'});a.quotes=[[t,142],['Alice',1024],['Alice',9]].map(([t,p])=>({t,p:String(p),at:'2027-01-11'}));a.status='reading';render();fitTitles();await placeNew(a);placeDom();bookButtons[a.id].click();return 1})"
-for l in de ar id fi; do lang $l; step "q$l" "$Q('Warten… und dann, nichts…')" 4; step "y$l" "(document.querySelector('.rw-q').scrollIntoView({block:'center'}),[...document.querySelectorAll('.rw-q')].map(q=>q.innerText.replace(/\s+/g,' ')).join(' / '))" 2; shot "q_$l"; done
-grep -E "LOOK|SHEET|STEPERR|Jan|k9|ver|days|//STEP y" $OUT/console.txt | cut -c1-1600 > $OUT/look.txt; cat $OUT/look.txt; say done
+. lab/sim/lib.sh
+export SIMCTL_CHILD_RW_CLOUD=/tmp/rwcloud; rm -rf /tmp/rwcloud /tmp/rwcloud.mark
+setup
+C="$(cat lab/sim/cloud.js)"; ID=app.readwood.ios
+go(){ start; step "js$n" "$C" 1; }
+again(){ echo "" > "$PUB/step.txt"; xcrun simctl terminate $U $ID; sleep 2; go; }
+fresh(){ xcrun simctl terminate $U $ID; sleep 1; xcrun simctl uninstall $U $ID; sleep 1; xcrun simctl install $U "$APP"; PUB="$(xcrun simctl get_app_container $U $ID app)/public"; echo "" > "$PUB/step.txt"; say "installed again"; go; }
+tree(){ say "$1: $(ls /tmp/rwcloud 2>/dev/null | tr '\n' ' ') files $(find /tmp/rwcloud -type f 2>/dev/null | wc -l | tr -d ' ') $(du -sk /tmp/rwcloud 2>/dev/null | cut -f1) KB"; }
+# a new phone: nothing there, nothing asked
+go; step ver "[SAI_VER,SAI_APP]" 1; step press1 "(document.querySelector('.obp-go').click(),1)" 3; step none "[__sheet(),!!document.querySelector('.obp-start'),document.getElementById('ob').hidden]" 1; tree "nothing yet"
+step used "(()=>{const s=localStorage;s.setItem('sai-lang','ko');for(const k of ['sai-tutorial-v1','sai-tutorial-v2','sai-guide-spine','sai-guide-cover','sai-hint-v4'])s.setItem(k,'1');s.setItem('rw-theme','light');s.setItem('sai-myname','시험');s.setItem('sai-shelf-saved',JSON.stringify([{style:'oak',base:true,tint:{},name:'오크'}]));return 1})()" 1; again
+step fill "__fill(10)" 12; step kept1 "__done()" 14; step st1 "__st()" 1; tree "kept"; find /tmp/rwcloud -type f | sed 's#/tmp/rwcloud/##' | sort | head -60 > $OUT/tree.txt; cat /tmp/rwcloud/*/info.json >> $OUT/tree.txt
+again; sleep 6; step kept2 "__done()" 8; step before "__sum()" 3; step gap "__gap()" 14
+step set "(document.getElementById('setBtn').click(),1)" 2; step low "(()=>{const c=document.querySelector('#settings .set-card');c.scrollTop=9999;c.parentElement.scrollTop=9999;return document.querySelector('#setCloud').innerText})()" 1.5; shot set
+step man "(document.getElementById('setCloud').click(),1)" 3; step mans "__sheet()" 1; shot sheet
+step bring "(document.querySelector('#rwCloud [data-a=back]').click(),1)" 4; step brings "__sheet()" 1; shot bring; step close "(document.getElementById('rwCloudAskDim').click(),1)" 1
+# the app is deleted and installed again
+fresh; tree "after deleting"; step off "(()=>{const s=document.getElementById('rwCloudAsk');return [__sheet(),!!document.querySelector('.obp-start')]})()" 1; shot first; step press2 "(document.querySelector('.obp-go').click(),1)" 3; step offer "__sheet()" 1; shot offer
+step take "(document.querySelector('#rwCloudAsk [data-a=go]')?.click(),1)" .5; for i in 1 2 3 4 5 6; do shot "back$i"; done; sleep 12; step js2 "$C" 1; step ready2 "[window.RWREADY,document.getElementById('ob')?.hidden]" 1; shot again; sleep 3; step after "__sum()" 3; step st2 "__st()" 1; sleep 10; tree "goes on"; shot shelf
+# another phone
+rm -f /tmp/rwcloud.mark; fresh; step press3 "(document.querySelector('.obp-go').click(),1)" 3; step offer3 "__sheet()" 1; step take3 "(document.querySelector('#rwCloudAsk [data-a=go]')?.click(),1)" 14; step js3 "$C" 1; step after3 "__sum()" 3; sleep 14; step st3 "__st()" 1; tree "another phone"
+grep -E "STEPERR|//STEP (ver|none|kept|st|before|gap|low|mans|brings|off|offer|ready|after)" $OUT/console.txt | cut -c1-1500 > $OUT/look.txt; cat $OUT/look.txt; say done
