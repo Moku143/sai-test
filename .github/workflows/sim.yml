@@ -6,7 +6,7 @@ on:
     paths: ['sim/**', '!sim/prof.sh', '!sim/tongues.txt', '!sim/tongues.sh', '!sim/tour/**', '!sim/ship/**', '!sim/fv/**', '!sim/fonts.py', '.github/workflows/sim.yml']
 jobs:
   sim:
-    strategy: { fail-fast: false, matrix: { os: [macos-26] } }
+    strategy: { fail-fast: false, matrix: { os: [macos-15, macos-26] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
