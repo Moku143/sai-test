@@ -673,7 +673,7 @@ Mor
 Kahverengi
 Yeniden tara
 Kişisel veri toplanmaz. Kitap fotoğrafları, notlar, günlükler ve ayarlar yalnızca bu cihazda saklanır.
-Kitap aramak için YES24, openBD veya Open Library’ye yalnızca barkod numarası gönderilir. Kapaklar her gösterildiğinde oradan yüklenir.
+Kitap aramak için YES24, openBD veya Open Library’ye yalnızca barkod numarası gönderilir. YES24’e giden istekler sunucumuzdan (Cloudflare) geçer; sunucu hiçbir şey saklamaz. Kapaklar her gösterildiğinde oradan yüklenir.
 Günlükler şifrelenir ve sunucu olmadan doğrudan iki cihaz arasında gönderilir. Yalnızca bağlantı açılmazsa uygulamayı açan bir web sayfası (GitHub Pages) kullanılır; günlük o sayfaya hiç gönderilmez.
 Ödemeleri Apple işler. Uygulama yalnızca satın alma olup olmadığını denetler, ödeme bilgisi almaz.
 Kamera, fotoğraflar ve yerel ağ yalnızca gerektiren işlevler için kullanılır.
@@ -708,3 +708,4 @@ M Macenta
 Y Sarı
 K Siyah
 책일기 {1}
+Biraz sonra yeniden deneyin

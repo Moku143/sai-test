@@ -673,7 +673,7 @@ Lilla
 Brun
 Skann på nytt
 Ingen personopplysninger samles inn. Bokbilder, notater, dagbøker og innstillinger lagres bare på denne enheten.
-For å slå opp en bok sendes bare nummeret på strekkoden til YES24, openBD eller Open Library. Omslag hentes derfra hver gang de vises.
+For å slå opp en bok sendes bare nummeret på strekkoden til YES24, openBD eller Open Library. Forespørsler til YES24 går via serveren vår (Cloudflare), som ikke lagrer noe. Omslag hentes derfra hver gang de vises.
 Dagbøker sendes kryptert direkte mellom de to enhetene, uten server. Bare hvis lenken ikke åpnes, brukes en nettside som åpner appen (GitHub Pages); dagboken sendes aldri til den siden.
 Betalinger håndteres av Apple. Appen sjekker bare om det finnes et kjøp og mottar ingen betalingsopplysninger.
 Kamera, bilder og lokalt nettverk brukes bare til funksjonene som trenger dem.
@@ -708,3 +708,4 @@ M Magenta
 Y Gul
 K Svart
 책일기 {1}
+Prøv igjen om et øyeblikk

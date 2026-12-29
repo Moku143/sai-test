@@ -673,7 +673,7 @@ Viola
 Marrone
 Scansiona di nuovo
 Non vengono raccolti dati personali. Foto dei libri, note, diari e impostazioni sono salvati solo su questo dispositivo.
-Per cercare un libro viene inviato solo il numero del codice a barre a YES24, openBD o Open Library. Le copertine vengono caricate da lì ogni volta che sono mostrate.
+Per cercare un libro viene inviato solo il numero del codice a barre a YES24, openBD o Open Library. Le richieste a YES24 passano dal nostro server (Cloudflare), che non conserva nulla. Le copertine vengono caricate da lì ogni volta che sono mostrate.
 I diari sono inviati cifrati, direttamente tra i due dispositivi, senza server. Solo se il link non si apre si usa una pagina web che apre l’app (GitHub Pages); il diario non viene mai inviato a quella pagina.
 I pagamenti sono gestiti da Apple. L’app verifica solo se è stato acquistato qualcosa e non riceve dati di pagamento.
 Fotocamera, foto e rete locale si usano solo per le funzioni che ne hanno bisogno.
@@ -708,3 +708,4 @@ M Magenta
 Y Giallo
 K Nero
 책일기 {1}
+Riprova tra poco

@@ -28,7 +28,7 @@ RAK
 • Imbas kod bar, buku muncul dalam saiz sebenar.
 • Ambil gambar kulit, tulang buku mengikut warnanya.
 • Ambil buku, pusingkan dan buka.
-• Lebih 30 corak dan warna rak.
+• 27 corak, warna boleh dilaras sendiri.
 
 NOTA BACAAN
 • Tulis nota dalam setiap buku mengikut tarikh.

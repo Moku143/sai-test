@@ -28,7 +28,7 @@ ESTANTE
 • Escaneie o código de barras e o livro aparece em tamanho real.
 • Fotografe a capa e a lombada ganha a mesma cor.
 • Tire um livro, gire e abra.
-• Mais de 30 estampas e cores de estante.
+• 27 estampas e cores que você ajusta.
 
 NOTAS DE LEITURA
 • Escreva notas em cada livro, por data.

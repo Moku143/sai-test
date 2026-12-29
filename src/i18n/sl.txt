@@ -673,7 +673,7 @@ Vijolična
 Rjava
 Optično preberi znova
 Osebni podatki se ne zbirajo. Fotografije knjig, zapiski, dnevniki in nastavitve so shranjeni samo v tej napravi.
-Za iskanje knjige se v YES24, openBD ali Open Library pošlje samo številka črtne kode. Platnice se od tam naložijo ob vsakem prikazu.
+Za iskanje knjige se v YES24, openBD ali Open Library pošlje samo številka črtne kode. Poizvedbe na YES24 gredo prek našega strežnika (Cloudflare), ki ničesar ne shranjuje. Platnice se od tam naložijo ob vsakem prikazu.
 Dnevniki se pošiljajo šifrirani, neposredno med napravama, brez strežnika. Samo če se povezava ne odpre, se uporabi spletna stran, ki odpre aplikacijo (GitHub Pages); dnevnik se na to stran nikoli ne pošlje.
 Plačila obdeluje Apple. Aplikacija preveri samo, ali nakup obstaja, in ne prejme podatkov o plačilu.
 Kamera, fotografije in lokalno omrežje se uporabljajo samo za funkcije, ki jih potrebujejo.
@@ -708,3 +708,4 @@ M Magenta
 Y Rumena
 K Črna
 책일기 {1}
+Poskusite znova čez trenutek

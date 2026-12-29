@@ -53,7 +53,7 @@ html body{--dy-ink:#8f4a08;--dy-on:#fff}html[data-theme=dark] body,html[data-the
 .dy-day .dy-lines{flex:1 1 auto!important;margin:0 -24px;background:repeating-linear-gradient(180deg,transparent 0 36px,#c9b8a040 36px 37px)}
 .dy-day{cursor:pointer}.dy-day .dy-put{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);height:76px;padding:0 42px;border-radius:999px;border:2px dashed #a08b7488;background:none;color:color-mix(in srgb,#2b231c 70%,var(--pc,#fbf6ec));font-size:22px;font-family:inherit;white-space:nowrap}
 /* with a page a day the date is what one looks for: it is written large */
-.dated .dy-date{font-size:21px;letter-spacing:0;color:color-mix(in srgb,#2b231c 86%,var(--pc,#fbf6ec))!important}
+.dated .dy-date{font-size:21px;letter-spacing:0;white-space:nowrap;color:color-mix(in srgb,#2b231c 86%,var(--pc,#fbf6ec))!important}
 
 /* (the same glass as every other sheet: src/v83.css) */
 .rw-qsheet2{z-index:1001;max-height:calc(100% - env(safe-area-inset-top) - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.rw-qsheet2::-webkit-scrollbar{display:none}.dy-dim{z-index:1000}

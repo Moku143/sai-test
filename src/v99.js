@@ -28,8 +28,12 @@ function samples(lang){try{const S=/*SAMPLES*/[],c=lang==='ko'?0:lang==='ja'?2:1
 window.RWIN=l=>speak(fit(l)||'en',true);
 function speak(lang,only){
 const list=l=>{try{const e=document.getElementById('w-'+l);return e?JSON.parse(e.textContent):[]}catch(e){return []}},K=list('ko'),EN=lang==='en'?null:list('en'),TO=list(lang),W=K.map((k,i)=>[k,TO[i]||EN&&EN[i]||k]);if(!only&&EN)window.__eng=new Set(K.map((k,i)=>TO[i]?0:EN[i]).filter(Boolean));
+// the page of a kept line, as books in that language write it (S. 142, с. 142, 142. o. …)
+const PAGE={de:'S. #',ru:'с. #',uk:'с. #',pl:'s. #',cs:'s. #',sk:'s. #',hu:'#. o.',hr:'str. #',sl:'str. #',el:'σ. #',tr:'s. #',da:'s. #',sv:'s. #',nb:'s. #',fi:'s. #',he:'עמ׳ #',ar:'ص #',ur:'ص #',hi:'पृ. #',mr:'पृ. #',bn:'পৃ. #',gu:'પૃ. #',pa:'ਪੰ. #',kn:'ಪು. #',ml:'പേ. #',ta:'பக். #',te:'పే. #',vi:'tr. #',id:'hlm. #',ms:'hlm. #',th:'น. #',or:'ପୃ. #','zh-Hans':'第#页','zh-Hant':'第#頁'};
 const H=/[가-힣]/,JA=lang==='ja',ZH=/^zh/.test(lang),RTL=/^(ar|he|ur)$/.test(lang),LOC=loc(lang);
-if(!only)try{const R=document.documentElement;R.lang=lang;R.classList.toggle('rw-rtl',RTL)}catch(e){}
+// (a phone that has no dates in this language would write "M01 10, Sun": English then)
+const LD=(()=>{try{return Intl.DateTimeFormat.supportedLocalesOf([LOC]).length&&!/M\d/.test(new Intl.DateTimeFormat(LOC,{month:'long'}).format(new Date(2027,0,9)))?LOC:'en'}catch(e){return LOC}})();
+if(!only)try{const R=document.documentElement;R.lang=lang;R.classList.toggle('rw-rtl',RTL);R.style.setProperty('--pgw',/^(zh|id|ms)/.test(lang)?'68px':PAGE[lang]?'62px':'52px')}catch(e){}
 // the first screens kept words of their own, which had fallen behind (and none in Japanese): they are made in Korean and said like the rest
 if(!only)try{T61.en=T61.ko;for(const k of Object.keys(T61))if(k!=='ko'&&k!=='en')delete T61[k];for(const k of Object.keys(T61W))delete T61W[k]}catch(e){}
 if(!only)RWFACES(lang);   // (src/v112.js)
@@ -42,7 +46,7 @@ for(const w of W){const ko=w[0],to=w[1];if(!/\{[n*@]?\}/.test(ko)){exact.set(ko,
 {const abc={ru:'Аа Бб Вв',uk:'Аа Бб Ґґ',el:'Αα Ββ Γγ',vi:'Ăă Êê Ơơ','zh-Hans':'日记 Aa','zh-Hant':'日記 Aa',ar:'أبجد Aa',ur:'اب پت Aa',he:'אבג Aa',hi:'कखग Aa',mr:'कखग Aa',bn:'কখগ Aa',gu:'કખગ Aa',kn:'ಕಖಗ Aa',ml:'കഖഗ Aa',or:'କଖଗ Aa',pa:'ਕਖਗ Aa',ta:'கஙச Aa',te:'కఖగ Aa',th:'กขค Aa'}[lang];if(abc){exact.set('가나다 Aa',abc);exact.set('마루부리',exact.get('기본')||'Aa')}}
 pat.sort((a,b)=>b[2]-a[2]);
 // ---------- dates: in the order and with the words of the language ----------
-const WK='일월화수목금토',F={},f=(o,d)=>{const k=JSON.stringify(o);let x=F[k];if(!x){try{x=new Intl.DateTimeFormat(LOC,o)}catch(e){x=new Intl.DateTimeFormat('en',o)}F[k]=x}return x.format(d)};
+const WK='일월화수목금토',F={},f=(o,d)=>{const k=JSON.stringify(o);let x=F[k];if(!x){try{x=new Intl.DateTimeFormat(LD,o)}catch(e){x=new Intl.DateTimeFormat('en',o)}F[k]=x}return x.format(d)};
 const D=(y,m,d)=>new Date(+y,m-1,+(d||1),12),up=s=>s&&s[0].toLocaleUpperCase(lang)+s.slice(1),mid={year:'numeric',month:'short',day:'numeric'};
 // a weekday as it stands over a column
 const wday=(k,i)=>f({weekday:k},new Date(2023,0,1+i,12)).replace(/\.$/,'');
@@ -50,7 +54,7 @@ const wday=(k,i)=>f({weekday:k},new Date(2023,0,1+i,12)).replace(/\.$/,'');
 const wd=i=>wday(lang==='ur'?'short':'narrow',i);let wdk='';const wd3=i=>{if(!wdk)wdk=lang!=='ur'&&[0,1,2,3,4,5,6].some(i=>wday('short',i).length>5)?'narrow':'short';return wday(wdk,i)};
 const pageDay=d=>{const a=f({weekday:'long',month:'long',day:'numeric'},d);return up(a.length>24?f({weekday:'short',month:'long',day:'numeric'},d):a)};
 // (a stretch over two years, each with its month's name, is longer than its row in half of the languages: figures then)
-const range=(a,b)=>{const g=o=>{try{return new Intl.DateTimeFormat(LOC,o).formatRange(a,b)}catch(e){return f(o,a)+' – '+f(o,b)}},r=g(mid);return r.length>27?g({year:'numeric',month:'2-digit',day:'2-digit'}):r};
+const range=(a,b)=>{const g=o=>{try{return new Intl.DateTimeFormat(LD,o).formatRange(a,b)}catch(e){return f(o,a)+' – '+f(o,b)}},r=g(mid);return r.length>27?g({year:'numeric',month:'2-digit',day:'2-digit'}):r};
 // (which year a day without one belongs to does not matter, but for its weekday: that is said)
 const near=(m,d,w)=>{const y0=new Date().getFullYear();for(const y of [y0,y0+1,y0-1,y0+2,y0-2,y0+3,y0-3,y0+4,y0-4,y0+5,y0-5,y0+6,y0-6]){const x=D(y,m,d);if(x.getDay()===WK.indexOf(w)&&x.getDate()===+d)return x}return D(y0,m,d)};
 const DATES=[
@@ -88,8 +92,11 @@ function text(n){const v=n.nodeValue;if(!v||!H.test(v)&&!DAY.test(v))return;cons
   if(k.length===1&&WK.includes(k)&&p.closest('.cal-wd,.dv-d')){n.nodeValue=p.closest('.dv-d')?wd3(WK.indexOf(k)):wd(WK.indexOf(k));return}
   if(p.closest('.dc-mons,.dv-mo,.dv-m1')){const m=/^(\d+)월$/.exec(k);if(m){n.nodeValue=short(+m[1]);return}}
   // the same Korean words for two things: 42쪽 beside a saved line is where it stands, not how many there are; a barcode is read again, not photographed again
-  if(p.closest('.rw-q .p')){const m=/^(\d+)쪽$/.exec(k);if(m){n.nodeValue='p. '+m[1];return}}
-  const r=say(k);if(r==null){miss.add(k);return}if(r!==k)n.nodeValue=v.match(/^\s*/)[0]+r+v.match(/\s*$/)[0]}
+  if(p.closest('.rw-q .p')){const m=/^(\d+)쪽$/.exec(k);if(m){n.nodeValue=(PAGE[lang]||'p. #').replace('#',m[1]);return}}
+  const r=say(k);if(r==null){miss.add(k);return}if(r!==k){n.nodeValue=v.match(/^\s*/)[0]+r+v.match(/\s*$/)[0];if(r.length>15&&p.classList.contains('dy-date'))oneLine(p,n,k)}}
+// The date over a page of the diary stands in one line: with a short weekday when it is too long for its page (Sunnuntai 10. tammikuuta), smaller if that is not enough
+function oneLine(p,n,k){const W=p.clientWidth;if(!W||p.scrollWidth<=W+1)return;const m=/^(\d{1,2})월 (\d{1,2})일 ([일월화수목금토])요일$/.exec(k);if(m)n.nodeValue=up(f({weekday:'short',month:'long',day:'numeric'},near(m[1],m[2],m[3])));
+  if(p.scrollWidth>W+1)p.style.fontSize=(Math.max(13,parseFloat(getComputedStyle(p).fontSize)*W/p.scrollWidth-.3)).toFixed(1)+'px'}
 function attrs(e){if(e.matches&&e.matches('.pp-f'))return;for(const a of ATTR){const v=e.getAttribute&&e.getAttribute(a);if(!v||!H.test(v))continue;const k=v.replace(/\s+/g,' ').trim(),r=say(k);if(r==null){miss.add(a+': '+k);continue}if(r!==k)e.setAttribute(a,r)}}
 function tree(e){if(e.nodeType===3){text(e);return}if(e.nodeType!==1||e.matches('script,style'))return;attrs(e);
   if(e.matches(LEAVE)&&!e.matches('.book-slot')){for(const x of e.querySelectorAll('[aria-label],[placeholder],[title],[alt]'))attrs(x);return}

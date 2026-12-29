@@ -673,7 +673,7 @@ Morado
 Marrón
 Escanear de nuevo
 No se recogen datos personales. Las fotos de libros, notas, diarios y ajustes se guardan solo en este dispositivo.
-Para buscar un libro solo se envía el número del código de barras a YES24, openBD u Open Library. Las portadas se cargan desde allí cada vez que se muestran.
+Para buscar un libro solo se envía el número del código de barras a YES24, openBD u Open Library. Las consultas a YES24 pasan por nuestro servidor (Cloudflare), que no guarda nada. Las portadas se cargan desde allí cada vez que se muestran.
 Los diarios se envían cifrados, directamente entre los dos dispositivos y sin servidor. Solo si el enlace no se abre se usa una página web que abre la app (GitHub Pages); el diario nunca se envía a esa página.
 Apple gestiona los pagos. La app solo comprueba si se ha comprado algo y no recibe datos de pago.
 La cámara, las fotos y la red local se usan solo para las funciones que las necesitan.
@@ -708,3 +708,4 @@ M Magenta
 Y Amarillo
 K Negro
 책일기 {1}
+Inténtalo de nuevo en un momento

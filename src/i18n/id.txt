@@ -673,7 +673,7 @@ Ungu
 Cokelat
 Pindai lagi
 Tidak ada data pribadi yang dikumpulkan. Foto buku, catatan, diari, dan pengaturan hanya disimpan di perangkat ini.
-Untuk mencari buku, hanya nomor barcode yang dikirim ke YES24, openBD, atau Open Library. Sampul dimuat dari sana setiap kali ditampilkan.
+Untuk mencari buku, hanya nomor barcode yang dikirim ke YES24, openBD, atau Open Library. Permintaan ke YES24 melewati server kami (Cloudflare), yang tidak menyimpan apa pun. Sampul dimuat dari sana setiap kali ditampilkan.
 Diari dikirim terenkripsi langsung di antara dua perangkat, tanpa server. Hanya jika tautan tidak terbuka, halaman web yang membuka aplikasi (GitHub Pages) digunakan; diari tidak pernah dikirim ke halaman itu.
 Pembayaran diproses oleh Apple. Aplikasi hanya memeriksa ada tidaknya pembelian dan tidak menerima data pembayaran.
 Kamera, foto, dan jaringan lokal hanya digunakan untuk fitur yang memerlukannya.
@@ -708,3 +708,4 @@ M Magenta
 Y Kuning
 K Hitam
 책일기 {1}
+Coba lagi sebentar lagi

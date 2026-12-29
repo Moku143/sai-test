@@ -673,7 +673,7 @@ Violetti
 Ruskea
 Skannaa uudelleen
 Henkilötietoja ei kerätä. Kirjakuvat, muistiinpanot, päiväkirjat ja asetukset tallennetaan vain tälle laitteelle.
-Kirjan hakua varten YES24-, openBD- tai Open Library -palveluun lähetetään vain viivakoodin numero. Kannet ladataan sieltä aina, kun ne näytetään.
+Kirjan hakua varten YES24-, openBD- tai Open Library -palveluun lähetetään vain viivakoodin numero. Pyynnöt YES24:lle kulkevat palvelimemme (Cloudflare) kautta, eikä se tallenna mitään. Kannet ladataan sieltä aina, kun ne näytetään.
 Päiväkirjat lähetetään salattuina suoraan kahden laitteen välillä ilman palvelinta. Vain jos linkki ei avaudu, käytetään verkkosivua, joka avaa sovelluksen (GitHub Pages); päiväkirjaa ei koskaan lähetetä tälle sivulle.
 Maksut käsittelee Apple. Sovellus tarkistaa vain, onko ostos tehty, eikä saa maksutietoja.
 Kameraa, kuvia ja paikallisverkkoa käytetään vain niitä vaativiin toimintoihin.
@@ -708,3 +708,4 @@ M Magenta
 Y Keltainen
 K Musta
 책일기 {1}
+Yritä hetken kuluttua uudelleen

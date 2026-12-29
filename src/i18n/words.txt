@@ -638,7 +638,7 @@ App Store에 연결할 수 없습니다‖Cannot reach the App Store‖App Store
 다시 읽기‖Scan again‖もう一度読み取る
 # ---- 이용약관과 개인정보 (v161)
 개인정보를 수집하지 않습니다. 책 사진, 독후감, 일기, 설정은 이 기기에만 저장됩니다.‖No personal data is collected. Book photos, notes, diaries and settings are stored on this device only.‖個人情報は収集しません。本の写真、読書ノート、日記、設定はこの端末にだけ保存されます。
-책을 찾을 때 바코드 번호만 예스24, openBD, Open Library에 보냅니다. 표지는 볼 때마다 그곳에서 불러옵니다.‖To look up a book, only its barcode number is sent to YES24, openBD or Open Library. Covers are loaded from there each time they are shown.‖本を検索するとき、バーコード番号だけをYES24、openBD、Open Libraryに送ります。表紙は表示するたびにそこから読み込みます。
+책을 찾을 때 바코드 번호만 예스24, openBD, Open Library에 보냅니다. 예스24에는 책일기 서버(Cloudflare)를 거쳐 보내며, 서버에는 저장하지 않습니다. 표지는 볼 때마다 그곳에서 불러옵니다.‖To look up a book, only its barcode number is sent to YES24, openBD or Open Library. Requests to YES24 pass through our server (Cloudflare), which stores nothing. Covers are loaded from there each time they are shown.‖本を検索するとき、バーコード番号だけをYES24、openBD、Open Libraryに送ります。YES24へは当アプリのサーバー（Cloudflare）を経由して送り、サーバーには保存しません。表紙は表示するたびにそこから読み込みます。
 일기장은 두 기기 사이에서 암호화해 직접 보냅니다. 서버를 거치지 않습니다. 링크가 열리지 않을 때만 앱을 여는 웹 페이지(GitHub Pages)를 거치며, 일기장은 그 페이지로 전송되지 않습니다.‖Diaries are sent encrypted, directly between the two devices, without a server. Only if the link does not open, a web page that opens the app (GitHub Pages) is used; the diary is never sent to that page.‖日記帳は二つの端末の間で暗号化して直接送ります。サーバーは経由しません。リンクが開かないときだけ、アプリを開くためのウェブページ（GitHub Pages）を経由しますが、日記帳はそのページに送信されません。
 결제는 Apple이 처리합니다. 앱은 구매 여부만 확인하며 결제 정보를 받지 않습니다.‖Payments are handled by Apple. The app only checks whether something was purchased and receives no payment details.‖決済はAppleが処理します。アプリは購入の有無だけを確認し、決済情報は受け取りません。
 카메라, 사진, 로컬 네트워크는 해당 기능을 쓸 때만 사용합니다.‖Camera, photos and local network are used only for the features that need them.‖カメラ、写真、ローカルネットワークは該当する機能を使うときだけ利用します。
@@ -670,6 +670,7 @@ M 마젠타‖M magenta‖M マゼンタ
 Y 옐로‖Y yellow‖Y イエロー
 K 블랙‖K black‖K ブラック
 책일기 {}‖책일기 {1}‖책일기 {1}
+잠시 후 다시 시도하세요‖Try again in a moment‖しばらくしてからもう一度お試しください
 # ==== 여기부터는 영어로만
 # ---- 아래 메뉴와 큰 화면
 {n}칸‖{1} bays‖{1}マス

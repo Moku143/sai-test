@@ -673,7 +673,7 @@ Ljubičasta
 Smeđa
 Skeniraj ponovno
 Ne prikupljaju se osobni podaci. Fotografije knjiga, bilješke, dnevnici i postavke spremaju se samo na ovaj uređaj.
-Za pretraživanje knjige na YES24, openBD ili Open Library šalje se samo broj crtičnog koda. Korice se odande učitavaju pri svakom prikazu.
+Za pretraživanje knjige na YES24, openBD ili Open Library šalje se samo broj crtičnog koda. Upiti prema YES24 prolaze kroz naš poslužitelj (Cloudflare), koji ništa ne pohranjuje. Korice se odande učitavaju pri svakom prikazu.
 Dnevnici se šalju šifrirani, izravno između dva uređaja, bez poslužitelja. Samo ako se poveznica ne otvori, koristi se web-stranica koja otvara aplikaciju (GitHub Pages); dnevnik se nikada ne šalje na tu stranicu.
 Plaćanja obrađuje Apple. Aplikacija samo provjerava postoji li kupnja i ne prima podatke o plaćanju.
 Kamera, fotografije i lokalna mreža koriste se samo za funkcije kojima su potrebne.
@@ -708,3 +708,4 @@ M Magenta
 Y Žuta
 K Crna
 책일기 {1}
+Pokušajte ponovno za koji trenutak

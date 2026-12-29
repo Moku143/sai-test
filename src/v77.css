@@ -40,7 +40,7 @@ html body #modal :is(.rw-qcam,.rw-qadd) svg{width:24px;height:24px}html body #mo
 html body #modal :is(.rw-qcam,.rw-qadd):active{opacity:.5}
 /* collected sentences: the page number in the margin, the way a reader pencils it beside a line; the words beside it */
 html body #modal .rw-qlist{gap:0}
-html body #modal .rw-q{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0;padding:16px 0;border:0;border-bottom:.5px solid var(--rw-sep);border-radius:0;background:none!important;box-shadow:none!important;color:var(--rw-t1)!important;text-align:left}
+html body #modal .rw-q{display:grid;grid-template-columns:var(--pgw,52px) minmax(0,1fr);gap:0;padding:16px 0;border:0;border-bottom:.5px solid var(--rw-sep);border-radius:0;background:none!important;box-shadow:none!important;color:var(--rw-t1)!important;text-align:left}
 html body #modal .rw-q .m{display:contents}
 html body #modal .rw-q .p{grid-column:1;grid-row:1;padding-top:6px;font-family:var(--rw-serif);font-size:13px;color:var(--rw-amber)!important;font-variant-numeric:tabular-nums}
 html body #modal .rw-q .t{grid-column:2;grid-row:1;color:var(--rw-t1)}

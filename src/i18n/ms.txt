@@ -673,7 +673,7 @@ Ungu
 Coklat
 Imbas semula
 Tiada data peribadi dikumpul. Foto buku, nota, diari dan tetapan disimpan pada peranti ini sahaja.
-Untuk mencari buku, hanya nombor kod bar dihantar ke YES24, openBD atau Open Library. Kulit buku dimuatkan dari sana setiap kali dipaparkan.
+Untuk mencari buku, hanya nombor kod bar dihantar ke YES24, openBD atau Open Library. Permintaan ke YES24 melalui pelayan kami (Cloudflare), yang tidak menyimpan apa-apa. Kulit buku dimuatkan dari sana setiap kali dipaparkan.
 Diari dihantar secara disulitkan terus antara dua peranti, tanpa pelayan. Hanya jika pautan tidak terbuka, halaman web yang membuka aplikasi (GitHub Pages) digunakan; diari tidak pernah dihantar ke halaman itu.
 Pembayaran diproses oleh Apple. Aplikasi hanya menyemak sama ada pembelian wujud dan tidak menerima maklumat pembayaran.
 Kamera, foto dan rangkaian setempat hanya digunakan untuk fungsi yang memerlukannya.
@@ -708,3 +708,4 @@ M Magenta
 Y Kuning
 K Hitam
 책일기 {1}
+Cuba lagi sebentar lagi

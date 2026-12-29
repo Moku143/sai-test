@@ -673,7 +673,7 @@ Paars
 Bruin
 Opnieuw scannen
 Er worden geen persoonsgegevens verzameld. Boekfoto’s, notities, dagboeken en instellingen worden alleen op dit apparaat bewaard.
-Om een boek op te zoeken wordt alleen het nummer van de streepjescode naar YES24, openBD of Open Library gestuurd. Omslagen worden bij elke weergave daarvandaan geladen.
+Om een boek op te zoeken wordt alleen het nummer van de streepjescode naar YES24, openBD of Open Library gestuurd. Verzoeken aan YES24 lopen via onze server (Cloudflare), die niets bewaart. Omslagen worden bij elke weergave daarvandaan geladen.
 Dagboeken worden versleuteld en direct tussen de twee apparaten verstuurd, zonder server. Alleen als de link niet opent, wordt een webpagina gebruikt die de app opent (GitHub Pages); het dagboek wordt nooit naar die pagina gestuurd.
 Betalingen worden door Apple verwerkt. De app controleert alleen of er iets is gekocht en ontvangt geen betaalgegevens.
 Camera, foto’s en lokaal netwerk worden alleen gebruikt voor de functies die ze nodig hebben.
@@ -708,3 +708,4 @@ M Magenta
 Y Geel
 K Zwart
 책일기 {1}
+Probeer het zo nog eens

@@ -673,7 +673,7 @@ Fioletowy
 Brązowy
 Skanuj ponownie
 Nie są zbierane żadne dane osobowe. Zdjęcia książek, notatki, dzienniki i ustawienia są zapisane tylko na tym urządzeniu.
-Aby znaleźć książkę, do YES24, openBD lub Open Library wysyłany jest tylko numer kodu kreskowego. Okładki są stamtąd wczytywane przy każdym wyświetleniu.
+Aby znaleźć książkę, do YES24, openBD lub Open Library wysyłany jest tylko numer kodu kreskowego. Zapytania do YES24 przechodzą przez nasz serwer (Cloudflare), który niczego nie zapisuje. Okładki są stamtąd wczytywane przy każdym wyświetleniu.
 Dzienniki są wysyłane zaszyfrowane, bezpośrednio między dwoma urządzeniami, bez serwera. Tylko gdy link się nie otwiera, używana jest strona internetowa otwierająca aplikację (GitHub Pages); dziennik nigdy nie jest na nią wysyłany.
 Płatności obsługuje Apple. Aplikacja sprawdza tylko, czy coś kupiono, i nie otrzymuje danych płatniczych.
 Aparat, zdjęcia i sieć lokalna są używane tylko do funkcji, które ich potrzebują.
@@ -708,3 +708,4 @@ M Magenta
 Y Żółty
 K Czarny
 책일기 {1}
+Spróbuj ponownie za chwilę

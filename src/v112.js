@@ -19,7 +19,9 @@ window.RWFACES=(()=>{const F0={},D0=DFONT,BOOK="ui-serif,'New York',Georgia,seri
     else if(l==='vi')set('hand',{fam:"Noteworthy,'NanumHandGrandpa',ui-rounded,serif",max:20,min:13});
     else if(!/^(ko|en|id|ms)$/.test(l))set('hand',{...(zh?{fam:(l==='zh-Hant'?"'Kaiti TC',":"'Kaiti SC',")+han+",'NanumHandGrandpa',serif"}:{}),max:21,min:12,lh:1.6});   // (the Korean hand is small for its size; a font of the system is not)
     DFONT=own?BOOK:zh?han+",'MaruBuri',serif":l==='ja'?"'MaruBuri','Hiragino Mincho ProN','Noto Serif CJK JP',serif":D0;RWFACE.own=own?BOOK:'';swap(own);
-    if(!sheet)document.head.append(sheet=document.createElement('style'));sheet.textContent=['maru','hand','serif'].map(k=>`html body .dy-f-${k}{font-family:${FONTS[k].fam}!important}`).join('');
+    if(!sheet)document.head.append(sheet=document.createElement('style'));sheet.textContent=['maru','hand','serif'].map(k=>`html body .dy-f-${k}{font-family:${FONTS[k].fam}!important}`).join('')
+      // the three dots of Maru Buri hang in the middle of the line, as Korean has them; an iPhone makes them of every ... and other languages set them on the line
+      +(/^(ko|ja|zh)/.test(l)||own?'':'@font-face{font-family:MaruBuri;src:local("Georgia"),local("TimesNewRomanPSMT"),local("DejaVu Serif");unicode-range:U+2026}');
     for(const b of document.querySelectorAll('.dv-font[data-v]'))if(FONTS[b.dataset.v])b.style.fontFamily=FONTS[b.dataset.v].fam;
   }catch(e){console.warn('faces',e)}}})();
 // ---------- letters that were refused are asked for again ----------
@@ -28,7 +30,7 @@ window.RWFACES=(()=>{const F0={},D0=DFONT,BOOK="ui-serif,'New York',Georgia,seri
 // differ in a number nobody reads (the font's minor version in the head of the file); the letters are the same. The page is laid out when they are there.
 window.RWLETTERS=(()=>{const name=f=>String(f||'').replace(/["']/g,''),wait=ms=>new Promise(r=>setTimeout(r,ms)),log=[],busy=new Map(),OURS=['NanumHandGrandpa','Galmuri11','BookMyeongjo','MaruBuri'];
   const pieces=fam=>{const L=[];for(const s of document.styleSheets){let R;try{R=s.cssRules}catch(e){continue}for(const r of R)if(r.type===5&&name(r.style.getPropertyValue('font-family'))===fam){const m=/base64,([A-Za-z0-9+/=]+)/.exec(r.cssText);if(m)L.push({d:m[1],o:{unicodeRange:r.style.getPropertyValue('unicode-range')||'U+0-10FFFF',weight:r.style.getPropertyValue('font-weight')||'400'}})}}return L};
-  const refused=()=>[...new Set([...document.fonts].filter(f=>f.status==='error').map(f=>name(f.family)))].filter(f=>OURS.includes(f));
+  const refused=()=>[...new Set([...document.fonts].filter(f=>f.status==='error'&&!/2026$/.test(f.unicodeRange)).map(f=>name(f.family)))].filter(f=>OURS.includes(f));
   const again=fam=>{if(busy.has(fam))return busy.get(fam);const p=(async()=>{const P=pieces(fam);if(!P.length)return false;
     for(let n=1;n<=5;n++){await wait(n===1?60:900*n);let left=0;
       for(const q of P){if(q.ok)continue;const t=performance.now();try{const a=Uint8Array.from(atob(q.d),c=>c.charCodeAt(0));if(a[0]===0x77&&a[3]===0x32)a[27]=(a[27]+n)&255;const f=new FontFace(fam,a.buffer,q.o);await f.load();document.fonts.add(f);q.ok=true;log.push(fam+' '+n+' ok '+Math.round(performance.now()-t))}catch(e){left++;log.push(fam+' '+n+' '+(e&&e.name)+' '+Math.round(performance.now()-t))}}

@@ -673,7 +673,7 @@ Tím
 Nâu
 Quét lại
 Không thu thập dữ liệu cá nhân. Ảnh sách, ghi chép, nhật ký và cài đặt chỉ lưu trên thiết bị này.
-Để tra sách, chỉ số mã vạch được gửi tới YES24, openBD hoặc Open Library. Bìa được tải từ đó mỗi lần hiển thị.
+Để tra sách, chỉ số mã vạch được gửi tới YES24, openBD hoặc Open Library. Yêu cầu đến YES24 đi qua máy chủ của chúng tôi (Cloudflare), nơi không lưu gì cả. Bìa được tải từ đó mỗi lần hiển thị.
 Nhật ký được mã hóa và gửi trực tiếp giữa hai thiết bị, không qua máy chủ. Chỉ khi liên kết không mở được mới dùng một trang web để mở ứng dụng (GitHub Pages); nhật ký không bao giờ được gửi tới trang đó.
 Apple xử lý thanh toán. Ứng dụng chỉ kiểm tra đã mua hay chưa và không nhận thông tin thanh toán.
 Camera, ảnh và mạng cục bộ chỉ dùng cho các tính năng cần đến.
@@ -708,3 +708,4 @@ M Hồng sẫm
 Y Vàng
 K Đen
 책일기 {1}
+Hãy thử lại sau giây lát

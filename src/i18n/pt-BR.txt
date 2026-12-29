@@ -673,7 +673,7 @@ Roxo
 Marrom
 Escanear de novo
 Nenhum dado pessoal é coletado. Fotos de livros, notas, diários e ajustes ficam salvos apenas neste aparelho.
-Para buscar um livro, só o número do código de barras é enviado ao YES24, openBD ou Open Library. As capas são carregadas de lá sempre que são exibidas.
+Para buscar um livro, só o número do código de barras é enviado ao YES24, openBD ou Open Library. As consultas à YES24 passam pelo nosso servidor (Cloudflare), que não guarda nada. As capas são carregadas de lá sempre que são exibidas.
 Os diários são enviados criptografados, diretamente entre os dois aparelhos, sem servidor. Só se o link não abrir é usada uma página da web que abre o app (GitHub Pages); o diário nunca é enviado a essa página.
 Os pagamentos são processados pela Apple. O app só verifica se algo foi comprado e não recebe dados de pagamento.
 Câmera, fotos e rede local são usadas apenas nos recursos que precisam delas.
@@ -708,3 +708,4 @@ M Magenta
 Y Amarelo
 K Preto
 책일기 {1}
+Tente de novo em instantes

@@ -28,7 +28,7 @@ BOOKSHELF
 • Scan a barcode and the book appears at its real size.
 • Photograph the cover and the spine matches its color.
 • Take a book out, turn it and open it.
-• More than 30 shelf patterns and colors.
+• 27 patterns, and colors you set yourself.
 
 READING NOTES
 • Write notes in every book, by date.

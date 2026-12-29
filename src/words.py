@@ -46,6 +46,8 @@ def other(src,lang,M,live):
             assert not lost,(lang,n,'left out',lost,k[1],t)
         out.append(t)
     assert len(out)==live,(lang,'phrases',len(out),'of',live)
+    # French puts a space before ? ! ; : » and after «: one a line never breaks at
+    if lang=='fr':out=[re.sub(r' (?=[?!;:»])','\u00a0',t).replace('« ','«\u00a0') for t in out]
     return out
 def lists(src):
     M,live=master(src);c={'en':[m[1] for m in M],'ja':[m[2] for m in M]}

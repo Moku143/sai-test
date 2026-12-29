@@ -673,7 +673,7 @@ Violett
 Braun
 Erneut scannen
 Es werden keine personenbezogenen Daten erhoben. Buchfotos, Notizen, Tagebücher und Einstellungen werden nur auf diesem Gerät gespeichert.
-Um ein Buch zu finden, wird nur die Barcodenummer an YES24, openBD oder Open Library gesendet. Cover werden bei jeder Anzeige von dort geladen.
+Um ein Buch zu finden, wird nur die Barcodenummer an YES24, openBD oder Open Library gesendet. Anfragen an YES24 laufen über unseren Server (Cloudflare), der nichts speichert. Cover werden bei jeder Anzeige von dort geladen.
 Tagebücher werden verschlüsselt direkt zwischen den beiden Geräten gesendet, ohne Server. Nur wenn sich der Link nicht öffnet, wird eine Webseite verwendet, die die App öffnet (GitHub Pages); das Tagebuch wird nie an diese Seite gesendet.
 Zahlungen wickelt Apple ab. Die App prüft nur, ob etwas gekauft wurde, und erhält keine Zahlungsdaten.
 Kamera, Fotos und lokales Netzwerk werden nur für die Funktionen verwendet, die sie brauchen.
@@ -708,3 +708,4 @@ M Magenta
 Y Gelb
 K Schwarz
 책일기 {1}
+Versuche es gleich noch einmal

@@ -673,7 +673,7 @@ Lila
 Brun
 Skanna igen
 Inga personuppgifter samlas in. Bokfoton, anteckningar, dagböcker och inställningar sparas bara på den här enheten.
-För att slå upp en bok skickas bara streckkodens nummer till YES24, openBD eller Open Library. Omslag hämtas därifrån varje gång de visas.
+För att slå upp en bok skickas bara streckkodens nummer till YES24, openBD eller Open Library. Förfrågningar till YES24 går via vår server (Cloudflare), som inte sparar något. Omslag hämtas därifrån varje gång de visas.
 Dagböcker skickas krypterade direkt mellan de två enheterna, utan server. Bara om länken inte öppnas används en webbsida som öppnar appen (GitHub Pages); dagboken skickas aldrig till den sidan.
 Betalningar hanteras av Apple. Appen kontrollerar bara om ett köp finns och tar inte emot några betalningsuppgifter.
 Kamera, foton och lokalt nätverk används bara för de funktioner som behöver dem.
@@ -708,3 +708,4 @@ M Magenta
 Y Gul
 K Svart
 책일기 {1}
+Försök igen om en stund

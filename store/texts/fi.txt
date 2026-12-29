@@ -28,7 +28,7 @@ HYLLY
 • Skannaa viivakoodi, niin kirja ilmestyy oikeassa koossa.
 • Kuvaa kansi, niin selkä saa sen värin.
 • Ota kirja, käännä sitä ja avaa se.
-• Yli 30 kuviota ja väriä hyllyyn.
+• 27 kuviota, värit säädät itse.
 
 LUKUMUISTIINPANOT
 • Kirjoita muistiinpanoja joka kirjaan päivän mukaan.

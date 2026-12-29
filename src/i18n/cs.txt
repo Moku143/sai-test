@@ -673,7 +673,7 @@ Fialová
 Hnědá
 Skenovat znovu
 Neshromažďují se žádné osobní údaje. Fotky knih, poznámky, deníky a nastavení jsou uloženy jen v tomto zařízení.
-K vyhledání knihy se do YES24, openBD nebo Open Library posílá jen číslo čárového kódu. Obálky se odtud načítají při každém zobrazení.
+K vyhledání knihy se do YES24, openBD nebo Open Library posílá jen číslo čárového kódu. Dotazy na YES24 procházejí naším serverem (Cloudflare), který nic neukládá. Obálky se odtud načítají při každém zobrazení.
 Deníky se posílají zašifrované, přímo mezi dvěma zařízeními, bez serveru. Jen když se odkaz neotevře, použije se webová stránka, která otevře aplikaci (GitHub Pages); deník se na ni nikdy neposílá.
 Platby zpracovává Apple. Aplikace jen ověří, zda byl nákup proveden, a nedostává platební údaje.
 Fotoaparát, fotky a místní síť se používají jen pro funkce, které je potřebují.
@@ -708,3 +708,4 @@ M Purpurová
 Y Žlutá
 K Černá
 책일기 {1}
+Zkuste to za chvíli znovu

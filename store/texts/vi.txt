@@ -28,7 +28,7 @@ KỆ SÁCH
 • Quét mã vạch, sách hiện ra đúng kích thước thật.
 • Chụp bìa, gáy sách sẽ mang màu ấy.
 • Lấy sách ra, xoay và mở.
-• Hơn 30 họa tiết và màu cho kệ.
+• 27 họa tiết, màu tự chỉnh.
 
 GHI CHÉP ĐỌC SÁCH
 • Viết ghi chép cho từng cuốn, theo ngày.

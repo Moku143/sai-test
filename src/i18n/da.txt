@@ -673,7 +673,7 @@ Violet
 Brun
 Scan igen
 Der indsamles ingen personlige data. Bogfotos, noter, dagbøger og indstillinger gemmes kun på denne enhed.
-For at slå en bog op sendes kun stregkodens nummer til YES24, openBD eller Open Library. Omslag hentes derfra, hver gang de vises.
+For at slå en bog op sendes kun stregkodens nummer til YES24, openBD eller Open Library. Forespørgsler til YES24 går gennem vores server (Cloudflare), som ikke gemmer noget. Omslag hentes derfra, hver gang de vises.
 Dagbøger sendes krypteret direkte mellem de to enheder uden server. Kun hvis linket ikke åbner, bruges en webside, der åbner appen (GitHub Pages); dagbogen sendes aldrig til den side.
 Betalinger håndteres af Apple. Appen tjekker kun, om der er foretaget et køb, og modtager ingen betalingsoplysninger.
 Kamera, fotos og lokalt netværk bruges kun til de funktioner, der kræver dem.
@@ -708,3 +708,4 @@ M Magenta
 Y Gul
 K Sort
 책일기 {1}
+Prøv igen om et øjeblik

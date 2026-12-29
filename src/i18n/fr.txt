@@ -673,7 +673,7 @@ Violet
 Marron
 Scanner à nouveau
 Aucune donnée personnelle n’est collectée. Photos de livres, notes, journaux et réglages sont stockés uniquement sur cet appareil.
-Pour chercher un livre, seul le numéro du code-barres est envoyé à YES24, openBD ou Open Library. Les couvertures y sont chargées à chaque affichage.
+Pour chercher un livre, seul le numéro du code-barres est envoyé à YES24, openBD ou Open Library. Les requêtes vers YES24 passent par notre serveur (Cloudflare), qui ne conserve rien. Les couvertures y sont chargées à chaque affichage.
 Les journaux sont envoyés chiffrés, directement entre les deux appareils, sans serveur. Seulement si le lien ne s’ouvre pas, une page web qui ouvre l’app (GitHub Pages) est utilisée ; le journal n’est jamais envoyé à cette page.
 Les paiements sont gérés par Apple. L’app vérifie seulement si un achat a été fait et ne reçoit aucune donnée de paiement.
 L’appareil photo, les photos et le réseau local ne servent qu’aux fonctions qui en ont besoin.
@@ -708,3 +708,4 @@ M Magenta
 Y Jaune
 K Noir
 책일기 {1}
+Réessayez dans un instant

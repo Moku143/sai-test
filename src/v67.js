@@ -6,14 +6,10 @@
 // the front cover, the back cover and the spine as pictures. The book then goes onto the shelf at its real size
 // (1 mm = 1 shelf unit; the 3D book gets the same proportions). With no spine picture, a spine is drawn: the cover's
 // colour, the title down the spine, the publisher at the foot. Only the barcode number leaves the phone; what comes back
-// is kept on the phone like a photo the reader took. YES24 pages are read through the app's native HTTP (CapacitorHttp,
-// part of Capacitor): a web page cannot read another site's pages. The barcode is read in the page by zxing-wasm (MIT).
+// is kept on the phone like a photo the reader took. (Up to v163 YES24's web pages were read for this, since v164 its Open API is asked.) The barcode is read in the page by zxing-wasm (MIT).
 (()=>{
 const BC={stream:null,timer:0,busy:false,on:false,zx:null,frames:0,info:null,isbn:''};
-const UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15';
 const Y_KEYS=['isbn','mm','pages','auth','pub','src','goods','drawn','fdrawn','dsig','est','tone','dfix','from'];
-// v94: the store's pictures are no longer used (no permission for them); the reader scans the cover, the spine is drawn
-const STORE_PICS=false;
 
 // ---------- the ISBN ----------
 function isbnOK(s){if(!/^97[89]\d{10}$/.test(s))return false;let t=0;for(let i=0;i<12;i++)t+=(+s[i])*(i%2?3:1);return (10-t%10)%10===+s[12]}
@@ -23,46 +19,19 @@ function cleanIsbn(raw){const d=String(raw||'').replace(/[^0-9Xx]/g,'');if(d.len
 
 // ---------- YES24 ----------
 const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
-async function getText(url){
-  if(window.__Y24)return (await fetch(window.__Y24(url))).text(); // tests: a local stand-in for the native request
-  const C=window.Capacitor;
-  if(SAI_APP&&C&&C.nativePromise){const r=await C.nativePromise('CapacitorHttp','request',{url,method:'GET',responseType:'text',connectTimeout:12000,readTimeout:12000,
-      headers:{'User-Agent':UA,'Accept':'text/html,application/xhtml+xml','Accept-Language':'ko-KR,ko;q=0.9'}});
-    if(r&&r.status>=400)throw new Error('HTTP '+r.status);return typeof r.data==='string'?r.data:String(r&&r.data||'')}
-  const r=await fetch(url,{credentials:'omit'});if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}
 const imgURL=u=>window.__Y24&&/yes24\.com/.test(u)?window.__Y24(u):u;
 function loadCORS(url){return new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=()=>res(null);im.src=imgURL(url)})}
 // YES24 answers a missing picture with a 420 × 600 "no image" card
 const noImg=im=>!im||im.naturalWidth<16||(im.naturalWidth===420&&im.naturalHeight===600);
 const squash=s=>String(s||'').replace(/\s+/g,' ').trim();
 function cleanAuth(a){a=squash(a).split('/')[0];return squash(a.replace(/\s*(글그림|글·그림|그림|글|저|지음|역|옮김|편|편저|엮음|원작|감수|공저|외)\s*$/,'').replace(/\s*(글그림|그림|글|저|지음|역|옮김)\s*$/,''))}
-// an ISBN search lists the book itself (usually one row); paper books first, then e-books
-function parseSearch(html){
-  const doc=new DOMParser().parseFromString(html,'text/html'),out=[];
-  for(const li of doc.querySelectorAll('li[data-goods-no]')){const q=s=>squash(li.querySelector(s)?.textContent);
-    out.push({goods:li.getAttribute('data-goods-no'),title:q('.gd_name').replace(/\s*새창이동\s*$/,''),auth:q('.info_auth'),pub:q('.info_pub'),kind:q('.gd_res')})}
-  const paper=out.filter(r=>/도서/.test(r.kind));return (paper.length?paper:out).slice(0,3)}
-function parseProduct(html){
-  const doc=new DOMParser().parseFromString(html,'text/html');
-  const og=doc.querySelector('meta[property="og:title"]')?.getAttribute('content')||'',parts=og.replace(/\s*-\s*예스24\s*$/,'').split(' | ');
-  const text=squash(doc.body?doc.body.textContent:'');
-  const row=text.match(/(\d{1,5})\s*쪽\s*\|\s*[\d.,]+\s*k?g\s*\|\s*(\d{2,4})\s*\*\s*(\d{2,4})\s*\*\s*(\d{1,3})\s*mm/);
-  const sz=row?[row[2],row[3],row[4]]:(text.match(/(\d{2,4})\s*\*\s*(\d{2,4})\s*\*\s*(\d{1,3})\s*mm/)||[]).slice(1);
-  const pg=row?row[1]:(text.match(/(\d{1,5})\s*쪽\s*\|/)||[])[1];
-  return {title:parts[0]||'',auth:parts[1]||'',pub:parts[2]||'',mm:sz&&sz.length===3?sz.map(Number):null,pages:pg?+pg:null}}
-async function y24(isbn){
-  const find=async dom=>parseSearch(await withTimeout(getText(`https://www.yes24.com/Product/Search?domain=${dom}&query=${isbn}`),15000));
-  let rows=await find('BOOK');if(!rows.length)rows=await find('ALL');if(!rows.length)return null;
-  // the book's own page names its ISBN; a page behind the adult check (no title) is taken on trust
-  let row=null,prod={};
-  for(const r of rows){let html='';try{html=await withTimeout(getText('https://www.yes24.com/product/goods/'+r.goods),15000)}catch(e){console.warn('y24 page',e)}
-    const p=html?parseProduct(html):{};if(html.includes(isbn)||(!p.title&&!row)){row=r;prod=p;if(html.includes(isbn))break}}
-  if(!row){row=rows[0]}
-  const base='https://image.yes24.com/goods/'+row.goods,[front,back,spine]=!STORE_PICS?[null,null,null]:await Promise.all(['/XL','/BACK/XL','/SIDE/XL'].map(p=>loadCORS(base+p)));
-  const lv=STORE_PICS?null:await livePics(row.goods).catch(()=>null);
-  const clean=t=>{const c=squash(String(t||'').replace(/^(\s*\[[^\]]*\]\s*)+/,''));return c||squash(t)};
-  return {isbn,goods:row.goods,title:clean(row.title||prod.title),auth:cleanAuth(row.auth||prod.auth),pub:squash(row.pub||prod.pub),mm:prod.mm||null,pages:prod.pages||null,
-    front:noImg(front)?null:front,back:noImg(back)?null:back,spine:noImg(spine)?null:spine,lv,from:'y24'}}
+// v164: asked through YES24's own Open API, no longer by reading its web pages ("api키로 해줘야지"). Its key may not lie in an app, where anyone can take it out: a small
+// server of ours holds it (server/ in this repository, Cloudflare Workers), is sent the barcode number and answers with title, author, size. It keeps nothing.
+// The pictures are loaded from YES24 each time they are shown, never stored (src/v75.js, livePics).
+const BOOKS_AT=window.__BOOKS||'';
+const bare=t=>{const c=squash(String(t||'').replace(/^(\s*\[[^\]]*\]\s*)+/,''));return c||squash(t)};
+async function y24(isbn){const r=await tries(()=>withTimeout(getJSON(`${BOOKS_AT}/v1/book/${isbn}`),11000),2);if(!r||!r.goods)return null;const goods=String(r.goods);
+  return {isbn,goods,title:bare(r.title),auth:cleanAuth(r.auth),pub:squash(r.pub),mm:Array.isArray(r.mm)&&r.mm.length===3?r.mm.map(Number):null,pages:+r.pages||null,front:null,back:null,spine:null,lv:await livePics(goods).catch(()=>null),from:'y24'}}
 
 // ---------- v146: books from abroad ----------
 // 사용자: "그럼 연결해줘 그냥 api키 없이 사용해도 된다는거잖아". The first digits of an ISBN say where a book is from: 978-89 and
@@ -74,8 +43,8 @@ const land=i=>/^(97889|97911)/.test(i)?'kr':/^9784/.test(i)?'jp':'en';
 const nap=ms=>new Promise(r=>setTimeout(r,ms));
 async function getJSON(url){const C=window.Capacitor;
   if(SAI_APP&&C&&C.nativePromise&&!window.__WEB)try{const r=await C.nativePromise('CapacitorHttp','request',{url,method:'GET',responseType:'json',connectTimeout:9000,readTimeout:9000,headers:{'User-Agent':'Chaekilgi/'+SAI_VER+' (reading diary for iPhone)','Accept':'application/json'}});
-      if(r&&r.status===404)return null;if(r&&r.status<400)return typeof r.data==='string'?JSON.parse(r.data):r.data;throw new Error('HTTP '+(r&&r.status))}catch(e){console.warn('native json',e)}
-  const r=await fetch(url,{credentials:'omit'});if(r.status===404)return null;if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+      if(r&&r.status===404)return null;if(r&&r.status<400)return typeof r.data==='string'?JSON.parse(r.data):r.data;throw Object.assign(new Error('HTTP '+(r&&r.status)),{status:r&&r.status})}catch(e){if(e&&e.status)throw e;console.warn('native json',e)}
+  const r=await fetch(url,{credentials:'omit'});if(r.status===404)return null;if(!r.ok)throw Object.assign(new Error('HTTP '+r.status),{status:r.status});return r.json()}
 const tries=async(f,n)=>{for(;;)try{return await f()}catch(e){if(--n<1)throw e;await nap(1200)}};      // both services drop a request now and then, Open Library more often
 // openBD's words come from Japanese libraries and publishers: full-width letters, "family,given,years", "title = other title : subtitle. volume"
 const nfkc=t=>squash(String(t||'').normalize('NFKC'));
@@ -102,7 +71,7 @@ async function openlib(isbn){const t0=Date.now(),d=await tries(()=>withTimeout(g
   return {isbn,from:'ol',goods:cv,title:olTitle(q.title),auth,pub:squash((q.publishers||[])[0]),mm:olSize(q.physical_dimensions),pages,form,hard:/hard/.test(f),front:null,back:null,spine:null,lv:cv?await livePics(cv).catch(()=>null):null}}
 // (`late`: called when the shop's cover comes after the book has already been shown)
 async function lookup(isbn,late){const L=land(isbn);
-  if(L==='kr'){const a=await y24(isbn);return a||openlib(isbn).catch(()=>null)}
+  if(L==='kr'){let a=null,bad=null;try{a=await y24(isbn)}catch(e){bad=e}a=a||await openlib(isbn).catch(()=>null);if(!a&&bad)throw bad;return a}
   let home,shop,err=null,tH=0,tS=0;const t0=Date.now(),usual=L==='jp'?[128,188]:[140,210],name=a=>/^[^,]+,\s*[^,]+$/.test(a||'')&&/^[\x20-\u024f]+$/.test(a)?a.split(/,\s*/).reverse().join(' '):a||'';
   const join=(g,y)=>{if(!g)return y;if(!y)return g;g.mm=g.mm||y.mm;g.pages=g.pages||y.pages;if(!g.auth)g.auth=y.auth;if(!g.pub)g.pub=y.pub;if(!(g.lv&&g.lv.front)&&y.lv&&y.lv.front){g.goods=y.goods;g.lv=y.lv}return g};
   (async()=>{for(const f of L==='jp'?[openbd,openlib]:[openlib]){try{home=await f(isbn)}catch(e){err=e;console.warn('abroad',e)}if(home)break}home=home||null;tH=Date.now()})();
@@ -259,7 +228,7 @@ async function showResult(isbn){BC.isbn=isbn;BC.info=null;const s=$('bcSheet');s
   let info=null,err=null;try{info=await lookup(isbn,lateCover)}catch(e){err=e;console.warn('lookup',e)}
   if(BC.isbn!==isbn||s.hidden)return;
   if(!info){s.className='bc-sheet miss';
-    s.innerHTML=`<i class="rw-grab"></i><div class="bc-head"><b>${err?'책 정보를 불러오지 못했습니다':'책을 찾지 못했습니다'}</b><span>${err?'인터넷 연결을 확인하세요':(land(isbn)==='kr'?'예스24에 없는 책입니다. 바코드 ':'등록되지 않은 책입니다. 바코드 ')+isbn}</span></div>
+    s.innerHTML=`<i class="rw-grab"></i><div class="bc-head"><b>${err?'책 정보를 불러오지 못했습니다':'책을 찾지 못했습니다'}</b><span>${err?(err.status?'잠시 후 다시 시도하세요':'인터넷 연결을 확인하세요'):(land(isbn)==='kr'?'예스24에 없는 책입니다. 바코드 ':'등록되지 않은 책입니다. 바코드 ')+isbn}</span></div>
     <button type="button" class="rw-primary" id="bcAgain">${pi('barcode')}<span>다시 읽기</span></button><button type="button" class="bc-sec" id="bcPhoto">${'제목 쓰고 추가'}</button>`;
     $('bcAgain').onclick=again;$('bcPhoto').onclick=()=>typeSheet(isbn);return}
   await sheetOf(info)}
@@ -391,5 +360,5 @@ setTimeout(liveAll,1800);
     if(p.spine)$('left').replaceChildren(imageHtml(p.spine.src));
     const n=document.querySelector('#modal .rw-fnote');if(n&&p.front)n.textContent=`표지 제공: ${SRC[picFrom(b.goods)][0]}. 누르면 직접 촬영합니다.`}).catch(()=>{});return r}}
 
-window.RWBC={thickOf,fixThick,fixThickAll,cleanAuth,typeSheet,sheetOf,isbnOK,cleanIsbn,parseSearch,parseProduct,lookup,land,openbd,openlib,y24,jpTitle,jpAuthor,olSize,olTitle,sizeOf,drawSpine,colours,openScanner,closeScanner,showResult,livePics,liveShelf,found:i=>{BC.on=true;found(i)},BC};
+window.RWBC={thickOf,fixThick,fixThickAll,cleanAuth,typeSheet,sheetOf,isbnOK,cleanIsbn,lookup,land,openbd,openlib,y24,jpTitle,jpAuthor,olSize,olTitle,sizeOf,drawSpine,colours,openScanner,closeScanner,showResult,livePics,liveShelf,found:i=>{BC.on=true;found(i)},BC};
 })();

@@ -28,7 +28,7 @@ LIBRERIA
 • Scansiona il codice a barre e il libro appare a grandezza reale.
 • Fotografa la copertina e il dorso prende il suo colore.
 • Estrai un libro, ruotalo, aprilo.
-• Oltre 30 motivi e colori per la libreria.
+• 27 motivi e colori da regolare.
 
 NOTE DI LETTURA
 • Scrivi note in ogni libro, per data.

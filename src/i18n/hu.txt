@@ -673,7 +673,7 @@ Lila
 Barna
 Beolvasás újra
 Az alkalmazás nem gyűjt személyes adatot. A könyvfotók, jegyzetek, naplók és beállítások csak ezen az eszközön tárolódnak.
-Könyv kereséséhez csak a vonalkód száma megy el a YES24, az openBD vagy az Open Library felé. A borítók minden megjelenítéskor onnan töltődnek be.
+Könyv kereséséhez csak a vonalkód száma megy el a YES24, az openBD vagy az Open Library felé. A YES24 felé küldött kérések a szerverünkön (Cloudflare) mennek át, amely semmit sem tárol. A borítók minden megjelenítéskor onnan töltődnek be.
 A naplók titkosítva, közvetlenül a két eszköz között mennek, szerver nélkül. Csak ha a hivatkozás nem nyílik meg, akkor használunk egy weboldalt, amely megnyitja az alkalmazást (GitHub Pages); a napló sosem kerül erre az oldalra.
 A fizetéseket az Apple kezeli. Az alkalmazás csak azt ellenőrzi, hogy történt-e vásárlás, fizetési adatot nem kap.
 A kamera, a fotók és a helyi hálózat csak azokhoz a funkciókhoz kell, amelyek használják őket.
@@ -708,3 +708,4 @@ M Bíbor
 Y Sárga
 K Fekete
 책일기 {1}
+Próbáld újra egy kis idő múlva

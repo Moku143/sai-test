@@ -16,11 +16,16 @@
 //   - Now colours are sorted by kind (a grey, or one of 24 hues), so a pink in many shades is one pink. And the page takes
 //     the cover's top colour only if the top HAS a colour: where the top is white, grey or black, it takes the colour that
 //     covers a good part of the whole cover, if there is one. A cover with hardly any colour still gives a grey page.
+// v164 (found on old bindings: dark green cloth with gilt letters opened on an olive page, a deep sea-green one on a grey page):
+//   - in dark cloth the channels stand only a little apart, so it was taken for a black, and the gilt on it was the only colour left to follow. A dark
+//     pixel is judged by how far its channels stand apart for its own brightness, and how much colour the page takes from it likewise.
+//   - a dull cloth (slate, teal, sage) is a grey pixel by pixel and yet plainly a colour as a whole: when the greys of a stretch all lean to one hue, that is
+//     its colour. Not for light ones: a white cover in warm light stays white.
 // Three colours a book are kept (numbers, not a picture), so the page is right the moment the book opens next time.
 (()=>{
 if(typeof openBook!=='function')return;const modal=document.getElementById('modal');if(!modal)return;
-const KEY='rw-tints3';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
-try{localStorage.removeItem('rw-tints1');localStorage.removeItem('rw-tints2')}catch(e){}        // (colours read the v130 and v133 ways)
+const KEY='rw-tints4';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+try{localStorage.removeItem('rw-tints1');localStorage.removeItem('rw-tints2');localStorage.removeItem('rw-tints3')}catch(e){}        // (colours read the older ways)
 const keep=()=>{try{const ks=Object.keys(saved);if(ks.length>600)for(const k of ks.slice(0,ks.length-500))delete saved[k];localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
 const hsl=(r,g,b)=>{r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360}return [h,s,l]};
 const rgb=(h,s,l)=>{const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;const [r,g,b]=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return [r,g,b].map(v=>Math.round((v+m)*255))};
@@ -28,14 +33,16 @@ const named=c=>{const m=String(c||'').match(/^#?([0-9a-f]{6})$/i);if(m){const v=
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // What a stretch of a cover is made of. A pixel whose channels hardly differ is a grey (six steps, white … black); any
 // other belongs to one of 24 hues.
-function tally(d,W,y0,y1,x0,x1){const hue=new Float64Array(24*5),neu=new Float64Array(6*4);let tot=0;
-  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const o=(y*W+x)*4;if(d[o+3]<128)continue;const r=d[o],g=d[o+1],b=d[o+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),dl=mx-mn,ch=dl/255;tot++;
-    if(ch<.16){const i=Math.min(5,((mx+mn)/510*6)|0)*4;neu[i]++;neu[i+1]+=r;neu[i+2]+=g;neu[i+3]+=b}
+const deep=(mx,dl)=>{const ch=dl/255,r=mx?dl/mx:0;return mx>=30&&mx<140&&r>=.36?Math.max(ch,Math.min(.3,r*.5)):ch};
+function tally(d,W,y0,y1,x0,x1){const hue=new Float64Array(24*5),neu=new Float64Array(6*4),du=[0,0,0,0,0,0,0];let tot=0;
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const o=(y*W+x)*4;if(d[o+3]<128)continue;const r=d[o],g=d[o+1],b=d[o+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),dl=mx-mn,ch=deep(mx,dl);tot++;
+    if(ch<.16){const i=Math.min(5,((mx+mn)/510*6)|0)*4;neu[i]++;neu[i+1]+=r;neu[i+2]+=g;neu[i+3]+=b;
+      if(mx>=36&&mx<200){du[0]++;du[1]+=r;du[2]+=g;du[3]+=b;if(dl){const a=((mx===r?((g-b)/dl)%6:mx===g?(b-r)/dl+2:(r-g)/dl+4))*Math.PI/3;du[4]+=dl*Math.cos(a);du[5]+=dl*Math.sin(a);du[6]+=dl}}}
     else{let h=mx===r?((g-b)/dl)%6:mx===g?(b-r)/dl+2:(r-g)/dl+4;h=(h*60+360)%360;const i=(((h/15)|0)%24)*5;hue[i]++;hue[i+1]+=r;hue[i+2]+=g;hue[i+3]+=b;hue[i+4]+=ch}}
-  return {hue,neu,tot}}
+  return {hue,neu,du,tot}}
 // …and what leads there: the strongest colour (a hue pooled with the hue on either side; vividness counts a little), how
 // much of the stretch it covers and how vivid it is; and the fullest grey with its share.
-function lead(t){const {hue,neu,tot}=t;if(!tot)return null;
+function lead(t){const {hue,neu,du,tot}=t;if(!tot)return null;
   const pool=i=>{const s=[0,0,0,0,0];for(const k of [(i+23)%24,i,(i+1)%24])for(let j=0;j<5;j++)s[j]+=hue[k*5+j];return s};
   let bi=-1,bs=0;for(let i=0;i<24;i++){const s=pool(i);if(!s[0])continue;const sc=s[0]*(.4+s[4]/s[0]);if(sc>bs){bs=sc;bi=i}}
   let col=null,share=0,chroma=0;if(bi>=0){const s=pool(bi);col=[s[1]/s[0],s[2]/s[0],s[3]/s[0]].map(Math.round);share=s[0]/tot;chroma=s[4]/s[0]}
@@ -44,18 +51,21 @@ function lead(t){const {hue,neu,tot}=t;if(!tot)return null;
   //  at the edges of whatever is printed on it; its share does count the steps beside it)
   let gi=-1,gn=0;for(let i=0;i<6;i++)if(neu[i*4]>gn){gn=neu[i*4];gi=i}
   let grey=null,gshare=0;if(gi>=0){grey=[neu[gi*4+1]/gn,neu[gi*4+2]/gn,neu[gi*4+3]/gn].map(Math.round);gshare=gp(gi)[0]/tot}
-  return {col,share,chroma,grey,gshare}}
+  // greys that lean to one hue: the colour they make together, brought out as far as the eye makes it out against the cover's own light
+  let dull=null;if(du[0]>=.4*tot&&du[6]&&Math.hypot(du[4],du[5])/du[6]>=.68){const m=[du[1]/du[0],du[2]/du[0],du[3]/du[0]],mx=Math.max(...m),rel=(mx-Math.min(...m))/mx;if(rel>=.13){const k=Math.min(.42,rel*1.8)/rel;dull=m.map(v=>Math.max(0,Math.round(mx-(mx-v)*k)))}}
+  return {col,share,chroma,grey,gshare,dull}}
 // A stretch has a colour if the colour covers half of it, or over a fifth while there is no more grey than colour.
 // (v133 said "a third, whatever the grey": a white cover with a large red title then counted as red at the top — 38%
 //  letters on 62% white — and the page went red for a white book. v134.)
 const coloured=z=>!!z.col&&(z.share>=.5||(z.share>=.22&&z.share>=z.gshare));
-const pickOf=z=>coloured(z)?z.col:(z.grey||z.col);
+const pickOf=z=>coloured(z)?z.col:(z.dull||z.grey||z.col);
 // Three colours off a cover (or a spine), read on a 36×50 copy with the outermost rim left out (a photo's edge):
 // the colour the page takes, and what the cover's middle and foot are mostly made of.
 function palette(im){try{const W=36,H=50,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,W,H);const d=g.getImageData(0,0,W,H).data;c.width=c.height=0;
     const x0=2,x1=W-2,T=lead(tally(d,W,1,13,x0,x1)),M=lead(tally(d,W,13,35,x0,x1)),F=lead(tally(d,W,35,H-1,x0,x1)),ALL=lead(tally(d,W,1,H-1,x0,x1));if(!T||!M||!F||!ALL)return null;
     // the top's own colour; where the top has none, the colour of the cover as a whole, if a seventh of it or more is one vivid colour
-    const a=coloured(T)?T.col:(ALL.col&&ALL.share>=.14&&ALL.chroma>=.22)?ALL.col:pickOf(T);
+    // (a vivid colour over a third of the cover goes before a dull top; a dull colour of the whole before a grey)
+    const some=ALL.col&&ALL.share>=.14&&ALL.chroma>=.22,a=coloured(T)?T.col:T.dull&&!(some&&ALL.share>=.34&&ALL.chroma>=.3)?T.dull:some?ALL.col:ALL.dull||pickOf(T);
     return [a,pickOf(M),pickOf(F)]}catch(e){return null}}
 const load=src=>new Promise(res=>{if(!src){res(null);return}const im=new Image();if(!/^data:|^blob:/.test(src))im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src});
 const live=b=>{try{return !!(window.RWLIVE&&RWLIVE.is(b))}catch(e){return false}};
@@ -95,7 +105,7 @@ function paint(pal,now,el){el=el||modal;LAST.set(el,pal);pal=pal||NEUTRAL;const 
   // v134: a yellow made dark turns olive — a lemon cover gave an army-green page on the dark themes. There, yellows are
   // drawn towards amber (38°): fully up to 60°, less and less up to 78°, where the greens begin and are left alone.
   const warm=h=>lt||h<=38||h>=78?h:h+(38-h)*.65*Math.min(1,(78-h)/18);
-  const tone=(c,lo,hi,nh,ns)=>{let [h,,l]=hsl(c[0],c[1],c[2]);const ch=(Math.max(c[0],c[1],c[2])-Math.min(c[0],c[1],c[2]))/255;let s;
+  const tone=(c,lo,hi,nh,ns)=>{let [h,,l]=hsl(c[0],c[1],c[2]);const mx=Math.max(c[0],c[1],c[2]),ch=deep(mx,mx-Math.min(c[0],c[1],c[2]));let s;
     if(ch<.07){h=nh;s=ns}else{s=Math.min(.5,ch*1.6)*(lt?1.05:1);h=warm(h)}return [h,s,lo+(hi-lo)*l]};
   // v159: on the dark themes no colour comes out brighter to the eye than another. At one and the same lightness a yellow or a green is three to five
   // times as bright as a blue: behind a lime cover the page stood so bright that 읽는 중 and 완독 could hardly be read (2.5 to 1).

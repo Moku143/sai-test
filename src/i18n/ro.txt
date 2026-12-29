@@ -673,7 +673,7 @@ Mov
 Maro
 Scanează din nou
 Nu se colectează date personale. Fotografiile cărților, notele, jurnalele și setările se păstrează doar pe acest dispozitiv.
-Pentru a căuta o carte, către YES24, openBD sau Open Library se trimite doar numărul codului de bare. Copertele se încarcă de acolo la fiecare afișare.
+Pentru a căuta o carte, către YES24, openBD sau Open Library se trimite doar numărul codului de bare. Cererile către YES24 trec prin serverul nostru (Cloudflare), care nu păstrează nimic. Copertele se încarcă de acolo la fiecare afișare.
 Jurnalele se trimit criptate, direct între cele două dispozitive, fără server. Doar dacă linkul nu se deschide se folosește o pagină web care deschide aplicația (GitHub Pages); jurnalul nu ajunge niciodată pe acea pagină.
 Plățile sunt procesate de Apple. Aplicația verifică doar dacă există o achiziție și nu primește date de plată.
 Camera, fotografiile și rețeaua locală se folosesc doar pentru funcțiile care au nevoie de ele.
@@ -708,3 +708,4 @@ M Magenta
 Y Galben
 K Negru
 책일기 {1}
+Încercați din nou peste câteva momente
