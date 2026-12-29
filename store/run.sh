@@ -1,4 +1,7 @@
 #!/bin/bash
-# 1798524659
-node store/info.mjs 2>&1 | grep -v "Deprecation\|trace-dep"
-for n in 5 6 7 10; do echo "== picture $n"; N=$n node store/one.mjs 2>&1 | grep -v "Deprecation\|trace-dep"; done
+# 1798525983
+for i in $(seq 1 24); do
+  O=$(BUILD=327 node store/iapshot.mjs 2>&1); echo "$O" | grep -v "Deprecation\|trace-dep"
+  echo "$O" | grep -q "VALID" && break
+  sleep 25
+done
