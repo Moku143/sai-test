@@ -779,3 +779,8 @@ Felles dagbøker bare for inviterte
 Sendes låst og åpnes bare på enheter som er med.
 En dagbok kan skrives sammen med dem som den som har laget den, inviterer. Den åpnes bare hos dem som skriver med, og den som inviteres senere, ser også alt fra før.
 Den første dagboken er gratis i opptil 30 dager. Et 100-dagerspass gjelder for én dagbok. Med det ubegrensede passet kan du lage så mange dagbøker du vil, hver opptil 365 dager. En dagbok for tre eller flere krever det ubegrensede passet.
+#72
+Slett innlegg
+Slette dette innlegget?
+Søk etter språk
+Fant ingen språk

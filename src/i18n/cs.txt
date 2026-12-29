@@ -779,3 +779,8 @@ Společný deník jen pro pozvané
 Posílá se zamčený, otevře se jen na společných zařízeních.
 Deník lze psát s lidmi, které pozve ten, kdo ho vytvořil. Otevře se jen na zařízeních těch, kdo píšou společně, a později pozvaní vidí i vše, co se napsalo dřív.
 První deník je zdarma do 30 dní. Vstupenka na 100 dní platí pro jeden deník. Neomezená vstupenka umožňuje libovolný počet deníků, každý až 365 dní. Deník pro tři a více lidí vyžaduje neomezenou vstupenku.
+#72
+Smazat záznam
+Smazat tento záznam?
+Hledat jazyk
+Jazyk nenalezen

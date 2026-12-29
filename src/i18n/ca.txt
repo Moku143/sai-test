@@ -779,3 +779,8 @@ Diaris compartits, només amb invitació
 S’envia bloquejat i només s’obre als dispositius que el comparteixen.
 Un diari es pot compartir amb les persones que convidi qui l’ha creat. Només s’obre als dispositius dels qui el comparteixen, i qui s’hi afegeix més tard també veu tot el que s’havia escrit abans.
 El primer diari és gratuït fins a 30 dies. Un passi de 100 dies val per a un diari. Amb el passi il·limitat pots crear tants diaris com vulguis, fins a 365 dies cadascun. Un diari compartit entre tres o més persones necessita el passi il·limitat.
+#72
+Elimina l’entrada
+Vols eliminar aquesta entrada?
+Cerca idioma
+No s’ha trobat cap idioma

@@ -779,3 +779,8 @@ Diarios compartidos, solo con invitación
 Se envía bloqueado y solo se abre en los dispositivos que lo comparten.
 Un diario se puede compartir con las personas que invite quien lo creó. Solo se abre en los dispositivos de quienes lo comparten, y quien se una más tarde también ve todo lo escrito antes.
 El primer diario es gratis hasta 30 días. Un pase de 100 días sirve para un diario. El pase ilimitado permite crear todos los diarios que quieras, de hasta 365 días cada uno. Para compartir un diario entre tres o más personas hace falta el pase ilimitado.
+#72
+Eliminar entrada
+¿Eliminar esta entrada?
+Buscar idioma
+No se encontró ningún idioma

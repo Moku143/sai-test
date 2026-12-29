@@ -779,3 +779,8 @@ Jurnalul comun, doar pentru cei invitați
 Se trimite blocat, se deschide doar pe dispozitivele grupului.
 Un jurnal poate fi scris împreună cu persoanele invitate de cel care l-a creat. Se deschide doar pe dispozitivele celor care scriu împreună, iar cine este invitat mai târziu vede și tot ce s-a scris înainte.
 Primul jurnal este gratuit până la 30 de zile. Pachetul de 100 de zile este valabil pentru un jurnal. Pachetul nelimitat permite oricâte jurnale, fiecare până la 365 de zile. Un jurnal pentru trei sau mai mulți are nevoie de pachetul nelimitat.
+#72
+Șterge însemnarea
+Ștergi această însemnare?
+Caută limba
+Nicio limbă găsită

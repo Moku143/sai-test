@@ -779,3 +779,8 @@ Wspólny dziennik tylko dla zaproszonych
 Wysyłany zablokowany, otwiera się tylko na urządzeniach grupy.
 Dziennik można prowadzić z osobami, które zaprosi jego autor. Otwiera się tylko na urządzeniach osób, które piszą razem, a zaproszeni później widzą też wszystko, co napisano wcześniej.
 Pierwszy dziennik jest darmowy do 30 dni. Karnet na 100 dni obejmuje jeden dziennik. Karnet bez limitu pozwala utworzyć dowolną liczbę dzienników, każdy do 365 dni. Dziennik dla trzech i więcej osób wymaga karnetu bez limitu.
+#72
+Usuń wpis
+Usunąć ten wpis?
+Szukaj języka
+Nie znaleziono języka

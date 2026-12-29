@@ -779,3 +779,8 @@ Gemensamma dagböcker bara för inbjudna
 Skickas låst och öppnas bara på enheter som är med.
 En dagbok kan skrivas ihop med dem som den som skapat den bjuder in. Den öppnas bara hos dem som skriver med, och den som bjuds in senare ser också allt från förut.
 Den första dagboken är gratis i upp till 30 dagar. Ett 100-dagarspass gäller för en dagbok. Med det obegränsade passet kan du skapa så många dagböcker du vill, upp till 365 dagar var. En dagbok för tre eller fler kräver det obegränsade passet.
+#72
+Radera inlägg
+Radera det här inlägget?
+Sök språk
+Inget språk hittades

@@ -1,0 +1,12 @@
+/* ===== v171 (src/v119.js) ===== */
+/* the empty side of a book of reading notes: "쓰기", as on an empty day of a diary */
+.dy-next .dy-put{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);height:76px;padding:0 42px;border-radius:999px;border:2px dashed #a08b7488;background:none;color:color-mix(in srgb,#2b231c 70%,var(--pc,#fbf6ec));font-size:22px;font-family:inherit;white-space:nowrap}
+.dy-p-night.dy-next .dy-put{color:color-mix(in srgb,#ece6da 78%,var(--pc,#2a2c33));border-color:#ece6da66}
+.dy-crt.dy-next .dy-put{color:var(--ph);border-color:color-mix(in srgb,var(--ph) 55%,transparent)}
+/* the field above the list of languages */
+.obp-lang .obp-find{flex:none;margin:14px 0 0;padding:0}   /* (it stands in the page's own column, as wide as the list under it) */
+.obp-lang .obp-find .nt-search{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:0}
+.obp-lang .obp-find input{flex:1;min-width:0;border:0;background:none;outline:0;font:inherit;font-size:17px;color:var(--rw-t1,inherit)}
+.obp-lang .obp-langs{display:flex;flex-direction:column}
+.obp-lang .obp-langs[hidden],.obp-lang .obp-langs button[hidden]{display:none!important}
+.obp-lang .obp-none{margin:28px 20px;text-align:center;font-size:15px;color:var(--rw-t3,#8a8a90)}

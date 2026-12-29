@@ -8,6 +8,12 @@ const NEAR=9,clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
 window.RWPUT=(x,gL,gR,wd,W,L,R)=>{const sum=g=>g.reduce((t,o)=>t+(lyingDown(o.b)?o.hi-o.lo:bw0(o.id)),0),h=wd/2+.5,lo=sum(L)+h,hi=W-sum(R)-h,a=gL+h,b=gR-h;
   let t=hi>=lo?clampN(x,lo,hi):(lo+hi)/2;const fits=v=>v>=lo-.01&&v<=hi+.01;
   if(t>a&&t-a<NEAR&&fits(a))t=a;else if(t<b&&b-t<NEAR&&fits(b))t=b;return t};
+// v171 — let go, the book keeps the lean and the sideways speed it had in the hand, and from there the shelf's own physics decides: pushed over to one side with room
+// there it falls that way, comes to lean on the next book or the post, or lies down; set down straight and at rest it stands. v162 had taken lean and speed away
+// (0, 0, no wobble) together with the wrong measure, and every book stood upright where it was put.
+// 사용자(12월 30일 03:50): "책이 그 쓰러지고 하는 그 자연스러운 모션들이 다 사라졌다 원래 힘주는 방향대로 위치에 따라 쓰러지고 책에 기대고 하는 자연스러움이 있었는데".
+// The place is still the one under the hand (RWPUT); the speed is measured in the size the shelf is seen in.
+window.RWTHROW=(d,v)=>[-d.ang,clampN((v&&v.x||0)/(lib.s*ZM.z)/PX*.5,-5,5),true];
 // let go: the book in the hand goes the last bit by itself, with the speed the hand had, and becomes the one on the shelf where it arrives
 let fly=null;const end=()=>{const f=fly;if(!f)return;fly=null;cancelAnimationFrame(f.raf);f.g.remove();f.el.classList.remove('sorting-source')};
 window.RWLAND=d=>{end();const g=d.ghost,el=d.source,[w,b]=bodyOf(d.id);if(!g||!b||reducedMotionOK())return false;

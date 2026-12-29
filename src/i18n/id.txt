@@ -779,3 +779,8 @@ Diari bersama hanya untuk yang diundang
 Dikirim terkunci, hanya terbuka di perangkat yang ikut.
 Diari dapat ditulis bersama orang yang diundang pembuatnya. Hanya terbuka di perangkat yang ikut menulis, dan yang diundang belakangan juga melihat semua yang ditulis sebelumnya.
 Diari pertama gratis hingga 30 hari. Paket 100 hari berlaku untuk satu diari. Dengan paket tanpa batas, Anda bisa membuat diari sebanyak apa pun, masing-masing hingga 365 hari. Diari untuk tiga orang atau lebih memerlukan paket tanpa batas.
+#72
+Hapus tulisan
+Hapus tulisan ini?
+Cari bahasa
+Bahasa tidak ditemukan

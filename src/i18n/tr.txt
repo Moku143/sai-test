@@ -779,3 +779,8 @@ Ortak günlük yalnızca davetliler için
 Kilitli gönderilir, yalnızca birlikte yazılan cihazlarda açılır.
 Günlük, oluşturanın davet ettiği kişilerle birlikte yazılabilir. Yalnızca birlikte yazanların cihazında açılır; sonradan davet edilen de önce yazılan her şeyi görür.
 İlk günlük 30 güne kadar ücretsizdir. 100 günlük hak bir günlük için geçerlidir. Sınırsız hakla, her biri en çok 365 gün olmak üzere istediğiniz kadar günlük oluşturabilirsiniz. Üç veya daha fazla kişinin günlüğü için sınırsız hak gerekir.
+#72
+Kaydı sil
+Bu kayıt silinsin mi?
+Dil ara
+Dil bulunamadı

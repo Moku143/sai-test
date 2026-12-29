@@ -779,3 +779,8 @@ Gemeinsame Tagebücher nur für Eingeladene
 Verschlossen gesendet, nur auf den Geräten der Gruppe zu öffnen.
 Ein Tagebuch kann mit Personen geteilt werden, die sein Ersteller einlädt. Es öffnet sich nur auf den Geräten derer, die mitschreiben. Wer später eingeladen wird, sieht auch alles vorher Geschriebene.
 Das erste Tagebuch ist bis zu 30 Tage gratis. Ein 100-Tage-Pass gilt für ein Tagebuch. Mit dem unbegrenzten Pass sind beliebig viele Tagebücher mit je bis zu 365 Tagen möglich. Ein Tagebuch zu dritt oder mehr braucht den unbegrenzten Pass.
+#72
+Eintrag löschen
+Diesen Eintrag löschen?
+Sprache suchen
+Keine Sprache gefunden

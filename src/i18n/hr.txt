@@ -779,3 +779,8 @@ Zajednički dnevnik samo za pozvane
 Šalje se zaključan, otvara se samo na zajedničkim uređajima.
 Dnevnik se može pisati s osobama koje pozove onaj tko ga je izradio. Otvara se samo na uređajima onih koji pišu zajedno, a kasnije pozvani vide i sve što je napisano prije.
 Prvi dnevnik besplatan je do 30 dana. Paket od 100 dana vrijedi za jedan dnevnik. Neograničeni paket omogućuje koliko god dnevnika, svaki do 365 dana. Dnevnik za troje ili više zahtijeva neograničeni paket.
+#72
+Obriši zapis
+Obrisati ovaj zapis?
+Traži jezik
+Jezik nije pronađen

@@ -779,3 +779,8 @@ Diários compartilhados, só para convidados
 Enviado bloqueado, só abre nos aparelhos que compartilham.
 Um diário pode ser compartilhado com as pessoas convidadas por quem o criou. Só abre nos aparelhos de quem compartilha, e quem é convidado depois também vê tudo o que foi escrito antes.
 O primeiro diário é grátis por até 30 dias. Um passe de 100 dias vale para um diário. O passe ilimitado permite quantos diários quiser, de até 365 dias cada. Um diário compartilhado por três ou mais pessoas exige o passe ilimitado.
+#72
+Excluir registro
+Excluir este registro?
+Buscar idioma
+Nenhum idioma encontrado

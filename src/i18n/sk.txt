@@ -779,3 +779,8 @@ Spoločný denník len pre pozvaných
 Posiela sa zamknutý, otvorí sa len na spoločných zariadeniach.
 Denník sa dá písať s ľuďmi, ktorých pozve ten, kto ho vytvoril. Otvorí sa len na zariadeniach tých, ktorí píšu spolu, a neskôr pozvaní vidia aj všetko, čo sa napísalo predtým.
 Prvý denník je zadarmo do 30 dní. Balík na 100 dní platí pre jeden denník. Neobmedzený balík umožňuje ľubovoľný počet denníkov, každý až 365 dní. Denník pre troch a viacerých vyžaduje neobmedzený balík.
+#72
+Vymazať záznam
+Vymazať tento záznam?
+Hľadať jazyk
+Jazyk sa nenašiel

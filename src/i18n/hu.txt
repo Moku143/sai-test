@@ -779,3 +779,8 @@ A közös napló csak a meghívottaké
 Zárolva megy, csak a közös eszközökön nyílik meg.
 A napló azokkal írható együtt, akiket a készítője meghív. Csak azok eszközén nyílik meg, akik együtt írják, és a később meghívott is lát mindent, amit korábban írtak.
 Az első napló 30 napig ingyenes. A 100 napos bérlet egy naplóra szól. A korlátlan bérlettel bármennyi napló készíthető, egyenként legfeljebb 365 napra. A három vagy több ember közös naplójához korlátlan bérlet kell.
+#72
+Bejegyzés törlése
+Törli ezt a bejegyzést?
+Nyelv keresése
+Nincs ilyen nyelv

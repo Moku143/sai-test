@@ -779,3 +779,8 @@ Yhteinen päiväkirja vain kutsutuille
 Lähetetään lukittuna, avautuu vain mukana olevissa laitteissa.
 Päiväkirjaa voi kirjoittaa niiden kanssa, jotka sen tekijä kutsuu. Se avautuu vain mukana kirjoittavien laitteissa, ja myöhemmin kutsuttu näkee myös kaiken aiemmin kirjoitetun.
 Ensimmäinen päiväkirja on ilmainen 30 päivään asti. 100 päivän passi koskee yhtä päiväkirjaa. Rajattomalla passilla voit luoda niin monta päiväkirjaa kuin haluat, kukin enintään 365 päivää. Kolmen tai useamman päiväkirja vaatii rajattoman passin.
+#72
+Poista merkintä
+Poistetaanko tämä merkintä?
+Hae kieltä
+Kieltä ei löytynyt

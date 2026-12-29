@@ -779,3 +779,8 @@ Skupni dnevnik samo za povabljene
 Pošlje se zaklenjen, odpre se samo na skupnih napravah.
 Dnevnik je mogoče pisati z ljudmi, ki jih povabi tisti, ki ga je ustvaril. Odpre se samo na napravah tistih, ki pišejo skupaj, pozneje povabljeni pa vidijo tudi vse, kar je bilo napisano prej.
 Prvi dnevnik je brezplačen do 30 dni. Paket za 100 dni velja za en dnevnik. Neomejeni paket omogoča poljubno število dnevnikov, vsak do 365 dni. Dnevnik za tri ali več ljudi potrebuje neomejeni paket.
+#72
+Izbriši vnos
+Izbrišem ta vnos?
+Išči jezik
+Jezika ni mogoče najti

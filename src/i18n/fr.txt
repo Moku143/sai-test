@@ -779,3 +779,8 @@ Journaux partagés, sur invitation seulement
 Envoyé verrouillé, ouvert seulement sur les appareils qui le partagent.
 Un journal peut être partagé avec les personnes que son créateur invite. Il ne s’ouvre que sur les appareils de ceux qui le partagent, et une personne invitée plus tard voit aussi tout ce qui a été écrit avant.
 Le premier journal est gratuit jusqu’à 30 jours. Un pass de 100 jours sert pour un journal. Le pass illimité permet autant de journaux que vous voulez, de 365 jours maximum chacun. Un journal partagé à trois ou plus demande le pass illimité.
+#72
+Supprimer l’entrée
+Supprimer cette entrée ?
+Rechercher une langue
+Aucune langue trouvée

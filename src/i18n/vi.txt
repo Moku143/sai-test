@@ -779,3 +779,8 @@ Nhật ký chung chỉ dành cho người được mời
 Được khóa khi gửi, chỉ mở trên thiết bị cùng viết.
 Nhật ký có thể viết cùng những người mà người tạo mời. Nó chỉ mở trên thiết bị của những người cùng viết, và người được mời sau cũng thấy tất cả những gì đã viết trước đó.
 Nhật ký đầu tiên miễn phí tối đa 30 ngày. Gói 100 ngày dùng cho một cuốn. Với gói không giới hạn, bạn tạo bao nhiêu nhật ký tùy ý, mỗi cuốn tối đa 365 ngày. Nhật ký cho ba người trở lên cần gói không giới hạn.
+#72
+Xóa bài
+Xóa bài này?
+Tìm ngôn ngữ
+Không tìm thấy ngôn ngữ
