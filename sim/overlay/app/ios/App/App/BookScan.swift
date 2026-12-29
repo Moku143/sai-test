@@ -1,4 +1,5 @@
 import UIKit
+import UIKit.UIGestureRecognizerSubclass
 import VisionKit
 import Vision
 import AVFoundation
@@ -284,6 +285,8 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
             if #available(iOS 26.0, *), let web = self.bridge?.webView {
                 let bits = (self.glassBits as? GlassBits) ?? GlassBits(web: web)
                 self.glassBits = bits
+                // LAB ONLY: pressed by a script, there are no fingers here
+                if let id = call.getString("labpress") { bits.press(id.isEmpty ? nil : id); call.resolve(["native": true]); return }
                 bits.addPictures(pics)
                 bits.update(items: items)
                 call.resolve(["native": true])
@@ -907,10 +910,38 @@ final class GlassBits: NSObject {
     // The look each glass had come to by itself when it was taken away; it starts with that the next time. (New glass over dark wood came up white in the
     // light theme and turned dark half a second later, at every return to the shelf.)
     private var settled: [String: (dark: Bool, style: UIUserInterfaceStyle)] = [:]
+    private var held: String?
 
     init(web: WKWebView) {
         self.web = web
         super.init()
+        // (v166) The page used to make its own button a little smaller under the finger; it is not seen, and its glass, told of the new size a moment
+        // later, was fitted round it in jumps. Now the glass itself gives way, with all that lies on it, and the page leaves the size of such a button alone.
+        let watch = TouchWatch(target: nil, action: nil)
+        watch.changed = { [weak self] place in self?.press(at: place) }
+        web.addGestureRecognizer(watch)
+    }
+
+    // A finger at this place (none: it has gone): the glass under it is a little smaller until it leaves, then it springs back.
+    private func press(at place: CGPoint?) {
+        let id = place.flatMap { point in
+            views.first(where: { $0.value.effect != nil && $0.value.frame.insetBy(dx: -4, dy: -4).contains(point) })?.key
+        }
+        press(id)
+    }
+
+    func press(_ id: String?) {
+        if id == held { return }
+        if let old = held, let view = views[old] {
+            UIView.animate(withDuration: 0.42, delay: 0, usingSpringWithDamping: 0.6, initialSpringVelocity: 0.5,
+                           options: [.allowUserInteraction, .beginFromCurrentState]) { view.transform = .identity }
+        }
+        held = id
+        if let id = id, let view = views[id], !UIAccessibility.isReduceMotionEnabled {
+            UIView.animate(withDuration: 0.13, delay: 0, options: [.allowUserInteraction, .beginFromCurrentState, .curveEaseOut]) {
+                view.transform = CGAffineTransform(scaleX: 0.93, y: 0.93)
+            }
+        }
     }
 
     func addPictures(_ list: [String: Any]) {
@@ -952,7 +983,9 @@ final class GlassBits: NSObject {
                 views[id] = view
                 fresh = true
             }
-            view.frame = place
+            // (its place without the press it may be under)
+            view.bounds = CGRect(origin: .zero, size: place.size)
+            view.center = CGPoint(x: place.midX, y: place.midY)
             if looks[id] != dark {
                 looks[id] = dark
                 // (over dark wood it is dark glass from the start, whatever the theme; the page says so)
@@ -1018,6 +1051,7 @@ final class GlassBits: NSObject {
         }
         let gone = views.keys.filter { !alive.contains($0) }
         for id in gone {
+            if held == id { held = nil }
             if let leaving = views[id] {
                 let now = leaving.contentView.traitCollection.userInterfaceStyle
                 if let dark = looks[id], now != .unspecified { settled[id] = (dark: dark, style: now) }
@@ -1035,13 +1069,40 @@ final class GlassBits: NSObject {
     }
 }
 
+/// Says where a finger is on the page, and takes nothing away from it.
+final class TouchWatch: UIGestureRecognizer {
+    var changed: ((CGPoint?) -> Void)?
+
+    override init(target: Any?, action: Selector?) {
+        super.init(target: target, action: action)
+        cancelsTouchesInView = false
+        delaysTouchesBegan = false
+        delaysTouchesEnded = false
+    }
+
+    private func tell(_ event: UIEvent) {
+        let down = (event.allTouches ?? []).filter { $0.phase != .ended && $0.phase != .cancelled }
+        changed?(down.count == 1 ? down.first?.location(in: view) : nil)
+    }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) { tell(event) }
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent) { tell(event) }
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent) { gone(event) }
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent) { gone(event) }
+
+    private func gone(_ event: UIEvent) {
+        tell(event)
+        if (event.allTouches ?? []).allSatisfy({ $0.phase == .ended || $0.phase == .cancelled }) { state = .failed }
+    }
+
+    override func reset() { changed?(nil) }
+    override func canPrevent(_ other: UIGestureRecognizer) -> Bool { false }
+    override func canBePrevented(by other: UIGestureRecognizer) -> Bool { false }
+}
+
 class MainViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(BookScanPlugin())
-        // LAB ONLY (never on main): a script given at launch runs before the page
-        if let js = ProcessInfo.processInfo.environment["RWJS"], !js.isEmpty {
-            webView?.configuration.userContentController.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true))
-        }
         DiaryDrop.shared.web = webView
         Shop.shared.watch(webView)
         // Between the launch screen and the first drawing of the page: the same ground as both (Splash in the assets, the
@@ -1054,6 +1115,10 @@ class MainViewController: CAPBridgeViewController {
         webView?.backgroundColor = ground
         webView?.scrollView.backgroundColor = ground
         KeyRoom.shared.watch(webView)
+        // LAB ONLY (never on main): a script given at launch runs before the page
+        if let js = ProcessInfo.processInfo.environment["RWJS"], !js.isEmpty {
+            webView?.configuration.userContentController.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
     }
 }
 
