@@ -13019,7 +13019,9 @@ function seg(box){
     for(const b of T)b.style.removeProperty('transition');return alpha(r.bg)>.05&&a.backgroundImage==='none'?r:null}
   if(kids().length<2||box.scrollWidth>box.clientWidth+2)return null;let look=read();if(!look)return null;
   box.classList.add('lg');if(getComputedStyle(box).position==='static')box.style.position='relative';
-  const sh=el('lg-shadow'),ref=el('lg-ref'),glass=createGlass(ref,{clip:true,hidden:true,refraction:8,bezel:.42,curvature:4,chroma:alpha(look.bg)<.98?0:.2,specular:.65,specularWidth:1.5});
+  const sh=el('lg-shadow'),ref=el('lg-ref'),glass=createGlass(ref,{clip:true,hidden:true,refraction:8,bezel:.42,curvature:4,chroma:0,specular:.65,specularWidth:1.5});
+  // (no splitting of colours in this lens: on the phone's WebKit at three pixels to a point the three colours did not end on the same row, which left a red hair
+  //  under an amber lens and a coloured edge on the words in it — seen in the virtual iPhone, iOS 26.2)
   let L=[],x=0,v=0,p=0,hold=null,dead=false,shown=false,due=0,bezel=.42;const idx=()=>L.findIndex(isOn);
   const at=t=>{const n=L.length-1,i=clamp(Math.floor(t),0,n),j=Math.min(n,i+1),f=clamp(t-i,0,1),a=L[i],b=L[j];return {l:lerp(a.offsetLeft,b.offsetLeft,f),w:lerp(a.offsetWidth,b.offsetWidth,f),t:lerp(a.offsetTop,b.offsetTop,f),h:lerp(a.offsetHeight,b.offsetHeight,f)}};
   // held, the lens is a little larger; carried, it stretches with its speed
@@ -13054,7 +13056,7 @@ function seg(box){
     move(e){if(!hold||e.pointerId!==hold.id)return;if(!hold.moved){if(Math.abs(e.clientX-hold.x)<7)return;hold.moved=true;try{box.setPointerCapture(e.pointerId)}catch(_){}}xs.set(tOf(e.clientX))},
     // let go over another choice: that one is taken, by its own click
     up(e,cancel){if(!hold||e.pointerId!==hold.id)return;const h=hold;hold=null;ps.set(0);if(!h.moved)return;const i=cancel?idx():Math.round(tOf(e.clientX)),b=L[i];if(b&&!isOn(b)&&!b.disabled)b.click();const j=idx();xs.set(j<0?i:j)},
-    refresh(){if(dead)return;const r=read();if(r){look=r;glass.update({chroma:alpha(r.bg)<.98?0:.2})}lay()},
+    refresh(){if(dead)return;const r=read();if(r)look=r;lay()},
     destroy(){dead=true;cancelAnimationFrame(due);mo.disconnect();ro.disconnect();xs.stop();ps.stop();glass.destroy();sh.remove();ref.remove();bare(kids());box.classList.remove('lg');box.removeEventListener('pointerdown',down);delete box.__lg},
     get state(){return {x,p,shown,n:L.length}},press:n=>ps.set(n),to:t=>xs.set(t)};
   box.__lg=o;lay();return o}
@@ -13064,7 +13066,7 @@ const SW='.set-sw>input[type=checkbox],.ss-tog input[type=checkbox]';
 function sw(input){
   let root=input.parentElement;const made=!root.classList.contains('set-sw');if(made){root=document.createElement('span');input.replaceWith(root);root.append(input)}root.classList.add('lg-sw');
   const tr=el('lg-track',root),ref=el('lg-ref',root);el('lg-fill',ref);const sh=el('lg-shadow',root),th=el('lg-thumb',root);
-  const glass=createGlass(ref,{clip:true,refraction:10,bezel:.9,curvature:3,chroma:.2,specular:.7,specularWidth:1.5,mapWidth:36,mapHeight:24,mapRadius:12});
+  const glass=createGlass(ref,{clip:true,refraction:10,bezel:.9,curvature:3,chroma:0,specular:.7,specularWidth:1.5,mapWidth:36,mapHeight:24,mapRadius:12});
   let x=input.checked?1:0,v=0,p=0,was=input.checked,dead=false;
   function render(){if(dead)return;const rtl=getComputedStyle(root).direction==='rtl',st=Math.min(10,Math.abs(v)*1.6),w=lerp(36,54,p)+st,h=lerp(24,36,p)-st*.2,c=20+24*x,left=(rtl?64-c:c)-w/2,top=14-h/2;root.style.setProperty('--p',clamp(x,0,1).toFixed(3));
     glass.update({x:left+B,y:top+B,width:w,height:h,radius:h/2});for(const e of [th,sh])Object.assign(e.style,{width:w.toFixed(1)+'px',height:h.toFixed(1)+'px',borderRadius:(h/2).toFixed(1)+'px',transform:`translate(${left.toFixed(1)}px,${top.toFixed(1)}px)`});
@@ -13083,7 +13085,7 @@ const SL='.ink input[type=range],.de-sl input[type=range]';
 function slider(input){
   const root=document.createElement('span');root.className='lg-sl'+(input.closest('.ink')?' lg-ink':'');input.replaceWith(root);root.append(input);
   const tr=el('lg-track',root),ref=el('lg-ref',root);el('lg-track',ref);const sh=el('lg-shadow',root),th=el('lg-thumb',root);
-  const glass=createGlass(ref,{clip:true,refraction:6,bezel:.9,curvature:3,chroma:.15,specular:.7,specularWidth:1.5,mapWidth:36,mapHeight:24,mapRadius:12});let p=0,dead=false;
+  const glass=createGlass(ref,{clip:true,refraction:6,bezel:.9,curvature:3,chroma:0,specular:.7,specularWidth:1.5,mapWidth:36,mapHeight:24,mapRadius:12});let p=0,dead=false;
   const val=()=>{const a=+input.min||0,b=input.max===''?100:+input.max;return b>a?clamp((+input.value-a)/(b-a),0,1):0};
   function render(){if(dead)return;const W=root.clientWidth,Hh=root.clientHeight;if(!W||!Hh)return;const cx=18+val()*(W-36),w=lerp(36,48,p),h=lerp(24,34,p),l=cx-w/2,top=Hh/2-h/2;root.style.setProperty('--lg-f',cx.toFixed(1)+'px');
     glass.update({x:l+B,y:top+B,width:w,height:h,radius:h/2});for(const e of [th,sh])Object.assign(e.style,{width:w.toFixed(1)+'px',height:h.toFixed(1)+'px',borderRadius:(h/2).toFixed(1)+'px',transform:`translate(${l.toFixed(1)}px,${top.toFixed(1)}px)`});
