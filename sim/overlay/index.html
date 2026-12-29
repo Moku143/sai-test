@@ -2864,7 +2864,7 @@ lg-x{display:block}
 .lg-ref,.lg-shadow,.lg-thumb,.lg-track,.lg-fill{position:absolute;display:block;pointer-events:none;font-style:normal}
 /* choices side by side */
 .lg>.lg-ref{inset:-16px;z-index:2}
-.lg>.lg-ref lg-x{position:absolute;display:grid;place-items:center;text-align:center;box-sizing:border-box;font:inherit;color:inherit;letter-spacing:inherit}
+.lg>.lg-ref lg-x{position:absolute;display:grid;place-items:center;place-content:center;text-align:center;box-sizing:border-box;font:inherit;color:inherit;letter-spacing:inherit}
 .lg>.lg-shadow{left:0;top:0;z-index:1;box-shadow:0 8px 18px rgba(0,0,0,.24),0 1px 3px rgba(0,0,0,.18)}
 /* a switch */
 html body .lg-sw.lg-sw.lg-sw.lg-sw{--p:0;position:relative;display:block;flex:none;width:64px;min-width:64px;height:28px;margin:0;padding:0;border:0;border-radius:14px;background:none!important;isolation:isolate;transition:none}
@@ -13034,7 +13034,11 @@ function seg(box){
     ref.innerHTML=L.map(b=>{const c=getComputedStyle(b),fx=/flex/.test(c.display)?`display:flex;flex-direction:${c.flexDirection};align-items:${c.alignItems};justify-content:${c.justifyContent};gap:${c.gap};`:'';
       return `<lg-x style="left:${b.offsetLeft+B}px;top:${b.offsetTop+B}px;width:${b.offsetWidth}px;height:${b.offsetHeight}px;${fx}white-space:${c.whiteSpace};line-height:${c.lineHeight};padding:${c.paddingTop} ${c.paddingRight} ${c.paddingBottom} ${c.paddingLeft}">${b.innerHTML}</lg-x>`}).join('');
     // words that fill the height (a name in two lines) would be bent by the rim: the rim is then as thin as the room they leave
-    let th=0,hm=1e4;const rg=document.createRange();for(const c of ref.children){rg.selectNodeContents(c);th=Math.max(th,rg.getBoundingClientRect().height);hm=Math.min(hm,c.offsetHeight)}
+    let th=0,hm=1e4;const rg=document.createRange(),fs0=parseFloat(look.fs)||15;
+    for(const c of ref.children){rg.selectNodeContents(c);let q=rg.getBoundingClientRect();const w=c.offsetWidth;
+      // (one long word, bolder when chosen, may be a hair wider than its button — Finnish "Lukumuistiinpanot": it is set that much smaller, never under 85 in 100)
+      if(q.width>w-4&&w>8){c.style.fontSize=(fs0*Math.max(.85,(w-4)/q.width)).toFixed(2)+'px';q=rg.getBoundingClientRect()}
+      th=Math.max(th,q.height);hm=Math.min(hm,c.offsetHeight)}
     if(hm<1e4&&hm>0){const bz=clamp(((hm-th)/2)/Math.max(1,Math.min(look.rad||hm/2,hm/2)),.12,.42);if(Math.abs(bz-bezel)>.02){bezel=bz;glass.update({bezel:bz})}}
     const i=idx();if(i<0||!box.offsetWidth){shown=false;glass.update({hidden:true});sh.style.opacity='0';return}
     if(!shown){shown=true;x=i;xs.set(i,{immediate:true})}else if(!hold||!hold.moved)xs.set(i);render()}
