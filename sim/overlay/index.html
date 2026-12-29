@@ -12433,7 +12433,8 @@ if(typeof openEditor==='function'){const o=openEditor;openEditor=function(e,re){
 // ---------- a language, found by what it is called in any of the languages ----------
 // Each language's own name, and its name in every language the app speaks (the phone knows these: Intl.DisplayNames), with the marks over letters taken off and Hangul taken
 // apart into its strokes, so that a word half typed already finds it. "일본", "japan", "japon", "яп", "日本" all find 日本語.
-const flat=t=>String(t||'').normalize('NFKD').replace(/\p{M}+/gu,'').toLocaleLowerCase().replace(/[\s\-_.,·()（）'’]/g,'');
+// (the marks over Latin, Greek and Cyrillic letters, the points of Hebrew and Arabic: off. The vowel signs of the Indian scripts and of Thai are letters to their readers: kept.)
+const flat=t=>String(t||'').normalize('NFKD').replace(/[\u0300-\u036f\u0591-\u05c7\u064b-\u065f\u0670]+/g,'').toLocaleLowerCase().replace(/[\s\-_.,·()（）'’]/g,'');
 let IDX=null;const index=()=>{if(IDX)return IDX;const L=typeof OB_LANGS!=='undefined'?OB_LANGS:[],M=new Map(L.map(([c,n])=>[c,new Set([flat(n),flat(c)])]));
   if(typeof Intl!=='undefined'&&Intl.DisplayNames)for(const [ui] of L){let d=null;try{d=new Intl.DisplayNames([ui],{type:'language'})}catch(e){}if(!d)continue;
     for(const [c] of L){const s=M.get(c);for(const k of [c,c.split('-')[0]]){let t='';try{t=d.of(k)||''}catch(e){}if(t&&t!==k)s.add(flat(t))}}}
@@ -12442,8 +12443,11 @@ let IDX=null;const index=()=>{if(IDX)return IDX;const L=typeof OB_LANGS!=='undef
     es:['spain','castellano','서반아어'],fr:['france','불어'],de:['germany','deutschland','독어'],'pt-BR':['brazil','brasil'],'pt-PT':['portugal'],nl:['dutch','holland','화란어'],nb:['norway','norsk','bokmal','노르웨이'],el:['greek','greece'],he:['hebrew','israel','ivrit'],
     fi:['finland','suomi'],sv:['sweden','svenska'],da:['denmark','dansk'],hi:['india','hindi'],id:['indonesia'],ms:['malaysia','malay'],th:['thai','thailand','태국'],vi:['vietnam','베트남'],tr:['turkey','turkiye','터키'],ar:['arabic','아랍'],ru:['russia','러시아','노어'],uk:['ukraine'],ur:['pakistan','urdu'],bn:['bangla','bangladesh'],pa:['punjabi'],ta:['tamil'],te:['telugu'],mr:['marathi'],gu:['gujarati'],kn:['kannada'],ml:['malayalam'],or:['odia','oriya']};
   for(const c in MORE)if(M.has(c))for(const t of MORE[c])M.get(c).add(flat(t));return IDX=M};
-window.RWLANGFIND=q=>{const f=flat(q);if(!f)return null;const out=[];for(const [c,s] of index()){let best=0;for(const t of s){if(t===f){best=3;break}if(t.startsWith(f))best=Math.max(best,2);else if(f.length>1&&t.includes(f))best=Math.max(best,1)}if(best)out.push([c,best])}
-  return out.sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
+// (in some languages the word "language" goes before the name — ภาษาไทย, bahasa Jepang, tiếng Hàn: where the whole finds nothing, the name alone is looked for)
+const FRONT=['ภาษา','bahasa','tieng'].map(flat);
+window.RWLANGFIND=q=>{const f=flat(q);if(!f)return null;const look=f=>{const out=[];for(const [c,s] of index()){let best=0;for(const t of s){if(t===f){best=3;break}if(t.startsWith(f))best=Math.max(best,2);else if(f.length>1&&t.includes(f))best=Math.max(best,1)}if(best)out.push([c,best])}
+    return out.sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
+  let out=look(f);if(!out.length)for(const p of FRONT)if(f.startsWith(p)&&f.length>p.length){out=look(f.slice(p.length));if(out.length)break}return out};
 // the page of languages (src/v110.js draws it): a field above the list
 const field=()=>{const o=document.querySelector('.obp-lang');if(!o||o.querySelector('.obp-find'))return;const sc=o.querySelector('.obp-scroll'),list=o.querySelector('.obp-langs');if(!sc||!list)return;
   const f=document.createElement('div');f.className='obp-find';f.innerHTML=`<label class="nt-search"><span class="pi" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></span><input id="lgQ" type="search" placeholder="언어 찾기" aria-label="언어 찾기" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>`;
@@ -12452,7 +12456,8 @@ const field=()=>{const o=document.querySelector('.obp-lang');if(!o||o.querySelec
   const run=()=>{const hit=window.RWLANGFIND(q.value);if(!hit){for(const b of B){b.hidden=false;b.style.order=''}none.hidden=true;list.hidden=false;return}
     for(const b of B){const k=hit.indexOf(b.dataset.c);b.hidden=k<0;b.style.order=k<0?'':String(k)}none.hidden=hit.length>0;list.hidden=!hit.length;sc.scrollTop=0};
   q.addEventListener('input',run);q.addEventListener('focus',()=>setTimeout(index,0),{once:true});
-  q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=B.filter(b=>!b.hidden).sort((a,b)=>(+a.style.order||0)-(+b.style.order||0));if(q.value.trim()&&b.length===1)b[0].click();else q.blur()}});
+  // (the keyboard's own search key only puts the keyboard away: a language is chosen by touching it, never by a key)
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();q.blur()}});
 };
 if(typeof obLang==='function'){const o=obLang;obLang=function(){const r=o.apply(this,arguments);try{field()}catch(e){}return r}}
 })();
