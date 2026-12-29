@@ -1,4 +1,4 @@
-// the pictures of the page, in every language (shots/<lang>/1.jpg … 8.jpg); a language of ours can serve several of Apple's. What was there before is replaced.
+// the pictures of the page, in every language (shots/<lang>/1.jpg … 10.jpg); a language of ours can serve several of Apple's. What was there before is replaced.
 import {api,theApp} from './asc.mjs';import fs from 'node:fs';import crypto from 'node:crypto';
 const D=JSON.parse(fs.readFileSync('store/data.json','utf8')),only=(process.env.ONLY||'').split(',').filter(Boolean),TYPE='APP_IPHONE_67';
 const all=async p=>{let out=[],n=p;while(n){const r=await api('GET',n,null,true);out=out.concat(r.j?.data||[]);n=r.j?.links?.next}return out};
@@ -12,7 +12,7 @@ const bad=[];let done=0,n=0;const work=[...V];await Promise.all([0,1,2,3].map(as
   let set=(await all(`/v1/appStoreVersionLocalizations/${v.id}/appScreenshotSets?limit=50`)).find(s=>s.attributes.screenshotDisplayType===TYPE);
   if(!set){const r=await api('POST','/v1/appScreenshotSets',{data:{type:'appScreenshotSets',attributes:{screenshotDisplayType:TYPE},relationships:{appStoreVersionLocalization:{data:{type:'appStoreVersionLocalizations',id:v.id}}}}},true);set=r.j?.data;if(!set){bad.push(l+' set '+JSON.stringify(r.j).slice(0,200));continue}}
   for(const o of await all(`/v1/appScreenshotSets/${set.id}/appScreenshots?limit=50`))await api('DELETE','/v1/appScreenshots/'+o.id,null,true);
-  let ok=0;for(let i=1;i<=8;i++){const f=dir+i+'.jpg';if(!fs.existsSync(f))continue;const e=await send('appScreenshots','appScreenshotSet',{type:'appScreenshotSets',id:set.id},f,`${D[l].lang}-${i}.jpg`);if(e)bad.push(l+' '+i+' '+e);else{ok++;n++}}
+  let ok=0;for(let i=1;i<=10;i++){const f=dir+i+'.jpg';if(!fs.existsSync(f))continue;const e=await send('appScreenshots','appScreenshotSet',{type:'appScreenshotSets',id:set.id},f,`${D[l].lang}-${i}.jpg`);if(e)bad.push(l+' '+i+' '+e);else{ok++;n++}}
   done++;console.log(l,ok)}}));
 console.log('pictures sent',n,'in',done,'languages');
 // what became of them
