@@ -7,7 +7,7 @@ const svg=k=>PH[k]||'';
 // ---------- 책 추가: one big button, then a plain list ----------
 {const m=$('addMenu'),gs=m?m.querySelectorAll('.rw-group'):[];
   const say=(id,b,s)=>{const t=$(id)?.querySelector('.rw-rt');if(t)t.innerHTML=`<b>${b}</b>${s?`<small>${s}</small>`:''}`};
-  say('addBarcode','바코드로 추가','실제 책 크기로 추가');say('addTyped','제목 쓰고 추가','바코드 없는 책');say('addShoot','책등까지 직접 찍기');say('addDiary','일기장 만들기');say('addDiaryOpen','받은 일기장 열기');
+  say('addBarcode','바코드로 추가','실제 책 크기로 추가');say('addTyped','제목 쓰고 추가','바코드 없는 책');say('addShoot','책등까지 직접 찍기');say('addDiary','일기장 만들기',' ');{const v=$('addDiary')?.querySelector('.rw-rt small');if(v){v.id='addDiaryV';v.textContent=''}}say('addDiaryOpen','받은 일기장 열기');
   if(gs.length>1){if($('addBarcode'))gs[0].before($('addBarcode'));if($('addDiary'))gs[1].prepend($('addDiary'))}}
 
 // ---------- the open book ----------

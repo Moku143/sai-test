@@ -39,7 +39,7 @@ DENNÍK
 • Vyberte dátumy, až 365 dní. Stránka na každý deň.
 • Ťuknutím na dátum otvoríte jeho stránku.
 • Vyberte obálku, papier a písmo. Pridajte fotky a kresby.
-• Vymieňajte si denník cez AirDrop. Je zamknutý: otvoria ho len dvaja ľudia.
+• Vymieňajte si denníky cez AirDrop. Otvoria ich len pozvaní a môžete si odpovedať.
 
 SÚKROMIE
 • Všetko je uložené len vo vašom zariadení a na vašom iCloude. Bez účtu a bez reklám.
@@ -48,5 +48,5 @@ SÚKROMIE
 DENNÍKOVÝ BALÍK
 • Prvý denník: zadarmo do 30 dní
 • 100 dní: jeden denník
-• Bez obmedzenia: ľubovoľný počet denníkov, každý až 365 dní
+• Bez obmedzenia: ľubovoľný počet denníkov, každý až 365 dní, aj pre troch a viacerých
 Jednorazové nákupy. Bez predplatného.

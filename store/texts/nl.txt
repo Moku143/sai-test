@@ -39,7 +39,7 @@ DAGBOEK
 • Kies zelf de periode, tot 365 dagen. Eén pagina per dag.
 • Tik op een datum om de pagina te openen.
 • Kies omslag, papier en lettertype. Voeg foto’s en tekeningen toe.
-• Wissel een dagboek uit met AirDrop. Het is vergrendeld: alleen twee personen kunnen het openen.
+• Wissel dagboeken uit via AirDrop. Alleen wie je uitnodigt kan ze openen, en jullie kunnen elkaar antwoorden.
 
 PRIVACY
 • Alles wordt alleen op je apparaat en in je iCloud bewaard. Geen account, geen reclame.
@@ -48,5 +48,5 @@ PRIVACY
 DAGBOEKPAS
 • Eerste dagboek: gratis tot 30 dagen
 • 100 dagen: één dagboek
-• Onbeperkt: zoveel dagboeken als je wilt, elk tot 365 dagen
+• Onbeperkt: zoveel dagboeken als je wilt, elk tot 365 dagen, te delen met drie of meer
 Eenmalige aankopen. Geen abonnement.

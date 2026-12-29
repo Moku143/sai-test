@@ -1,27 +1,59 @@
-
-/* ===== v112 — photo stickers on the pages of a diary and of a book's reading notes =====
-   A sticker is the reader's own photo laid on a page: it has a place, a size and a tilt, and one of four edges. */
+/* ===== v112 → v166 — pictures on the pages of a diary and of a book's reading notes, and words that make room for them (src/v81.js) =====
+   A photo has a place, a size and a tilt, and one of four edges; a drawing is nothing but its ink. */
 .dy-stk{position:absolute;display:block;box-sizing:border-box;background:#fff center/cover no-repeat;border:0 solid #fff;box-shadow:0 1px 3px #0005;z-index:3;pointer-events:none;font-style:normal}
 .dy-stk-f0{border-radius:2px;box-shadow:0 1px 2px #0003}
 .dy-stk-f1{border-width:calc(var(--w)*.035);border-radius:calc(var(--w)*.03)}
 .dy-stk-f2{border-width:calc(var(--w)*.035);border-radius:50%}
 .dy-stk-f3{border-width:calc(var(--w)*.05);border-bottom-width:calc(var(--w)*.2);border-radius:1px}
-/* in the editor the page carries the same stickers, and here they can be moved */
-.de-page{position:relative}
-.de-stk{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;z-index:2}
+.dy-stk.dy-stk-d{background-color:transparent;background-size:100% 100%;box-shadow:none;border-radius:0}
+.dy-crt .dy-stk-d{filter:grayscale(1) sepia(1) hue-rotate(70deg) saturate(3) brightness(.9) invert(1)}.dy-crt.dy-amber .dy-stk-d{filter:grayscale(1) sepia(1) saturate(3) brightness(.95) invert(1)}.dy-p-night .dy-stk-d{filter:invert(1) hue-rotate(180deg)}
+/* the words: whole lines, each held between what is taken at its left and at its right */
+.fl{height:0;pointer-events:none}.fl i{display:block}
+.dy-flow{display:flow-root}
+.tx{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:start}
+/* (these are written without spaces: held together, a whole clause went down to the next line) */
+.tx:is(:lang(ja),:lang(zh),:lang(th)){word-break:normal}
+.dy-text{white-space:normal!important}
+.dy-text.wait .tx,.dy-text.wait .dy-rn,.dy-stk.wait{visibility:hidden}
+/* what someone else wrote under it: a name in its own colour, and words a little further in, on the same lines */
+.dy-re{padding-inline-start:12px}.dy-rn{white-space:nowrap;overflow:visible}
+.dy-rn b{line-height:0;font-size:max(11.5px,.68em);font-weight:700;color:color-mix(in srgb,#96571c 88%,var(--pc,#fbf6ec));position:relative;top:.42em}
+.dy-crt .dy-rn b{color:var(--ph)}.dy-p-night .dy-rn b{color:#e2b271}
+/* lines only where they are asked for (Aa), and then the words stand on them */
+.dy-pg .dy-text,.de-page #deText{background-image:none!important}
+.dy-pg.dy-ruled .dy-text{background-image:repeating-linear-gradient(180deg,transparent 0 calc(var(--lh) - 1.2px),var(--rule,#b59b7a80) calc(var(--lh) - 1.2px) var(--lh))!important;background-position-y:calc(var(--rl) - var(--lh) + 1px)!important}
+.dy-pg.dy-ruled.dy-p-night{--rule:#ffffff30}.dy-pg.dy-ruled.dy-p-kraft{--rule:#7a5a3070}
+html body .dy-day .dy-lines{background:none}html body .dy-day.dy-ruled .dy-lines{background:repeating-linear-gradient(180deg,transparent 0 36.8px,var(--rule,#b59b7a80) 36.8px 38px)}
+/* the writing page: the pages of the book under one another */
+html body .de-page{position:relative;padding:0;min-height:0;background:none!important;box-shadow:none!important;border-radius:0!important;flex:none}
+.de-sheets,.de-stk{position:absolute;inset:0}.de-sheets{z-index:0}
+.de-sheets i{position:absolute;left:0;right:0;box-sizing:border-box;background:var(--pc,#fbf6ec) var(--paperN);background-size:320px;border-radius:4px 8px 8px 4px;box-shadow:0 0 0 .5px #0002,0 10px 26px #0003;font-style:normal;overflow:hidden}
+.de-sheets .dy-cont{position:absolute;left:calc(24px*var(--k));right:calc(24px*var(--k));top:calc(24px*var(--k));font-size:calc(10px*var(--k))}
+.de-sheets .dy-part{right:calc(16px*var(--k));bottom:calc(10px*var(--k));font-size:calc(10px*var(--k));font-weight:400}
+.de-page.dy-crt .de-sheets i{background:radial-gradient(120% 90% at 50% 45%,#13261a,#030805);box-shadow:inset 0 0 40px #000c,0 14px 34px #000a;border-radius:16px}.de-page.dy-crt.dy-amber .de-sheets i{background:radial-gradient(120% 90% at 50% 45%,#2a1a08,#070401)}
+.de-page.dy-ruled .de-sheets i::after{content:'';position:absolute;left:0;right:0;top:calc((24px + 34px)*var(--k));bottom:calc(24px*var(--k));background:repeating-linear-gradient(180deg,transparent 0 calc(var(--lh) - 1.4px),var(--rule,#b59b7a80) calc(var(--lh) - 1.4px) var(--lh));background-position-y:calc(var(--rl) - var(--lh) + 1px)}
+.de-page.dy-ruled .de-sheets i+i::after{top:calc((24px + 18px)*var(--k))}.de-page.dy-ruled.dy-p-night{--rule:#ffffff30}.de-page.dy-ruled.dy-p-kraft{--rule:#7a5a3070}
+#deDrawing{display:none!important}
+html body .de-page .de-date{position:absolute;left:calc(24px*var(--k));top:calc(24px*var(--k));width:calc(252px*var(--k));height:calc(34px*var(--k));margin:0;padding:0;z-index:2;display:flex;align-items:center;border:0;border-bottom:1px solid #c9b8a066;box-sizing:border-box;font-size:calc(13px*var(--k));letter-spacing:0;line-height:1.2;text-align:start}
+.de-page.dated .de-date{font-size:calc(21px*var(--k))!important}.de-page.dated:not(.dy-p-night):not(.dy-crt) .de-date{color:color-mix(in srgb,#2b231c 86%,var(--pc,#fbf6ec))!important}
+html body .de-page .de-date #deDateText{border:0;padding:0;font:inherit;color:inherit;white-space:nowrap}
+.de-flow{position:absolute;left:calc(24px*var(--k));top:calc(58px*var(--k));width:calc(252px*var(--k));display:flow-root;z-index:1;font-size:var(--f);line-height:var(--lh);font-family:inherit}
+html body .de-page #deText{width:auto;min-height:calc(var(--lh)*3);margin:0;padding:0;border:0;outline:0;overflow:visible;caret-color:var(--rw-amber,#c07a1f);-webkit-user-select:text;user-select:text;font-size:var(--f);line-height:var(--lh);color:inherit}
+.de-flow.re #deText{padding-inline-start:calc(12px*var(--k))!important}.de-flow.re .de-above .dy-re,.de-flow .de-above>.dy-rn{padding-inline-start:calc(12px*var(--k))}.de-above .tx{opacity:.62}
+#deText.empty::before{content:attr(data-ph);opacity:.42;pointer-events:none;float:left;height:0}html.rw-rtl #deText.empty::before{float:right}
+.de-stk{overflow:hidden;pointer-events:none;z-index:2}
 .de-stk .dy-stk{pointer-events:auto;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
 .de-stk .dy-stk.sel{outline:2px dashed var(--rw-amber);outline-offset:3px}
-.de-tools{flex:none;padding:8px 16px 0;display:flex;flex-direction:column;gap:6px}
+/* (a thin drawing is taken hold of round it as well) */
+.de-stk .dy-stk-d::after{content:'';position:absolute;inset:-12px}
+.de-tools{flex:none;padding:6px 14px 0;display:flex;flex-direction:column;gap:6px}
 .de-trow{display:flex;align-items:center;gap:8px;min-height:44px}
 .de-trow .sp{flex:1}
-.de-tool{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--rw-sep);background:var(--rw-s2);color:var(--rw-t1);font:500 15px/1 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
-.de-tool.go{color:var(--rw-amber)}
+.de-tool{flex:none;min-height:44px;padding:0 17px;border-radius:999px;border:0;background:var(--rw-s2);color:var(--rw-t1);font:600 15px/1 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;white-space:nowrap}
 .de-tool.del{color:var(--rw-danger,#e5484d)}
 .de-tool[hidden],.de-trow[hidden]{display:none}
 .de-sl{flex:1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--rw-t2);min-width:0}
 .de-sl span{flex:none}
 .de-sl input{flex:1;min-width:0;height:32px;accent-color:var(--rw-amber)}
-.de-thint{font-size:12px;color:var(--rw-t3);margin:0 2px}
-.de-tool{white-space:nowrap}
-.de-thint{word-break:keep-all}
 @media(max-width:360px){.de-tool{padding:0 12px;font-size:14px}.de-tools{padding:6px 12px 0}}
+html:not([lang=ko]):not([lang=ja]):not([lang^=zh]) body .de-tool{font-size:14px;padding:0 13px}

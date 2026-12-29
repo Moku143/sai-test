@@ -749,3 +749,33 @@ Palauta ladatut
 #69
 Tallennetaan tälle laitteelle ja omaan iCloudiisi
 Jos asennat sovelluksen uudelleen, voit palauttaa kaiken iCloudista.
+Luo ilmaiseksi
+Viivat
+Vastaa
+Kirjoita vastaus
+Poistetaanko tämä vastaus?
+Oma väri
+Valitse oma väri
+Minä
+#70
+Kutsu uusi
+Lähetä muille
+Vastaanottaja voi kirjoittaa siihen kanssasi.
+Ei vielä vastausta. Voit lähettää sen uudelleen samalle henkilölle.
+Lähettää uudet sivut ja vastaukset niille, jotka kirjoittavat mukana.
+Lähettäjä: {1}. Voidaan lähettää vain mukana kirjoittaville.
+Lähetetään lukittuna. Avautuu vain mukana kirjoittaville.
+Vastaanottaja voi kirjoittaa sivuja ja vastauksia. Vain päiväkirjan tekijä voi kutsua.
+Uusi henkilö näkee kaiken tähän asti kirjoitetun.
+Kolme tai useampi voi kirjoittaa rajattomalla passilla.
+#71
+Enintään {1} henkilöä voi kirjoittaa yhdessä
+Päiväkirjan tekijän on ensin lähetettävä se sinulle
+Kirjoita useamman kanssa
+Rajattomasti päiväkirjoja, kukin enintään 365 päivää, myös useamman kanssa
+”{1}”: uusia {2}, vastauksia {3}
+”{1}”: vastauksia {2}
+Yhteinen päiväkirja vain kutsutuille
+Lähetetään lukittuna, avautuu vain mukana olevissa laitteissa.
+Päiväkirjaa voi kirjoittaa niiden kanssa, jotka sen tekijä kutsuu. Se avautuu vain mukana kirjoittavien laitteissa, ja myöhemmin kutsuttu näkee myös kaiken aiemmin kirjoitetun.
+Ensimmäinen päiväkirja on ilmainen 30 päivään asti. 100 päivän passi koskee yhtä päiväkirjaa. Rajattomalla passilla voit luoda niin monta päiväkirjaa kuin haluat, kukin enintään 365 päivää. Kolmen tai useamman päiväkirja vaatii rajattoman passin.

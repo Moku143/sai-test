@@ -39,7 +39,7 @@ TAGEBUCH
 • Zeitraum selbst wählen, bis zu 365 Tage. Eine Seite pro Tag.
 • Datum antippen, und die Seite öffnet sich.
 • Einband, Papier und Schrift wählen. Fotos und Zeichnungen einkleben.
-• Per AirDrop austauschen. Verschlossen: Nur zwei Personen können es öffnen.
+• Tagebücher per AirDrop austauschen. Nur Eingeladene können sie öffnen, und ihr könnt euch antworten.
 
 DATENSCHUTZ
 • Alles wird nur auf deinem Gerät und in deiner iCloud gespeichert. Kein Konto, keine Werbung.
@@ -48,5 +48,5 @@ DATENSCHUTZ
 TAGEBUCH-PASS
 • Erstes Tagebuch: bis zu 30 Tage gratis
 • 100 Tage: ein Tagebuch
-• Unbegrenzt: beliebig viele Tagebücher, je bis zu 365 Tage
+• Unbegrenzt: beliebig viele Tagebücher, je bis zu 365 Tage, zu dritt oder mehr teilbar
 Einmalige Käufe. Kein Abo.

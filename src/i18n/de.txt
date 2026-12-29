@@ -749,3 +749,33 @@ Nur Geladenes wiederherstellen
 #69
 Auf diesem Gerät und in deiner iCloud gespeichert
 Nach einer Neuinstallation kannst du alles aus iCloud wiederherstellen.
+Kostenlos erstellen
+Linien
+Antworten
+Antwort schreiben
+Diese Antwort löschen?
+Meine Farbe
+Meine Farbe wählen
+Ich
+#70
+Jemanden einladen
+An die anderen senden
+Wer es erhält, kann mit dir darin schreiben.
+Noch keine Antwort. Du kannst es derselben Person erneut senden.
+Sendet neue Einträge und Antworten an alle, die mitschreiben.
+Von {1} erhalten. Es kann nur an die gesendet werden, die mitschreiben.
+Wird verschlossen gesendet. Nur auf den Geräten derer zu öffnen, die mitschreiben.
+Wer es erhält, kann Einträge und Antworten schreiben. Einladen kann nur, wer das Tagebuch angelegt hat.
+Wer neu dazukommt, sieht alles bisher Geschriebene.
+Zu dritt oder mehr geht es mit dem unbegrenzten Pass.
+#71
+Bis zu {1} Personen können mitschreiben
+Wer dieses Tagebuch angelegt hat, muss es dir zuerst senden
+Mit mehreren teilen
+Beliebig viele Tagebücher, je bis zu 365 Tage, mit mehreren teilbar
+„{1}“: {2} neu, Antworten: {3}
+„{1}“: Antworten: {2}
+Gemeinsame Tagebücher nur für Eingeladene
+Verschlossen gesendet, nur auf den Geräten der Gruppe zu öffnen.
+Ein Tagebuch kann mit Personen geteilt werden, die sein Ersteller einlädt. Es öffnet sich nur auf den Geräten derer, die mitschreiben. Wer später eingeladen wird, sieht auch alles vorher Geschriebene.
+Das erste Tagebuch ist bis zu 30 Tage gratis. Ein 100-Tage-Pass gilt für ein Tagebuch. Mit dem unbegrenzten Pass sind beliebig viele Tagebücher mit je bis zu 365 Tagen möglich. Ein Tagebuch zu dritt oder mehr braucht den unbegrenzten Pass.

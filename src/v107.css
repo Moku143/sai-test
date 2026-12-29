@@ -27,3 +27,7 @@ html.rw-kb body #pagePick .pp-bar{transform:translateY(calc(env(safe-area-inset-
 #pagePick .pp-bar::after{content:'';position:absolute;left:0;right:0;top:100%;height:70vh;background:inherit;pointer-events:none}html.rw-kb body #pagePick .pp-bar{position:relative}
 html:not(.rw-kb) body #pagePick .pp-bar::after{display:none}
 html.rw-kb body #diaryMaker .dm-panel{transform:translateY(calc(-1*var(--kb-push,0px)))}
+/* the writing page of a diary (v166) ends where the keyboard begins: 저장 stays at the top, the tools stand on the keys, and what is seldom wanted waits (src/v81.js moves the paper to the caret) */
+html body #diaryEdit{transition:padding-bottom var(--kb-s,.25s) cubic-bezier(.38,.7,.125,1)}
+html.rw-kb body #diaryEdit{top:var(--kb-pan,0px);padding-bottom:var(--kb-lift)!important}
+html.rw-kb body #diaryEdit .de-foot{display:none}html.rw-kb body #diaryEdit .de-tools{padding-bottom:6px}

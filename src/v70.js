@@ -167,5 +167,5 @@ try{const T={ko:['내 일기장은 자유롭게, 주고받은 글은 둘만','�
     it.forEach((x,i)=>{if(Array.isArray(x)&&isDy(x[0])){const t=T[k]||T.en;it[i]=[t[0],t[1],...x.slice(2)]}})}
   if(typeof TUT!=='undefined'&&TUT[3]&&/일기장/.test(TUT[3][1]||''))TUT[3][1]=TUT[3][1].replace(/처음 받은 사람과만 주고받아요\.?/,'내 일기장은 누구에게나 보낼 수 있고, 주고받은 글은 두 사람 폰에서만 열려요.')}catch(e){}
 
-window.RWLOCK={pub:()=>KEY.pub,seal,unseal};
+window.RWLOCK={pub:()=>KEY.pub,seal,unseal,lock,ready,b64,unb64,facesFor,shelve,spot,shareFile:(...a)=>shareFile(...a)};
 })();

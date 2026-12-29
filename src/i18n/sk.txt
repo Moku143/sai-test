@@ -749,3 +749,33 @@ Obnoviť, čo sa načítalo
 #69
 Uložené v tomto zariadení a na vašom iCloude
 Po opätovnej inštalácii aplikácie môžete všetko obnoviť z iCloudu.
+Vytvoriť zadarmo
+Linajky
+Odpovedať
+Napísať odpoveď
+Odstrániť túto odpoveď?
+Moja farba
+Vybrať moju farbu
+Ja
+#70
+Pozvať ďalšieho
+Poslať ostatným
+Kto ho dostane, môže doň písať s vami.
+Zatiaľ bez odpovede. Tej istej osobe ho môžete poslať znova.
+Pošle nové zápisy a odpovede tým, ktorí píšu spolu.
+Prijaté od: {1}. Dá sa poslať len tým, ktorí píšu spolu.
+Posiela sa zamknutý. Otvorí sa len tým, ktorí píšu spolu.
+Kto ho dostane, môže písať zápisy aj odpovede. Pozývať môže len ten, kto denník vytvoril.
+Nový človek uvidí všetko, čo sa doteraz napísalo.
+Traja a viacerí môžu písať s neobmedzeným balíkom.
+#71
+Spolu môže písať najviac {1} ľudí
+Najprv vám ho musí poslať ten, kto denník vytvoril
+Písať viacerí spolu
+Neobmedzene denníkov, každý do 365 dní, aj pre viacerých
+„{1}“: nových: {2}, odpovedí: {3}
+„{1}“: odpovedí: {2}
+Spoločný denník len pre pozvaných
+Posiela sa zamknutý, otvorí sa len na spoločných zariadeniach.
+Denník sa dá písať s ľuďmi, ktorých pozve ten, kto ho vytvoril. Otvorí sa len na zariadeniach tých, ktorí píšu spolu, a neskôr pozvaní vidia aj všetko, čo sa napísalo predtým.
+Prvý denník je zadarmo do 30 dní. Balík na 100 dní platí pre jeden denník. Neobmedzený balík umožňuje ľubovoľný počet denníkov, každý až 365 dní. Denník pre troch a viacerých vyžaduje neobmedzený balík.

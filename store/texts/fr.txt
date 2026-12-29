@@ -39,7 +39,7 @@ JOURNAL
 • Choisissez les dates, 365 jours maximum. Une page par jour.
 • Touchez une date pour ouvrir sa page.
 • Choisissez la couverture, le papier et la police. Ajoutez photos et dessins.
-• Échangez un journal par AirDrop. Il est verrouillé : seules deux personnes peuvent l’ouvrir.
+• Échangez vos journaux par AirDrop. Seules les personnes invitées peuvent les ouvrir, et vous pouvez vous répondre.
 
 CONFIDENTIALITÉ
 • Tout est stocké uniquement sur votre appareil et dans votre iCloud. Sans compte ni publicité.
@@ -48,5 +48,5 @@ CONFIDENTIALITÉ
 PASS JOURNAL
 • Premier journal : gratuit jusqu’à 30 jours
 • 100 jours : un journal
-• Illimité : autant de journaux que vous voulez, 365 jours maximum chacun
+• Illimité : autant de journaux que vous voulez, 365 jours maximum chacun, à partager à trois ou plus
 Achats uniques. Sans abonnement.

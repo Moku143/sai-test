@@ -39,7 +39,7 @@ DAGBOK
 • Velg datoene, opptil 365 dager. En side for hver dag.
 • Trykk på en dato for å åpne siden.
 • Velg omslag, papir og skrift. Legg til bilder og tegninger.
-• Bytt dagbok med AirDrop. Den er låst: bare to personer kan åpne den.
+• Bytt dagbøker med AirDrop. Bare de du inviterer, kan åpne dem, og dere kan svare hverandre.
 
 PERSONVERN
 • Alt lagres bare på enheten din og i din iCloud. Ingen konto, ingen reklame.
@@ -48,5 +48,5 @@ PERSONVERN
 DAGBOKPASS
 • Første dagbok: gratis i opptil 30 dager
 • 100 dager: én dagbok
-• Ubegrenset: så mange dagbøker du vil, hver opptil 365 dager
+• Ubegrenset: så mange dagbøker du vil, hver opptil 365 dager, også for tre eller flere
 Engangskjøp. Ikke noe abonnement.

@@ -749,3 +749,33 @@ Yüklenenleri geri getir
 #69
 Bu cihazda ve iCloud’unuzda saklanır
 Uygulamayı yeniden yüklerseniz iCloud’dan geri yükleyebilirsiniz.
+Ücretsiz oluştur
+Defter çizgileri
+Yanıtla
+Yanıt yaz
+Bu yanıt silinsin mi?
+Rengim
+Rengimi seç
+Ben
+#70
+Yeni birini davet et
+Diğerlerine gönder
+Alan kişi sizinle birlikte yazabilir.
+Henüz yanıt yok. Aynı kişiye yeniden gönderebilirsiniz.
+Yeni sayfaları ve yanıtları birlikte yazanlara gönderir.
+Gönderen: {1}. Yalnızca birlikte yazanlara gönderilebilir.
+Kilitli gönderilir. Yalnızca birlikte yazanların cihazında açılır.
+Alan kişi sayfa ve yanıt yazabilir. Yalnızca günlüğü oluşturan davet edebilir.
+Yeni kişi şimdiye kadar yazılan her şeyi görür.
+Üç veya daha fazla kişi sınırsız hakla yazabilir.
+#71
+En fazla {1} kişi birlikte yazabilir
+Önce günlüğü oluşturanın size göndermesi gerekir
+Birkaç kişiyle yazmak
+Sınırsız günlük, her biri 365 güne kadar, birkaç kişiyle birlikte
+“{1}”: {2} yeni, yanıt: {3}
+“{1}”: yanıt: {2}
+Ortak günlük yalnızca davetliler için
+Kilitli gönderilir, yalnızca birlikte yazılan cihazlarda açılır.
+Günlük, oluşturanın davet ettiği kişilerle birlikte yazılabilir. Yalnızca birlikte yazanların cihazında açılır; sonradan davet edilen de önce yazılan her şeyi görür.
+İlk günlük 30 güne kadar ücretsizdir. 100 günlük hak bir günlük için geçerlidir. Sınırsız hakla, her biri en çok 365 gün olmak üzere istediğiniz kadar günlük oluşturabilirsiniz. Üç veya daha fazla kişinin günlüğü için sınırsız hak gerekir.

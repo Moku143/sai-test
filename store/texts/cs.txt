@@ -39,7 +39,7 @@ DENÍK
 • Vyberte data, až 365 dní. Stránka na každý den.
 • Klepnutím na datum otevřete jeho stránku.
 • Vyberte obálku, papír a písmo. Přidejte fotky a kresby.
-• Vyměňujte si deník přes AirDrop. Je zamčený: otevřou ho jen dva lidé.
+• Vyměňujte si deníky přes AirDrop. Otevřou je jen pozvaní a můžete si odpovídat.
 
 SOUKROMÍ
 • Vše je uloženo jen ve vašem zařízení a na vašem iCloudu. Bez účtu a bez reklam.
@@ -48,5 +48,5 @@ SOUKROMÍ
 DENÍKOVÁ VSTUPENKA
 • První deník: zdarma do 30 dní
 • 100 dní: jeden deník
-• Bez omezení: libovolný počet deníků, každý až 365 dní
+• Bez omezení: libovolný počet deníků, každý až 365 dní, i pro tři a více lidí
 Jednorázové nákupy. Bez předplatného.

@@ -39,7 +39,7 @@ NAPLÓ
 • Válasszon dátumokat, legfeljebb 365 napot. Minden napra egy oldal jut.
 • Koppintson egy dátumra, és megnyílik az oldala.
 • Válasszon borítót, papírt és betűtípust. Tegyen bele fotókat és rajzokat.
-• Cseréljen naplót AirDroppal. Zárolva van: csak két ember nyithatja meg.
+• Cseréljenek naplót AirDroppal. Csak a meghívottak nyithatják meg, és válaszolhatnak egymásnak.
 
 ADATVÉDELEM
 • Minden csak az Ön eszközén és iCloudjában tárolódik. Nincs fiók, nincs reklám.
@@ -48,5 +48,5 @@ ADATVÉDELEM
 NAPLÓBÉRLET
 • Első napló: 30 napig ingyenes
 • 100 nap: egy napló
-• Korlátlan: bármennyi napló, egyenként legfeljebb 365 nap
+• Korlátlan: bármennyi napló, egyenként legfeljebb 365 nap, hárman vagy többen is
 Egyszeri vásárlások. Nincs előfizetés.

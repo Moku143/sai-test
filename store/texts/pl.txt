@@ -39,7 +39,7 @@ DZIENNIK
 • Wybierz daty, do 365 dni. Jedna strona na każdy dzień.
 • Dotknij daty, aby otworzyć jej stronę.
 • Wybierz okładkę, papier i czcionkę. Dodaj zdjęcia i rysunki.
-• Wymieniaj się dziennikiem przez AirDrop. Jest zablokowany: otworzą go tylko dwie osoby.
+• Wymieniaj się dziennikiem przez AirDrop. Otworzą go tylko zaproszeni i możecie sobie odpowiadać.
 
 PRYWATNOŚĆ
 • Wszystko jest zapisane tylko na twoim urządzeniu i w twoim iCloud. Bez konta i bez reklam.
@@ -48,5 +48,5 @@ PRYWATNOŚĆ
 KARNET NA DZIENNIKI
 • Pierwszy dziennik: darmowy do 30 dni
 • 100 dni: jeden dziennik
-• Bez limitu: dowolna liczba dzienników, każdy do 365 dni
+• Bez limitu: dowolna liczba dzienników, każdy do 365 dni, także dla trzech i więcej osób
 Jednorazowe zakupy. Bez subskrypcji.

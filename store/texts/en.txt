@@ -39,7 +39,7 @@ DIARY
 • Choose the dates, up to 365 days. One page for each day.
 • Tap a date to open its page.
 • Choose the cover, paper and lettering. Add photos and drawings.
-• Exchange a diary by AirDrop. It is locked so that only two people can open it.
+• Swap diaries with AirDrop. Only the people you invite can open them, and you can reply to each other.
 
 PRIVACY
 • Everything is stored only on your device and in your iCloud. No account, no ads.
@@ -48,5 +48,5 @@ PRIVACY
 DIARY PASS
 • First diary: free for up to 30 days
 • 100 days: one diary
-• Unlimited: any number of diaries, up to 365 days each
+• Unlimited: any number of diaries, up to 365 days each, shared by three or more
 One-time purchases. No subscription.

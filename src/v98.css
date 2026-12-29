@@ -33,6 +33,11 @@ html.ap.ap-page body::before{opacity:1}
 /* a press answers at once, on the finger's way down */
 html.ap body :is(button:not(.book-slot),.rw-row,[role=menuitem],.set-act,.cal-c,.nt-card,label.dm-check,.style-opt){transition:scale .28s cubic-bezier(.2,.9,.25,1),background-color .16s,opacity .16s}
 html.ap body :is(button,.rw-row,[role=menuitem],.style-opt,.nt-card):not(:disabled):not(.book-slot):not(.cal-c):active{scale:.965;transition-duration:.07s}
+/* v166: what the phone draws as glass gives way by itself (BookScan.swift, GlassBits.press); told of the page's smaller size a moment later, its rim was fitted round it in jumps. The round and the
+   short ones beside it go as far, and are held as a picture of their own all the time, so that their words do not change when they begin to move and when they have come to rest */
+html.ap body .rw-ng:active{scale:1!important}
+html.ap body :is(.dy-top button,.dv-mo,.dv-seg button,.de-tool):not(.rw-ng):active{scale:.93}html.ap body :is(.dy-top button,.dv-mo){will-change:scale}
+html.ap body :is(.dy-top button,.dv-mo,.dv-seg button,.de-tool):not(.rw-ng){transition:scale .42s cubic-bezier(.2,1.5,.4,1),background-color .16s,opacity .16s}html.ap body :is(.dy-top button,.dv-mo,.dv-seg button,.de-tool):not(.rw-ng):active{transition-duration:.12s}
 html.ap body :is(.rw-row,.set-act,[role=menuitem]):active{background-color:color-mix(in srgb,var(--rw-t1) 9%,transparent)!important;scale:1!important}
 /* the springs draw these; the clocks are off */
 html.ap body :is(#addMenu,.bc-sheet,.set-card,.ss-card,#styleSheet,.rw-menu,.grid-pop,.dv-menu){animation:none!important}

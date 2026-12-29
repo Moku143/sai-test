@@ -70,7 +70,8 @@ function place(T,p,L){                                  // screen x of a point o
 const flatX=(T,p)=>-T.dir*p*T.w;
 const at=(T,p,L)=>T.flat?flatX(T,p):place(T,p,L);
 // how far the finger goes for the whole turn: as far as the spot it holds travels over the screen, but never less than two thirds of the screen
-const reach=(T,L)=>T.flat?T.w:Math.max(innerWidth*.66,Math.abs(at(T,1,L)-at(T,0,L)));
+// (one page at a time: the leaf stands on its edge when the finger has gone from there to the spine)
+const reach=(T,L)=>T.flat?T.w:T.thin?T.sweep/90*L*T.gc.s:Math.max(innerWidth*.66,Math.abs(at(T,1,L)-at(T,0,L)));
 // What a board or a sheet does once it is let go: it starts at the very speed the hand gave it, is carried on at about that speed (not slower than
 // it would sink by itself, not faster than the air lets a sheet go), and comes down softly. (A spring drew it over at up to 720 degrees a
 // second, however slowly it had been moved.) x 0…1 through the turn, v in turns a second.
@@ -84,11 +85,12 @@ function take(dir){const t=dvPrepare(dir);if(!t)return null;if(t.flat)t.w=book.g
 function land(yes){const t=T;if(!t)return;go&&go.stop();go=sp=null;T=null;DV.turning=false;back.style.opacity='';
   if(!yes){DV.keepWritten=true;dvRender(DV.vi);DV.keepWritten=false;return}
   dvShow(t.to);if(!t.same)book.animate([{opacity:.2,transform:`scale(${t.gn.s*.96})`},{opacity:1,transform:`scale(${t.gn.s})`}],{duration:240,easing:'ease-out'})}
-function settle(to,v,o){const t=T;if(!t)return;go&&go.stop();v=v||0;if(t.flat){sp=new Spring(t.p,{z:1,r:.42,...o});sp.aim(to,v)}else sp=new Fall(t.p,to,v,o&&o.go||(t.cover?Math.max(.72,Math.min(1.9,Math.abs(v))):Math.max(.85,Math.min(2.5,Math.abs(v)))));let said=false;
+function settle(to,v,o){const t=T;if(!t)return;go&&go.stop();v=v||0;if(t.flat){sp=new Spring(t.p,{z:1,r:.42,...o});sp.aim(to,v)}else{const q=180/(t.sweep||180),u=Math.abs(v)/q;sp=new Fall(t.p,to,v,q*(o&&o.go||(t.cover?Math.max(.72,Math.min(1.9,u)):Math.max(.85,Math.min(2.5,u)))))}   // (as many degrees a second, however far it goes)
+  const g=t.gone||[],hi=g[0]===1?g[1]:.997,lo=g[0]===0?g[1]:.003;let said=false;
   if(to===1&&t.p<.97){try{pageSfx(!!t.flat)}catch(e){}}
   go=run(sp,x=>{if(T!==t)return false;dvSetP(t,Math.max(0,Math.min(1,x)));
-    if(!said&&(to===1?x>.96:x<.04)){said=true;if(to===1)tick('page')}
-    if(to===1?x>=.997:x<=.003){land(to===1);return false}},()=>{if(T===t)land(to===1)},.0012)}
+    if(!said&&(to===1?x>hi-.037:x<lo+.037)){said=true;if(to===1)tick('page')}
+    if(to===1?x>=hi:x<=lo){land(to===1);return false}},()=>{if(T===t)land(to===1)},.0012)}
 // the book gives way a little when there is no page left on that side
 const shift=x=>{const v=Math.abs(x)>.05?`${x.toFixed(2)}px 0`:'';book.style.translate=back.style.translate=v};
 function give(){const b=B;if(!b)return;B=null;const s=new Spring(b.x,{z:Math.abs(b.v||0)>250?.8:1,r:.36});s.aim(0,b.v||0);b.go=run(s,x=>{if(T||B&&B!==b)return false;shift(x)},()=>shift(0));idle=b.go}
@@ -140,8 +142,8 @@ function up(e,cancel){if(!H||e.pointerId!==H.id)return;const h=H,t=now(),[vx]=ca
     const r=st.getBoundingClientRect(),side=e.clientX>r.left+r.width*.6?1:e.clientX<r.left+r.width*.4?-1:0;if(!cancel&&side&&t-h.t<260&&h.was===1&&side===T.dir){A.turn(side);return}settle(h.was,0);return}
   if(B&&!T){give();return}
   if(cancel||h.none)return;const dx=e.clientX-h.x,dy=e.clientY-h.y,dt=t-h.t;if(Math.hypot(dx,dy)>=8||dt>=500)return;
-  if(typeFinish())return;const cta=e.target.closest('[data-act=write]');if(cta){openEditor(null);return}
-  const pg=e.target.closest('[data-entry]');if(pg&&!DV.b.diary.received){openEditor(DV.b.diary.entries.find(x=>x.id===pg.dataset.entry));return}
+  if(typeFinish())return;if(window.RWWE&&RWWE.tap(e.target))return;const cta=e.target.closest('[data-act=write]');if(cta){openEditor(null);return}
+  const pg=e.target.closest('[data-entry]');if(pg&&!DV.b.diary.received&&!(window.RWWE&&RWWE.shared(DV.b))){openEditor(DV.b.diary.entries.find(x=>x.id===pg.dataset.entry));return}
   const r=st.getBoundingClientRect();if(e.clientX>r.left+r.width*.6)dvTurn(1);else if(e.clientX<r.left+r.width*.4)dvTurn(-1)}
 st.addEventListener('pointerup',e=>up(e,false));st.addEventListener('pointercancel',e=>up(e,true));
 A.page={get T(){return T},get sp(){return sp},get H(){return H},at,land,reach};

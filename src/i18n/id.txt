@@ -749,3 +749,33 @@ Pulihkan yang sudah dimuat
 #69
 Disimpan di perangkat ini dan di iCloud Anda
 Jika aplikasi dipasang ulang, Anda dapat memulihkan dari iCloud.
+Buat gratis
+Garis buku
+Balas
+Tulis balasan
+Hapus balasan ini?
+Warnaku
+Pilih warnaku
+Aku
+#70
+Undang orang baru
+Kirim ke yang lain
+Penerima dapat ikut menulis di dalamnya bersamamu.
+Belum ada balasan. Kamu dapat mengirimnya lagi ke orang yang sama.
+Mengirim halaman dan balasan baru ke yang ikut menulis.
+Diterima dari {1}. Hanya dapat dikirim ke yang ikut menulis.
+Dikirim terkunci. Hanya terbuka di perangkat yang ikut menulis.
+Penerima dapat menulis halaman dan balasan. Hanya pembuat diari yang dapat mengundang.
+Orang baru akan melihat semua yang sudah ditulis.
+Tiga orang atau lebih dapat menulis bersama dengan paket tanpa batas.
+#71
+Maksimal {1} orang dapat menulis bersama
+Pembuat diari ini harus mengirimnya kepadamu dulu
+Menulis bersama beberapa orang
+Diari tanpa batas, masing-masing hingga 365 hari, juga bersama beberapa orang
+“{1}”: {2} baru, balasan: {3}
+“{1}”: balasan: {2}
+Diari bersama hanya untuk yang diundang
+Dikirim terkunci, hanya terbuka di perangkat yang ikut.
+Diari dapat ditulis bersama orang yang diundang pembuatnya. Hanya terbuka di perangkat yang ikut menulis, dan yang diundang belakangan juga melihat semua yang ditulis sebelumnya.
+Diari pertama gratis hingga 30 hari. Paket 100 hari berlaku untuk satu diari. Dengan paket tanpa batas, Anda bisa membuat diari sebanyak apa pun, masing-masing hingga 365 hari. Diari untuk tiga orang atau lebih memerlukan paket tanpa batas.

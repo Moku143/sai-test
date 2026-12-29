@@ -39,7 +39,7 @@ NHẬT KÝ
 • Chọn thời gian, tối đa 365 ngày. Mỗi ngày một trang.
 • Chạm vào ngày để mở trang của ngày đó.
 • Chọn bìa, giấy và phông chữ. Thêm ảnh và hình vẽ.
-• Trao đổi nhật ký bằng AirDrop. Nhật ký được khóa: chỉ hai người mở được.
+• Trao đổi nhật ký qua AirDrop. Chỉ người được mời mới mở được, và có thể trả lời nhau.
 
 QUYỀN RIÊNG TƯ
 • Mọi thứ chỉ ở trên thiết bị và trong iCloud của bạn. Không tài khoản, không quảng cáo.
@@ -48,5 +48,5 @@ QUYỀN RIÊNG TƯ
 GÓI NHẬT KÝ
 • Nhật ký đầu tiên: miễn phí tối đa 30 ngày
 • 100 ngày: một cuốn
-• Không giới hạn: bao nhiêu nhật ký tùy ý, mỗi cuốn tối đa 365 ngày
+• Không giới hạn: bao nhiêu nhật ký tùy ý, mỗi cuốn tối đa 365 ngày, cho cả ba người trở lên
 Mua một lần. Không đăng ký.

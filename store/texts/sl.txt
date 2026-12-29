@@ -39,7 +39,7 @@ DNEVNIK
 • Izberite datume, do 365 dni. Stran za vsak dan.
 • Tapnite datum, da odprete njegovo stran.
 • Izberite platnice, papir in pisavo. Dodajte fotografije in risbe.
-• Izmenjujte dnevnik z AirDropom. Zaklenjen je: odpreta ga samo dve osebi.
+• Izmenjujte dnevnike prek AirDropa. Odprejo jih samo povabljeni in lahko si odgovarjate.
 
 ZASEBNOST
 • Vse je shranjeno samo v vaši napravi in v vašem iCloudu. Brez računa in brez oglasov.
@@ -48,5 +48,5 @@ ZASEBNOST
 PAKET ZA DNEVNIKE
 • Prvi dnevnik: brezplačno do 30 dni
 • 100 dni: en dnevnik
-• Neomejeno: poljubno število dnevnikov, vsak do 365 dni
+• Neomejeno: poljubno število dnevnikov, vsak do 365 dni, tudi za tri ali več ljudi
 Enkratni nakupi. Brez naročnine.

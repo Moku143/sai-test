@@ -14,7 +14,7 @@ const OWN='#bcSheet,.rw-qsheet,.nb-sheet,#sendSheet .ss-card,#ask .ask-card,#pag
 // kb: how much of the page the keyboard covers; pan: how far the phone has pushed the page up by itself
 function put(kb,s){const up=kb>120,pan=Math.max(0,Math.round(vv.offsetTop)),st=H.style,was=H.classList.contains('rw-kb');if(s)st.setProperty('--kb-s',s.toFixed(3)+'s');
   if(up&&!was){const f=document.activeElement,p=field(f)&&f.closest('#diaryMaker .dm-panel');push=p?Math.max(0,Math.ceil(f.getBoundingClientRect().bottom+pan+16-(H.clientHeight-kb))):0;st.setProperty('--kb-push',push+'px')}
-  st.setProperty('--kb-lift',(up?Math.max(0,kb-pan):0)+'px');st.setProperty('--kb-see',(H.clientHeight-(up?kb:0))+'px');H.classList.toggle('rw-kb',up)}
+  st.setProperty('--kb-lift',(up?Math.max(0,kb-pan):0)+'px');st.setProperty('--kb-see',(H.clientHeight-(up?kb:0))+'px');st.setProperty('--kb-pan',(up?pan:0)+'px');H.classList.toggle('rw-kb',up)}
 // (the app announces every coming and going, so once it has spoken the page's own view only tells how far it was pushed)
 const see=()=>{if(app)put(said);else if(vv.scale<1.05)put(Math.max(0,H.clientHeight-Math.round(vv.height)))};
 vv.addEventListener('resize',see);vv.addEventListener('scroll',see);

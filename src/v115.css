@@ -1,0 +1,9 @@
+/* ===== v166 — the reveal, one page or two, lines (src/v115.js) ===== */
+/* (the book fills the screen now: on a light ground its shadow stood round it like soot) */
+html[data-theme=light] .dv-cast{box-shadow:0 18px 40px #0007,0 3px 9px #0005}
+.dy-car{position:absolute;width:1.6px;border-radius:1px;background:currentColor;opacity:.7;pointer-events:none;z-index:4}.dy-car.block{width:.5em;border-radius:0;opacity:.85}
+.dv-seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--rw-s2);gap:2px}
+html body .dv-bar .dv-seg button{min-width:62px;height:38px;padding:0 15px;border:0;border-radius:999px;background:none;color:var(--rw-t2);font:500 15px/1 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;white-space:nowrap;position:relative}
+html body .dv-bar .dv-seg button::after{content:'';position:absolute;inset:-4px 0}
+html body .dv-bar .dv-seg button[aria-checked=true]{background:var(--rw-cream);color:var(--rw-ink);font-weight:600}
+#dvStyleSheet .dv-line{margin:6px 0 2px;padding:10px 14px;background:none}#dvStyleSheet .dv-line[hidden]{display:none}

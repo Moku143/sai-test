@@ -749,3 +749,33 @@ Restaurer ce qui a été chargé
 #69
 Stocké sur cet appareil et dans votre iCloud
 Si vous réinstallez l’app, vous pouvez restaurer depuis iCloud.
+Créer gratuitement
+Lignes de cahier
+Répondre
+Écrire une réponse
+Supprimer cette réponse ?
+Ma couleur
+Choisir ma couleur
+Moi
+#70
+Inviter quelqu’un
+Envoyer aux autres
+La personne qui le reçoit pourra y écrire avec vous.
+Pas encore de réponse. Vous pouvez le renvoyer à la même personne.
+Envoie les nouvelles pages et réponses à ceux qui le partagent.
+Reçu de {1}. Il ne peut être envoyé qu’à ceux qui le partagent.
+Envoyé verrouillé. Il ne s’ouvre que sur les appareils de ceux qui le partagent.
+La personne qui le reçoit peut écrire et répondre. Seul le créateur du journal peut inviter.
+Une nouvelle personne verra tout ce qui a été écrit jusqu’ici.
+À trois ou plus, il faut le pass illimité.
+#71
+{1} personnes au maximum peuvent partager un journal
+Le créateur de ce journal doit d’abord vous l’envoyer
+Partager à plusieurs
+Journaux sans limite, jusqu’à 365 jours chacun, à partager à plusieurs
+« {1} » : {2} nouvelles, réponses : {3}
+« {1} » : réponses : {2}
+Journaux partagés, sur invitation seulement
+Envoyé verrouillé, ouvert seulement sur les appareils qui le partagent.
+Un journal peut être partagé avec les personnes que son créateur invite. Il ne s’ouvre que sur les appareils de ceux qui le partagent, et une personne invitée plus tard voit aussi tout ce qui a été écrit avant.
+Le premier journal est gratuit jusqu’à 30 jours. Un pass de 100 jours sert pour un journal. Le pass illimité permet autant de journaux que vous voulez, de 365 jours maximum chacun. Un journal partagé à trois ou plus demande le pass illimité.

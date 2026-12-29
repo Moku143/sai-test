@@ -749,3 +749,33 @@ Pulihkan yang telah dimuatkan
 #69
 Disimpan pada peranti ini dan dalam iCloud anda
 Jika aplikasi dipasang semula, anda boleh memulihkan daripada iCloud.
+Buat percuma
+Garisan buku
+Balas
+Tulis balasan
+Padam balasan ini?
+Warna saya
+Pilih warna saya
+Saya
+#70
+Jemput orang baharu
+Hantar kepada yang lain
+Penerima boleh menulis di dalamnya bersama anda.
+Belum ada balasan. Anda boleh menghantarnya semula kepada orang yang sama.
+Menghantar halaman dan balasan baharu kepada yang menulis bersama.
+Diterima daripada {1}. Hanya boleh dihantar kepada yang menulis bersama.
+Dihantar berkunci. Hanya dibuka pada peranti yang menulis bersama.
+Penerima boleh menulis halaman dan balasan. Hanya pembuat diari boleh menjemput.
+Orang baharu akan melihat semua yang telah ditulis.
+Tiga orang atau lebih boleh menulis bersama dengan pas tanpa had.
+#71
+Maksimum {1} orang boleh menulis bersama
+Pembuat diari ini perlu menghantarnya kepada anda dahulu
+Menulis bersama beberapa orang
+Diari tanpa had, setiap satu hingga 365 hari, juga bersama beberapa orang
+“{1}”: {2} baharu, balasan: {3}
+“{1}”: balasan: {2}
+Diari bersama hanya untuk yang dijemput
+Dihantar berkunci, hanya dibuka pada peranti yang menyertai.
+Diari boleh ditulis bersama orang yang dijemput pembuatnya. Hanya dibuka pada peranti yang menulis bersama, dan yang dijemput kemudian juga melihat semua yang ditulis sebelum itu.
+Diari pertama percuma sehingga 30 hari. Pas 100 hari adalah untuk satu diari. Dengan pas tanpa had, anda boleh membuat seberapa banyak diari, setiap satu sehingga 365 hari. Diari untuk tiga orang atau lebih memerlukan pas tanpa had.

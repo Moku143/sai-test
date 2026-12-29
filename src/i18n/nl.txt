@@ -749,3 +749,33 @@ Zet terug wat is geladen
 #69
 Bewaard op dit apparaat en in je iCloud
 Als je de app opnieuw installeert, kun je alles terugzetten uit iCloud.
+Gratis maken
+Lijntjes
+Antwoorden
+Antwoord schrijven
+Dit antwoord verwijderen?
+Mijn kleur
+Mijn kleur kiezen
+Ik
+#70
+Iemand uitnodigen
+Naar de anderen sturen
+Wie het ontvangt, kan er samen met jou in schrijven.
+Nog geen antwoord. Je kunt het nog eens naar dezelfde persoon sturen.
+Stuurt nieuwe bladzijden en antwoorden naar wie meeschrijft.
+Ontvangen van {1}. Kan alleen naar wie meeschrijft worden gestuurd.
+Vergrendeld verstuurd. Alleen te openen op apparaten van wie meeschrijft.
+Wie het ontvangt, kan bladzijden en antwoorden schrijven. Alleen de maker van het dagboek kan uitnodigen.
+Wie erbij komt, ziet alles wat er tot nu toe is geschreven.
+Met drie of meer delen kan met de onbeperkte pas.
+#71
+Hooguit {1} mensen kunnen een dagboek delen
+De maker van dit dagboek moet het je eerst sturen
+Met meer mensen delen
+Onbeperkt dagboeken, elk tot 365 dagen, met meer mensen te delen
+‘{1}’: {2} nieuw, antwoorden: {3}
+‘{1}’: antwoorden: {2}
+Gedeelde dagboeken, alleen voor genodigden
+Vergrendeld verstuurd, alleen te openen op apparaten die meedoen.
+Een dagboek kan worden gedeeld met mensen die de maker uitnodigt. Het opent alleen op de apparaten van wie meeschrijft. Wie later wordt uitgenodigd, ziet ook alles wat ervoor is geschreven.
+Het eerste dagboek is gratis tot 30 dagen. Een pas van 100 dagen geldt voor één dagboek. Met de onbeperkte pas maak je zoveel dagboeken als je wilt, elk tot 365 dagen. Voor een dagboek met drie of meer mensen is de onbeperkte pas nodig.

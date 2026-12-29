@@ -749,3 +749,33 @@ Obnovi, kar je naloženo
 #69
 Shranjeno v tej napravi in v vašem iCloudu
 Če aplikacijo znova namestite, lahko vse obnovite iz iClouda.
+Ustvari brezplačno
+Črte
+Odgovori
+Napiši odgovor
+Izbrišem ta odgovor?
+Moja barva
+Izberi mojo barvo
+Jaz
+#70
+Povabi še koga
+Pošlji drugim
+Kdor ga prejme, lahko piše vanj skupaj z vami.
+Odgovora še ni. Isti osebi ga lahko pošljete znova.
+Pošlje nove zapise in odgovore tistim, ki pišejo skupaj.
+Prejeto od: {1}. Pošlje se lahko samo tistim, ki pišejo skupaj.
+Pošlje se zaklenjen. Odpre se samo tistim, ki pišejo skupaj.
+Kdor ga prejme, lahko piše zapise in odgovore. Vabi lahko samo tisti, ki je dnevnik ustvaril.
+Nova oseba bo videla vse, kar je bilo doslej napisano.
+Trije ali več lahko pišejo z neomejenim paketom.
+#71
+Skupaj lahko piše največ {1} ljudi
+Najprej vam ga mora poslati tisti, ki ga je ustvaril
+Pisanje v več ljudi
+Neomejeno dnevnikov, vsak do 365 dni, tudi za več ljudi
+»{1}«: novih: {2}, odgovorov: {3}
+»{1}«: odgovorov: {2}
+Skupni dnevnik samo za povabljene
+Pošlje se zaklenjen, odpre se samo na skupnih napravah.
+Dnevnik je mogoče pisati z ljudmi, ki jih povabi tisti, ki ga je ustvaril. Odpre se samo na napravah tistih, ki pišejo skupaj, pozneje povabljeni pa vidijo tudi vse, kar je bilo napisano prej.
+Prvi dnevnik je brezplačen do 30 dni. Paket za 100 dni velja za en dnevnik. Neomejeni paket omogoča poljubno število dnevnikov, vsak do 365 dni. Dnevnik za tri ali več ljudi potrebuje neomejeni paket.

@@ -39,7 +39,7 @@ DIARI
 • Tria les dates, fins a 365 dies. Una pàgina per a cada dia.
 • Toca una data per obrir-ne la pàgina.
 • Tria la coberta, el paper i la lletra. Afegeix-hi fotos i dibuixos.
-• Intercanvieu un diari per AirDrop. Està bloquejat: només el poden obrir dues persones.
+• Intercanvieu diaris amb AirDrop. Només els obren les persones que convides, i us podeu respondre.
 
 PRIVACITAT
 • Tot es desa només al teu dispositiu i al teu iCloud. Sense compte ni anuncis.
@@ -48,5 +48,5 @@ PRIVACITAT
 PASSI DE DIARIS
 • Primer diari: gratuït fins a 30 dies
 • 100 dies: un diari
-• Il·limitat: tants diaris com vulguis, fins a 365 dies cadascun
+• Il·limitat: tants diaris com vulguis, fins a 365 dies cadascun, per compartir entre tres o més
 Compres úniques. Sense subscripció.

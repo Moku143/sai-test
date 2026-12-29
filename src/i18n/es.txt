@@ -749,3 +749,33 @@ Restaurar lo que se ha cargado
 #69
 Se guarda en este dispositivo y en tu iCloud
 Si reinstalas la app, puedes restaurar desde iCloud.
+Crear gratis
+Líneas de cuaderno
+Responder
+Escribir una respuesta
+¿Eliminar esta respuesta?
+Mi color
+Elegir mi color
+Yo
+#70
+Invitar a alguien más
+Enviar a los demás
+Quien lo reciba podrá escribir en él contigo.
+Aún no hay respuesta. Puedes enviarlo otra vez a la misma persona.
+Envía las entradas y respuestas nuevas a quienes lo comparten.
+Recibido de {1}. Solo se puede enviar a quienes lo comparten.
+Se envía bloqueado. Solo se abre en los dispositivos de quienes lo comparten.
+Quien lo reciba puede escribir entradas y respuestas. Solo quien creó el diario puede invitar a otros.
+Quien se una verá todo lo escrito hasta ahora.
+Con el pase ilimitado pueden compartirlo tres o más personas.
+#71
+Pueden compartirlo hasta {1} personas
+Quien creó este diario tiene que enviártelo primero
+Compartir entre varios
+Diarios sin límite, hasta 365 días cada uno, para compartir entre varios
+«{1}»: {2} nuevas, respuestas: {3}
+«{1}»: respuestas: {2}
+Diarios compartidos, solo con invitación
+Se envía bloqueado y solo se abre en los dispositivos que lo comparten.
+Un diario se puede compartir con las personas que invite quien lo creó. Solo se abre en los dispositivos de quienes lo comparten, y quien se una más tarde también ve todo lo escrito antes.
+El primer diario es gratis hasta 30 días. Un pase de 100 días sirve para un diario. El pase ilimitado permite crear todos los diarios que quieras, de hasta 365 días cada uno. Para compartir un diario entre tres o más personas hace falta el pase ilimitado.

@@ -57,8 +57,11 @@ function pickTerm(o){const S=sheet('dyTerm','기간'),T={from:o.from,to:o.to,whi
 const row=document.createElement('button');row.type='button';row.className='dm-term';row.id='dmTerm';row.hidden=true;{const t=$i('dmTitle');if(t)t.after(row)}
 const GO='<svg class="go" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg>';
 const rowDraw=()=>{const t=DM.term;row.hidden=!t;if(t){row.innerHTML=`${PH['calendar-blank']}<b>${span(t)}</b><i>${long1(days(t.from,t.to))}</i>${GO}`;fit(row,'b',10)}};
-{const o=openMaker;openMaker=function(b){const r=o.apply(this,arguments),t=today(),S=window.RWSHOP;DM.term=b?null:{from:t,to:plus(t,S&&S.free()?29:S&&S.all?364:99)};rowDraw();return r}}
-row.onclick=async()=>{const t=await pickTerm(DM.term);if(t){DM.term=t;rowDraw()}};
+// (pass: which one was chosen before the cover, src/v109.js: how long it may be; the name of it stays under the title)
+const passSay=()=>{const h=$i('dmHead'),S=window.RWSHOP;if(!h||!DM.isNew)return;const c=DM.cap;h.innerHTML=`새 일기장<small>${c<=30?'첫 일기장 무료':c<=100?'100일 1권':'무제한'}</small>`};
+{const o=openMaker;openMaker=function(b,pass){const r=o.call(this,b),t=today(),S=window.RWSHOP;DM.cap=b?0:pass?pass.cap:S&&S.free()?30:S&&S.all?MAX:100;DM.term=b?null:{from:t,to:plus(t,DM.cap-1)};rowDraw();passSay();return r}}
+// a longer period than the chosen one is settled at once, not after everything is decorated
+row.onclick=async()=>{const t=await pickTerm(DM.term);if(!t)return;if(window.RWSHOP&&days(t.from,t.to)>DM.cap){const ok=await RWSHOP.ask({from:t.from,to:t.to});if(!ok)return;DM.cap=ok.cap;t.from=ok.from;t.to=ok.to;passSay()}DM.term=t;rowDraw()};
 // "만들기": what the period asks for is settled first (free, bought before, or bought now)
 {const b=$i('dmSave'),o=b.onclick;b.onclick=async()=>{if(DM.busy)return;if(!DM.isNew||!DM.term)return o();
   const ok=window.RWSHOP?await RWSHOP.ask({from:DM.term.from,to:DM.term.to}):{from:DM.term.from,to:DM.term.to,cap:MAX};if(!ok)return;DM.term={from:ok.from,to:ok.to,cap:ok.cap};rowDraw();
@@ -85,10 +88,12 @@ const goDay=d=>jump(viewOfDay(d));
 // ---------- the days under the book ----------
 const bar=document.querySelector('#diaryView .dv-bar'),box=document.createElement('div');box.className='dv-days';box.id='dvDays';box.hidden=true;bar.before(box);
 box.innerHTML=`<button type="button" class="dv-mo" aria-label="달력"></button><div class="dv-strip"></div>`;const mo=box.firstChild,strip=box.lastChild,CW=44;let made='',cells=[],held=0;
+// (where several write, the disc of a day has the colours of those who wrote on it: src/v116.js)
+const tone=(who,d)=>who&&who[d]?` style="${who[d].css}" aria-description="${dyEsc(who[d].who)}"`:'';
 function daysRow(){const b=DV.b,T=dated(),v=$i('diaryView');box.hidden=!T;v.classList.toggle('dated',!!T);if(!T){made='';return}
-  const W=wrote(b),key=[b.id,T.from,T.to,Object.keys(W).sort().join()].join('|');
+  const W=wrote(b),who=window.RWWE&&RWWE.days(b),key=[b.id,T.from,T.to,Object.keys(W).sort().map(d=>d+(who&&who[d]?who[d].css:'')).join()].join('|');
   if(key!==made){made=key;cells=[];let h='';const n=days(T.from,T.to),t=today();for(let i=0;i<n;i++){const d=plus(T.from,i),x=at(d);if(i&&x.getDate()===1){cells.push(d);h+=`<span class="dv-m1">${x.getMonth()+1}월</span>`}cells.push(d);
-      h+=`<button type="button" class="dv-d${W[d]?' w':''}${x.getDay()===0?' sun':''}${d===t?' now':''}" data-d="${d}" aria-label="${x.getMonth()+1}월 ${x.getDate()}일${W[d]?', 기록 있음':''}"><small>${WD[x.getDay()]}</small><b>${x.getDate()}</b></button>`}
+      h+=`<button type="button" class="dv-d${W[d]?' w':''}${x.getDay()===0?' sun':''}${d===t?' now':''}"${tone(who,d)} data-d="${d}" aria-label="${x.getMonth()+1}월 ${x.getDate()}일${W[d]?', 기록 있음':''}"><small>${WD[x.getDay()]}</small><b>${x.getDate()}</b></button>`}
     strip.innerHTML=h+(canStretch(b)?`<button type="button" class="dv-more" id="dvStretch">기간 늘리기</button>`:'')}
   const on=onDays(),B=[...strip.querySelectorAll('.dv-d.on')];for(const x of B){x.classList.remove('on','l','r');x.removeAttribute('aria-current')}
   const A=on.map(d=>strip.querySelector(`[data-d="${d}"]`)).filter(Boolean);A.forEach((x,i)=>{x.classList.add('on');x.setAttribute('aria-current','date');if(!i)x.classList.add('l');if(i===A.length-1)x.classList.add('r')});
@@ -98,13 +103,13 @@ const month1=d=>{const m=at(d).getMonth()+1;if(mo.dataset.m===String(m)&&mo.data
 strip.addEventListener('scroll',()=>{if(Date.now()-held<700)return;const c=cells[Math.min(cells.length-1,Math.max(0,Math.round((strip.scrollLeft+strip.clientWidth/2)/CW-.5)))];if(c){mo.dataset.d='';month1(c)}},{passive:true});
 strip.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d)goDay(b.dataset.d);else if(b.id==='dvStretch')stretch()};
 mo.onclick=()=>month((mo.dataset.d||onDays()[0]||dated().from).slice(0,7));
-{const o=dvRender;dvRender=function(){const r=o.apply(this,arguments);try{daysRow();const T=dated();if(T){const on=onDays().filter(d=>d>=T.from&&d<=T.to);if(on.length){const a=days(T.from,on[0]),z=days(T.from,on[on.length-1]);$i('dvPage').textContent=(a===z?a:a+'–'+z)+' / '+days(T.from,T.to)+'일'}}}catch(e){console.warn('days',e)}return r}}
+{const o=dvRender;dvRender=function(){const r=o.apply(this,arguments);try{daysRow();const T=dated();if(T){const on=onDays().filter(d=>d>=T.from&&d<=T.to);if(on.length){const a=days(T.from,on[0]),z=days(T.from,on[on.length-1]);$i('dvPage').textContent=(a===z?a:a+'–'+z)+' / '+days(T.from,T.to)+'일'}else if(!isClosedView(DV.views[DV.vi]))$i('dvPage').textContent=days(T.from,T.to)+'일'}}catch(e){console.warn('days',e)}return r}}
 
 // ---------- the month as a whole ----------
-function month(mon){const T=dated(),b=DV.b;if(!T)return;const S=sheet('dyCal','달력'),W=wrote(b),on=onDays(),t=today(),M=[];for(let d=at(T.from.slice(0,7)+'-01');iso(d)<=T.to;d.setMonth(d.getMonth()+1))M.push(iso(d).slice(0,7));if(!M.includes(mon))mon=M[0];
+function month(mon){const T=dated(),b=DV.b;if(!T)return;const S=sheet('dyCal','달력'),W=wrote(b),who=window.RWWE&&RWWE.days(b),on=onDays(),t=today(),M=[];for(let d=at(T.from.slice(0,7)+'-01');iso(d)<=T.to;d.setMonth(d.getMonth()+1))M.push(iso(d).slice(0,7));if(!M.includes(mon))mon=M[0];
   const draw=()=>{const [y,m]=mon.split('-').map(Number),keep=S.s.querySelector('.dc-mons'),x=keep?keep.scrollLeft:null;
-    S.open(`<div class="bc-head"><b>${y}년 ${m}월</b></div>${t>=T.from&&t<=T.to?'<button type="button" class="dc-today" data-t="1">오늘</button>':''}${M.length>1?`<div class="dc-mons">${M.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===mon}">${+k.slice(5)}월</button>`).join('')}</div>`:''}
-    ${week()}<div class="dc-grid">${grid(y,m-1,(d,i,w)=>`<button type="button" data-d="${d}" class="dc-c${w===0?' sun':''}${W[d]?' w':''}${on.includes(d)?' on':''}${d===t?' now':''}" aria-label="${m}월 ${i}일${W[d]?', 기록 있음':''}"${d<T.from||d>T.to?' disabled':''}><span>${i}</span></button>`)}</div>`);
+    S.open(`<div class="bc-head"><b>${y}년 ${m}월</b></div>${window.RWWE?RWWE.legend(b):''}${t>=T.from&&t<=T.to?'<button type="button" class="dc-today" data-t="1">오늘</button>':''}${M.length>1?`<div class="dc-mons">${M.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===mon}">${+k.slice(5)}월</button>`).join('')}</div>`:''}
+    ${week()}<div class="dc-grid">${grid(y,m-1,(d,i,w)=>`<button type="button" data-d="${d}" class="dc-c${w===0?' sun':''}${W[d]?' w':''}${on.includes(d)?' on':''}${d===t?' now':''}"${tone(who,d)} aria-label="${m}월 ${i}일${W[d]?', 기록 있음':''}"${d<T.from||d>T.to?' disabled':''}><span>${i}</span></button>`)}</div>`);
     const L=S.s.querySelector('.dc-mons');if(L){const c=L.querySelector('[aria-pressed=true]'),to=c.offsetLeft-L.offsetLeft-(L.clientWidth-c.offsetWidth)/2;if(x!=null){L.scrollLeft=x;L.scrollTo({left:to,behavior:calm()?'auto':'smooth'})}else L.scrollLeft=to}};
   S.s.onclick=e=>{const c=e.target.closest('button');if(!c)return;if(c.dataset.k){mon=c.dataset.k;draw()}else if(c.dataset.d){S.shut();setTimeout(()=>goDay(c.dataset.d),90)}else if(c.dataset.t){S.shut();setTimeout(()=>goDay(t),90)}};
   S.s.innerHTML='';draw()}
@@ -138,5 +143,5 @@ if(typeof v38Entries==='function'){const o=v38Entries;v38Entries=function(list){
 
 // nobody draws with the keyboard up: what was being written in lets go before the drawing sheet comes
 {const _d=drawPad;drawPad=function(){try{const a=document.activeElement;a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.blur()}catch(e){}return _d.apply(this,arguments)}}
-window.RWDATED={long1,pages,first,jump,goDay,pickTerm,month,stretch,dated,dayOf,cleanTerm,days,plus,last,today,dot,span,sheet,MAX,rowDraw};
+window.RWDATED={long,long1,pages,first,jump,goDay,pickTerm,month,stretch,dated,dayOf,cleanTerm,days,plus,last,today,dot,span,sheet,MAX,rowDraw};
 })();

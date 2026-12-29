@@ -749,3 +749,33 @@ Khôi phục phần đã tải
 #69
 Lưu trên thiết bị này và trong iCloud của bạn
 Nếu cài lại ứng dụng, bạn có thể khôi phục từ iCloud.
+Tạo miễn phí
+Dòng kẻ
+Trả lời
+Viết trả lời
+Xóa câu trả lời này?
+Màu của tôi
+Chọn màu của tôi
+Tôi
+#70
+Mời người mới
+Gửi cho những người còn lại
+Người nhận có thể viết cùng bạn trong nhật ký này.
+Chưa có hồi âm. Bạn có thể gửi lại cho người đó.
+Gửi trang mới và câu trả lời cho những người cùng viết.
+Nhận từ {1}. Chỉ gửi được cho những người cùng viết.
+Được khóa khi gửi. Chỉ mở được trên thiết bị của những người cùng viết.
+Người nhận có thể viết trang và trả lời. Chỉ người tạo nhật ký mới mời được.
+Người mới sẽ thấy tất cả những gì đã viết đến nay.
+Từ ba người trở lên viết chung với gói không giới hạn.
+#71
+Tối đa {1} người cùng viết
+Người tạo nhật ký này phải gửi cho bạn trước
+Viết cùng nhiều người
+Không giới hạn số nhật ký, mỗi cuốn tối đa 365 ngày, viết cùng nhiều người
+“{1}”: {2} mới, trả lời: {3}
+“{1}”: trả lời: {2}
+Nhật ký chung chỉ dành cho người được mời
+Được khóa khi gửi, chỉ mở trên thiết bị cùng viết.
+Nhật ký có thể viết cùng những người mà người tạo mời. Nó chỉ mở trên thiết bị của những người cùng viết, và người được mời sau cũng thấy tất cả những gì đã viết trước đó.
+Nhật ký đầu tiên miễn phí tối đa 30 ngày. Gói 100 ngày dùng cho một cuốn. Với gói không giới hạn, bạn tạo bao nhiêu nhật ký tùy ý, mỗi cuốn tối đa 365 ngày. Nhật ký cho ba người trở lên cần gói không giới hạn.

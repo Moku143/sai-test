@@ -749,3 +749,33 @@ A betöltött rész visszaállítása
 #69
 Ezen az eszközön és az Ön iCloudjában tárolódik
 Az alkalmazás újratelepítése után minden visszaállítható az iCloudból.
+Készítés ingyen
+Vonalak
+Válasz
+Válasz írása
+Törli ezt a választ?
+Az én színem
+Saját szín választása
+Én
+#70
+Új ember meghívása
+Küldés a többieknek
+Aki megkapja, önnel együtt írhat bele.
+Még nincs válasz. Ugyanannak újra elküldheti.
+Az új bejegyzéseket és válaszokat elküldi azoknak, akik együtt írják.
+Tőle kapta: {1}. Csak azoknak küldhető, akik együtt írják.
+Zárolva megy. Csak azok eszközén nyílik meg, akik együtt írják.
+Aki megkapja, bejegyzést és választ is írhat. Meghívni csak a napló készítője tud.
+Az új ember látni fog mindent, amit eddig írtak.
+Hárman vagy többen a korlátlan bérlettel írhatják.
+#71
+Legfeljebb {1} ember írhatja együtt
+Ezt a naplót először a készítőjének kell elküldenie
+Többen együtt
+Korlátlan számú napló, egyenként 365 napig, többen együtt is
+„{1}”: {2} új, válaszok: {3}
+„{1}”: válaszok: {2}
+A közös napló csak a meghívottaké
+Zárolva megy, csak a közös eszközökön nyílik meg.
+A napló azokkal írható együtt, akiket a készítője meghív. Csak azok eszközén nyílik meg, akik együtt írják, és a később meghívott is lát mindent, amit korábban írtak.
+Az első napló 30 napig ingyenes. A 100 napos bérlet egy naplóra szól. A korlátlan bérlettel bármennyi napló készíthető, egyenként legfeljebb 365 napra. A három vagy több ember közös naplójához korlátlan bérlet kell.

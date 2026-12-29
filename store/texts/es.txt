@@ -39,7 +39,7 @@ DIARIO
 • Elige las fechas, hasta 365 días. Una página para cada día.
 • Toca una fecha para abrir su página.
 • Elige portada, papel y letra. Añade fotos y dibujos.
-• Intercambia un diario por AirDrop. Está bloqueado: solo dos personas pueden abrirlo.
+• Intercambia diarios por AirDrop. Solo los abren las personas que invitas, y podéis responderos.
 
 PRIVACIDAD
 • Todo se guarda solo en tu dispositivo y en tu iCloud. Sin cuenta ni anuncios.
@@ -48,5 +48,5 @@ PRIVACIDAD
 PASE DE DIARIO
 • Primer diario: gratis hasta 30 días
 • 100 días: un diario
-• Ilimitado: todos los diarios que quieras, hasta 365 días cada uno
+• Ilimitado: todos los diarios que quieras, hasta 365 días cada uno, para compartir entre tres o más
 Compras únicas. Sin suscripción.

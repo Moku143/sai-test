@@ -39,7 +39,7 @@ DAGBOK
 • Välj datum, upp till 365 dagar. En sida för varje dag.
 • Tryck på ett datum för att öppna sidan.
 • Välj omslag, papper och typsnitt. Lägg till foton och teckningar.
-• Byt dagbok med AirDrop. Den är låst: bara två personer kan öppna den.
+• Byt dagböcker med AirDrop. Bara de du bjuder in kan öppna dem, och ni kan svara varandra.
 
 INTEGRITET
 • Allt sparas bara på din enhet och i din iCloud. Inget konto, ingen reklam.
@@ -48,5 +48,5 @@ INTEGRITET
 DAGBOKSPASS
 • Första dagboken: gratis i upp till 30 dagar
 • 100 dagar: en dagbok
-• Obegränsat: så många dagböcker du vill, upp till 365 dagar var
+• Obegränsat: så många dagböcker du vill, upp till 365 dagar var, även för tre eller fler
 Engångsköp. Ingen prenumeration.

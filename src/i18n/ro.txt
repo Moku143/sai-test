@@ -749,3 +749,33 @@ Restaurează ce s-a încărcat
 #69
 Se păstrează pe acest dispozitiv și în iCloud-ul tău
 Dacă reinstalezi aplicația, poți restaura totul din iCloud.
+Creează gratuit
+Linii de caiet
+Răspunde
+Scrie un răspuns
+Ștergeți acest răspuns?
+Culoarea mea
+Alege culoarea mea
+Eu
+#70
+Invită pe cineva
+Trimite celorlalți
+Cine îl primește poate scrie în el împreună cu dvs.
+Încă nu există răspuns. Îl puteți trimite din nou aceleiași persoane.
+Trimite paginile și răspunsurile noi celor care scriu împreună.
+Primit de la {1}. Poate fi trimis doar celor care scriu împreună.
+Se trimite blocat. Se deschide doar la cei care scriu împreună.
+Cine îl primește poate scrie pagini și răspunsuri. Doar cel care a creat jurnalul poate invita.
+O persoană nouă va vedea tot ce s-a scris până acum.
+În trei sau mai mulți se poate cu pachetul nelimitat.
+#71
+Pot scrie împreună cel mult {1} persoane
+Mai întâi trebuie să vi-l trimită cel care l-a creat
+Împreună cu mai mulți
+Jurnale fără limită, până la 365 de zile fiecare, și împreună cu mai mulți
+„{1}”: noi: {2}, răspunsuri: {3}
+„{1}”: răspunsuri: {2}
+Jurnalul comun, doar pentru cei invitați
+Se trimite blocat, se deschide doar pe dispozitivele grupului.
+Un jurnal poate fi scris împreună cu persoanele invitate de cel care l-a creat. Se deschide doar pe dispozitivele celor care scriu împreună, iar cine este invitat mai târziu vede și tot ce s-a scris înainte.
+Primul jurnal este gratuit până la 30 de zile. Pachetul de 100 de zile este valabil pentru un jurnal. Pachetul nelimitat permite oricâte jurnale, fiecare până la 365 de zile. Un jurnal pentru trei sau mai mulți are nevoie de pachetul nelimitat.

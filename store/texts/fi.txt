@@ -39,7 +39,7 @@ PÄIVÄKIRJA
 • Valitse päivät, enintään 365. Sivu joka päivälle.
 • Avaa sivu napauttamalla päivää.
 • Valitse kansi, paperi ja fontti. Lisää kuvia ja piirroksia.
-• Vaihda päiväkirjaa AirDropilla. Se on lukittu: vain kaksi henkilöä voi avata sen.
+• Vaihtakaa päiväkirjoja AirDropilla. Vain kutsutut voivat avata ne, ja voitte vastata toisillenne.
 
 TIETOSUOJA
 • Kaikki tallennetaan vain laitteellesi ja omaan iCloudiisi. Ei tiliä, ei mainoksia.
@@ -48,5 +48,5 @@ TIETOSUOJA
 PÄIVÄKIRJAPASSI
 • Ensimmäinen päiväkirja: ilmainen 30 päivään asti
 • 100 päivää: yksi päiväkirja
-• Rajaton: niin monta päiväkirjaa kuin haluat, kukin enintään 365 päivää
+• Rajaton: niin monta päiväkirjaa kuin haluat, kukin enintään 365 päivää, myös kolmelle tai useammalle
 Kertaostoksia. Ei tilausta.

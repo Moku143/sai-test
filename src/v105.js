@@ -33,7 +33,7 @@ function bend(T){const W=DY.PW,w=W/N,leaf=T.leaf,left=leaf.classList.contains('d
       const n=document.createElement('div'),lit=film();n.className='dy-in';n.style.left=at-from[k]+'px';const g=pg.cloneNode(true);if(i)g.style.boxShadow='none';n.append(g);f.append(n,...lit);e.append(f);return {f,lit}});   // (the shadow at the seam reaches 26 px: only the strip there has to draw it)
     leaf.append(e);S.push({e,f:F[0],b:F[1],vis:null})};
   T.bend={S,left,w,x:0,v:0,t:now(),p:T.p,vp:0,on:false,wait:1,
-    see(){const a=(T.start+(T.end-T.start)*T.p)*R,f=Math.cos(a)>0,h=f?'':'hidden';for(const q of S)q.e.style.visibility=h;own[f?0:1].style.opacity=dusk((left?1:-1)*Math.abs(a),f).toFixed(3);T.shade.style.opacity=(.34*Math.sin(T.p*Math.PI)).toFixed(3)},   // (from behind, not every iOS hides their backs: they would show mirrored letters)
+    see(){const a=(T.start+(T.end-T.start)*T.p)*R,f=Math.cos(a)>0,h=f?'':'hidden';if(T.thin)T.fB.style.opacity=gone(a/R).toFixed(3);for(const q of S)q.e.style.visibility=h;own[f?0:1].style.opacity=dusk((left?1:-1)*Math.abs(a),f).toFixed(3);T.shade.style.opacity=(.34*Math.sin(T.p*Math.PI)).toFixed(3)},   // (from behind, not every iOS hides their backs: they would show mirrored letters)
     more(){if(S.length<N){one();if(now()-this.t<22&&S.length<N)one();this.see();this.t=now();return}if(this.wait-->0)return;
       this.on=true;for(const q of S)q.e.style.visibility='';leaf.classList.add('dy-bend');for(const f of [T.fF,T.fB])f.style.display='none';this.t=now();this.p=T.p;draw(T)}}}
 // how dark paper is that is turned by g (radians), seen on its front or on its back: the light comes from the upper left
@@ -43,7 +43,7 @@ function draw(T){const B=T.bend,p=T.p,s=Math.sin(p*Math.PI),dir=T.end>T.start?1:
   T.leaf.style.transform=`translateZ(${(1.5+s*9).toFixed(1)}px)`;T.shade.style.opacity=(.34*s).toFixed(3);
   const base=T.start+(T.end-T.start)*p,m=Math.abs(base),turn=i=>clamp(m+b*((i+.5)/N-.5),0,180),X0=B.left?DY.PW:0,mid=T.gc.two?DY.PW:DY.PW/2,off=B.left?0:(T.gc.two?DY.PW:0);let x=0,z=0;
   for(let i=0;i<N;i++){const q=B.S[i],a=sg*turn(i),r=a*R,c=Math.cos(r),n=Math.sin(r);
-    q.e.style.transform=`translate3d(${x.toFixed(2)}px,0,${z.toFixed(2)}px) rotateY(${a.toFixed(2)}deg)`;
+    q.e.style.transform=`translate3d(${x.toFixed(2)}px,0,${z.toFixed(2)}px) rotateY(${a.toFixed(2)}deg)`;if(T.thin)q.e.style.opacity=gone(a).toFixed(3);
     const hx=off+X0+x+sg*-1*B.w*c/2,front=n*(mid-hx)+c*(2200-z)>0;                  // which of its two faces looks at us
     if(front!==q.vis){q.vis=front;q.f.f.style.visibility=front?'':'hidden';q.b.f.style.visibility=front?'hidden':''}
     // its shade runs evenly from the seam before it to the seam after it, so no strip is to be seen
@@ -52,9 +52,16 @@ function draw(T){const B=T.bend,p=T.p,s=Math.sin(p*Math.PI),dir=T.end>T.start?1:
     x+=-sg*B.w*c;z+=sg*B.w*n}
 }
 // the bend follows the hand and the air with a little give, so the sheet moves on for a moment when the hand stops
-function live(T){const B=T.bend,t=now(),d=Math.min(.05,(t-B.t)/1000);if(d<=0)return;B.t=t;const vp=(T.p-B.p)/d;B.p=T.p;B.vp+=(vp-B.vp)*Math.min(1,d*18);
+function live(T){const B=T.bend,t=now(),d=Math.min(.05,(t-B.t)/1000);if(d<=0)return;B.t=t;const vp=(T.p-B.p)/d*(T.sweep||180)/180;B.p=T.p;B.vp+=(vp-B.vp)*Math.min(1,d*18);
   const h=A.page&&A.page.H&&A.page.H.drag,to=h?46+clamp(B.vp*16,-30,30):-clamp(B.vp*30,-52,52);
   for(let k=0;k<4;k++){const e=d/4;B.v+=((to-B.x)*210-B.v*15)*e;B.x+=B.v*e}}
+// One page at a time the book stands at the edge of the screen, and a leaf that has come to stand on its edge is out of sight (v166). It went on from there to lie
+// flat where nobody sees it, and one that was brought back began there: half of the way of the finger, and half the time, for nothing. So it goes no further than a
+// little past its edge, fades there where a screen is wide enough to see it, and the turn is done. T.sweep: how far it goes; T.gone: which end of the turn is
+// the one out of sight, and from where on.
+const gone=a=>clamp(1-(Math.abs(a)-90)/9,0,1);
+function thin(T){const far=T.cover?100:112;if(T.start)T.start=Math.sign(T.start)*100;else T.end=Math.sign(T.end)*far;T.thin=true;T.sweep=Math.abs(T.end-T.start);T.gone=T.start?[0,.06]:[1,T.cover?.94:.9];
+  if(T.cover){const cv=T.cv;T.cv=p=>{cv.call(T,p);T.leaf.style.opacity=gone(T.start+(T.end-T.start)*p).toFixed(3)}}dvSetP(T,0)}
 // ---------- the sheets under a cover come up a little with it and sink back ----------
 function follow(T,opening){const left=T.leaf.classList.contains('dy-l'),own=book.querySelector(T.gc.two?(left?'.dy-slot.dy-l':'.dy-slot.dy-r'):'.dy-slot.dy-one');if(!own||T.cover&&!opening||!T.cover&&!T.gc.two&&T.dir<0)return;
   const mk=()=>{const e=document.createElement('div');e.className=own.className;e.innerHTML=paper();own.before(e);return e};T.fs=left?1:-1;T.fol=[];
@@ -63,8 +70,8 @@ function follow(T,opening){const left=T.leaf.classList.contains('dy-l'),own=book
   // one after another, on the pictures after the first: what lies below them first
   T.jobs=T.cover?[()=>{mk();add(own,.84,31,.32,.95)},()=>add(mk(),.68,19,.26,.84),()=>{const e=mk();T.fol[1][0].before(e);add(e,.5,9,.2,.72)}]:[()=>{mk();add(own,.5,8,.24,.86)}]}
 const smooth=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
-function lift(T){T.fol.forEach(([e,k,max,a,b,l],i,F)=>{const m=Math.min(180*T.p*k,max*(1-smooth(a,b,T.p)));e.style.transform=`translateZ(${(.3*(F.length-i)).toFixed(1)}px) rotateY(${(T.fs*m).toFixed(2)}deg)`;l.style.opacity=(m/180).toFixed(3)})}
-{const _prep=dvPrepare;dvPrepare=function(dir){const shut=DV.b&&DV.views[DV.vi]&&isClosedView(DV.views[DV.vi]),T=_prep.apply(this,arguments);if(!T||T.flat||calm())return T;
+function lift(T){T.fol.forEach(([e,k,max,a,b,l],i,F)=>{const m=Math.min((T.sweep||180)*T.p*k,max*(1-smooth(a,b,T.p)));e.style.transform=`translateZ(${(.3*(F.length-i)).toFixed(1)}px) rotateY(${(T.fs*m).toFixed(2)}deg)`;l.style.opacity=(m/180).toFixed(3)})}
+{const _prep=dvPrepare;dvPrepare=function(dir){const shut=DV.b&&DV.views[DV.vi]&&isClosedView(DV.views[DV.vi]),T=_prep.apply(this,arguments);if(!T||T.flat||calm())return T;if(!T.gc.two)thin(T);
   const fail=e=>{if(T.bend)for(const s of T.bend.S)s.e.remove();for(const f of [T.fF,T.fB])if(f)f.style.display='';T.jobs=T.bend=null;console.warn('sheet',e);try{window.RWERR&&RWERR('sheet',e)}catch(x){}};
   try{if(T.cover||T.same)follow(T,shut);if(!T.cover)bend(T);let first=true;
     const run=()=>{if(!T.leaf.isConnected)return;try{const B=T.bend;if(first)first=false;else{if(T.jobs&&T.jobs.length){T.jobs.shift()();lift(T)}if(B&&!B.on)B.more()}if(B&&B.on){live(T);draw(T)}}catch(e){fail(e);return}

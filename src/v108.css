@@ -33,7 +33,7 @@ html[data-theme=dark] body,html[data-theme=brown] body{--tm-sun:#e39a86}
 .dv-d{position:relative;flex:none;width:44px;height:64px;border:0;padding:0;background:none;color:var(--rw-t2);font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .dv-d small{font-size:11px;line-height:1.2;color:var(--rw-t3)}.dv-d b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
 .dv-d.now b{box-shadow:inset 0 0 0 1.5px var(--rw-t2)}.dv-d.sun small,.dv-d.sun b{color:var(--tm-sun,#b0402f)}
-.dv-d.w b{background:var(--dy-ink);color:var(--dy-on)!important;font-weight:700;box-shadow:none}
+.dv-d.w b{background:var(--w,var(--dy-ink));color:var(--wi,var(--dy-on))!important;text-shadow:var(--wr,none);font-weight:700;box-shadow:none}
 .dv-d.on::before{content:'';position:absolute;inset:0;background:var(--rw-s3);z-index:-1}.dv-d.on.l::before{border-radius:20px 0 0 20px}.dv-d.on.r::before{border-radius:0 20px 20px 0}.dv-d.on.l.r::before{border-radius:20px}.dv-d.on b{font-weight:700}.dv-d.on:not(.w):not(.sun) b,.dv-d.on:not(.sun) small{color:var(--rw-t1)}
 .dv-strip{isolation:isolate;direction:ltr;padding-left:8px!important}.dv-more{flex:none;height:44px;margin:0 8px 0 12px;padding:0 16px;border:0;border-radius:999px;background:var(--rw-s2);color:var(--rw-t1);font:inherit;font-size:14px;font-weight:600;white-space:nowrap}
 /* the colour of a day that has been written on: the app's amber, strong enough for white (light) or dark (dark) figures on it */
@@ -47,13 +47,13 @@ html body{--dy-ink:#8f4a08;--dy-on:#fff}html[data-theme=dark] body,html[data-the
 .dc-today{position:absolute;right:18px;top:20px;height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--rw-s3);color:var(--rw-t1);font:inherit;font-size:15px;font-weight:600}
 .dc-c{position:relative;height:48px;border:0;padding:0;background:none;color:var(--rw-t1);font:inherit;font-size:16px;font-variant-numeric:tabular-nums;display:grid;place-items:center;z-index:0}.dc-c:disabled{color:var(--rw-t3);opacity:.4}.dc-c.sun{color:var(--tm-sun,#b0402f)}
 .dc-c span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}.dc-c.now span{box-shadow:inset 0 0 0 1.5px var(--rw-t2);font-weight:700}
-.dc-c.w span{background:var(--dy-ink);color:var(--dy-on);font-weight:700;box-shadow:none}
+.dc-c.w span{background:var(--w,var(--dy-ink));color:var(--wi,var(--dy-on));text-shadow:var(--wr,none);font-weight:700;box-shadow:none}
 .dc-c.on::before{content:'';position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--rw-t1);z-index:-1}
 /* a day nothing is written on yet */
 .dy-day .dy-lines{flex:1 1 auto!important;margin:0 -24px;background:repeating-linear-gradient(180deg,transparent 0 36px,#c9b8a040 36px 37px)}
 .dy-day{cursor:pointer}.dy-day .dy-put{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);height:76px;padding:0 42px;border-radius:999px;border:2px dashed #a08b7488;background:none;color:color-mix(in srgb,#2b231c 70%,var(--pc,#fbf6ec));font-size:22px;font-family:inherit;white-space:nowrap}
 /* with a page a day the date is what one looks for: it is written large */
-.dated .dy-date{font-size:21px;letter-spacing:0;white-space:nowrap;color:color-mix(in srgb,#2b231c 86%,var(--pc,#fbf6ec))!important}
+.dated .dy-date{font-size:var(--dh,21px);letter-spacing:0;white-space:nowrap;color:color-mix(in srgb,#2b231c 86%,var(--pc,#fbf6ec))!important}
 
 /* (the same glass as every other sheet: src/v83.css) */
 .rw-qsheet2{z-index:1001;max-height:calc(100% - env(safe-area-inset-top) - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.rw-qsheet2::-webkit-scrollbar{display:none}.dy-dim{z-index:1000}

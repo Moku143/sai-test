@@ -749,3 +749,33 @@ Gendan det, der blev hentet
 #69
 Gemmes på denne enhed og i din iCloud
 Hvis du installerer appen igen, kan du gendanne fra iCloud.
+Lav den gratis
+Linjer
+Svar
+Skriv et svar
+Slet dette svar?
+Min farve
+Vælg min farve
+Mig
+#70
+Inviter en ny
+Send til de andre
+Den, der får den, kan skrive i den sammen med dig.
+Intet svar endnu. Du kan sende den til samme person igen.
+Sender nye sider og svar til dem, der skriver med.
+Modtaget fra {1}. Den kan kun sendes til dem, der skriver med.
+Sendes låst. Kan kun åbnes hos dem, der skriver med.
+Den, der får den, kan skrive sider og svar. Kun den, der har lavet dagbogen, kan invitere.
+En ny person ser alt, hvad der er skrevet indtil nu.
+Tre eller flere kan skrive med det ubegrænsede pas.
+#71
+Op til {1} personer kan skrive sammen
+Den, der har lavet dagbogen, skal sende den til dig først
+Skriv sammen med flere
+Ubegrænset antal dagbøger, op til 365 dage hver, også med flere
+“{1}”: {2} nye, svar: {3}
+“{1}”: svar: {2}
+Fælles dagbøger kun for inviterede
+Sendes låst og åbnes kun på de enheder, der er med.
+En dagbog kan skrives sammen med dem, som den, der har lavet den, inviterer. Den åbnes kun hos dem, der skriver med, og den, der inviteres senere, ser også alt fra før.
+Den første dagbog er gratis i op til 30 dage. Et 100-dages pas gælder for én dagbog. Med det ubegrænsede pas kan du lave så mange dagbøger, du vil, hver op til 365 dage. En dagbog for tre eller flere kræver det ubegrænsede pas.

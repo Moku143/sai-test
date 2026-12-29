@@ -749,3 +749,33 @@ Odtwórz to, co pobrano
 #69
 Zapisane na tym urządzeniu i w twoim iCloud
 Po ponownej instalacji aplikacji wszystko można odtworzyć z iCloud.
+Utwórz za darmo
+Linie
+Odpowiedz
+Napisz odpowiedź
+Usunąć tę odpowiedź?
+Mój kolor
+Wybierz mój kolor
+Ja
+#70
+Zaproś kogoś
+Wyślij pozostałym
+Kto go dostanie, będzie mógł pisać w nim z tobą.
+Nie ma jeszcze odpowiedzi. Możesz wysłać go ponownie tej samej osobie.
+Wysyła nowe wpisy i odpowiedzi osobom, które piszą razem.
+Otrzymany od: {1}. Można go wysłać tylko osobom, które piszą razem.
+Wysyłany zablokowany. Otworzy się tylko u osób, które piszą razem.
+Kto go dostanie, może dodawać wpisy i odpowiedzi. Zapraszać może tylko autor dziennika.
+Nowa osoba zobaczy wszystko, co dotąd napisano.
+We troje i więcej można pisać z karnetem bez limitu.
+#71
+Razem może pisać do {1} osób
+Najpierw musi ci go wysłać autor dziennika
+Pisanie w kilka osób
+Dzienniki bez limitu, każdy do 365 dni, także w kilka osób
+„{1}”: nowe: {2}, odpowiedzi: {3}
+„{1}”: odpowiedzi: {2}
+Wspólny dziennik tylko dla zaproszonych
+Wysyłany zablokowany, otwiera się tylko na urządzeniach grupy.
+Dziennik można prowadzić z osobami, które zaprosi jego autor. Otwiera się tylko na urządzeniach osób, które piszą razem, a zaproszeni później widzą też wszystko, co napisano wcześniej.
+Pierwszy dziennik jest darmowy do 30 dni. Karnet na 100 dni obejmuje jeden dziennik. Karnet bez limitu pozwala utworzyć dowolną liczbę dzienników, każdy do 365 dni. Dziennik dla trzech i więcej osób wymaga karnetu bez limitu.

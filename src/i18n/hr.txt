@@ -749,3 +749,33 @@ Vrati ono što je učitano
 #69
 Spremljeno na ovom uređaju i na vašem iCloudu
 Ako ponovno instalirate aplikaciju, sve možete vratiti s iClouda.
+Izradi besplatno
+Crte
+Odgovori
+Napiši odgovor
+Izbrisati ovaj odgovor?
+Moja boja
+Odaberi moju boju
+Ja
+#70
+Pozovi još nekoga
+Pošalji ostalima
+Tko ga primi, može pisati u njemu s vama.
+Još nema odgovora. Istoj osobi možete ga poslati ponovno.
+Šalje nove zapise i odgovore onima koji pišu zajedno.
+Primljeno od: {1}. Može se poslati samo onima koji pišu zajedno.
+Šalje se zaključan. Otvara se samo onima koji pišu zajedno.
+Tko ga primi, može pisati zapise i odgovore. Pozivati može samo onaj tko je dnevnik izradio.
+Nova osoba vidjet će sve što je dosad napisano.
+Troje ili više može pisati s neograničenim paketom.
+#71
+Zajedno može pisati najviše {1} ljudi
+Prvo vam ga mora poslati onaj tko ga je izradio
+Pisanje u više osoba
+Neograničeno dnevnika, svaki do 365 dana, i za više osoba
+„{1}”: novih: {2}, odgovora: {3}
+„{1}”: odgovora: {2}
+Zajednički dnevnik samo za pozvane
+Šalje se zaključan, otvara se samo na zajedničkim uređajima.
+Dnevnik se može pisati s osobama koje pozove onaj tko ga je izradio. Otvara se samo na uređajima onih koji pišu zajedno, a kasnije pozvani vide i sve što je napisano prije.
+Prvi dnevnik besplatan je do 30 dana. Paket od 100 dana vrijedi za jedan dnevnik. Neograničeni paket omogućuje koliko god dnevnika, svaki do 365 dana. Dnevnik za troje ili više zahtijeva neograničeni paket.

@@ -39,7 +39,7 @@ DIARI
 • Pilih tarikh, sehingga 365 hari. Satu halaman untuk setiap hari.
 • Ketik tarikh untuk membuka halamannya.
 • Pilih kulit, kertas dan fon. Tambah foto dan lukisan.
-• Bertukar diari melalui AirDrop. Diari berkunci: hanya dua orang boleh membukanya.
+• Bertukar diari melalui AirDrop. Hanya yang dijemput boleh membukanya, dan anda boleh saling membalas.
 
 PRIVASI
 • Semuanya disimpan pada peranti dan dalam iCloud anda sahaja. Tiada akaun, tiada iklan.
@@ -48,5 +48,5 @@ PRIVASI
 PAS DIARI
 • Diari pertama: percuma sehingga 30 hari
 • 100 hari: satu diari
-• Tanpa had: seberapa banyak diari, setiap satu sehingga 365 hari
+• Tanpa had: seberapa banyak diari, setiap satu sehingga 365 hari, juga untuk tiga orang atau lebih
 Bayar sekali. Tiada langganan.

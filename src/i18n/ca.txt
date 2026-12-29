@@ -749,3 +749,33 @@ Restaura el que s’ha carregat
 #69
 Es desa en aquest dispositiu i al teu iCloud
 Si tornes a instal·lar l’app, ho pots restaurar tot de l’iCloud.
+Crea’l gratis
+Línies de quadern
+Respon
+Escriu una resposta
+Vols eliminar aquesta resposta?
+El meu color
+Tria el meu color
+Jo
+#70
+Convida algú més
+Envia als altres
+Qui el rebi hi podrà escriure amb tu.
+Encara no hi ha resposta. El pots tornar a enviar a la mateixa persona.
+Envia les pàgines i respostes noves als qui el comparteixen.
+Rebut de {1}. Només es pot enviar als qui el comparteixen.
+S’envia bloquejat. Només s’obre als dispositius dels qui el comparteixen.
+Qui el rebi pot escriure pàgines i respostes. Només qui ha creat el diari pot convidar.
+Qui s’hi afegeixi veurà tot el que s’ha escrit fins ara.
+Tres o més persones el poden compartir amb el passi il·limitat.
+#71
+El poden compartir fins a {1} persones
+Qui ha creat aquest diari te l’ha d’enviar primer
+Compartir entre uns quants
+Diaris sense límit, fins a 365 dies cadascun, per compartir entre uns quants
+«{1}»: {2} noves, respostes: {3}
+«{1}»: respostes: {2}
+Diaris compartits, només amb invitació
+S’envia bloquejat i només s’obre als dispositius que el comparteixen.
+Un diari es pot compartir amb les persones que convidi qui l’ha creat. Només s’obre als dispositius dels qui el comparteixen, i qui s’hi afegeix més tard també veu tot el que s’havia escrit abans.
+El primer diari és gratuït fins a 30 dies. Un passi de 100 dies val per a un diari. Amb el passi il·limitat pots crear tants diaris com vulguis, fins a 365 dies cadascun. Un diari compartit entre tres o més persones necessita el passi il·limitat.

@@ -749,3 +749,33 @@ Gjenopprett det som ble hentet
 #69
 Lagres på denne enheten og i din iCloud
 Hvis du installerer appen på nytt, kan du gjenopprette fra iCloud.
+Lag gratis
+Linjer
+Svar
+Skriv et svar
+Slette dette svaret?
+Min farge
+Velg min farge
+Meg
+#70
+Inviter en ny
+Send til de andre
+Den som får den, kan skrive i den sammen med deg.
+Ingen svar ennå. Du kan sende den til samme person igjen.
+Sender nye sider og svar til dem som skriver med.
+Mottatt fra {1}. Den kan bare sendes til dem som skriver med.
+Sendes låst. Åpnes bare hos dem som skriver med.
+Den som får den, kan skrive sider og svar. Bare den som har laget dagboken, kan invitere.
+En ny person ser alt som er skrevet til nå.
+Tre eller flere kan skrive med det ubegrensede passet.
+#71
+Opptil {1} personer kan skrive sammen
+Den som har laget dagboken, må sende den til deg først
+Skriv sammen med flere
+Ubegrenset antall dagbøker, opptil 365 dager hver, også med flere
+«{1}»: {2} nye, svar: {3}
+«{1}»: svar: {2}
+Felles dagbøker bare for inviterte
+Sendes låst og åpnes bare på enheter som er med.
+En dagbok kan skrives sammen med dem som den som har laget den, inviterer. Den åpnes bare hos dem som skriver med, og den som inviteres senere, ser også alt fra før.
+Den første dagboken er gratis i opptil 30 dager. Et 100-dagerspass gjelder for én dagbok. Med det ubegrensede passet kan du lage så mange dagbøker du vil, hver opptil 365 dager. En dagbok for tre eller flere krever det ubegrensede passet.
