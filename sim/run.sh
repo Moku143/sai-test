@@ -12,7 +12,7 @@ C="$(cat lab/sim/page.js)"; ID=app.readwood.ios
 VP=''; film(){ [ -z "$VP" ] || { kill -INT $VP; sleep 2; }; VP=''; [ -z "$1" ] || { xcrun simctl io $U recordVideo --codec h264 --force $OUT/$1.mp4 >/dev/null 2>&1 & VP=$!; sleep 2; }; }
 start; step used "(()=>{const s=localStorage;s.setItem('sai-lang','ko');s.setItem('sai-consent','{\"v\":4}');for(const k of ['sai-tutorial-v1','sai-tutorial-v2','sai-guide-spine','sai-guide-cover','sai-hint-v4','rw-shelf149'])s.setItem(k,'1');s.setItem('rw-theme','light');s.setItem('sai-myname','하늘');s.setItem('sai-shelf-saved',JSON.stringify([{style:'oak',base:true,tint:{},name:'오크'}]));return 1})()" 1
 echo "" > "$PUB/step.txt"; xcrun simctl terminate $U $ID; sleep 2; start
-step ver "[SAI_VER,!!window.RWGLASS,window.RWGLASS&&RWGLASS.live.size,matchMedia('(prefers-reduced-transparency: reduce)').matches]" 1; step js "$C" 1; step make "__make()" 9
+step ver "[SAI_VER,!!window.RWGLASS,window.RWGLASS&&RWGLASS.live.size,matchMedia('(prefers-reduced-transparency: reduce)').matches,Capacitor.isNativePlatform(),document.documentElement.classList.contains('native-nav'),window.RWGLASS&&RWGLASS.ready()]" 1; step js "$C" 1; step make "__make()" 9
 step go "(RWDATED.goDay('2027-01-02'),1)" 4; shot d_rest
 # 1. one page or two: held, carried to the other, let go
 A=$(pt "document.querySelector('#dvSeg [data-m=one]')"); Q=$(pt "document.querySelector('#dvSeg [data-m=two]')"); AX=${A% *}; Y=${A#* }; QX=${Q% *}; say "seg $A / $Q"
