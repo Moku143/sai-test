@@ -1,6 +1,6 @@
 # 책일기의 책 찾기 서버 (Cloudflare Workers, 무료 플랜: 하루 10만 요청).
 # 하는 일 하나: 앱이 보낸 바코드 번호를 예스24 Open API에 대신 물어보고 답을 줄여서 돌려줌. 키는 여기에만 있고 앱에는 없음.
-# 올리기: Actions → "Book server" → Run workflow. CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, YES24_API_KEY secret이 있어야 함.
+# 올리는 법: README.md. 키를 두는 곳(KV "book-diary-keys", 이름 KEYS)은 올릴 때 찾아서 붙임.
 name = "book-diary"
 main = "src/index.js"
 compatibility_date = "2025-09-01"

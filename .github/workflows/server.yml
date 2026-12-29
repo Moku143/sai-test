@@ -1,50 +1,52 @@
 name: Book server
-# 책 찾기 서버(server/)를 Cloudflare Workers에 올림. 손으로만 돌림: Actions → Book server → Run workflow → "deploy" 켜기.
-# 필요한 secret: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, YES24_API_KEY. 값은 기록에 남지 않음.
+# 책 찾기 서버(server/)의 시험, 그리고 올라가 있는 서버에 예스24 키를 건네주고 책 네 권을 물어보기. 손으로만 돌림.
+# 서버를 올리는 권한(Cloudflare)은 다른 저장소의 secret에 있어서, 올리기는 그쪽에서 함: server/README.md
+# 필요한 secret: YES24_API_KEY. 값은 기록에 남지 않고 서버로만 감. 서버는 깃허브가 서명한 신분증으로 이 파일임을 확인함.
 on:
   workflow_dispatch:
     inputs:
-      deploy:
-        description: Cloudflare에 올리기 (끄면 시험만)
+      url:
+        description: 서버 주소 (비우면 시험만)
+        type: string
+        default: ''
+      key:
+        description: 예스24 키 건네주기 (끄면 물어보기만)
         type: boolean
-        default: false
+        default: true
 permissions:
   contents: read
 concurrency: book-server
 jobs:
-  server:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: server
-    env:
-      WRANGLER_SEND_METRICS: "false"
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Test
-        run: node --test test/*.test.js
-      - name: Are the secrets there?
+      - run: cd server && node --test test/*.test.js
+  key:
+    needs: test
+    if: ${{ inputs.url != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      U: ${{ inputs.url }}
+    steps:
+      - name: The address
+        run: printf '%s' "$U" | grep -qE '^https://book-diary\.[a-z0-9-]+\.workers\.dev$' || { echo "::error::not the address of the book server"; exit 1; }
+      - name: Hand over the key
+        if: ${{ inputs.key }}
         env:
-          A: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
-          B: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
-          C: ${{ secrets.YES24_API_KEY != '' }}
-        run: echo "CLOUDFLARE_API_TOKEN $A · CLOUDFLARE_ACCOUNT_ID $B · YES24_API_KEY $C"
-      - name: Deploy
-        if: ${{ inputs.deploy }}
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           YES24_API_KEY: ${{ secrets.YES24_API_KEY }}
         run: |
-          npm i --no-audit --no-fund --no-save wrangler@4.171.0 > /dev/null 2>&1
-          npx wrangler deploy > "$RUNNER_TEMP/out.txt" 2>&1 || { grep -iE "error|code|permission|auth" "$RUNNER_TEMP/out.txt" | head -20; exit 1; }
-          printf '%s' "$YES24_API_KEY" | npx wrangler secret put YES24_API_KEY > "$RUNNER_TEMP/key.txt" 2>&1 || { grep -iE "error" "$RUNNER_TEMP/key.txt" | head; exit 1; }
-          grep -oE 'https://[a-z0-9.-]+\.workers\.dev' "$RUNNER_TEMP/out.txt" | head -1 | tee "$RUNNER_TEMP/url.txt"
-          test -s "$RUNNER_TEMP/url.txt"
-      - name: Ask it for a book
-        if: ${{ inputs.deploy }}
+          [ -n "$YES24_API_KEY" ] || { echo "::error::no YES24_API_KEY secret"; exit 1; }
+          T=$(curl -sS -m 20 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=book-diary" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>process.stdout.write(JSON.parse(s).value))'); echo "::add-mask::$T"
+          printf '%s' "$YES24_API_KEY" | curl -sS -m 20 -X PUT --data-binary @- -H 'content-type: text/plain' -H "Authorization: Bearer $T" "$U/key" | tee "$RUNNER_TEMP/a.txt"; echo
+          grep -q '"ok":true' "$RUNNER_TEMP/a.txt"
+      - name: Ask it for books
         run: |
-          U=$(cat "$RUNNER_TEMP/url.txt"); for i in 1 2 3 4 5 6 7 8; do sleep 5; curl -s -m 10 "$U/health" | tee h.txt; echo; grep -q '"key":true' h.txt && break; done; grep -q '"key":true' h.txt
-          for b in 9788936434120 9788932917245 9784101010014 9781649374042; do curl -s -m 15 -w ' %{http_code}\n' -H 'User-Agent: Chaekilgi/check (GitHub)' "$U/v1/book/$b"; done
+          for i in $(seq 1 14); do curl -s -m 10 "$U/health" | tee "$RUNNER_TEMP/h.txt"; echo; grep -q '"key":true' "$RUNNER_TEMP/h.txt" && break; sleep 6; done; grep -q '"key":true' "$RUNNER_TEMP/h.txt"
+          n=0; for b in 9788936434120 9788932917245 9784101010014 9781649374042; do curl -s -m 15 -w ' %{http_code}\n' -H 'User-Agent: Chaekilgi/check (GitHub)' "$U/v1/book/$b" | tee "$RUNNER_TEMP/b.txt"; grep -q ' 200$' "$RUNNER_TEMP/b.txt" && n=$((n+1)); done; echo "$n of 4"; [ $n -ge 3 ]
           test "$(curl -s -o /dev/null -w '%{http_code}' "$U/v1/book/9788936434120")" = 403

@@ -1,0 +1,58 @@
+name: Book server (책일기)
+# 책일기(Moku143/sai-test)의 책 찾기 서버를 Cloudflare에 올림. 날씨 서버(purrcast)와는 이름도 저장 칸도 다른 별개의 서버이고, 그쪽은 건드리지 않음.
+# 설명: https://github.com/Moku143/sai-test/tree/main/server
+on:
+  push:
+    branches: [book-server-run]
+permissions:
+  contents: read
+concurrency: book-server
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Moku143/sai-test
+          ref: __SHA__
+          path: src
+          sparse-checkout: server
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Test
+        working-directory: src/server
+        run: node --test test/*.test.js
+      - name: The tool that puts it up
+        working-directory: src/server
+        run: npm i --no-audit --no-fund --no-save wrangler@4.171.0 > /dev/null 2>&1 && npx wrangler --version
+      - name: Put it up
+        working-directory: src/server
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::error::no Cloudflare secrets here"; exit 1; }
+          acc="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID"
+          get() { curl -s -m 20 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$@"; }
+          # a server of this name that is not ours is left alone
+          have=$(get "$acc/workers/scripts" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);console.log(!j.success?"?":j.result.some(x=>x.id==="book-diary")?"yes":"no")}catch(e){console.log("?")}})')
+          echo "a server called book-diary is there already: $have"
+          [ "$have" != "?" ] || { echo "::error::Cloudflare does not answer to this token"; exit 1; }
+          [ "$have" = no ] || [ "__AGAIN__" = yes ] || { echo "::error::the name is taken"; exit 1; }
+          # the place the key is kept
+          pick='let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const r=JSON.parse(s).result,x=Array.isArray(r)?r.find(n=>n.title==="book-diary-keys"):r;process.stdout.write(x&&x.id||"")}catch(e){}})'
+          id=$(get "$acc/storage/kv/namespaces?per_page=100" | node -e "$pick")
+          if [ -z "$id" ]; then id=$(get -X POST -H "Content-Type: application/json" -d '{"title":"book-diary-keys"}' "$acc/storage/kv/namespaces" | node -e "$pick"); echo "a place for the key: made"; else echo "a place for the key: there"; fi
+          [ -n "$id" ] || { echo "::error::no place for the key (the token needs Workers KV Storage: Edit)"; exit 1; }
+          printf '\n[[kv_namespaces]]\nbinding = "KEYS"\nid = "%s"\n' "$id" >> wrangler.toml
+          npx wrangler deploy > "$RUNNER_TEMP/out.txt" 2>&1 || { grep -iE "error|code|permission|auth" "$RUNNER_TEMP/out.txt" | head -20; exit 1; }
+          grep -oE 'https://book-diary\.[a-z0-9-]+\.workers\.dev' "$RUNNER_TEMP/out.txt" | head -1 | tee "$RUNNER_TEMP/url.txt"
+          test -s "$RUNNER_TEMP/url.txt"
+      - name: Is it there?
+        run: |
+          U=$(cat "$RUNNER_TEMP/url.txt"); for i in 1 2 3 4 5 6 7 8 9 10; do sleep 5; curl -s -m 10 "$U/health" | tee h.txt; echo; grep -q '"ok":true' h.txt && break; done; grep -q '"ok":true' h.txt
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X PUT --data x "$U/key")" = 403
