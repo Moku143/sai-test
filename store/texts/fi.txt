@@ -42,7 +42,7 @@ PÄIVÄKIRJA
 • Vaihda päiväkirjaa AirDropilla. Se on lukittu: vain kaksi henkilöä voi avata sen.
 
 TIETOSUOJA
-• Kaikki pysyy laitteellasi. Ei tiliä, ei mainoksia, ei palvelinta.
+• Kaikki pysyy laitteellasi. Ei tiliä, ei mainoksia.
 
 PÄIVÄKIRJAPASSI
 • Ensimmäinen päiväkirja: ilmainen 30 päivään asti

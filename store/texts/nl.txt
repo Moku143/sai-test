@@ -42,7 +42,7 @@ DAGBOEK
 • Wissel een dagboek uit met AirDrop. Het is vergrendeld: alleen twee personen kunnen het openen.
 
 PRIVACY
-• Alles blijft op je apparaat. Geen account, geen reclame, geen server.
+• Alles blijft op je apparaat. Geen account, geen reclame.
 
 DAGBOEKPAS
 • Eerste dagboek: gratis tot 30 dagen

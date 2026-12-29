@@ -42,7 +42,7 @@ DAGBOK
 • Byt dagbok med AirDrop. Den är låst: bara två personer kan öppna den.
 
 INTEGRITET
-• Allt stannar på din enhet. Inget konto, ingen reklam, ingen server.
+• Allt stannar på din enhet. Inget konto, ingen reklam.
 
 DAGBOKSPASS
 • Första dagboken: gratis i upp till 30 dagar

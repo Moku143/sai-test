@@ -42,7 +42,7 @@ DIARY
 • Exchange a diary by AirDrop. It is locked so that only two people can open it.
 
 PRIVACY
-• Everything is stored on your device. No account, no ads, no server.
+• Everything is stored on your device. No account, no ads.
 
 DIARY PASS
 • First diary: free for up to 30 days

@@ -1,0 +1,46 @@
+# the book of the first pages (src/v100.js) in each language: From the Earth to the Moon, and a line of its second chapter (Jules Verne, 1865): language|title|line
+ko|지구에서 달까지|여러분 가운데 달을 보지 못한 분은 없습니다
+en|From the Earth to the Moon|Every one of you has seen the Moon
+ja|地球から月へ|皆さんの中に、月を見たことのない方はいません
+zh-Hans|从地球到月球|各位当中，没有人没见过月亮
+zh-Hant|從地球到月球|各位當中，沒有人沒見過月亮
+es|De la Tierra a la Luna|No hay entre ustedes quien no haya visto la Luna
+fr|De la Terre à la Lune|Il n’est aucun de vous, braves collègues, qui n’ait vu la Lune
+de|Von der Erde zum Mond|Es gibt keinen unter Ihnen, der den Mond nicht gesehen hat
+it|Dalla Terra alla Luna|Non c’è nessuno tra voi che non abbia visto la Luna
+pt-BR|Da Terra à Lua|Não há entre vocês quem não tenha visto a Lua
+pt-PT|Da Terra à Lua|Não há entre vós quem não tenha visto a Lua
+nl|Van de aarde naar de maan|Er is niemand onder u die de maan niet heeft gezien
+sv|Från jorden till månen|Det finns ingen bland er som inte har sett månen
+da|Fra Jorden til Månen|Der er ingen iblandt jer, som ikke har set Månen
+nb|Fra jorden til månen|Det er ingen blant dere som ikke har sett månen
+fi|Maasta kuuhun|Teidän joukossanne ei ole ketään, joka ei olisi nähnyt kuuta
+pl|Z Ziemi na Księżyc|Nie ma wśród was nikogo, kto by nie widział Księżyca
+cs|Ze Země na Měsíc|Není mezi vámi nikdo, kdo by neviděl Měsíc
+sk|Zo Zeme na Mesiac|Niet medzi vami nikoho, kto by nevidel Mesiac
+hu|Utazás a Holdba|Nincs önök között senki, aki ne látta volna a Holdat
+ro|De la Pământ la Lună|Nu e nimeni printre voi care să nu fi văzut Luna
+hr|Od Zemlje do Mjeseca|Nema među vama nikoga tko nije vidio Mjesec
+sl|Z Zemlje na Luno|Med vami ni nikogar, ki ne bi videl Lune
+el|Από τη Γη στη Σελήνη|Δεν υπάρχει κανείς ανάμεσά σας που να μην έχει δει τη Σελήνη
+ru|С Земли на Луну|Среди вас нет никого, кто не видел бы Луны
+uk|Із Землі на Місяць|Немає серед вас нікого, хто не бачив би Місяця
+tr|Aya Yolculuk|Aranızda Ay’ı görmemiş tek bir kişi yoktur
+ar|من الأرض إلى القمر|ليس بينكم من لم يرَ القمر
+he|מן הארץ אל הירח|אין ביניכם איש שלא ראה את הירח
+ur|زمین سے چاند تک|آپ میں کوئی ایسا نہیں جس نے چاند نہ دیکھا ہو
+hi|पृथ्वी से चंद्रमा तक|आप में ऐसा कोई नहीं जिसने चाँद न देखा हो
+bn|পৃথিবী থেকে চাঁদে|আপনাদের মধ্যে এমন কেউ নেই যিনি চাঁদ দেখেননি
+mr|पृथ्वीपासून चंद्रापर्यंत|तुमच्यापैकी चंद्र न पाहिलेला कोणीही नाही
+gu|પૃથ્વીથી ચંદ્ર સુધી|તમારામાંથી એવું કોઈ નથી જેણે ચંદ્ર ન જોયો હોય
+pa|ਧਰਤੀ ਤੋਂ ਚੰਦ ਤੱਕ|ਤੁਹਾਡੇ ਵਿੱਚੋਂ ਅਜਿਹਾ ਕੋਈ ਨਹੀਂ ਜਿਸ ਨੇ ਚੰਦ ਨਾ ਦੇਖਿਆ ਹੋਵੇ
+or|ପୃଥିବୀରୁ ଚନ୍ଦ୍ର ପର୍ଯ୍ୟନ୍ତ|ଆପଣମାନଙ୍କ ମଧ୍ୟରେ ଚନ୍ଦ୍ର ଦେଖି ନ ଥିବା କେହି ନାହାନ୍ତି
+ta|பூமியிலிருந்து சந்திரனுக்கு|உங்களில் நிலவைப் பார்க்காதவர் யாரும் இல்லை
+te|భూమి నుండి చంద్రుడి వరకు|మీలో చంద్రుడిని చూడని వారు ఎవరూ లేరు
+kn|ಭೂಮಿಯಿಂದ ಚಂದ್ರನವರೆಗೆ|ನಿಮ್ಮಲ್ಲಿ ಚಂದ್ರನನ್ನು ನೋಡದವರು ಯಾರೂ ಇಲ್ಲ
+ml|ഭൂമിയിൽ നിന്ന് ചന്ദ്രനിലേക്ക്|നിങ്ങളിൽ ചന്ദ്രനെ കാണാത്തവർ ആരുമില്ല
+th|จากโลกสู่ดวงจันทร์|ในหมู่พวกท่าน ไม่มีใครที่ไม่เคยเห็นดวงจันทร์
+vi|Từ Trái Đất đến Mặt Trăng|Trong các bạn, không ai là chưa từng thấy Mặt Trăng
+id|Dari Bumi ke Bulan|Kalian semua pasti pernah melihat Bulan
+ms|Dari Bumi ke Bulan|Tiada seorang pun antara kamu yang belum pernah melihat Bulan
+ca|De la Terra a la Lluna|No hi ha ningú entre vosaltres que no hagi vist la Lluna

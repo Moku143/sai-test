@@ -42,7 +42,7 @@ DIARIO
 • Scambia un diario con AirDrop. È bloccato: possono aprirlo solo due persone.
 
 PRIVACY
-• Tutto è salvato sul tuo dispositivo. Nessun account, nessuna pubblicità, nessun server.
+• Tutto è salvato sul tuo dispositivo. Nessun account, nessuna pubblicità.
 
 PASS DIARIO
 • Primo diario: gratis fino a 30 giorni

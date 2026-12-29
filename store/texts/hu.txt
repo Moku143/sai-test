@@ -42,7 +42,7 @@ NAPLÓ
 • Cseréljen naplót AirDroppal. Zárolva van: csak két ember nyithatja meg.
 
 ADATVÉDELEM
-• Minden az eszközén marad. Nincs fiók, nincs reklám, nincs szerver.
+• Minden az eszközén marad. Nincs fiók, nincs reklám.
 
 NAPLÓBÉRLET
 • Első napló: 30 napig ingyenes

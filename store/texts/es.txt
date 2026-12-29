@@ -42,7 +42,7 @@ DIARIO
 • Intercambia un diario por AirDrop. Está bloqueado: solo dos personas pueden abrirlo.
 
 PRIVACIDAD
-• Todo se guarda en tu dispositivo. Sin cuenta, sin anuncios, sin servidor.
+• Todo se guarda en tu dispositivo. Sin cuenta ni anuncios.
 
 PASE DE DIARIO
 • Primer diario: gratis hasta 30 días

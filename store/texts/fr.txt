@@ -42,7 +42,7 @@ JOURNAL
 • Échangez un journal par AirDrop. Il est verrouillé : seules deux personnes peuvent l’ouvrir.
 
 CONFIDENTIALITÉ
-• Tout est stocké sur votre appareil. Sans compte, sans publicité, sans serveur.
+• Tout est stocké sur votre appareil. Sans compte ni publicité.
 
 PASS JOURNAL
 • Premier journal : gratuit jusqu’à 30 jours

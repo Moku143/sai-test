@@ -42,7 +42,7 @@ DIARI
 • Intercanvieu un diari per AirDrop. Està bloquejat: només el poden obrir dues persones.
 
 PRIVACITAT
-• Tot es queda al teu dispositiu. Sense compte, sense anuncis, sense servidor.
+• Tot es queda al teu dispositiu. Sense compte ni anuncis.
 
 PASSI DE DIARIS
 • Primer diari: gratuït fins a 30 dies

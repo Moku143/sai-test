@@ -20,7 +20,8 @@ function showLast(){try{const box=document.getElementById('settings');if(!box||b
 if(typeof SAI_SHOWN==='undefined')addEventListener('click',()=>setTimeout(showLast,350),true);   // (v161: kept, no longer shown under the settings)
 
 if(typeof caseThumb!=='function')return;
-const TKEY='rw-thumbs1';let store={};try{store=JSON.parse(localStorage.getItem(TKEY)||'{}')||{}}catch(e){store={}}
+const TKEY='rw-thumbs2';try{localStorage.removeItem('rw-thumbs1')}catch(e){}   // (v163: real books in the little bookcase, drawn anew)
+let store={};try{store=JSON.parse(localStorage.getItem(TKEY)||'{}')||{}}catch(e){store={}}
 const save=()=>{const ks=Object.keys(store).sort((a,b)=>store[b].t-store[a].t);for(const k of ks.slice(24))delete store[k];
   for(let n=0;n<5;n++){try{localStorage.setItem(TKEY,JSON.stringify(store));return}catch(e){const old=Object.keys(store).sort((a,b)=>store[a].t-store[b].t);if(!old.length)return;for(const k of old.slice(0,Math.ceil(old.length/2)))delete store[k]}}};
 const keyOf=(look,size)=>JSON.stringify([look.pat,look.fc,look.fb,look.bc,look.lh,size]),wait=ms=>new Promise(r=>setTimeout(r,ms));

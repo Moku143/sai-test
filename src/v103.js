@@ -123,12 +123,12 @@ if(typeof buildCaseModel==='function')buildCaseModel=function(){const R=$i('case
   const put=(b,w,h,turn,sh)=>{const f=look(document.createElement('i'),b.cls,w,h,sh,b.color);f.style.marginLeft=-w/2+'px';f.style.marginTop=-h/2+'px';f.style.transform=`translate3d(${b.x+b.w/2-W/2}px,${b.y+b.h/2-H/2}px,${b.z+b.d/2-D/2}px) ${turn}`;L.push(f)};
   const side={right:b=>put(b,b.d,b.h,`rotateY(90deg) translateZ(${b.w/2}px)`,.28),left:b=>put(b,b.d,b.h,`rotateY(-90deg) translateZ(${b.w/2}px)`,.28),top:b=>put(b,b.w,b.d,`rotateX(90deg) translateZ(${b.h/2}px)`,-.08),foot:b=>put(b,b.w,b.d,`rotateX(-90deg) translateZ(${b.h/2}px)`,.55)};
   // several fronts in one plane: a plain sheet at that depth, the pieces laid on it
-  const sheet=(P,x,y,w,h,z)=>{const s=document.createElement('i');s.className='cs';s.style.cssText=`width:${w}px;height:${h}px;transform:translate3d(${x-W/2}px,${y-H/2}px,${z-D/2}px)`;for(const b of P){const f=look(document.createElement('i'),b.cls,b.w,b.h,0,b.color);f.style.left=b.x-x+'px';f.style.top=b.y-y+'px';s.append(f)}L.push(s)};
+  const sheet=(P,x,y,w,h,z)=>{const s=document.createElement('i');s.className='cs';s.style.cssText=`width:${w}px;height:${h}px;transform:translate3d(${x-W/2}px,${y-H/2}px,${z-D/2}px)`;for(const b of P){const f=look(document.createElement('i'),b.cls,b.w,b.h,0,b.color);f.style.left=b.x-x+'px';f.style.top=b.y-y+'px';if(b.src)f.style.background=`linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.08) 28%,rgba(0,0,0,0) 62%,rgba(0,0,0,.24)),url("${b.src}") center/100% 100%`;s.append(f)}L.push(s)};
   const wood=B.filter(b=>b.cls==='frame'),books=B.filter(b=>b.cls==='book');
   for(const b of B)if(b.cls==='back')put(b,b.w,b.h,`translateZ(${b.d/2}px)`,0);
   for(const b of wood){const up=b.h>b.w,edge=b.x===0||b.x+b.w===W;if(up){side.left(b);side.right(b);if(edge){side.top(b);side.foot(b)}}else{side.top(b);side.foot(b)}}
   const bays=new Map();books.forEach((b,i)=>{const p=books[i-1],n=books[i+1],by=(q,gap)=>q&&Math.abs(q.y+q.h-b.y-b.h)<.01&&gap<1.2&&q.h>=b.h-.3;   // (a neighbour that hides this side)
-    const k=Math.round(b.y+b.h)+(b.x<W/2?'l':'r');(bays.get(k)||bays.set(k,[]).get(k)).push(b);side.top(b);if(!by(n,n?n.x-b.x-b.w:9))side.right(b);if(p&&p.x<b.x&&Math.abs(p.y+p.h-b.y-b.h)<.01&&(p.x<W/2)===(b.x<W/2)&&!by(p,b.x-p.x-p.w))side.left(b)});
+    const k=Math.round(b.y+b.h)+(b.x<W/2?'l':'r');(bays.get(k)||bays.set(k,[]).get(k)).push(b);side.top(b.page?{...b,color:b.page}:b);if(!by(n,n?n.x-b.x-b.w:9))side.right(b);if(p&&p.x<b.x&&Math.abs(p.y+p.h-b.y-b.h)<.01&&(p.x<W/2)===(b.x<W/2)&&!by(p,b.x-p.x-p.w))side.left(b)});
   for(const P of bays.values()){const x=P[0].x,y=Math.min(...P.map(b=>b.y)),e=P[P.length-1];sheet(P,x,y,e.x+e.w-x,e.y+e.h-y,P[0].z+P[0].d)}
   sheet(wood,0,0,W,H,D);
   // (v157: and it can be turned all the way round now: the back of it, one board over all)

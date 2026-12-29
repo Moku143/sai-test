@@ -42,7 +42,7 @@ DNEVNIK
 • Izmenjujte dnevnik z AirDropom. Zaklenjen je: odpreta ga samo dve osebi.
 
 ZASEBNOST
-• Vse ostane v vaši napravi. Brez računa, brez oglasov, brez strežnika.
+• Vse ostane v vaši napravi. Brez računa in brez oglasov.
 
 PAKET ZA DNEVNIKE
 • Prvi dnevnik: brezplačno do 30 dni

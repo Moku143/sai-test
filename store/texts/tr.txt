@@ -42,7 +42,7 @@ GÜNLÜK
 • AirDrop ile günlük paylaşın. Kilitlidir: yalnızca iki kişi açabilir.
 
 GİZLİLİK
-• Her şey cihazınızda kalır. Hesap yok, reklam yok, sunucu yok.
+• Her şey cihazınızda kalır. Hesap yok, reklam yok.
 
 GÜNLÜK HAKKI
 • İlk günlük: 30 güne kadar ücretsiz
