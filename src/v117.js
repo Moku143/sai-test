@@ -1,19 +1,29 @@
 
-// ===== v167 — glass under the finger: choices side by side, switches, sliders =====
-// 사용자(12월 29일 17:48): "오픈소스 스킬 찾아서 적용 가능할까? 아이폰 처럼 유리질감 추가한다던데" → (전후 사진을 보고, 18:33) "괜찮은거 같은데 모든 ui에 설정하고 유리질감이나
-//   그런거 잘 표현해줘 ui오류 없는지도 전부 체크해주고"
-// The buttons at the top and the bar at the foot are the phone's own glass (BookScan.swift). What the page itself draws under a finger gets glass here, the way the phone's
-// own controls have it since iOS 26: the mark of a choice is a lens that the words bend in at its rim and that can be carried to the next choice; the knob of a switch and
-// of a slider is white while it lies and glass while it is held. Apple's rule is kept (Human Interface Guidelines, Materials): glass for what is pressed and what
-// leads somewhere, never for what is read. The engine is gentpan's (src/lg.js, MIT); the control underneath stays the page's own button or input, so a screen reader,
-// a keyboard and every handler of the app find what they found before. A phone asked for less transparency or more contrast keeps the plain controls.
+// ===== v167, without its filter since v169 — what a finger chooses, turns and carries: choices side by side, switches, sliders =====
+// 사용자(12월 29일 17:48): "오픈소스 스킬 찾아서 적용 가능할까? 아이폰 처럼 유리질감 추가한다던데" → (18:33) "괜찮은거 같은데 모든 ui에 설정하고 유리질감이나 그런거 잘 표현해줘
+//   ui오류 없는지도 전부 체크해주고" → (실제 아이폰, 22:09~23:32) "버튼이 계속 깨지는데?" "유리 버튼들이 뭔가 계쏙 타닥타닥 꺠져" "봐바 버튼이 계속 깨져"
+// The buttons at the top and the bar at the foot are the phone's own glass (BookScan.swift). What the page itself draws under a finger moves the way the phone's own controls
+// do since iOS 26: the mark of a choice is a lens that slides to the choice, grows a little while it is held and can be carried to the next choice; the knob of a switch and
+// of a slider grows a little while it is held. The control underneath stays the page's own button or input, so a screen reader, a keyboard and every handler of the app find
+// what they found before. A phone asked for less transparency or more contrast keeps the plain controls.
 (()=>{
-const G=window.RWLG;if(!G||!window.ResizeObserver||!window.MutationObserver||!window.PointerEvent)return;
+// v169: NO FILTER. v167 bent the rim of each lens and knob with an SVG filter (feDisplacementMap from an feImage; gentpan's engine). It was right in Chromium, in WebKitGTK
+// at two pixels a point and in the iPhone simulator — and broken on a real iPhone (13 Pro, iOS 27.2): a lens that had moved stayed half drawn, and whenever one control moved,
+// every other lens on the screen was drawn broken on every second frame (the map is decoded anew for each change, and for that frame there is none). The user's recording of
+// 23:31 shows it. What is left needs nothing a phone could draw differently: a layer cut to the lens (clip-path), a rim of light (box-shadow), and springs.
+if(!window.ResizeObserver||!window.MutationObserver||!window.PointerEvent)return;
 const asked=q=>!!window.matchMedia&&matchMedia(q).matches;if(asked('(prefers-reduced-transparency: reduce)')||asked('(prefers-contrast: more)'))return;
 // In the app the glass comes where the phone draws glass of its own (iOS 26 on: src/v83.js marks the page with native-nav once the phone has answered); an older
 // iPhone keeps the plain controls, as its own system does, and nothing here was tried on its WebKit. A browser (the tests) has it always.
 const ROOT=document.documentElement,APP=!!(window.Capacitor&&typeof Capacitor.isNativePlatform==='function'&&Capacitor.isNativePlatform()),ready=()=>!APP||ROOT.classList.contains('native-nav');
-const {createGlass,createSpring}=G,B=16,lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),live=new Set();
+const still=()=>!!window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+// a spring: stiffness and damping, mass one; it tells its place and its speed at every frame and comes to rest by itself
+function createSpring(first,tell,o){const k=(o&&o.stiffness)||420,c=(o&&o.damping)||30;let x=first,v=0,to=first,raf=0,last=0;
+  const step=t=>{const dt=Math.min(.25,Math.max(.001,(t-last)/1000));last=t;   // (the clock's own time, also when frames come slowly: it arrives when it should, in fewer pictures)
+    const n=Math.max(1,Math.ceil(dt/.004)),h=dt/n;for(let i=0;i<n;i++){v+=(-k*(x-to)-c*v)*h;x+=v*h}
+    if(Math.abs(x-to)<.0008&&Math.abs(v)<.008){x=to;v=0;raf=0;tell(x,v);return}tell(x,v);raf=requestAnimationFrame(step)};
+  return {set(t,q){to=t;if(q&&q.immediate||still()){cancelAnimationFrame(raf);raf=0;x=t;v=0;tell(x,v);return}if(!raf){last=performance.now();raf=requestAnimationFrame(step)}},get value(){return x},get target(){return to},stop(){cancelAnimationFrame(raf);raf=0}}}
+const B=16,lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),live=new Set();
 const alpha=c=>{const m=/rgba?\(([^)]+)\)/.exec(c||'');if(!m)return 1;const p=m[1].split(/[\s,\/]+/).filter(Boolean);return p.length>3?parseFloat(p[3]):1};
 // (its own kind of element: the app has rules for every i, b and span inside a row)
 const el=(cls,into)=>{const e=document.createElement('lg-x');e.className=cls;e.setAttribute('aria-hidden','true');if(into)into.append(e);return e};
@@ -31,33 +41,31 @@ function seg(box){
     for(const b of T)b.style.removeProperty('transition');return alpha(r.bg)>.05&&a.backgroundImage==='none'?r:null}
   if(kids().length<2||box.scrollWidth>box.clientWidth+2)return null;let look=read();if(!look)return null;
   box.classList.add('lg');if(getComputedStyle(box).position==='static')box.style.position='relative';
-  const sh=el('lg-shadow'),ref=el('lg-ref'),glass=createGlass(ref,{clip:true,hidden:true,refraction:8,bezel:.42,curvature:4,chroma:0,specular:.65,specularWidth:1.5});
-  // (no splitting of colours in this lens: on the phone's WebKit at three pixels to a point the three colours did not end on the same row, which left a red hair
-  //  under an amber lens and a coloured edge on the words in it — seen in the virtual iPhone, iOS 26.2)
-  let L=[],x=0,v=0,p=0,hold=null,dead=false,shown=false,due=0,bezel=.42;const idx=()=>L.findIndex(isOn);
+  const sh=el('lg-shadow'),ref=el('lg-ref'),rim=el('lg-rim');ref.style.visibility='hidden';rim.style.opacity='0';
+  let L=[],x=0,v=0,p=0,hold=null,dead=false,shown=false,due=0,RW=0,RH=0;const idx=()=>L.findIndex(isOn);
   const at=t=>{const n=L.length-1,i=clamp(Math.floor(t),0,n),j=Math.min(n,i+1),f=clamp(t-i,0,1),a=L[i],b=L[j];return {l:lerp(a.offsetLeft,b.offsetLeft,f),w:lerp(a.offsetWidth,b.offsetWidth,f),t:lerp(a.offsetTop,b.offsetTop,f),h:lerp(a.offsetHeight,b.offsetHeight,f)}};
   // held, the lens is a little larger; carried, it stretches with its speed
   function render(){if(dead||!shown||!L.length)return;const q=at(x),st=Math.min(12,Math.abs(v)*2.4),w=q.w+8*p+st,h=q.h+6*p-st*.2,l=q.l+q.w/2-w/2,t=q.t+q.h/2-h/2,r=Math.min(look.rad||h/2,h/2,w/2);if(w<2||h<2)return;
-    glass.update({hidden:false,x:l+B,y:t+B,width:w,height:h,radius:r,mapWidth:Math.round(q.w),mapHeight:Math.round(q.h),mapRadius:Math.min(look.rad||q.h/2,q.h/2,q.w/2)});
-    Object.assign(sh.style,{width:w.toFixed(1)+'px',height:h.toFixed(1)+'px',borderRadius:r+'px',transform:`translate(${l.toFixed(1)}px,${t.toFixed(1)}px)`,opacity:(.28+.72*p).toFixed(3)})}
+    // the layer of chosen looks is cut to the lens (top, right, bottom, left; the layer lies B outside the row all round)
+    ref.style.visibility='';ref.style.clipPath=`inset(${(t+B).toFixed(2)}px ${Math.max(0,RW-l-B-w).toFixed(2)}px ${Math.max(0,RH-t-B-h).toFixed(2)}px ${(l+B).toFixed(2)}px round ${r.toFixed(2)}px)`;
+    for(const e of [sh,rim])Object.assign(e.style,{width:w.toFixed(1)+'px',height:h.toFixed(1)+'px',borderRadius:r+'px',transform:`translate(${l.toFixed(1)}px,${t.toFixed(1)}px)`});
+    sh.style.opacity=(.28+.72*p).toFixed(3);rim.style.opacity='1'}
   const xs=createSpring(0,(val,vel)=>{x=val;v=vel;render()},{stiffness:420,damping:30}),ps=createSpring(0,val=>{p=val;render()},{stiffness:600,damping:36});
-  function lay(){due=0;if(dead||!box.isConnected)return;L=kids();if(ref.parentNode!==box||sh.parentNode!==box)box.append(sh,ref);
+  function lay(){due=0;if(dead||!box.isConnected)return;L=kids();if(ref.parentNode!==box||sh.parentNode!==box||rim.parentNode!==box)box.append(sh,ref,rim);RW=box.clientWidth+2*B;RH=box.clientHeight+2*B;
     for(const b of L){b.style.setProperty('background','none','important');b.style.setProperty('box-shadow','none','important');b.style.setProperty('color',look.off,'important');b.style.setProperty('font-weight',look.offw,'important')}
     Object.assign(ref.style,{background:look.bg,color:look.ink,fontWeight:look.w,fontSize:look.fs,fontFamily:look.ff,letterSpacing:look.ls});
     // each copy is laid out as its button is: a long name breaks into two lines in the same place (a button's words wrap; in Spanish "Madera y piedra" does)
     ref.innerHTML=L.map(b=>{const c=getComputedStyle(b),fx=/flex/.test(c.display)?`display:flex;flex-direction:${c.flexDirection};align-items:${c.alignItems};justify-content:${c.justifyContent};gap:${c.gap};`:'';
       return `<lg-x style="left:${b.offsetLeft+B}px;top:${b.offsetTop+B}px;width:${b.offsetWidth}px;height:${b.offsetHeight}px;${fx}white-space:${c.whiteSpace};line-height:${c.lineHeight};padding:${c.paddingTop} ${c.paddingRight} ${c.paddingBottom} ${c.paddingLeft}">${b.innerHTML}</lg-x>`}).join('');
-    // words that fill the height (a name in two lines) would be bent by the rim: the rim is then as thin as the room they leave
-    let th=0,hm=1e4;const rg=document.createRange(),fs0=parseFloat(look.fs)||15;
+    const rg=document.createRange(),fs0=parseFloat(look.fs)||15;
     for(const c of ref.children){rg.selectNodeContents(c);let q=rg.getBoundingClientRect();const w=c.offsetWidth;
       // (one long word, bolder when chosen, may be a hair wider than its button — Finnish "Lukumuistiinpanot": it is set that much smaller, never under 85 in 100)
-      if(q.width>w-4&&w>8){c.style.fontSize=(fs0*Math.max(.85,(w-4)/q.width)).toFixed(2)+'px';q=rg.getBoundingClientRect()}
-      th=Math.max(th,q.height);hm=Math.min(hm,c.offsetHeight)}
-    if(hm<1e4&&hm>0){const bz=clamp(((hm-th)/2)/Math.max(1,Math.min(look.rad||hm/2,hm/2)),.12,.42);if(Math.abs(bz-bezel)>.02){bezel=bz;glass.update({bezel:bz})}}
-    const i=idx();if(i<0||!box.offsetWidth){shown=false;glass.update({hidden:true});sh.style.opacity='0';return}
+      if(q.width>w-4&&w>8){c.style.fontSize=(fs0*Math.max(.85,(w-4)/q.width)).toFixed(2)+'px';q=rg.getBoundingClientRect()}}
+
+    const i=idx();if(i<0||!box.offsetWidth){shown=false;ref.style.visibility='hidden';sh.style.opacity='0';rim.style.opacity='0';return}
     if(!shown){shown=true;x=i;xs.set(i,{immediate:true})}else if(!hold||!hold.moved)xs.set(i);render()}
   const ask=()=>{if(!due)due=requestAnimationFrame(lay)};
-  const mine=m=>ref.contains(m.target)||m.target===sh||m.type==='childList'&&m.target===box&&[...m.addedNodes,...m.removedNodes].every(n=>n===sh||n===ref);
+  const mine=m=>ref.contains(m.target)||m.target===sh||m.target===rim||m.type==='childList'&&m.target===box&&[...m.addedNodes,...m.removedNodes].every(n=>n===sh||n===ref||n===rim);
   const mo=new MutationObserver(R=>{if(!R.every(mine))ask()});mo.observe(box,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','aria-pressed','aria-checked','hidden']});
   const ro=new ResizeObserver(ask);ro.observe(box);
   // where between the choices a finger is (the choices may stand from right to left)
@@ -69,51 +77,52 @@ function seg(box){
     // let go over another choice: that one is taken, by its own click
     up(e,cancel){if(!hold||e.pointerId!==hold.id)return;const h=hold;hold=null;ps.set(0);if(!h.moved)return;const i=cancel?idx():Math.round(tOf(e.clientX)),b=L[i];if(b&&!isOn(b)&&!b.disabled)b.click();const j=idx();xs.set(j<0?i:j)},
     refresh(){if(dead)return;const r=read();if(r)look=r;lay()},
-    destroy(){dead=true;cancelAnimationFrame(due);mo.disconnect();ro.disconnect();xs.stop();ps.stop();glass.destroy();sh.remove();ref.remove();bare(kids());box.classList.remove('lg');box.removeEventListener('pointerdown',down);delete box.__lg},
+    destroy(){dead=true;cancelAnimationFrame(due);mo.disconnect();ro.disconnect();xs.stop();ps.stop();sh.remove();ref.remove();rim.remove();bare(kids());box.classList.remove('lg');box.removeEventListener('pointerdown',down);delete box.__lg},
     get state(){return {x,p,shown,n:L.length}},press:n=>ps.set(n),to:t=>xs.set(t)};
   box.__lg=o;lay();return o}
 
-// ---------- a switch: its knob is white while it lies and glass while it is held ----------
+// A wrapper of ours is taken away again, whatever has become of it: what it still holds takes its place (also in a piece of the page that is out of the page for the moment —
+// the writing page takes its tools out and puts them back; left wrapped, a slider was wrapped a second and a third time when it came back).
+const unwrap=root=>{if(root.parentNode)root.replaceWith(...root.childNodes);else root.remove()};
+
+// ---------- a switch: a white knob, a little larger and higher over its track while it is held ----------
 const SW='.set-sw>input[type=checkbox],.ss-tog input[type=checkbox]';
 function sw(input){
-  let root=input.parentElement;const made=!root.classList.contains('set-sw');if(made){root=document.createElement('span');input.replaceWith(root);root.append(input)}root.classList.add('lg-sw');
-  const tr=el('lg-track',root),ref=el('lg-ref',root);el('lg-fill',ref);const sh=el('lg-shadow',root),th=el('lg-thumb',root);
-  const glass=createGlass(ref,{clip:true,refraction:10,bezel:.9,curvature:3,chroma:0,specular:.7,specularWidth:1.5,mapWidth:36,mapHeight:24,mapRadius:12});
+  let root=input.parentElement;const mine=root.classList.contains('lg-sw'),made=!root.classList.contains('set-sw');if(mine){for(const e of [...root.children])if(e.tagName==='LG-X')e.remove()}else if(made){root=document.createElement('span');input.replaceWith(root);root.append(input)}root.classList.add('lg-sw');
+  const tr=el('lg-track',root),th=el('lg-thumb',root);
   let x=input.checked?1:0,v=0,p=0,was=input.checked,dead=false;
-  function render(){if(dead)return;const rtl=getComputedStyle(root).direction==='rtl',st=Math.min(10,Math.abs(v)*1.6),w=lerp(36,54,p)+st,h=lerp(24,36,p)-st*.2,c=20+24*x,left=(rtl?64-c:c)-w/2,top=14-h/2;root.style.setProperty('--p',clamp(x,0,1).toFixed(3));
-    glass.update({x:left+B,y:top+B,width:w,height:h,radius:h/2});for(const e of [th,sh])Object.assign(e.style,{width:w.toFixed(1)+'px',height:h.toFixed(1)+'px',borderRadius:(h/2).toFixed(1)+'px',transform:`translate(${left.toFixed(1)}px,${top.toFixed(1)}px)`});
-    th.style.opacity=(1-p).toFixed(3);sh.style.opacity=p.toFixed(3)}
+  function render(){if(dead)return;const rtl=getComputedStyle(root).direction==='rtl',st=Math.min(8,Math.abs(v)*1.6),w=lerp(36,44,p)+st,h=lerp(24,30,p)-st*.2,c=20+24*x,left=(rtl?64-c:c)-w/2,top=14-h/2;root.style.setProperty('--p',clamp(x,0,1).toFixed(3));
+    Object.assign(th.style,{width:w.toFixed(1)+'px',height:h.toFixed(1)+'px',borderRadius:(h/2).toFixed(1)+'px',transform:`translate(${left.toFixed(1)}px,${top.toFixed(1)}px)`});th.style.setProperty('--pp',p.toFixed(3))}
   const xs=createSpring(x,(val,vel)=>{x=val;v=vel;render()},{stiffness:420,damping:30}),ps=createSpring(0,val=>{p=val;render()},{stiffness:600,damping:36});
   const sync=()=>{root.classList.toggle('off',input.disabled);if(input.checked!==was){was=input.checked;xs.set(was?1:0)}};
   own(input,'checked',sync);input.addEventListener('change',sync);const down=()=>{if(!input.disabled)ps.set(1)};input.addEventListener('pointerdown',down);
   const mo=new MutationObserver(sync);mo.observe(input,{attributes:true,attributeFilter:['disabled','checked']});
   const o={el:input,kind:'sw',dead:()=>!input.isConnected,up(){ps.set(0)},move(){},refresh(){render()},
-    destroy(){dead=true;mo.disconnect();xs.stop();ps.stop();glass.destroy();for(const e of [tr,ref,sh,th])e.remove();delete input.checked;input.removeEventListener('change',sync);input.removeEventListener('pointerdown',down);root.classList.remove('lg-sw','off');if(made&&root.isConnected)root.replaceWith(input);delete input.__lg},
+    destroy(){dead=true;mo.disconnect();xs.stop();ps.stop();for(const e of [tr,th])e.remove();delete input.checked;input.removeEventListener('change',sync);input.removeEventListener('pointerdown',down);root.classList.remove('lg-sw','off');if(made)unwrap(root);delete input.__lg},
     get state(){return {x,p}},press:n=>ps.set(n)};
   input.__lg=o;sync();render();return o}
 
 // ---------- a slider: the same knob, on its own track ----------
 const SL='.ink input[type=range],.de-sl input[type=range]';
 function slider(input){
-  const root=document.createElement('span');root.className='lg-sl'+(input.closest('.ink')?' lg-ink':'');input.replaceWith(root);root.append(input);
-  const tr=el('lg-track',root),ref=el('lg-ref',root);el('lg-track',ref);const sh=el('lg-shadow',root),th=el('lg-thumb',root);
-  const glass=createGlass(ref,{clip:true,refraction:6,bezel:.9,curvature:3,chroma:0,specular:.7,specularWidth:1.5,mapWidth:36,mapHeight:24,mapRadius:12});let p=0,dead=false;
+  let root=input.parentElement;if(root&&root.classList.contains('lg-sl')){for(const e of [...root.children])if(e.tagName==='LG-X')e.remove()}else{root=document.createElement('span');input.replaceWith(root);root.append(input)}root.className='lg-sl'+(input.closest('.ink')?' lg-ink':'');
+  const tr=el('lg-track',root),th=el('lg-thumb',root);let p=0,dead=false;
   const val=()=>{const a=+input.min||0,b=input.max===''?100:+input.max;return b>a?clamp((+input.value-a)/(b-a),0,1):0};
-  function render(){if(dead)return;const W=root.clientWidth,Hh=root.clientHeight;if(!W||!Hh)return;const cx=18+val()*(W-36),w=lerp(36,48,p),h=lerp(24,34,p),l=cx-w/2,top=Hh/2-h/2;root.style.setProperty('--lg-f',cx.toFixed(1)+'px');
-    glass.update({x:l+B,y:top+B,width:w,height:h,radius:h/2});for(const e of [th,sh])Object.assign(e.style,{width:w.toFixed(1)+'px',height:h.toFixed(1)+'px',borderRadius:(h/2).toFixed(1)+'px',transform:`translate(${l.toFixed(1)}px,${top.toFixed(1)}px)`});
-    th.style.opacity=(1-p).toFixed(3);sh.style.opacity=p.toFixed(3)}
+  function render(){if(dead)return;const W=root.clientWidth,Hh=root.clientHeight;if(!W||!Hh)return;const cx=18+val()*(W-36),w=lerp(36,44,p),h=lerp(24,30,p),l=cx-w/2,top=Hh/2-h/2;root.style.setProperty('--lg-f',cx.toFixed(1)+'px');
+    Object.assign(th.style,{width:w.toFixed(1)+'px',height:h.toFixed(1)+'px',borderRadius:(h/2).toFixed(1)+'px',transform:`translate(${l.toFixed(1)}px,${top.toFixed(1)}px)`});th.style.setProperty('--pp',p.toFixed(3))}
   const paint=()=>{root.style.setProperty('--lg-t',input.style.getPropertyValue('--track')||'');root.classList.toggle('off',input.disabled);render()};
   const ps=createSpring(0,val=>{p=val;render()},{stiffness:600,damping:36});own(input,'value',render);input.addEventListener('input',render);const down=()=>{if(!input.disabled)ps.set(1)};input.addEventListener('pointerdown',down);
   const mo=new MutationObserver(paint);mo.observe(input,{attributes:true,attributeFilter:['style','min','max','disabled']});const ro=new ResizeObserver(render);ro.observe(root);
   const o={el:input,kind:'sl',dead:()=>!input.isConnected,up(){ps.set(0)},move(){},refresh(){paint()},
-    destroy(){dead=true;mo.disconnect();ro.disconnect();ps.stop();glass.destroy();for(const e of [tr,ref,sh,th])e.remove();delete input.value;input.removeEventListener('input',render);input.removeEventListener('pointerdown',down);if(root.isConnected)root.replaceWith(input);delete input.__lg},
+    destroy(){dead=true;mo.disconnect();ro.disconnect();ps.stop();for(const e of [tr,th])e.remove();delete input.value;input.removeEventListener('input',render);input.removeEventListener('pointerdown',down);unwrap(root);delete input.__lg},
     get state(){return {t:val(),p}},press:n=>ps.set(n)};
   input.__lg=o;paint();return o}
 
 // ---------- what is on the screen ----------
 // Windows are built when they are opened and thrown away after: what has come gets its glass, what has gone gives it back.
 function scan(){due=0;if(!ready())return;for(const o of [...live])if(o.dead()){try{o.destroy()}catch(e){console.warn('glass',e)}live.delete(o)}
-  const add=(sel,make)=>{for(const e of document.querySelectorAll(sel)){if(e.__lg||!e.getClientRects().length)continue;try{const o=make(e);if(o)live.add(o)}catch(err){console.warn('glass',err)}}};
+  // (not in what is on its way out: a page that leaves is shown as a copy of itself for a moment — src/v98.js — and the copy has the look already)
+  const add=(sel,make)=>{for(const e of document.querySelectorAll(sel)){if(e.__lg||!e.getClientRects().length||e.closest('.ap-ghost,.ap-bye'))continue;try{const o=make(e);if(o)live.add(o)}catch(err){console.warn('glass',err)}}};
   add(SEG,seg);add(SW,sw);add(SL,slider)}
 let due=0;const soon=()=>{if(!due)due=requestAnimationFrame(scan)};
 new MutationObserver(soon).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});

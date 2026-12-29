@@ -2857,29 +2857,29 @@ html.rw-rtl .dy-pg .dy-ans svg{transform:scaleX(-1)}
 .wc-any i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;background:conic-gradient(#e5484d,#f0b429,#46a758,#12a5c0,#3e63dd,#8e4ec6,#e5484d)}.wc-any.on i{background:var(--p);box-shadow:0 0 0 2px var(--rw-s2,#fff),0 0 0 4px var(--p)}.wc-any svg{width:14px;height:14px}.wc-any b{font-weight:600}
 .wc-any input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0}
 .ss-new{margin:-2px 4px 0;font-size:13px;line-height:1.45;color:var(--rw-t2);text-align:center;text-wrap:balance}.ss-new[hidden]{display:none}
-/* ===== v167 — glass under the finger (src/v117.js; the engine: src/lg.js) ===== */
+/* ===== v167, drawn anew in v169 — what a finger chooses, turns and carries (src/v117.js) =====
+   v169: nothing here is drawn through a filter any more. On a real iPhone the bent rims of v167 (an SVG filter) stayed half drawn or broke on every second frame while any
+   control moved. A lens is now a layer cut to its shape, with a rim of light over it; a knob is a white knob. */
 .lg{isolation:isolate;touch-action:pan-y}
 .lg>button{position:relative;z-index:0}
 lg-x{display:block}
-.lg-ref,.lg-shadow,.lg-thumb,.lg-track,.lg-fill{position:absolute;display:block;pointer-events:none;font-style:normal}
+.lg-ref,.lg-shadow,.lg-rim,.lg-thumb,.lg-track{position:absolute;display:block;pointer-events:none;font-style:normal}
 /* choices side by side */
 .lg>.lg-ref{inset:-16px;z-index:2}
 .lg>.lg-ref lg-x{position:absolute;display:grid;place-items:center;place-content:center;text-align:center;box-sizing:border-box;font:inherit;color:inherit;letter-spacing:inherit}
 .lg>.lg-shadow{left:0;top:0;z-index:1;box-shadow:0 8px 18px rgba(0,0,0,.24),0 1px 3px rgba(0,0,0,.18)}
+/* the rim of the lens: light along its upper edge that fades into it, a hair of light all round, a breath of shade at its foot */
+.lg>.lg-rim{left:0;top:0;z-index:3;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 48%,rgba(0,0,0,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 .5px rgba(255,255,255,.28),inset 0 -1px 1px rgba(0,0,0,.1)}
 /* a switch */
 html body .lg-sw.lg-sw.lg-sw.lg-sw{--p:0;position:relative;display:block;flex:none;width:64px;min-width:64px;height:28px;margin:0;padding:0;border:0;border-radius:14px;background:none!important;isolation:isolate;transition:none}
 html body .lg-sw>i{display:none}
 html body .lg-sw.lg-sw input{position:absolute!important;inset:0;width:100%!important;height:100%!important;margin:0!important;opacity:0!important;z-index:4;transform:none}
-.lg-sw .lg-track,.lg-sw .lg-fill{border-radius:14px;background:color-mix(in srgb,var(--lg-off),var(--rw-on,var(--rw-amber,#e2ad55)) calc(var(--p)*100%))}
-.lg-sw .lg-track{inset:0}
-.lg-sw .lg-ref{inset:-16px;background:var(--lg-under);z-index:1}
-.lg-sw .lg-fill{left:16px;top:16px;width:64px;height:28px}
-.lg-sw .lg-thumb,.lg-sl .lg-thumb{left:0;top:0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25),0 0 0 .5px rgba(0,0,0,.04);z-index:3}
-.lg-sw .lg-shadow,.lg-sl .lg-shadow{left:0;top:0;z-index:2;box-shadow:0 6px 16px rgba(0,0,0,.22),0 1px 3px rgba(0,0,0,.16);opacity:0}
+.lg-sw .lg-track{inset:0;border-radius:14px;background:color-mix(in srgb,var(--lg-off),var(--rw-on,var(--rw-amber,#e2ad55)) calc(var(--p)*100%));box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+/* the knob of a switch and of a slider: white; held, it is a little larger and stands higher (--pp: how far it is pressed) */
+.lg-sw .lg-thumb,.lg-sl .lg-thumb{--pp:0;left:0;top:0;z-index:3;background:linear-gradient(180deg,#fff,#f3f3f6);box-shadow:0 calc(1px + 4px*var(--pp)) calc(3px + 11px*var(--pp)) rgba(0,0,0,calc(.25 + .06*var(--pp))),0 0 0 .5px rgba(0,0,0,.05),inset 0 1px 0 #fff}
 .lg-sw input:focus-visible~.lg-thumb,.lg-sl input:focus-visible~.lg-thumb{outline:2px solid var(--rw-amber,#c07a1f);outline-offset:2px}
 .lg-sw.off,.lg-sl.off{opacity:.45}
-/* what the knob lies on while it is glass */
-:root{--lg-under:#ead9bd;--lg-off:rgba(255,240,220,.2)}html[data-theme=light]{--lg-under:#fbfbfd;--lg-off:rgba(120,120,128,.22)}html[data-theme=dark]{--lg-under:#dcdce2;--lg-off:rgba(120,120,128,.42)}
+:root{--lg-off:rgba(255,240,220,.2)}html[data-theme=light]{--lg-off:rgba(120,120,128,.22)}html[data-theme=dark]{--lg-off:rgba(120,120,128,.42)}
 /* a slider */
 .lg-sl{position:relative;display:block;min-width:0;height:32px;isolation:isolate}
 .ink .lg-sl{width:100%;height:44px}.de-sl .lg-sl{flex:1}
@@ -2889,8 +2889,6 @@ html body .lg-sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none
 html body .lg-sl input[type=range]::-moz-range-thumb{width:36px!important;height:36px!important;border:0!important}
 .lg-sl .lg-track{left:0;right:0;top:50%;height:6px;margin-top:-3px;border-radius:999px;background:linear-gradient(90deg,var(--rw-amber,#c07a1f) 0 var(--lg-f,0px),var(--lg-off) var(--lg-f,0px) 100%)}
 .lg-ink .lg-track{height:10px;margin-top:-5px;background:var(--lg-t,#777);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
-.lg-sl .lg-ref{inset:-16px;background:var(--lg-under);z-index:1}
-.lg-sl .lg-ref .lg-track{left:16px;right:16px}
 
 /* ---------- the large sheets: the edge of a thick pane ---------- */
 /* Light is caught along the top edge and fades into the pane; a hair of light runs round the rest. (What floats over a page — the bar, the round buttons — is the
@@ -5746,27 +5744,7 @@ function showLegal(){const box=$('legalBox')||(()=>{const d=document.createEleme
   <li>내가 쓴 일기장은 누구에게나 보낼 수 있어요. 다른 사람과 주고받은 글은 잠겨서 그 두 사람의 기기에서만 열려요. 받은 일기장은 보낸 사람에게만 다시 보낼 수 있고, 제3자에게 전달해도 열리지 않아요.</li>
   <li>앱 운영자는 기기 안의 기록을 복구할 수 없어요. 소중한 기록은 일기장 보내기 등으로 따로 보관해 주세요.</li></ul>
   <h3>오픈소스 · 글꼴</h3>
-  <ul><li>planck.js — MIT License</li><li>ONNX Runtime Web — MIT License</li><li>Phosphor Icons — MIT License</li><li>zxing-wasm (바코드 읽기) — MIT License</li><li>liquidglass (gentpan) — MIT License<details><summary>전문</summary><pre>MIT License
-
-Copyright (c) 2026 gentpan
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the &quot;Software&quot;), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.</pre></details></li><li>책 정보 — 예스24, openBD, Open Library</li><li>Capacitor · Share · Filesystem (iOS 앱) — MIT License</li><li>책 인식 모델 — 책일기 자체 학습 (바탕 신경망: torchvision MobileNetV3, BSD-3-Clause)</li><li>torchvision (MobileNetV3) — BSD 3-Clause License<details><summary>전문</summary><pre>BSD 3-Clause License
+  <ul><li>planck.js — MIT License</li><li>ONNX Runtime Web — MIT License</li><li>Phosphor Icons — MIT License</li><li>zxing-wasm (바코드 읽기) — MIT License</li><li>책 정보 — 예스24, openBD, Open Library</li><li>Capacitor · Share · Filesystem (iOS 앱) — MIT License</li><li>책 인식 모델 — 책일기 자체 학습 (바탕 신경망: torchvision MobileNetV3, BSD-3-Clause)</li><li>torchvision (MobileNetV3) — BSD 3-Clause License<details><summary>전문</summary><pre>BSD 3-Clause License
 
 Copyright (c) Soumith Chintala 2016,
 All rights reserved.
@@ -7299,7 +7277,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v168',SAI_SHOWN='1.0';
+const SAI_VER='v169',SAI_SHOWN='1.0';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -12253,778 +12231,31 @@ function choose(b,c,w){b.diary.hue=c;b.diary.hueAt=now();const s=shr(b);if(s){co
 window.RWWE={HUES,CROWD,skin,figure,choose,folk,others,shared,tap,answer,give,days,legend,called,face,under,again,mine:id=>{const e=DV.b&&DV.b.diary.entries.find(x=>x.id===id);return !!e&&byOf(DV.b,e)===ME&&may(DV.b)}};
 })();
 
-// ===== liquid glass: the engine =====
-// gentpan/liquidglass, lib "liquid-glass.js" v1.0.1 (https://github.com/gentpan/liquidglass), taken on 2026-12-29 at commit 8af3f1e. MIT; its licence is in the app's
-// licence screen (build.py) and below. Nothing in it is changed but the word "export" before its own names, so that it runs as a plain script; it is closed in a function
-// and gives window.RWLG. What the app makes with it: src/v117.js.
-/*
-MIT License
-
-Copyright (c) 2026 gentpan
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-*/
+// ===== v167, without its filter since v169 — what a finger chooses, turns and carries: choices side by side, switches, sliders =====
+// 사용자(12월 29일 17:48): "오픈소스 스킬 찾아서 적용 가능할까? 아이폰 처럼 유리질감 추가한다던데" → (18:33) "괜찮은거 같은데 모든 ui에 설정하고 유리질감이나 그런거 잘 표현해줘
+//   ui오류 없는지도 전부 체크해주고" → (실제 아이폰, 22:09~23:32) "버튼이 계속 깨지는데?" "유리 버튼들이 뭔가 계쏙 타닥타닥 꺠져" "봐바 버튼이 계속 깨져"
+// The buttons at the top and the bar at the foot are the phone's own glass (BookScan.swift). What the page itself draws under a finger moves the way the phone's own controls
+// do since iOS 26: the mark of a choice is a lens that slides to the choice, grows a little while it is held and can be carried to the next choice; the knob of a switch and
+// of a slider grows a little while it is held. The control underneath stays the page's own button or input, so a screen reader, a keyboard and every handler of the app find
+// what they found before. A phone asked for less transparency or more contrast keeps the plain controls.
 (()=>{
-/**
- * liquid-glass.js v1.0.1 - refractive "liquid glass" for the web that renders the same in Chromium,
- * WebKit (Safari, every iOS browser) and Gecko (Firefox).
- * https://github.com/gentpan/liquidglass | MIT
- *
- * The glass bends the element's OWN rendered pixels with an SVG feDisplacementMap referenced from
- * CSS `filter: url(#lens)`. `backdrop-filter: url(#lens)` would be simpler but only Chromium renders it,
- * so it is offered only as an opt-in enhancement (mode: 'backdrop').
- *
- * The displacement map is a small PNG generated at runtime from the lens shape: red/green hold the
- * horizontal/vertical bend, blue holds the rim highlight, alpha is the lens coverage. Outside the lens
- * the source passes through untouched, so text stays crisp, selectable and clickable.
- *
- * No dependencies. ES module.
- */
-
-const NS = 'http://www.w3.org/2000/svg';
-const XLINK = 'http://www.w3.org/1999/xlink';
-const NEUTRAL = 128;
-const MAX_RIM = 1.3;
-const MAP_CACHE_SIZE = 48;
-
-const DEFAULTS = Object.freeze({
-  // Lens rectangle in CSS px, relative to the filtered element's border box.
-  x: 0,
-  y: 0,
-  width: 120,
-  height: 64,
-  radius: 32,
-  // Optional overrides for the cached displacement map dimensions (0 / -1 = match lens geometry).
-  // Allows stretch/press animations to scale a cached map via feImage preserveAspectRatio="none"
-  // instead of re-encoding a new PNG every frame.
-  mapWidth: 0,
-  mapHeight: 0,
-  mapRadius: -1,
-  // Optics.
-  refraction: 18, // maximum bend at the rim, CSS px
-  bezel: 0.6, // curved rim width as a fraction of the lens half-size (min side); 1 = full dome
-  curvature: 4, // rim profile exponent: 2 = circular, 4 = squircle-like, higher = steeper rim
-  ior: 1.5, // index of refraction; shapes how quickly the bend fades from the rim inward
-  invert: false, // false = convex lens (magnifies), true = concave (content pushed outward)
-  chroma: 0.12, // colour fringe; blue bends (1 + chroma)x as far as red. 0 skips the extra passes
-  blur: 0, // frost, CSS px
-  specular: 0.45, // rim highlight 0..1. 0 skips the pass
-  specularWidth: 2, // rim highlight width, CSS px
-  lightAngle: -120, // degrees; 0 = light from the right, -90 = from the top. The lit rim is brightest, the far rim reflects dimly
-  mapScale: 0, // map pixels per CSS px; 0 = devicePixelRatio capped at 2 (auto-capped on wide surfaces)
-});
-
-// Keys that change the displacement map itself. Everything else (position, refraction, specular)
-// is a cheap attribute update on an existing filter.
-const MAP_KEYS = ['squircle', 'bezel', 'curvature', 'ior', 'invert', 'specularWidth', 'lightAngle'];
-
-const engine = detectEngine();
-
-function detectEngine() {
-  if (typeof navigator === 'undefined') return 'unknown';
-  const brands = navigator.userAgentData?.brands;
-  if (brands?.some((b) => /Chromium/.test(b.brand))) return 'blink';
-  const ua = navigator.userAgent;
-  if (/Firefox\//.test(ua)) return 'gecko';
-  // Every iOS browser is WebKit; their UAs carry CriOS/FxiOS rather than Chrome/Firefox.
-  if (/AppleWebKit\//.test(ua) && !/Chrome\/|Chromium\/|Edg\/|EdgA\/|OPR\//.test(ua)) return 'webkit';
-  return /Chrome\/|Chromium\/|Edg\/|EdgA\/|OPR\//.test(ua) ? 'blink' : 'unknown';
-}
-
-/* ------------------------------------------------------------------------------------------------ */
-/* Displacement map                                                                                   */
-/* ------------------------------------------------------------------------------------------------ */
-
-const profileCache = new Map();
-
-// Normalised bend m(s) for s = (distance from rim) / bezel in [0, 1], tabulated once per optics.
-// The glass surface height is h(s) = (1 - (1 - s)^k)^(1/k). A vertical ray hitting a surface tilted
-// by theta refracts to asin(sin(theta) / ior); the lateral offset grows with tan(theta - refracted).
-function profileTable(curvature, ior) {
-  // Below 1 the profile has no finite slope and an ior below 1 has no refraction (NaN bends).
-  curvature = Math.max(1, Number(curvature) || 1);
-  ior = Math.max(1.0001, Number(ior) || 1.5);
-  const key = `${curvature}|${ior}`;
-  let table = profileCache.get(key);
-  if (table) return table;
-  const N = 512;
-  table = new Float32Array(N + 1);
-  let max = 0;
-  for (let i = 0; i <= N; i++) {
-    const s = Math.min(i / N, 1 - 1e-6);
-    const a = Math.pow(1 - s, curvature);
-    const slope = Math.pow(1 - s, curvature - 1) * Math.pow(Math.max(1 - a, 1e-9), 1 / curvature - 1);
-    const theta = Math.atan(slope);
-    const refracted = Math.asin(Math.sin(theta) / ior);
-    const bend = Math.tan(theta - refracted);
-    table[i] = bend;
-    if (bend > max) max = bend;
-  }
-  for (let i = 0; i <= N; i++) table[i] /= max || 1;
-  table[N] = 0;
-  // Continuous curvature/IOR controls can produce thousands of distinct keys.
-  if (profileCache.size >= MAP_CACHE_SIZE) profileCache.delete(profileCache.keys().next().value);
-  profileCache.set(key, table);
-  return table;
-}
-
-/**
- * Paint the displacement map for a lens into a canvas.
- * Returns { canvas, width, height, scale }. SVG uses the canvas as a data URL and WebGL
- * uses it as a texture, so both renderers share one optical model.
- */
-function renderLensMap(options = {}, scale = 1, { opaque = false, normalizedSpecular = false } = {}) {
-  const p = { ...DEFAULTS, ...options };
-  const w = Math.max(2, Math.round(p.width * scale));
-  const h = Math.max(2, Math.round(p.height * scale));
-  if (typeof document === 'undefined') return { canvas: null, width: w, height: h, scale };
-  const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext('2d');
-  const image = ctx.createImageData(w, h);
-  const px = image.data;
-  if (opaque) {
-    // Pre-fill outside pixels with opaque neutral grey (no displacement, zero rim) so clipped
-    // filters do not need feFlood + feComposite(over) passes on every frame.
-    for (let o = 0; o < px.length; o += 4) {
-      px[o] = NEUTRAL;
-      px[o + 1] = NEUTRAL;
-      px[o + 2] = NEUTRAL;
-      px[o + 3] = 255;
-    }
-  }
-
-  const sx = p.width / w; // CSS px per map pixel (x); equals 1 / scale up to rounding
-  const sy = p.height / h;
-  const hw = p.width / 2;
-  const hh = p.height / 2;
-  const r = Math.max(0, Math.min(p.radius, hw, hh));
-  const bezel = Math.max(0.5, p.bezel * Math.min(hw, hh));
-  const table = profileTable(p.curvature, p.ior);
-  const N = table.length - 1;
-  const rimWidth = Math.max(0.5, p.specularWidth);
-  const aa = Math.max(sx, sy); // one map pixel of anti-aliasing at the rim
-  const angle = (p.lightAngle * Math.PI) / 180;
-  const lx = Math.cos(angle);
-  const ly = Math.sin(angle);
-  const dir = p.invert ? -1 : 1;
-
-  // The rounded rectangle is symmetric in both axes: compute the top-left quadrant only and mirror
-  // it, flipping the sign of the x bend across the vertical axis and of the y bend across the
-  // horizontal axis. This keeps per-frame regeneration (squish, resize) inside the frame budget.
-  const qw = Math.ceil(w / 2);
-  const qh = Math.ceil(h / 2);
-  for (let j = 0; j < qh; j++) {
-    const y = (j + 0.5) * sy - hh; // <= 0
-    for (let i = 0; i < qw; i++) {
-      const x = (i + 0.5) * sx - hw; // <= 0
-      // Signed distance to the rounded rectangle, evaluated on |p|.
-      const qx = -x - (hw - r);
-      const qy = -y - (hh - r);
-      const ox = Math.max(qx, 0);
-      const oy = Math.max(qy, 0);
-      // CSS owns the outline. Match the optical rim to its fourth-power curve
-      // and bend light along the gradient of x^4 + y^4, not the radial vector.
-      const curved = p.squircle && ox > 0 && oy > 0;
-      const corner = curved ? Math.sqrt(Math.hypot(ox * ox, oy * oy)) : Math.hypot(ox, oy);
-      const dist = corner + Math.min(Math.max(qx, qy), 0) - r; // < 0 inside
-      const alpha = Math.min(1, Math.max(0, 0.5 - dist / aa));
-      if (alpha <= 0) continue; // transparent: composited over neutral grey in the filter
-
-      // Outward normal on |p| (points away from the centre).
-      let nx;
-      let ny;
-      if (curved) {
-        const gx = ox * ox * ox;
-        const gy = oy * oy * oy;
-        const length = Math.hypot(gx, gy);
-        nx = gx / length;
-        ny = gy / length;
-      } else if (qx > 0 && qy > 0) {
-        nx = ox / corner;
-        ny = oy / corner;
-      } else if (qx > qy) {
-        nx = 1;
-        ny = 0;
-      } else {
-        nx = 0;
-        ny = 1;
-      }
-
-      const inset = Math.max(0, -dist);
-      const s = inset / bezel;
-      const m = s >= 1 ? 0 : table[Math.min(N, Math.round(s * N))];
-      // Convex glass samples from further inside (towards the centre) near the rim.
-      const k = opaque ? alpha : 1;
-      const bx = Math.round(127 * m * nx * dir * k);
-      const by = Math.round(127 * m * ny * dir * k);
-
-      // Rim highlight: a crisp line plus a softer inner glow, brightest where the rim faces the
-      // light, with a dimmer reflection on the far side. When normalizedSpecular is set (used by
-      // createGlass), the unscaled rim shape is normalised by MAX_RIM so feColorMatrix can vary
-      // specular dynamically without re-encoding the PNG.
-      const crisp = Math.max(0, 1 - inset / rimWidth);
-      const glow = Math.max(0, 1 - inset / (rimWidth * 5));
-      const baseRim = crisp * crisp + 0.3 * glow * glow;
-      const rim = normalizedSpecular ? baseRim / MAX_RIM : p.specular * baseRim;
-      const a = opaque ? 255 : Math.round(alpha * 255);
-
-      const i2 = w - 1 - i;
-      const j2 = h - 1 - j;
-      // top-left: outward normal (-nx, -ny); sample towards +x/+y (inward)
-      write(px, (j * w + i) * 4, NEUTRAL + bx, NEUTRAL + by, rimLight(rim, -nx * lx - ny * ly, k), a);
-      if (i2 !== i) write(px, (j * w + i2) * 4, NEUTRAL - bx, NEUTRAL + by, rimLight(rim, nx * lx - ny * ly, k), a);
-      if (j2 !== j) write(px, (j2 * w + i) * 4, NEUTRAL + bx, NEUTRAL - by, rimLight(rim, -nx * lx + ny * ly, k), a);
-      if (i2 !== i && j2 !== j) write(px, (j2 * w + i2) * 4, NEUTRAL - bx, NEUTRAL - by, rimLight(rim, nx * lx + ny * ly, k), a);
-    }
-  }
-  ctx.putImageData(image, 0, 0);
-  return { canvas, width: w, height: h, scale };
-}
-
-// For the rim's blue channel, `facing` is the dot product of the outward normal and light direction.
-function rimLight(rim, facing, weight = 1) {
-  const shade = 0.12 + 0.88 * (facing > 0 ? facing : -0.4 * facing);
-  return NEUTRAL + Math.round(127 * Math.min(1, rim * shade) * weight);
-}
-
-function write(px, o, r, g, b, a) {
-  px[o] = r;
-  px[o + 1] = g;
-  px[o + 2] = b;
-  px[o + 3] = a;
-}
-
-const mapCache = new Map();
-
-function mapKeyOf(p, mapW, mapH, mapR, scale, opaque) {
-  return `${mapW}|${mapH}|${mapR}|` + MAP_KEYS.map((k) => p[k]).join('|') + `|${scale}|${opaque ? 1 : 0}`;
-}
-
-// Returns { key, url, decoded, ready }. The PNG is decoded through an <img> before the filter uses
-// it: feImage loads data URLs asynchronously, and WebKit caches whatever the filter produced while
-// the image was still missing (an empty result) until the filter id changes.
-function lensMap(p, mapW, mapH, mapR, scale, opaque, key) {
-  let entry = mapCache.get(key);
-  if (entry) {
-    mapCache.delete(key); // refresh LRU position
-  } else {
-    const url = renderLensMap({ ...p, width: mapW, height: mapH, radius: mapR }, scale, { opaque, normalizedSpecular: true }).canvas.toDataURL('image/png');
-    entry = { key, url, decoded: false, ready: null };
-    const img = new Image();
-    img.src = url;
-    entry.ready = img
-      .decode()
-      .catch(() => {})
-      .then(() => {
-        entry.decoded = true;
-      });
-    if (mapCache.size >= MAP_CACHE_SIZE) mapCache.delete(mapCache.keys().next().value);
-  }
-  mapCache.set(key, entry);
-  return entry;
-}
-
-/* ------------------------------------------------------------------------------------------------ */
-/* SVG filter                                                                                         */
-/* ------------------------------------------------------------------------------------------------ */
-
-let svgRoot = null;
-
-function defsNode() {
-  if (svgRoot?.isConnected) return svgRoot.firstChild;
-  svgRoot = document.createElementNS(NS, 'svg');
-  svgRoot.setAttribute('aria-hidden', 'true');
-  svgRoot.setAttribute('width', '0');
-  svgRoot.setAttribute('height', '0');
-  // Some engines stop resolving filters inside an <svg> with display:none.
-  svgRoot.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
-  svgRoot.appendChild(document.createElementNS(NS, 'defs'));
-  document.body.appendChild(svgRoot);
-  return svgRoot.firstChild;
-}
-
-function node(name, attrs) {
-  const n = document.createElementNS(NS, name);
-  for (const k in attrs) n.setAttribute(k, attrs[k]);
-  return n;
-}
-
-const CHANNELS = [
-  '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0',
-  '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0',
-  '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0',
-];
-
-// Filter graph (all coordinates are fractions of the element box, see bendScale):
-//   map        = lens PNG over neutral grey (128 = no bend), only inside the lens rect
-//   bend       = map with R/G squeezed towards 128 where the engine scales x and y differently
-//   refracted  = feDisplacementMap(source, bend)           (x3 with per-channel scale when chroma > 0)
-//   lit        = refracted + white * (2 * map.b - 1)        (rim highlight from the blue channel)
-//   result     = (lit IN lensShape) OVER (source OUT lensShape)
-function buildGraph(filter, p, { clipped = false } = {}) {
-  filter.replaceChildren();
-  const lensRect = [];
-  const add = (name, attrs, inLens) => {
-    const n = node(name, attrs);
-    filter.appendChild(n);
-    if (inLens) lensRect.push(n);
-    return n;
-  };
-
-  let image;
-  if (clipped) {
-    // These lenses already clip outside the rounded rect via CSS clip-path or border-radius,
-    // and bake the neutral grey backing into the PNG: skip feFlood + feComposite(over) and the three
-    // trailing in/out/over composites (9-10 passes -> 4-5 passes, pixel-equivalent inside the lens).
-    image = add('feImage', { preserveAspectRatio: 'none', result: 'map' }, true);
-  } else {
-    add('feFlood', { 'flood-color': 'rgb(128,128,128)', 'flood-opacity': '1', result: 'neutral' }, true);
-    image = add('feImage', { preserveAspectRatio: 'none', result: 'lensShape' }, true);
-    add('feComposite', { in: 'lensShape', in2: 'neutral', operator: 'over', result: 'map' }, true);
-  }
-  const aspect = engine === 'webkit' ? add('feColorMatrix', { in: 'map', type: 'matrix', result: 'bend' }, true) : null;
-  const bendMap = aspect ? 'bend' : 'map';
-
-  let source = 'SourceGraphic';
-  let blur = null;
-  if (p.blur > 0) {
-    blur = add('feGaussianBlur', { in: 'SourceGraphic', result: 'frosted' });
-    source = 'frosted';
-  }
-
-  const displace = [];
-  if (p.chroma > 0) {
-    CHANNELS.forEach((values, i) => {
-      displace.push(add('feDisplacementMap', { in: source, in2: bendMap, xChannelSelector: 'R', yChannelSelector: 'G' }, true));
-      add('feColorMatrix', { type: 'matrix', values, result: `ch${i}` }, true);
-    });
-    // Premultiplied sum: exact for opaque content, which is why the glass surface needs a background.
-    add('feComposite', { in: 'ch0', in2: 'ch1', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'rg' }, true);
-    add('feComposite', { in: 'rg', in2: 'ch2', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'refracted' }, true);
-  } else {
-    displace.push(
-      add('feDisplacementMap', { in: source, in2: bendMap, xChannelSelector: 'R', yChannelSelector: 'G', result: 'refracted' }, true),
-    );
-  }
-
-  let lit = 'refracted';
-  let rim = null;
-  if (p.specular > 0) {
-    rim = add('feColorMatrix', { in: 'map', type: 'matrix', result: 'rim' }, true);
-    add('feComposite', { in: 'rim', in2: 'refracted', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'lit' }, true);
-    lit = 'lit';
-  }
-
-  if (!clipped) {
-    add('feComposite', { in: lit, in2: 'lensShape', operator: 'in', result: 'lens' }, true);
-    add('feComposite', { in: 'SourceGraphic', in2: 'lensShape', operator: 'out', result: 'outside' });
-    add('feComposite', { in: 'lens', in2: 'outside', operator: 'over' });
-  }
-  return { image, aspect, blur, displace, rim, lensRect };
-}
-
-// WebKit renders a blank element with userSpaceOnUse. With primitiveUnits="objectBoundingBox",
-// feDisplacementMap's `scale` is a fraction of the box. Each engine converts it to pixels differently:
-//   Blink:  x and y both use width
-//   WebKit: x uses width, y uses height
-//   Gecko:  x and y both use sqrt((w^2 + h^2) / 2)
-// Returns the `scale` that bends `px` pixels on both axes, plus per-axis factors (<= 1) that squeeze
-// the map's R/G channels where the engine would otherwise over-bend one axis.
-function bendScale(px, w, h) {
-  if (engine === 'webkit') {
-    const m = Math.min(w, h);
-    return { scale: (2 * px) / m, kx: m / w, ky: m / h };
-  }
-  if (engine === 'gecko') return { scale: (2 * px) / Math.sqrt((w * w + h * h) / 2), kx: 1, ky: 1 };
-  return { scale: (2 * px) / w, kx: 1, ky: 1 };
-}
-
-function setRect(n, x, y, w, h) {
-  n.setAttribute('x', x);
-  n.setAttribute('y', y);
-  n.setAttribute('width', w);
-  n.setAttribute('height', h);
-}
-
-/* ------------------------------------------------------------------------------------------------ */
-/* Controller                                                                                         */
-/* ------------------------------------------------------------------------------------------------ */
-
-// The standalone bundle and the separately imported engine share the same SVG id space.
-const filterCounter = Symbol.for('liquidglass.dev.filterCounter');
-
-/**
- * Put a glass lens on `target`.
- *
- * mode 'content' (default): bends target's own pixels. Works everywhere. Put the thing to refract
- *   INSIDE target (or a decorative copy of it). See references/patterns.md.
- * mode 'backdrop': bends what is behind target via `backdrop-filter: url()`. Chromium only; other
- *   engines get `fallback` (a plain CSS backdrop-filter) instead.
- *
- * Options: everything in DEFAULTS, plus
- *   fit: true       lens follows target's own size (x = y = 0, width/height = border box)
- *   clip: true      clip target to the lens shape (overlay-copy pattern)
- *   fallback: str   backdrop-filter used by mode 'backdrop' outside Chromium
- *   sync: true      apply updates immediately instead of on the next animation frame
- *   hidden: true    no lens at all (filter removed; with clip, the element is clipped away).
- *                   Use update({ hidden }) to hide a magnifier when the pointer leaves.
- *
- * Lens coordinates are CSS px relative to target's border box; they are converted to fractions of
- * that box internally, and the filter output is clipped to it.
- */
-function createGlass(target, options = {}) {
-  document[filterCounter] ??= 0;
-  const base = `lg${++document[filterCounter]}`;
-  const mode = options.mode ?? 'content';
-  const fallback = options.fallback ?? 'blur(12px) saturate(1.6)';
-  const p = { ...DEFAULTS, ...pick(options) };
-  const flags = { fit: !!options.fit, clip: !!options.clip, sync: !!options.sync, hidden: !!options.hidden };
-  const useBackdropURL = mode === 'backdrop' && engine === 'blink';
-  const active = mode !== 'backdrop' || useBackdropURL;
-
-  function applyFallback() {
-    const value = flags.hidden ? '' : fallback;
-    target.style.backdropFilter = value;
-    target.style.webkitBackdropFilter = value;
-  }
-  if (!active) applyFallback();
-
-  const filter = node('filter', {
-    filterUnits: 'objectBoundingBox',
-    x: 0,
-    y: 0,
-    width: 1,
-    height: 1,
-    primitiveUnits: 'objectBoundingBox',
-    // sRGB keeps 128 meaning "no bend"; the default linearRGB would shift every pixel.
-    'color-interpolation-filters': 'sRGB',
-  });
-  if (active) defsNode().appendChild(filter);
-
-  let graph = null;
-  let structure = '';
-  let wanted = ''; // key of the newest map requested
-  let requested = 0; // request counter, so a slow decode never replaces a newer map
-  let shown = { key: '', seq: -1 }; // map currently referenced by feImage
-  let version = 0;
-  let frame = 0;
-  let settleTimers = [];
-  let destroyed = false;
-  // Read the actual CSS radius on layout changes, including the circular
-  // fallback. Spring animation frames can reuse these two values.
-  function measure() {
-    const box = { width: target.offsetWidth, height: target.offsetHeight };
-    if (options.cornerFrame) {
-      const css = getComputedStyle(options.cornerFrame);
-      box.corners = {
-        radius: parseFloat(css.borderTopLeftRadius),
-        squircle: ['squircle', 'superellipse(2)'].includes(css.cornerTopLeftShape),
-      };
-    }
-    return box;
-  }
-  // For asynchronous lenses the first observer callback runs after layout,
-  // avoiding a forced layout between each pair of custom element upgrades.
-  let box;
-
-  // Filter coordinates are fractions of the element box, so every resize has to re-flush.
-  const observer = active
-    ? new ResizeObserver(() => {
-        const first = !box;
-        box = measure();
-        if (first && !frame) flush();
-        else schedule();
-      })
-    : null;
-  observer?.observe(target, { box: 'border-box' });
-
-  // Re-issue the filter id shortly after a map swap: WebKit loads its own copy of the data URL and
-  // does not repaint the filter when that load lands.
-  function settle() {
-    settleTimers.forEach(clearTimeout);
-    settleTimers = [60, 250].map((ms) => setTimeout(schedule, ms));
-  }
-
-  function show(entry, seq) {
-    if (seq <= shown.seq || !graph) return false;
-    graph.image.setAttribute('href', entry.url);
-    graph.image.setAttributeNS(XLINK, 'xlink:href', entry.url);
-    shown = { key: entry.key, seq };
-    if (engine === 'webkit') settle();
-    return true;
-  }
-
-  function flush() {
-    frame = 0;
-    if (destroyed || !active) return;
-    if (flags.hidden) {
-      if (useBackdropURL) {
-        if (target.style.backdropFilter !== '') target.style.backdropFilter = '';
-      } else if (target.style.filter !== '') {
-        target.style.filter = '';
-      }
-      if (flags.clip && target.style.clipPath !== 'inset(50%)') target.style.clipPath = 'inset(50%)';
-      return;
-    }
-    if (!box || box.width < 1 || box.height < 1) box = measure();
-    const W = box.width;
-    const H = box.height;
-    if (W < 1 || H < 1) return; // not laid out yet; the ResizeObserver will call back
-    if (flags.fit) {
-      p.x = 0;
-      p.y = 0;
-      p.width = W;
-      p.height = H;
-    }
-    if (p.width < 1 || p.height < 1) return;
-
-    // Fit only sets the geometry. A fitted backdrop can use the border-radius clip when it matches
-    // the lens. Chromium's backdrop-filter: url() can ignore clip-path's rounded corners, so
-    // blurred backdrops without a matching border-radius still need the alpha mask.
-    let clipped = flags.clip && !(useBackdropURL && p.blur > 0);
-    if (!clipped && useBackdropURL && flags.fit) {
-      const radius = Math.max(0, Math.min(p.radius, W / 2, H / 2));
-      const { borderRadius, cornerShape } = getComputedStyle(target);
-      clipped = borderRadius === `${radius}px` &&
-        (!cornerShape || cornerShape === 'round' || cornerShape === 'superellipse(1)');
-    }
-    const s = `${p.chroma > 0}|${p.blur > 0}|${p.specular > 0}|${clipped}`;
-    if (s !== structure) {
-      graph = buildGraph(filter, p, { clipped });
-      structure = s;
-      // Ignore pending decodes for the previous graph (its map may use different alpha).
-      shown = { key: '', seq: requested };
-      wanted = '';
-    }
-
-    const dpr = window.devicePixelRatio || 1;
-    const mapW = p.mapWidth > 0 ? p.mapWidth : p.width;
-    const mapH = p.mapHeight > 0 ? p.mapHeight : p.height;
-    // A CSS frame owns the optical outline, including its non-squircle fallback.
-    const optics = box.corners ? { ...p, ...box.corners } : p;
-    const mapR = box.corners?.radius ?? (p.mapRadius >= 0 ? p.mapRadius : p.radius);
-    const baseScale = p.mapScale > 0 ? p.mapScale : Math.min(dpr, 2);
-    // Wide floating surfaces (e.g. a 1376x64 bar at 2x DPR = 2752x128) cross GPU texture tile
-    // limits (>2048px) and stall Skia/OpenGL backdrop compositing on every scroll frame. Keep small
-    // buttons/controls at full 2x DPR for crisp curved rims, and step large surfaces down cleanly to
-    // 1x (or <=1536px / <=131072px) to avoid fractional-scale rim moire and texture thrashing.
-    const maxDim = Math.max(mapW, mapH, 1);
-    const area = Math.max(mapW * mapH, 1);
-    let scale = baseScale;
-    if (p.mapScale <= 0 && (maxDim * baseScale > 1024 || area * baseScale * baseScale > 131072)) {
-      scale = maxDim <= 1536 && area <= 131072 ? Math.min(baseScale, 1) : Math.min(baseScale, 1536 / maxDim, Math.sqrt(131072 / area));
-    }
-    // Snap the lens to device pixels: fractional sub-regions shimmer while the lens moves.
-    const snap = (v) => Math.round(v * dpr) / dpr;
-    const x = snap(p.x);
-    const y = snap(p.y);
-    const w = snap(p.width);
-    const h = snap(p.height);
-
-    const key = mapKeyOf(optics, mapW, mapH, mapR, scale, clipped);
-    if (wanted !== key) {
-      wanted = key;
-      const entry = lensMap(optics, mapW, mapH, mapR, scale, clipped, key);
-      const seq = ++requested;
-      if (entry.decoded) show(entry, seq);
-      // While a squish animation requests a new map every frame, show the newest map that has
-      // finished decoding (stretched to the current rect) instead of waiting for the latest one.
-      else entry.ready.then(() => !destroyed && show(entry, seq) && schedule());
-    }
-    if (flags.clip) {
-      const r = Math.min(p.radius, w / 2, h / 2);
-      const nextClip = `inset(${y}px ${W - x - w}px ${H - y - h}px ${x}px round ${r}px)`;
-      if (target.style.clipPath !== nextClip) target.style.clipPath = nextClip;
-    }
-    if (!shown.key) return; // first map not ready yet: leave the element unfiltered
-
-    for (const n of graph.lensRect) setRect(n, x / W, y / H, w / W, h / H);
-    const { scale: k, kx, ky } = bendScale(p.refraction, W, H);
-    const scales = graph.displace.length === 3 ? [k, k * (1 + p.chroma / 2), k * (1 + p.chroma)] : [k];
-    graph.displace.forEach((n, i) => n.setAttribute('scale', scales[i]));
-    if (graph.rim) {
-      const gain = 2 * MAX_RIM * p.specular;
-      const bias = (-(2 * NEUTRAL) / 255) * MAX_RIM * p.specular;
-      graph.rim.setAttribute('values', `0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 ${gain} 0 ${bias}`);
-    }
-    if (graph.aspect) {
-      graph.aspect.setAttribute('values', `${kx} 0 0 0 ${(1 - kx) / 2}  0 ${ky} 0 0 ${(1 - ky) / 2}  0 0 1 0 0  0 0 0 1 0`);
-    }
-    if (graph.blur) {
-      graph.blur.setAttribute('stdDeviation', `${p.blur / W} ${p.blur / H}`);
-      const pad = Math.ceil(p.refraction * (1 + p.chroma) + 3 * p.blur);
-      setRect(graph.blur, (x - pad) / W, (y - pad) / H, (w + 2 * pad) / W, (h + 2 * pad) / H);
-    }
-
-    // WebKit caches filter output per filter id and keeps serving it after the graph changes;
-    // a fresh id on every update forces it to re-read. Blink/Gecko repaint on attribute mutations,
-    // so keeping the id stable avoids destroying and recreating the compositor filter every frame.
-    if (!filter.id || engine === 'webkit') filter.id = `${base}-v${++version}`;
-    const ref = `url("#${filter.id}")`;
-    if (useBackdropURL) {
-      if (target.style.backdropFilter !== ref) target.style.backdropFilter = ref;
-    } else if (target.style.filter !== ref) {
-      target.style.filter = ref;
-    }
-  }
-
-  function schedule() {
-    if (destroyed || !active) return;
-    if (flags.sync) flush();
-    else if (!frame && (box || flags.hidden)) frame = requestAnimationFrame(flush);
-  }
-
-  schedule();
-
-  return {
-    /** Merge new lens geometry / optics. Moving the lens never regenerates the map. */
-    update(next = {}) {
-      const changes = pick(next);
-      const hidden = next.hidden === undefined ? flags.hidden : !!next.hidden;
-      // Skip no-op updates to avoid repainting the glass.
-      if (hidden === flags.hidden && Object.keys(changes).every((k) => changes[k] === p[k])) return;
-      Object.assign(p, changes);
-      flags.hidden = hidden;
-      if (!active && !destroyed) applyFallback();
-      else schedule();
-    },
-    /** Apply pending changes now (e.g. before measuring or taking a screenshot). */
-    flush() {
-      if (frame) cancelAnimationFrame(frame);
-      flush();
-    },
-    get params() {
-      return { ...p };
-    },
-    get filterId() {
-      return filter.id;
-    },
-    destroy() {
-      destroyed = true;
-      if (frame) cancelAnimationFrame(frame);
-      settleTimers.forEach(clearTimeout);
-      observer?.disconnect();
-      filter.remove();
-      target.style.filter = '';
-      target.style.backdropFilter = '';
-      target.style.webkitBackdropFilter = '';
-      if (flags.clip) target.style.clipPath = '';
-    },
-  };
-}
-
-function pick(o) {
-  const out = {};
-  for (const k in DEFAULTS) if (o[k] !== undefined) out[k] = o[k];
-  return out;
-}
-
-/* ------------------------------------------------------------------------------------------------ */
-/* Motion                                                                                             */
-/* ------------------------------------------------------------------------------------------------ */
-
-const reducedMotion =
-  typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-
-/**
- * Critically-damped-ish spring for lens position and squish. `onUpdate(value, velocity)` runs every
- * frame until the spring settles. Honors prefers-reduced-motion by jumping straight to the target.
- */
-function createSpring(initial, onUpdate, { stiffness = 520, damping = 38, mass = 1 } = {}) {
-  let value = initial;
-  let velocity = 0;
-  let target = initial;
-  let frame = 0;
-  let last = 0;
-
-  function step(now) {
-    // Fixed 1/120 s sub-steps: the animation keeps its duration when frames are slow or throttled,
-    // and one long frame (a background tab coming back) cannot blow the integration up.
-    let remaining = Math.min(0.1, (now - last) / 1000 || 1 / 60);
-    last = now;
-    while (remaining > 1e-6) {
-      const dt = Math.min(1 / 120, remaining);
-      const force = -stiffness * (value - target) - damping * velocity;
-      velocity += (force / mass) * dt;
-      value += velocity * dt;
-      remaining -= dt;
-    }
-    if (Math.abs(velocity) < 0.01 && Math.abs(value - target) < 0.01) {
-      value = target;
-      velocity = 0;
-      frame = 0;
-      onUpdate(value, 0);
-      return;
-    }
-    onUpdate(value, velocity);
-    frame = requestAnimationFrame(step);
-  }
-
-  return {
-    set(next, { immediate = false } = {}) {
-      target = next;
-      if (immediate || reducedMotion.matches) {
-        if (frame) cancelAnimationFrame(frame);
-        frame = 0;
-        value = next;
-        velocity = 0;
-        onUpdate(value, 0);
-        return;
-      }
-      if (!frame) {
-        last = performance.now();
-        frame = requestAnimationFrame(step);
-      }
-    },
-    get value() {
-      return value;
-    },
-    get target() {
-      return target;
-    },
-    stop() {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-    },
-  };
-}
-
-window.RWLG={createGlass,createSpring,renderLensMap,engine,DEFAULTS,reducedMotion};
-})();
-
-// ===== v167 — glass under the finger: choices side by side, switches, sliders =====
-// 사용자(12월 29일 17:48): "오픈소스 스킬 찾아서 적용 가능할까? 아이폰 처럼 유리질감 추가한다던데" → (전후 사진을 보고, 18:33) "괜찮은거 같은데 모든 ui에 설정하고 유리질감이나
-//   그런거 잘 표현해줘 ui오류 없는지도 전부 체크해주고"
-// The buttons at the top and the bar at the foot are the phone's own glass (BookScan.swift). What the page itself draws under a finger gets glass here, the way the phone's
-// own controls have it since iOS 26: the mark of a choice is a lens that the words bend in at its rim and that can be carried to the next choice; the knob of a switch and
-// of a slider is white while it lies and glass while it is held. Apple's rule is kept (Human Interface Guidelines, Materials): glass for what is pressed and what
-// leads somewhere, never for what is read. The engine is gentpan's (src/lg.js, MIT); the control underneath stays the page's own button or input, so a screen reader,
-// a keyboard and every handler of the app find what they found before. A phone asked for less transparency or more contrast keeps the plain controls.
-(()=>{
-const G=window.RWLG;if(!G||!window.ResizeObserver||!window.MutationObserver||!window.PointerEvent)return;
+// v169: NO FILTER. v167 bent the rim of each lens and knob with an SVG filter (feDisplacementMap from an feImage; gentpan's engine). It was right in Chromium, in WebKitGTK
+// at two pixels a point and in the iPhone simulator — and broken on a real iPhone (13 Pro, iOS 27.2): a lens that had moved stayed half drawn, and whenever one control moved,
+// every other lens on the screen was drawn broken on every second frame (the map is decoded anew for each change, and for that frame there is none). The user's recording of
+// 23:31 shows it. What is left needs nothing a phone could draw differently: a layer cut to the lens (clip-path), a rim of light (box-shadow), and springs.
+if(!window.ResizeObserver||!window.MutationObserver||!window.PointerEvent)return;
 const asked=q=>!!window.matchMedia&&matchMedia(q).matches;if(asked('(prefers-reduced-transparency: reduce)')||asked('(prefers-contrast: more)'))return;
 // In the app the glass comes where the phone draws glass of its own (iOS 26 on: src/v83.js marks the page with native-nav once the phone has answered); an older
 // iPhone keeps the plain controls, as its own system does, and nothing here was tried on its WebKit. A browser (the tests) has it always.
 const ROOT=document.documentElement,APP=!!(window.Capacitor&&typeof Capacitor.isNativePlatform==='function'&&Capacitor.isNativePlatform()),ready=()=>!APP||ROOT.classList.contains('native-nav');
-const {createGlass,createSpring}=G,B=16,lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),live=new Set();
+const still=()=>!!window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+// a spring: stiffness and damping, mass one; it tells its place and its speed at every frame and comes to rest by itself
+function createSpring(first,tell,o){const k=(o&&o.stiffness)||420,c=(o&&o.damping)||30;let x=first,v=0,to=first,raf=0,last=0;
+  const step=t=>{const dt=Math.min(.25,Math.max(.001,(t-last)/1000));last=t;   // (the clock's own time, also when frames come slowly: it arrives when it should, in fewer pictures)
+    const n=Math.max(1,Math.ceil(dt/.004)),h=dt/n;for(let i=0;i<n;i++){v+=(-k*(x-to)-c*v)*h;x+=v*h}
+    if(Math.abs(x-to)<.0008&&Math.abs(v)<.008){x=to;v=0;raf=0;tell(x,v);return}tell(x,v);raf=requestAnimationFrame(step)};
+  return {set(t,q){to=t;if(q&&q.immediate||still()){cancelAnimationFrame(raf);raf=0;x=t;v=0;tell(x,v);return}if(!raf){last=performance.now();raf=requestAnimationFrame(step)}},get value(){return x},get target(){return to},stop(){cancelAnimationFrame(raf);raf=0}}}
+const B=16,lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),live=new Set();
 const alpha=c=>{const m=/rgba?\(([^)]+)\)/.exec(c||'');if(!m)return 1;const p=m[1].split(/[\s,\/]+/).filter(Boolean);return p.length>3?parseFloat(p[3]):1};
 // (its own kind of element: the app has rules for every i, b and span inside a row)
 const el=(cls,into)=>{const e=document.createElement('lg-x');e.className=cls;e.setAttribute('aria-hidden','true');if(into)into.append(e);return e};
@@ -13042,33 +12273,31 @@ function seg(box){
     for(const b of T)b.style.removeProperty('transition');return alpha(r.bg)>.05&&a.backgroundImage==='none'?r:null}
   if(kids().length<2||box.scrollWidth>box.clientWidth+2)return null;let look=read();if(!look)return null;
   box.classList.add('lg');if(getComputedStyle(box).position==='static')box.style.position='relative';
-  const sh=el('lg-shadow'),ref=el('lg-ref'),glass=createGlass(ref,{clip:true,hidden:true,refraction:8,bezel:.42,curvature:4,chroma:0,specular:.65,specularWidth:1.5});
-  // (no splitting of colours in this lens: on the phone's WebKit at three pixels to a point the three colours did not end on the same row, which left a red hair
-  //  under an amber lens and a coloured edge on the words in it — seen in the virtual iPhone, iOS 26.2)
-  let L=[],x=0,v=0,p=0,hold=null,dead=false,shown=false,due=0,bezel=.42;const idx=()=>L.findIndex(isOn);
+  const sh=el('lg-shadow'),ref=el('lg-ref'),rim=el('lg-rim');ref.style.visibility='hidden';rim.style.opacity='0';
+  let L=[],x=0,v=0,p=0,hold=null,dead=false,shown=false,due=0,RW=0,RH=0;const idx=()=>L.findIndex(isOn);
   const at=t=>{const n=L.length-1,i=clamp(Math.floor(t),0,n),j=Math.min(n,i+1),f=clamp(t-i,0,1),a=L[i],b=L[j];return {l:lerp(a.offsetLeft,b.offsetLeft,f),w:lerp(a.offsetWidth,b.offsetWidth,f),t:lerp(a.offsetTop,b.offsetTop,f),h:lerp(a.offsetHeight,b.offsetHeight,f)}};
   // held, the lens is a little larger; carried, it stretches with its speed
   function render(){if(dead||!shown||!L.length)return;const q=at(x),st=Math.min(12,Math.abs(v)*2.4),w=q.w+8*p+st,h=q.h+6*p-st*.2,l=q.l+q.w/2-w/2,t=q.t+q.h/2-h/2,r=Math.min(look.rad||h/2,h/2,w/2);if(w<2||h<2)return;
-    glass.update({hidden:false,x:l+B,y:t+B,width:w,height:h,radius:r,mapWidth:Math.round(q.w),mapHeight:Math.round(q.h),mapRadius:Math.min(look.rad||q.h/2,q.h/2,q.w/2)});
-    Object.assign(sh.style,{width:w.toFixed(1)+'px',height:h.toFixed(1)+'px',borderRadius:r+'px',transform:`translate(${l.toFixed(1)}px,${t.toFixed(1)}px)`,opacity:(.28+.72*p).toFixed(3)})}
+    // the layer of chosen looks is cut to the lens (top, right, bottom, left; the layer lies B outside the row all round)
+    ref.style.visibility='';ref.style.clipPath=`inset(${(t+B).toFixed(2)}px ${Math.max(0,RW-l-B-w).toFixed(2)}px ${Math.max(0,RH-t-B-h).toFixed(2)}px ${(l+B).toFixed(2)}px round ${r.toFixed(2)}px)`;
+    for(const e of [sh,rim])Object.assign(e.style,{width:w.toFixed(1)+'px',height:h.toFixed(1)+'px',borderRadius:r+'px',transform:`translate(${l.toFixed(1)}px,${t.toFixed(1)}px)`});
+    sh.style.opacity=(.28+.72*p).toFixed(3);rim.style.opacity='1'}
   const xs=createSpring(0,(val,vel)=>{x=val;v=vel;render()},{stiffness:420,damping:30}),ps=createSpring(0,val=>{p=val;render()},{stiffness:600,damping:36});
-  function lay(){due=0;if(dead||!box.isConnected)return;L=kids();if(ref.parentNode!==box||sh.parentNode!==box)box.append(sh,ref);
+  function lay(){due=0;if(dead||!box.isConnected)return;L=kids();if(ref.parentNode!==box||sh.parentNode!==box||rim.parentNode!==box)box.append(sh,ref,rim);RW=box.clientWidth+2*B;RH=box.clientHeight+2*B;
     for(const b of L){b.style.setProperty('background','none','important');b.style.setProperty('box-shadow','none','important');b.style.setProperty('color',look.off,'important');b.style.setProperty('font-weight',look.offw,'important')}
     Object.assign(ref.style,{background:look.bg,color:look.ink,fontWeight:look.w,fontSize:look.fs,fontFamily:look.ff,letterSpacing:look.ls});
     // each copy is laid out as its button is: a long name breaks into two lines in the same place (a button's words wrap; in Spanish "Madera y piedra" does)
     ref.innerHTML=L.map(b=>{const c=getComputedStyle(b),fx=/flex/.test(c.display)?`display:flex;flex-direction:${c.flexDirection};align-items:${c.alignItems};justify-content:${c.justifyContent};gap:${c.gap};`:'';
       return `<lg-x style="left:${b.offsetLeft+B}px;top:${b.offsetTop+B}px;width:${b.offsetWidth}px;height:${b.offsetHeight}px;${fx}white-space:${c.whiteSpace};line-height:${c.lineHeight};padding:${c.paddingTop} ${c.paddingRight} ${c.paddingBottom} ${c.paddingLeft}">${b.innerHTML}</lg-x>`}).join('');
-    // words that fill the height (a name in two lines) would be bent by the rim: the rim is then as thin as the room they leave
-    let th=0,hm=1e4;const rg=document.createRange(),fs0=parseFloat(look.fs)||15;
+    const rg=document.createRange(),fs0=parseFloat(look.fs)||15;
     for(const c of ref.children){rg.selectNodeContents(c);let q=rg.getBoundingClientRect();const w=c.offsetWidth;
       // (one long word, bolder when chosen, may be a hair wider than its button — Finnish "Lukumuistiinpanot": it is set that much smaller, never under 85 in 100)
-      if(q.width>w-4&&w>8){c.style.fontSize=(fs0*Math.max(.85,(w-4)/q.width)).toFixed(2)+'px';q=rg.getBoundingClientRect()}
-      th=Math.max(th,q.height);hm=Math.min(hm,c.offsetHeight)}
-    if(hm<1e4&&hm>0){const bz=clamp(((hm-th)/2)/Math.max(1,Math.min(look.rad||hm/2,hm/2)),.12,.42);if(Math.abs(bz-bezel)>.02){bezel=bz;glass.update({bezel:bz})}}
-    const i=idx();if(i<0||!box.offsetWidth){shown=false;glass.update({hidden:true});sh.style.opacity='0';return}
+      if(q.width>w-4&&w>8){c.style.fontSize=(fs0*Math.max(.85,(w-4)/q.width)).toFixed(2)+'px';q=rg.getBoundingClientRect()}}
+
+    const i=idx();if(i<0||!box.offsetWidth){shown=false;ref.style.visibility='hidden';sh.style.opacity='0';rim.style.opacity='0';return}
     if(!shown){shown=true;x=i;xs.set(i,{immediate:true})}else if(!hold||!hold.moved)xs.set(i);render()}
   const ask=()=>{if(!due)due=requestAnimationFrame(lay)};
-  const mine=m=>ref.contains(m.target)||m.target===sh||m.type==='childList'&&m.target===box&&[...m.addedNodes,...m.removedNodes].every(n=>n===sh||n===ref);
+  const mine=m=>ref.contains(m.target)||m.target===sh||m.target===rim||m.type==='childList'&&m.target===box&&[...m.addedNodes,...m.removedNodes].every(n=>n===sh||n===ref||n===rim);
   const mo=new MutationObserver(R=>{if(!R.every(mine))ask()});mo.observe(box,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','aria-pressed','aria-checked','hidden']});
   const ro=new ResizeObserver(ask);ro.observe(box);
   // where between the choices a finger is (the choices may stand from right to left)
@@ -13080,51 +12309,52 @@ function seg(box){
     // let go over another choice: that one is taken, by its own click
     up(e,cancel){if(!hold||e.pointerId!==hold.id)return;const h=hold;hold=null;ps.set(0);if(!h.moved)return;const i=cancel?idx():Math.round(tOf(e.clientX)),b=L[i];if(b&&!isOn(b)&&!b.disabled)b.click();const j=idx();xs.set(j<0?i:j)},
     refresh(){if(dead)return;const r=read();if(r)look=r;lay()},
-    destroy(){dead=true;cancelAnimationFrame(due);mo.disconnect();ro.disconnect();xs.stop();ps.stop();glass.destroy();sh.remove();ref.remove();bare(kids());box.classList.remove('lg');box.removeEventListener('pointerdown',down);delete box.__lg},
+    destroy(){dead=true;cancelAnimationFrame(due);mo.disconnect();ro.disconnect();xs.stop();ps.stop();sh.remove();ref.remove();rim.remove();bare(kids());box.classList.remove('lg');box.removeEventListener('pointerdown',down);delete box.__lg},
     get state(){return {x,p,shown,n:L.length}},press:n=>ps.set(n),to:t=>xs.set(t)};
   box.__lg=o;lay();return o}
 
-// ---------- a switch: its knob is white while it lies and glass while it is held ----------
+// A wrapper of ours is taken away again, whatever has become of it: what it still holds takes its place (also in a piece of the page that is out of the page for the moment —
+// the writing page takes its tools out and puts them back; left wrapped, a slider was wrapped a second and a third time when it came back).
+const unwrap=root=>{if(root.parentNode)root.replaceWith(...root.childNodes);else root.remove()};
+
+// ---------- a switch: a white knob, a little larger and higher over its track while it is held ----------
 const SW='.set-sw>input[type=checkbox],.ss-tog input[type=checkbox]';
 function sw(input){
-  let root=input.parentElement;const made=!root.classList.contains('set-sw');if(made){root=document.createElement('span');input.replaceWith(root);root.append(input)}root.classList.add('lg-sw');
-  const tr=el('lg-track',root),ref=el('lg-ref',root);el('lg-fill',ref);const sh=el('lg-shadow',root),th=el('lg-thumb',root);
-  const glass=createGlass(ref,{clip:true,refraction:10,bezel:.9,curvature:3,chroma:0,specular:.7,specularWidth:1.5,mapWidth:36,mapHeight:24,mapRadius:12});
+  let root=input.parentElement;const mine=root.classList.contains('lg-sw'),made=!root.classList.contains('set-sw');if(mine){for(const e of [...root.children])if(e.tagName==='LG-X')e.remove()}else if(made){root=document.createElement('span');input.replaceWith(root);root.append(input)}root.classList.add('lg-sw');
+  const tr=el('lg-track',root),th=el('lg-thumb',root);
   let x=input.checked?1:0,v=0,p=0,was=input.checked,dead=false;
-  function render(){if(dead)return;const rtl=getComputedStyle(root).direction==='rtl',st=Math.min(10,Math.abs(v)*1.6),w=lerp(36,54,p)+st,h=lerp(24,36,p)-st*.2,c=20+24*x,left=(rtl?64-c:c)-w/2,top=14-h/2;root.style.setProperty('--p',clamp(x,0,1).toFixed(3));
-    glass.update({x:left+B,y:top+B,width:w,height:h,radius:h/2});for(const e of [th,sh])Object.assign(e.style,{width:w.toFixed(1)+'px',height:h.toFixed(1)+'px',borderRadius:(h/2).toFixed(1)+'px',transform:`translate(${left.toFixed(1)}px,${top.toFixed(1)}px)`});
-    th.style.opacity=(1-p).toFixed(3);sh.style.opacity=p.toFixed(3)}
+  function render(){if(dead)return;const rtl=getComputedStyle(root).direction==='rtl',st=Math.min(8,Math.abs(v)*1.6),w=lerp(36,44,p)+st,h=lerp(24,30,p)-st*.2,c=20+24*x,left=(rtl?64-c:c)-w/2,top=14-h/2;root.style.setProperty('--p',clamp(x,0,1).toFixed(3));
+    Object.assign(th.style,{width:w.toFixed(1)+'px',height:h.toFixed(1)+'px',borderRadius:(h/2).toFixed(1)+'px',transform:`translate(${left.toFixed(1)}px,${top.toFixed(1)}px)`});th.style.setProperty('--pp',p.toFixed(3))}
   const xs=createSpring(x,(val,vel)=>{x=val;v=vel;render()},{stiffness:420,damping:30}),ps=createSpring(0,val=>{p=val;render()},{stiffness:600,damping:36});
   const sync=()=>{root.classList.toggle('off',input.disabled);if(input.checked!==was){was=input.checked;xs.set(was?1:0)}};
   own(input,'checked',sync);input.addEventListener('change',sync);const down=()=>{if(!input.disabled)ps.set(1)};input.addEventListener('pointerdown',down);
   const mo=new MutationObserver(sync);mo.observe(input,{attributes:true,attributeFilter:['disabled','checked']});
   const o={el:input,kind:'sw',dead:()=>!input.isConnected,up(){ps.set(0)},move(){},refresh(){render()},
-    destroy(){dead=true;mo.disconnect();xs.stop();ps.stop();glass.destroy();for(const e of [tr,ref,sh,th])e.remove();delete input.checked;input.removeEventListener('change',sync);input.removeEventListener('pointerdown',down);root.classList.remove('lg-sw','off');if(made&&root.isConnected)root.replaceWith(input);delete input.__lg},
+    destroy(){dead=true;mo.disconnect();xs.stop();ps.stop();for(const e of [tr,th])e.remove();delete input.checked;input.removeEventListener('change',sync);input.removeEventListener('pointerdown',down);root.classList.remove('lg-sw','off');if(made)unwrap(root);delete input.__lg},
     get state(){return {x,p}},press:n=>ps.set(n)};
   input.__lg=o;sync();render();return o}
 
 // ---------- a slider: the same knob, on its own track ----------
 const SL='.ink input[type=range],.de-sl input[type=range]';
 function slider(input){
-  const root=document.createElement('span');root.className='lg-sl'+(input.closest('.ink')?' lg-ink':'');input.replaceWith(root);root.append(input);
-  const tr=el('lg-track',root),ref=el('lg-ref',root);el('lg-track',ref);const sh=el('lg-shadow',root),th=el('lg-thumb',root);
-  const glass=createGlass(ref,{clip:true,refraction:6,bezel:.9,curvature:3,chroma:0,specular:.7,specularWidth:1.5,mapWidth:36,mapHeight:24,mapRadius:12});let p=0,dead=false;
+  let root=input.parentElement;if(root&&root.classList.contains('lg-sl')){for(const e of [...root.children])if(e.tagName==='LG-X')e.remove()}else{root=document.createElement('span');input.replaceWith(root);root.append(input)}root.className='lg-sl'+(input.closest('.ink')?' lg-ink':'');
+  const tr=el('lg-track',root),th=el('lg-thumb',root);let p=0,dead=false;
   const val=()=>{const a=+input.min||0,b=input.max===''?100:+input.max;return b>a?clamp((+input.value-a)/(b-a),0,1):0};
-  function render(){if(dead)return;const W=root.clientWidth,Hh=root.clientHeight;if(!W||!Hh)return;const cx=18+val()*(W-36),w=lerp(36,48,p),h=lerp(24,34,p),l=cx-w/2,top=Hh/2-h/2;root.style.setProperty('--lg-f',cx.toFixed(1)+'px');
-    glass.update({x:l+B,y:top+B,width:w,height:h,radius:h/2});for(const e of [th,sh])Object.assign(e.style,{width:w.toFixed(1)+'px',height:h.toFixed(1)+'px',borderRadius:(h/2).toFixed(1)+'px',transform:`translate(${l.toFixed(1)}px,${top.toFixed(1)}px)`});
-    th.style.opacity=(1-p).toFixed(3);sh.style.opacity=p.toFixed(3)}
+  function render(){if(dead)return;const W=root.clientWidth,Hh=root.clientHeight;if(!W||!Hh)return;const cx=18+val()*(W-36),w=lerp(36,44,p),h=lerp(24,30,p),l=cx-w/2,top=Hh/2-h/2;root.style.setProperty('--lg-f',cx.toFixed(1)+'px');
+    Object.assign(th.style,{width:w.toFixed(1)+'px',height:h.toFixed(1)+'px',borderRadius:(h/2).toFixed(1)+'px',transform:`translate(${l.toFixed(1)}px,${top.toFixed(1)}px)`});th.style.setProperty('--pp',p.toFixed(3))}
   const paint=()=>{root.style.setProperty('--lg-t',input.style.getPropertyValue('--track')||'');root.classList.toggle('off',input.disabled);render()};
   const ps=createSpring(0,val=>{p=val;render()},{stiffness:600,damping:36});own(input,'value',render);input.addEventListener('input',render);const down=()=>{if(!input.disabled)ps.set(1)};input.addEventListener('pointerdown',down);
   const mo=new MutationObserver(paint);mo.observe(input,{attributes:true,attributeFilter:['style','min','max','disabled']});const ro=new ResizeObserver(render);ro.observe(root);
   const o={el:input,kind:'sl',dead:()=>!input.isConnected,up(){ps.set(0)},move(){},refresh(){paint()},
-    destroy(){dead=true;mo.disconnect();ro.disconnect();ps.stop();glass.destroy();for(const e of [tr,ref,sh,th])e.remove();delete input.value;input.removeEventListener('input',render);input.removeEventListener('pointerdown',down);if(root.isConnected)root.replaceWith(input);delete input.__lg},
+    destroy(){dead=true;mo.disconnect();ro.disconnect();ps.stop();for(const e of [tr,th])e.remove();delete input.value;input.removeEventListener('input',render);input.removeEventListener('pointerdown',down);unwrap(root);delete input.__lg},
     get state(){return {t:val(),p}},press:n=>ps.set(n)};
   input.__lg=o;paint();return o}
 
 // ---------- what is on the screen ----------
 // Windows are built when they are opened and thrown away after: what has come gets its glass, what has gone gives it back.
 function scan(){due=0;if(!ready())return;for(const o of [...live])if(o.dead()){try{o.destroy()}catch(e){console.warn('glass',e)}live.delete(o)}
-  const add=(sel,make)=>{for(const e of document.querySelectorAll(sel)){if(e.__lg||!e.getClientRects().length)continue;try{const o=make(e);if(o)live.add(o)}catch(err){console.warn('glass',err)}}};
+  // (not in what is on its way out: a page that leaves is shown as a copy of itself for a moment — src/v98.js — and the copy has the look already)
+  const add=(sel,make)=>{for(const e of document.querySelectorAll(sel)){if(e.__lg||!e.getClientRects().length||e.closest('.ap-ghost,.ap-bye'))continue;try{const o=make(e);if(o)live.add(o)}catch(err){console.warn('glass',err)}}};
   add(SEG,seg);add(SW,sw);add(SL,slider)}
 let due=0;const soon=()=>{if(!due)due=requestAnimationFrame(scan)};
 new MutationObserver(soon).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
