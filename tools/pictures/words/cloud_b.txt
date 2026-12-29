@@ -1,0 +1,752 @@
+## ru
+Копия в iCloud
+Сохраняет ваши книги, сделанные вами фото, дневники, календарь и настройки в ваш собственный iCloud. Разработчик их не видит.
+Автоматическая копия
+Последняя копия
+Создать копию сейчас
+Восстановить из копии
+Удалить копию
+Вкл.
+Выкл.
+Восстановить
+Повторить
+Начать заново
+Это устройство
+Другое устройство
+Создаётся копия
+Загрузка в iCloud
+Копии ещё нет
+iCloud недоступен
+Включите iCloud Drive и 책일기 в Настройках iPhone.
+В iCloud нет места
+Удалить копию в iCloud? Книги и дневники на этом устройстве останутся.
+Копия удалена
+Добавляет на полку книги и дневники из копии. То, что уже есть, останется.
+Поиск в iCloud
+Копий нет
+В iCloud есть копия
+Восстановите её, и полка и дневники вернутся такими, какими были.
+Восстановить можно и позже, в настройках.
+Восстановление
+Восстановлено
+Не удалось восстановить
+Не удалось загрузить из iCloud. Проверьте подключение к интернету.
+Обновите приложение до последней версии, затем восстановите.
+Восстановить загруженное
+Хранится на этом устройстве и в вашем iCloud
+Если установить приложение заново, всё можно восстановить из iCloud.
+Только на устройстве и в iCloud
+Разработчик не видит ваши записи.
+Личные данные не собираются. Фото книг, заметки, дневники и настройки хранятся только на этом устройстве и в вашем собственном iCloud. Разработчик их не видит.
+При удалении приложения записи на устройстве удаляются. Копия в iCloud остаётся. Её можно отключить или удалить в настройках.
+Без копии в iCloud записи восстановить нельзя. Важные дневники сохраняйте и как файлы.
+Всё хранится только на вашем устройстве и в вашем iCloud.
+Фото хранятся только на этом устройстве и в вашем iCloud.
+Без аккаунта, без рекламы, только на вашем iPhone и в вашем iCloud
+Только iPhone и iCloud
+Есть встроенные покупки
+## uk
+Копія в iCloud
+Зберігає ваші книги, зроблені вами фото, щоденники, календар і параметри у ваш власний iCloud. Розробник їх не бачить.
+Автоматична копія
+Остання копія
+Створити копію зараз
+Відновити з копії
+Видалити копію
+Увімк.
+Вимк.
+Відновити
+Повторити
+Почати заново
+Цей пристрій
+Інший пристрій
+Створюється копія
+Вивантаження в iCloud
+Копії ще немає
+iCloud недоступний
+Увімкніть iCloud Drive і 책일기 в Параметрах iPhone.
+В iCloud немає місця
+Видалити копію в iCloud? Книги й щоденники на цьому пристрої залишаться.
+Копію видалено
+Додає на полицю книги й щоденники з копії. Те, що вже є, залишиться.
+Пошук в iCloud
+Копій немає
+В iCloud є копія
+Відновіть її, і полиця та щоденники повернуться такими, якими були.
+Відновити можна й пізніше, у параметрах.
+Відновлення
+Відновлено
+Не вдалося відновити
+Не вдалося завантажити з iCloud. Перевірте з’єднання з інтернетом.
+Оновіть застосунок до останньої версії, а потім відновіть.
+Відновити завантажене
+Зберігається на цьому пристрої та у вашому iCloud
+Якщо встановити застосунок знову, усе можна відновити з iCloud.
+Лише на вашому пристрої та у вашому iCloud
+Розробник не бачить ваших записів.
+Особисті дані не збираються. Фото книг, нотатки, щоденники й параметри зберігаються лише на цьому пристрої та у вашому власному iCloud. Розробник їх не бачить.
+Якщо видалити застосунок, записи на пристрої буде видалено. Копія в iCloud залишиться. Її можна вимкнути або видалити в параметрах.
+Без копії в iCloud записи відновити не можна. Важливі щоденники зберігайте також як файли.
+Усе зберігається лише на вашому пристрої та у вашому iCloud.
+Фото зберігаються лише на цьому пристрої та у вашому iCloud.
+Без акаунта, без реклами, лише на вашому iPhone і у вашому iCloud
+Лише iPhone та iCloud
+Є вбудовані покупки
+## pl
+Kopia w iCloud
+Zapisuje książki, zrobione przez ciebie zdjęcia, dzienniki, kalendarz i ustawienia w twoim własnym iCloud. Deweloper ich nie widzi.
+Automatyczna kopia
+Ostatnia kopia
+Utwórz kopię teraz
+Odtwórz z kopii
+Usuń kopię
+Wł.
+Wył.
+Odtwórz
+Spróbuj ponownie
+Zacznij od nowa
+To urządzenie
+Inne urządzenie
+Tworzenie kopii
+Wysyłanie do iCloud
+Nie ma jeszcze kopii
+iCloud jest niedostępne
+Włącz iCloud Drive i 책일기 w Ustawieniach iPhone’a.
+Brak miejsca w iCloud
+Usunąć kopię w iCloud? Książki i dzienniki na tym urządzeniu zostaną.
+Kopia usunięta
+Dodaje na półkę książki i dzienniki z kopii. To, co już tam jest, zostaje.
+Szukanie w iCloud
+Nie znaleziono kopii
+W iCloud jest kopia
+Po odtworzeniu półka i dzienniki wrócą takie, jakie były.
+Możesz ją też odtworzyć później w ustawieniach.
+Odtwarzanie
+Odtworzono
+Nie udało się odtworzyć
+Nie udało się pobrać z iCloud. Sprawdź połączenie z internetem.
+Zaktualizuj aplikację do najnowszej wersji, a potem odtwórz kopię.
+Odtwórz to, co pobrano
+Zapisane na tym urządzeniu i w twoim iCloud
+Po ponownej instalacji aplikacji wszystko można odtworzyć z iCloud.
+Tylko na twoim urządzeniu i w twoim iCloud
+Deweloper nie widzi twoich zapisów.
+Nie są zbierane żadne dane osobowe. Zdjęcia książek, notatki, dzienniki i ustawienia są zapisane tylko na tym urządzeniu i w twoim własnym iCloud. Deweloper ich nie widzi.
+Usunięcie aplikacji usuwa zapisy z urządzenia. Kopia w iCloud zostaje. Możesz ją wyłączyć lub usunąć w ustawieniach.
+Bez kopii w iCloud zapisów nie da się odzyskać. Ważne dzienniki zachowaj też jako pliki.
+Wszystko jest zapisane tylko na twoim urządzeniu i w twoim iCloud.
+Zdjęcia są zapisane tylko na tym urządzeniu i w twoim iCloud.
+Bez konta, bez reklam, tylko na twoim iPhonie i w twoim iCloud
+Tylko iPhone i iCloud
+Zawiera zakupy w aplikacji
+## cs
+Záloha na iCloudu
+Ukládá vaše knihy, fotky, které jste pořídili, deníky, kalendář a nastavení na váš vlastní iCloud. Vývojář je nevidí.
+Automatická záloha
+Poslední záloha
+Zálohovat teď
+Obnovit ze zálohy
+Smazat zálohu
+Zapnuto
+Vypnuto
+Obnovit
+Zkusit znovu
+Začít znovu
+Toto zařízení
+Jiné zařízení
+Zálohuje se
+Nahrává se na iCloud
+Zatím žádná záloha
+iCloud není k dispozici
+V Nastavení iPhonu zapněte iCloud Drive a 책일기.
+Na iCloudu není místo
+Smazat zálohu na iCloudu? Knihy a deníky v tomto zařízení zůstanou.
+Záloha smazána
+Přidá do vaší police knihy a deníky ze zálohy. To, co tam už je, zůstane.
+Hledá se na iCloudu
+Žádná záloha nenalezena
+Na iCloudu je záloha
+Obnovením se police i deníky vrátí tak, jak byly.
+Obnovit ji můžete i později v nastavení.
+Obnovuje se
+Obnoveno
+Obnovení se nezdařilo
+Z iCloudu se nepodařilo načíst data. Zkontrolujte připojení k internetu.
+Nejdřív aktualizujte aplikaci na nejnovější verzi, pak obnovte.
+Obnovit, co se načetlo
+Uloženo v tomto zařízení a na vašem iCloudu
+Po opětovné instalaci aplikace můžete vše obnovit z iCloudu.
+Jen ve vašem zařízení a na vašem iCloudu
+Vývojář vaše záznamy nevidí.
+Neshromažďují se žádné osobní údaje. Fotky knih, poznámky, deníky a nastavení jsou uloženy jen v tomto zařízení a na vašem vlastním iCloudu. Vývojář je nevidí.
+Smazáním aplikace smažete záznamy v zařízení. Záloha na iCloudu zůstane. V nastavení ji můžete vypnout nebo smazat.
+Bez zálohy na iCloudu nelze záznamy obnovit. Důležité deníky si uložte i jako soubory.
+Vše je uloženo jen ve vašem zařízení a na vašem iCloudu.
+Fotky jsou uloženy jen v tomto zařízení a na vašem iCloudu.
+Bez účtu, bez reklam, jen ve vašem iPhonu a na vašem iCloudu
+Jen v iPhonu a na iCloudu
+Obsahuje nákupy v aplikaci
+## sk
+Záloha na iCloude
+Ukladá vaše knihy, fotky, ktoré ste odfotili, denníky, kalendár a nastavenia na váš vlastný iCloud. Vývojár ich nevidí.
+Automatická záloha
+Posledná záloha
+Zálohovať teraz
+Obnoviť zo zálohy
+Vymazať zálohu
+Zapnuté
+Vypnuté
+Obnoviť
+Skúsiť znova
+Začať odznova
+Toto zariadenie
+Iné zariadenie
+Zálohuje sa
+Nahráva sa na iCloud
+Zatiaľ žiadna záloha
+iCloud nie je k dispozícii
+V Nastaveniach iPhonu zapnite iCloud Drive a 책일기.
+Na iCloude nie je miesto
+Vymazať zálohu na iCloude? Knihy a denníky v tomto zariadení zostanú.
+Záloha vymazaná
+Pridá do vašej police knihy a denníky zo zálohy. To, čo tam už je, zostane.
+Hľadá sa na iCloude
+Nenašla sa žiadna záloha
+Na iCloude je záloha
+Obnovením sa polica aj denníky vrátia tak, ako boli.
+Obnoviť ju môžete aj neskôr v nastaveniach.
+Obnovuje sa
+Obnovené
+Obnovenie sa nepodarilo
+Z iCloudu sa nepodarilo načítať údaje. Skontrolujte pripojenie na internet.
+Najprv aktualizujte aplikáciu na najnovšiu verziu, potom obnovte.
+Obnoviť, čo sa načítalo
+Uložené v tomto zariadení a na vašom iCloude
+Po opätovnej inštalácii aplikácie môžete všetko obnoviť z iCloudu.
+Len vo vašom zariadení a na vašom iCloude
+Vývojár vaše záznamy nevidí.
+Nezhromažďujú sa žiadne osobné údaje. Fotky kníh, poznámky, denníky a nastavenia sú uložené len v tomto zariadení a na vašom vlastnom iCloude. Vývojár ich nevidí.
+Vymazaním aplikácie vymažete záznamy v zariadení. Záloha na iCloude zostane. V nastaveniach ju môžete vypnúť alebo vymazať.
+Bez zálohy na iCloude sa záznamy nedajú obnoviť. Dôležité denníky si uložte aj ako súbory.
+Všetko je uložené len vo vašom zariadení a na vašom iCloude.
+Fotky sú uložené len v tomto zariadení a na vašom iCloude.
+Bez účtu, bez reklám, len vo vašom iPhone a na vašom iCloude
+Len v iPhone a na iCloude
+Obsahuje nákupy v aplikácii
+## hu
+iCloud-mentés
+A könyveit, a saját fotóit, a naplóit, a naptárt és a beállításokat a saját iCloudjába menti. A fejlesztő nem láthatja őket.
+Automatikus mentés
+Utolsó mentés
+Mentés most
+Visszaállítás mentésből
+Mentés törlése
+Be
+Ki
+Visszaállítás
+Újra
+Új kezdés
+Ez az eszköz
+Másik eszköz
+Mentés folyamatban
+Feltöltés az iCloudba
+Még nincs mentés
+Az iCloud nem érhető el
+Kapcsolja be az iCloud Drive-ot és a(z) 책일기 appot az iPhone Beállításaiban.
+Megtelt az iCloud-tárhely
+Törli az iCloudban lévő mentést? Az ezen az eszközön lévő könyvek és naplók megmaradnak.
+Mentés törölve
+A mentésben lévő könyveket és naplókat a polchoz adja. Ami már ott van, megmarad.
+Keresés az iCloudban
+Nincs mentés
+Van egy mentés az iCloudban
+Visszaállítás után a polc és a naplók olyanok lesznek, mint voltak.
+Később a beállításokban is visszaállíthatja.
+Visszaállítás folyamatban
+Visszaállítva
+A visszaállítás nem sikerült
+Nem sikerült betölteni az iCloudból. Ellenőrizze az internetkapcsolatot.
+Frissítse az alkalmazást a legújabb verzióra, majd állítsa vissza.
+A betöltött rész visszaállítása
+Ezen az eszközön és az Ön iCloudjában tárolódik
+Az alkalmazás újratelepítése után minden visszaállítható az iCloudból.
+Csak az Ön eszközén és iCloudjában
+A fejlesztő nem láthatja a bejegyzéseit.
+Az alkalmazás nem gyűjt személyes adatot. A könyvfotók, jegyzetek, naplók és beállítások csak ezen az eszközön és az Ön saját iCloudjában tárolódnak. A fejlesztő nem láthatja őket.
+Az alkalmazás törlésével az eszközön lévő adatok törlődnek. Az iCloud-mentés megmarad. A beállításokban kikapcsolhatja vagy törölheti.
+iCloud-mentés nélkül az adatok nem állíthatók helyre. A fontos naplókat fájlként is mentse el.
+Minden csak az Ön eszközén és iCloudjában tárolódik.
+A fotók csak ezen az eszközön és az Ön iCloudjában tárolódnak.
+Fiók nélkül, reklám nélkül, csak az iPhone-ján és az iCloudjában
+Csak iPhone és iCloud
+Alkalmazáson belüli vásárlást tartalmaz
+## ro
+Copie în iCloud
+Salvează cărțile, fotografiile făcute de tine, jurnalele, calendarul și setările în propriul tău iCloud. Dezvoltatorul nu le poate vedea.
+Copie automată
+Ultima copie
+Fă o copie acum
+Restaurează din copie
+Șterge copia
+Activat
+Dezactivat
+Restaurează
+Încearcă din nou
+Ia-o de la capăt
+Acest dispozitiv
+Alt dispozitiv
+Se face copia
+Se încarcă în iCloud
+Încă nu există o copie
+iCloud nu este disponibil
+Activează iCloud Drive și 책일기 în Configurările iPhone-ului.
+Spațiul iCloud este plin
+Ștergi copia din iCloud? Cărțile și jurnalele de pe acest dispozitiv rămân.
+Copie ștearsă
+Adaugă pe raftul tău cărțile și jurnalele din copie. Ce este deja acolo rămâne.
+Se caută în iCloud
+Nu s-a găsit nicio copie
+Există o copie în iCloud
+Dacă o restaurezi, raftul și jurnalele revin așa cum erau.
+O poți restaura și mai târziu, din setări.
+Se restaurează
+Restaurat
+Restaurarea nu a reușit
+Nu s-a putut încărca din iCloud. Verifică conexiunea la internet.
+Actualizează aplicația la ultima versiune, apoi restaurează.
+Restaurează ce s-a încărcat
+Se păstrează pe acest dispozitiv și în iCloud-ul tău
+Dacă reinstalezi aplicația, poți restaura totul din iCloud.
+Doar pe dispozitivul tău și în iCloud-ul tău
+Dezvoltatorul nu îți poate vedea însemnările.
+Nu se colectează date personale. Fotografiile cărților, notele, jurnalele și setările se păstrează doar pe acest dispozitiv și în propriul tău iCloud. Dezvoltatorul nu le poate vedea.
+Ștergerea aplicației șterge însemnările de pe dispozitiv. Copia din iCloud rămâne. O poți dezactiva sau șterge din setări.
+Fără o copie în iCloud, însemnările nu pot fi recuperate. Păstrează jurnalele importante și ca fișiere.
+Totul se păstrează doar pe dispozitivul tău și în iCloud-ul tău.
+Fotografiile se păstrează doar pe acest dispozitiv și în iCloud-ul tău.
+Fără cont, fără reclame, doar pe iPhone-ul tău și în iCloud-ul tău
+Doar pe iPhone și în iCloud
+Include achiziții în aplicație
+## hr
+Kopija na iCloudu
+Sprema vaše knjige, fotografije koje ste snimili, dnevnike, kalendar i postavke na vaš vlastiti iCloud. Razvojni programer ih ne može vidjeti.
+Automatska kopija
+Zadnja kopija
+Izradi kopiju sada
+Vrati iz kopije
+Izbriši kopiju
+Uključeno
+Isključeno
+Vrati
+Pokušaj ponovno
+Počni ispočetka
+Ovaj uređaj
+Drugi uređaj
+Izrada kopije
+Slanje na iCloud
+Još nema kopije
+iCloud nije dostupan
+Uključite iCloud Drive i 책일기 u Postavkama iPhonea.
+Nema mjesta na iCloudu
+Izbrisati kopiju na iCloudu? Knjige i dnevnici na ovom uređaju ostaju.
+Kopija je izbrisana
+Dodaje na vašu policu knjige i dnevnike iz kopije. Ono što je već tamo ostaje.
+Traženje na iCloudu
+Nema nijedne kopije
+Na iCloudu postoji kopija
+Vraćanjem se polica i dnevnici vraćaju kakvi su bili.
+Možete je vratiti i kasnije u postavkama.
+Vraćanje
+Vraćeno
+Vraćanje nije uspjelo
+Učitavanje s iClouda nije uspjelo. Provjerite internetsku vezu.
+Ažurirajte aplikaciju na najnoviju verziju, a zatim vratite.
+Vrati ono što je učitano
+Spremljeno na ovom uređaju i na vašem iCloudu
+Ako ponovno instalirate aplikaciju, sve možete vratiti s iClouda.
+Samo na vašem uređaju i na vašem iCloudu
+Razvojni programer ne može vidjeti vaše zapise.
+Ne prikupljaju se osobni podaci. Fotografije knjiga, bilješke, dnevnici i postavke spremaju se samo na ovaj uređaj i na vaš vlastiti iCloud. Razvojni programer ih ne može vidjeti.
+Brisanjem aplikacije brišu se zapisi na uređaju. Kopija na iCloudu ostaje. Možete je isključiti ili izbrisati u postavkama.
+Bez kopije na iCloudu zapisi se ne mogu vratiti. Važne dnevnike sačuvajte i kao datoteke.
+Sve se sprema samo na vaš uređaj i na vaš iCloud.
+Fotografije se spremaju samo na ovaj uređaj i na vaš iCloud.
+Bez računa, bez oglasa, samo na vašem iPhoneu i iCloudu
+Samo iPhone i iCloud
+Sadrži kupnje unutar aplikacije
+## sl
+Kopija v iCloudu
+Shranjuje vaše knjige, fotografije, ki ste jih posneli, dnevnike, koledar in nastavitve v vaš lastni iCloud. Razvijalec jih ne vidi.
+Samodejna kopija
+Zadnja kopija
+Ustvari kopijo zdaj
+Obnovi iz kopije
+Izbriši kopijo
+Vklopljeno
+Izklopljeno
+Obnovi
+Poskusi znova
+Začni na novo
+Ta naprava
+Druga naprava
+Ustvarjanje kopije
+Nalaganje v iCloud
+Kopije še ni
+iCloud ni na voljo
+V Nastavitvah iPhona vklopite iCloud Drive in 책일기.
+V iCloudu ni prostora
+Želite izbrisati kopijo v iCloudu? Knjige in dnevniki v tej napravi ostanejo.
+Kopija je izbrisana
+Na vašo polico doda knjige in dnevnike iz kopije. Kar je že tam, ostane.
+Iskanje v iCloudu
+Ni nobene kopije
+V iCloudu je kopija
+Z obnovitvijo se polica in dnevniki vrnejo takšni, kot so bili.
+Obnovite jo lahko tudi pozneje v nastavitvah.
+Obnavljanje
+Obnovljeno
+Obnovitev ni uspela
+Nalaganje iz iClouda ni uspelo. Preverite internetno povezavo.
+Najprej posodobite aplikacijo na najnovejšo različico, nato obnovite.
+Obnovi, kar je naloženo
+Shranjeno v tej napravi in v vašem iCloudu
+Če aplikacijo znova namestite, lahko vse obnovite iz iClouda.
+Samo v vaši napravi in v vašem iCloudu
+Razvijalec ne vidi vaših zapisov.
+Osebni podatki se ne zbirajo. Fotografije knjig, zapiski, dnevniki in nastavitve so shranjeni samo v tej napravi in v vašem lastnem iCloudu. Razvijalec jih ne vidi.
+Z izbrisom aplikacije se izbrišejo zapisi v napravi. Kopija v iCloudu ostane. V nastavitvah jo lahko izklopite ali izbrišete.
+Brez kopije v iCloudu zapisov ni mogoče obnoviti. Pomembne dnevnike shranite tudi kot datoteke.
+Vse je shranjeno samo v vaši napravi in v vašem iCloudu.
+Fotografije so shranjene samo v tej napravi in v vašem iCloudu.
+Brez računa, brez oglasov, samo v vašem iPhonu in iCloudu
+Samo iPhone in iCloud
+Vsebuje nakupe v aplikaciji
+## el
+Αντίγραφο στο iCloud
+Αποθηκεύει τα βιβλία, τις φωτογραφίες που τραβήξατε, τα ημερολόγια, το καλεντάρι και τις ρυθμίσεις στο δικό σας iCloud. Ο προγραμματιστής δεν μπορεί να τα δει.
+Αυτόματο αντίγραφο
+Τελευταίο αντίγραφο
+Αντίγραφο τώρα
+Επαναφορά από αντίγραφο
+Διαγραφή αντιγράφου
+Ναι
+Όχι
+Επαναφορά
+Δοκιμάστε ξανά
+Νέα αρχή
+Αυτή η συσκευή
+Άλλη συσκευή
+Δημιουργία αντιγράφου
+Μεταφόρτωση στο iCloud
+Δεν υπάρχει ακόμη αντίγραφο
+Το iCloud δεν είναι διαθέσιμο
+Ενεργοποιήστε το iCloud Drive και το 책일기 στις Ρυθμίσεις του iPhone.
+Ο χώρος του iCloud είναι γεμάτος
+Διαγραφή του αντιγράφου στο iCloud; Τα βιβλία και τα ημερολόγια σε αυτή τη συσκευή μένουν.
+Το αντίγραφο διαγράφηκε
+Προσθέτει στο ράφι σας τα βιβλία και τα ημερολόγια του αντιγράφου. Ό,τι υπάρχει ήδη μένει.
+Αναζήτηση στο iCloud
+Δεν βρέθηκε αντίγραφο
+Υπάρχει αντίγραφο στο iCloud
+Με την επαναφορά, το ράφι και τα ημερολόγια επιστρέφουν όπως ήταν.
+Μπορείτε να το επαναφέρετε και αργότερα από τις ρυθμίσεις.
+Γίνεται επαναφορά
+Έγινε επαναφορά
+Η επαναφορά απέτυχε
+Δεν ήταν δυνατή η φόρτωση από το iCloud. Ελέγξτε τη σύνδεση στο διαδίκτυο.
+Ενημερώστε την εφαρμογή στην τελευταία έκδοση και μετά κάντε επαναφορά.
+Επαναφορά όσων φορτώθηκαν
+Αποθηκεύεται σε αυτή τη συσκευή και στο iCloud σας
+Αν εγκαταστήσετε ξανά την εφαρμογή, μπορείτε να επαναφέρετε τα πάντα από το iCloud.
+Μόνο στη συσκευή και στο iCloud σας
+Ο προγραμματιστής δεν βλέπει τίποτα.
+Δεν συλλέγονται προσωπικά δεδομένα. Φωτογραφίες βιβλίων, σημειώσεις, ημερολόγια και ρυθμίσεις αποθηκεύονται μόνο σε αυτή τη συσκευή και στο δικό σας iCloud. Ο προγραμματιστής δεν μπορεί να τα δει.
+Η διαγραφή της εφαρμογής σβήνει τις εγγραφές στη συσκευή. Το αντίγραφο στο iCloud μένει. Μπορείτε να το απενεργοποιήσετε ή να το διαγράψετε στις ρυθμίσεις.
+Χωρίς αντίγραφο στο iCloud οι εγγραφές δεν ανακτώνται. Φυλάξτε τα σημαντικά ημερολόγια και ως αρχεία.
+Όλα αποθηκεύονται μόνο στη συσκευή και στο iCloud σας.
+Οι φωτογραφίες αποθηκεύονται μόνο σε αυτή τη συσκευή και στο iCloud σας.
+Χωρίς λογαριασμό, χωρίς διαφημίσεις, μόνο στο iPhone και στο iCloud σας
+Μόνο σε iPhone και iCloud
+Περιλαμβάνει αγορές εντός εφαρμογής
+## tr
+iCloud Yedeklemesi
+Kitaplarınızı, çektiğiniz fotoğrafları, günlükleri, takvimi ve ayarları kendi iCloud’unuza kaydeder. Geliştirici bunları göremez.
+Otomatik yedekleme
+Son yedekleme
+Şimdi yedekle
+Yedekten geri yükle
+Yedeği sil
+Açık
+Kapalı
+Geri yükle
+Yeniden dene
+Baştan başla
+Bu cihaz
+Başka bir cihaz
+Yedekleniyor
+iCloud’a yükleniyor
+Henüz yedeklenmedi
+iCloud kullanılamıyor
+iPhone Ayarları’nda iCloud Drive’ı ve 책일기 uygulamasını açın.
+iCloud alanı dolu
+iCloud’daki yedek silinsin mi? Bu cihazdaki kitaplar ve günlükler kalır.
+Yedek silindi
+Yedekteki kitapları ve günlükleri rafınıza ekler. Şu an orada olanlar kalır.
+iCloud’da aranıyor
+Yedek bulunamadı
+iCloud’da bir yedek var
+Geri yüklerseniz rafınız ve günlükleriniz olduğu gibi geri gelir.
+Daha sonra ayarlardan da geri yükleyebilirsiniz.
+Geri yükleniyor
+Geri yüklendi
+Geri yüklenemedi
+iCloud’dan yüklenemedi. İnternet bağlantınızı denetleyin.
+Önce uygulamayı en son sürüme güncelleyin, sonra geri yükleyin.
+Yüklenenleri geri getir
+Bu cihazda ve iCloud’unuzda saklanır
+Uygulamayı yeniden yüklerseniz iCloud’dan geri yükleyebilirsiniz.
+Yalnızca cihazınızda ve iCloud’unuzda
+Geliştirici kayıtlarınızı göremez.
+Kişisel veri toplanmaz. Kitap fotoğrafları, notlar, günlükler ve ayarlar yalnızca bu cihazda ve kendi iCloud’unuzda saklanır. Geliştirici bunları göremez.
+Uygulamayı silerseniz cihazdaki kayıtlar silinir. iCloud yedeği kalır. Ayarlardan kapatabilir veya silebilirsiniz.
+iCloud yedeği yoksa kayıtlar geri getirilemez. Önemli günlükleri dosya olarak da saklayın.
+Her şey yalnızca cihazınızda ve iCloud’unuzda saklanır.
+Fotoğraflar yalnızca bu cihazda ve iCloud’unuzda saklanır.
+Hesap yok, reklam yok, yalnızca iPhone’unuzda ve iCloud’unuzda
+Yalnızca iPhone ve iCloud
+Uygulama içi satın alma içerir
+## da
+iCloud-kopi
+Gemmer dine bøger, fotos du selv har taget, dagbøger, kalender og indstillinger i din egen iCloud. Udvikleren kan ikke se dem.
+Automatisk kopi
+Seneste kopi
+Tag en kopi nu
+Gendan fra kopi
+Slet kopi
+Til
+Fra
+Gendan
+Prøv igen
+Begynd forfra
+Denne enhed
+En anden enhed
+Kopierer
+Sender til iCloud
+Ingen kopi endnu
+iCloud er ikke tilgængelig
+Slå iCloud Drive og 책일기 til i iPhones Indstillinger.
+Der er ikke mere plads i iCloud
+Vil du slette kopien i iCloud? Bøger og dagbøger på denne enhed bliver.
+Kopi slettet
+Lægger bøger og dagbøger fra kopien på din reol. Det, der allerede står der, bliver.
+Søger i iCloud
+Ingen kopi fundet
+Der er en kopi i iCloud
+Når du gendanner den, får du din reol og dine dagbøger tilbage, som de var.
+Du kan også gendanne den senere i indstillinger.
+Gendanner
+Gendannet
+Kunne ikke gendanne
+Kunne ikke hente fra iCloud. Tjek din internetforbindelse.
+Opdater appen til nyeste version, og gendan derefter.
+Gendan det, der blev hentet
+Gemmes på denne enhed og i din iCloud
+Hvis du installerer appen igen, kan du gendanne fra iCloud.
+Kun på din enhed og i din iCloud
+Udvikleren kan ikke se dine data.
+Der indsamles ingen personlige data. Bogfotos, noter, dagbøger og indstillinger gemmes kun på denne enhed og i din egen iCloud. Udvikleren kan ikke se dem.
+Sletter du appen, slettes dataene på enheden. Kopien i iCloud bliver. Du kan slå den fra eller slette den i indstillinger.
+Uden en kopi i iCloud kan data ikke gendannes. Gem også vigtige dagbøger som filer.
+Alt gemmes kun på din enhed og i din iCloud.
+Fotos gemmes kun på denne enhed og i din iCloud.
+Ingen konto, ingen reklamer, kun på din iPhone og i din iCloud
+Kun på iPhone og i iCloud
+Indeholder køb i appen
+## sv
+iCloud-kopia
+Sparar dina böcker, foton du själv har tagit, dagböcker, kalendern och inställningar i din egen iCloud. Utvecklaren kan inte se dem.
+Automatisk kopia
+Senaste kopian
+Kopiera nu
+Återställ från kopia
+Radera kopian
+På
+Av
+Återställ
+Försök igen
+Börja om
+Den här enheten
+En annan enhet
+Kopierar
+Laddar upp till iCloud
+Ingen kopia ännu
+iCloud är inte tillgängligt
+Slå på iCloud Drive och 책일기 i Inställningar på din iPhone.
+iCloud är fullt
+Vill du radera kopian i iCloud? Böcker och dagböcker på den här enheten blir kvar.
+Kopian raderad
+Lägger till böcker och dagböcker från kopian på din hylla. Det som redan står där blir kvar.
+Söker i iCloud
+Ingen kopia hittades
+Det finns en kopia i iCloud
+Återställ den så får du tillbaka hyllan och dagböckerna som de var.
+Du kan också återställa den senare i inställningarna.
+Återställer
+Återställt
+Det gick inte att återställa
+Det gick inte att hämta från iCloud. Kontrollera din internetanslutning.
+Uppdatera appen till den senaste versionen och återställ sedan.
+Återställ det som hämtades
+Sparas på den här enheten och i din iCloud
+Om du installerar appen igen kan du återställa från iCloud.
+Bara på din enhet och i din iCloud
+Utvecklaren kan inte se dina uppgifter.
+Inga personuppgifter samlas in. Bokfoton, anteckningar, dagböcker och inställningar sparas bara på den här enheten och i din egen iCloud. Utvecklaren kan inte se dem.
+Om du raderar appen raderas uppgifterna på enheten. Kopian i iCloud blir kvar. Du kan stänga av eller radera den i inställningarna.
+Utan en kopia i iCloud kan uppgifter inte återställas. Spara även viktiga dagböcker som filer.
+Allt sparas bara på din enhet och i din iCloud.
+Foton sparas bara på den här enheten och i din iCloud.
+Inget konto, ingen reklam, bara i din iPhone och din iCloud
+Bara iPhone och iCloud
+Innehåller köp inuti appen
+## nb
+iCloud-kopi
+Lagrer bøkene dine, bilder du selv har tatt, dagbøker, kalender og innstillinger i din egen iCloud. Utvikleren kan ikke se dem.
+Automatisk kopi
+Siste kopi
+Ta kopi nå
+Gjenopprett fra kopi
+Slett kopien
+På
+Av
+Gjenopprett
+Prøv igjen
+Begynn på nytt
+Denne enheten
+En annen enhet
+Kopierer
+Laster opp til iCloud
+Ingen kopi ennå
+iCloud er ikke tilgjengelig
+Slå på iCloud Drive og 책일기 i Innstillinger på iPhone.
+iCloud er fullt
+Vil du slette kopien i iCloud? Bøker og dagbøker på denne enheten blir.
+Kopien er slettet
+Legger bøker og dagbøker fra kopien til på hyllen din. Det som allerede står der, blir.
+Søker i iCloud
+Fant ingen kopi
+Det finnes en kopi i iCloud
+Når du gjenoppretter den, får du tilbake hyllen og dagbøkene slik de var.
+Du kan også gjenopprette den senere i innstillingene.
+Gjenoppretter
+Gjenopprettet
+Kunne ikke gjenopprette
+Kunne ikke hente fra iCloud. Kontroller internettforbindelsen.
+Oppdater appen til nyeste versjon, og gjenopprett deretter.
+Gjenopprett det som ble hentet
+Lagres på denne enheten og i din iCloud
+Hvis du installerer appen på nytt, kan du gjenopprette fra iCloud.
+Bare på enheten din og i din iCloud
+Utvikleren kan ikke se dataene dine.
+Ingen personopplysninger samles inn. Bokbilder, notater, dagbøker og innstillinger lagres bare på denne enheten og i din egen iCloud. Utvikleren kan ikke se dem.
+Hvis du sletter appen, slettes dataene på enheten. Kopien i iCloud blir. Du kan slå den av eller slette den i innstillingene.
+Uten en kopi i iCloud kan data ikke gjenopprettes. Lagre også viktige dagbøker som filer.
+Alt lagres bare på enheten din og i din iCloud.
+Bildene lagres bare på denne enheten og i din iCloud.
+Ingen konto, ingen reklame, bare på din iPhone og i din iCloud
+Bare iPhone og iCloud
+Inneholder kjøp i appen
+## fi
+iCloud-kopio
+Tallentaa kirjasi, itse ottamasi kuvat, päiväkirjat, kalenterin ja asetukset omaan iCloudiisi. Kehittäjä ei näe niitä.
+Automaattinen kopio
+Viimeisin kopio
+Kopioi nyt
+Palauta kopiosta
+Poista kopio
+Päällä
+Pois
+Palauta
+Yritä uudelleen
+Aloita alusta
+Tämä laite
+Toinen laite
+Kopioidaan
+Lähetetään iCloudiin
+Ei vielä kopiota
+iCloud ei ole käytettävissä
+Laita iCloud Drive ja 책일기 päälle iPhonen asetuksista.
+iCloud-tila on täynnä
+Poistetaanko kopio iCloudista? Tämän laitteen kirjat ja päiväkirjat säilyvät.
+Kopio poistettu
+Lisää kopion kirjat ja päiväkirjat hyllyysi. Siellä jo olevat säilyvät.
+Haetaan iCloudista
+Kopiota ei löytynyt
+iCloudissa on kopio
+Kun palautat sen, saat hyllysi ja päiväkirjasi takaisin sellaisina kuin ne olivat.
+Voit palauttaa sen myös myöhemmin asetuksista.
+Palautetaan
+Palautettu
+Palautus ei onnistunut
+Lataus iCloudista ei onnistunut. Tarkista verkkoyhteys.
+Päivitä sovellus uusimpaan versioon ja palauta sitten.
+Palauta ladatut
+Tallennetaan tälle laitteelle ja omaan iCloudiisi
+Jos asennat sovelluksen uudelleen, voit palauttaa kaiken iCloudista.
+Vain laitteellasi ja omassa iCloudissasi
+Kehittäjä ei näe tietojasi.
+Henkilötietoja ei kerätä. Kirjakuvat, muistiinpanot, päiväkirjat ja asetukset tallennetaan vain tälle laitteelle ja omaan iCloudiisi. Kehittäjä ei näe niitä.
+Sovelluksen poistaminen poistaa laitteen tiedot. iCloud-kopio säilyy. Voit laittaa sen pois päältä tai poistaa sen asetuksista.
+Ilman iCloud-kopiota tietoja ei voi palauttaa. Säilytä tärkeät päiväkirjat myös tiedostoina.
+Kaikki tallennetaan vain laitteellesi ja omaan iCloudiisi.
+Kuvat tallennetaan vain tälle laitteelle ja omaan iCloudiisi.
+Ei tiliä, ei mainoksia, vain iPhonessasi ja iCloudissasi
+Vain iPhone ja iCloud
+Sisältää sovelluksen sisäisiä ostoksia
+## ca
+Còpia a l’iCloud
+Desa els teus llibres, les fotos que has fet, els diaris, el calendari i la configuració al teu propi iCloud. El desenvolupador no els pot veure.
+Còpia automàtica
+Última còpia
+Fes una còpia ara
+Restaura d’una còpia
+Elimina la còpia
+Sí
+No
+Restaura
+Torna-ho a provar
+Comença de zero
+Aquest dispositiu
+Un altre dispositiu
+S’està fent la còpia
+S’està pujant a l’iCloud
+Encara no hi ha cap còpia
+L’iCloud no està disponible
+Activa l’iCloud Drive i 책일기 a la Configuració de l’iPhone.
+No queda espai a l’iCloud
+Vols eliminar la còpia de l’iCloud? Els llibres i diaris d’aquest dispositiu es conserven.
+Còpia eliminada
+Afegeix al teu prestatge els llibres i diaris de la còpia. El que ja hi ha es conserva.
+S’està cercant a l’iCloud
+No hi ha cap còpia
+Hi ha una còpia a l’iCloud
+Si la restaures, recuperes el prestatge i els diaris tal com eren.
+També la pots restaurar més tard a la configuració.
+S’està restaurant
+Restaurat
+No s’ha pogut restaurar
+No s’ha pogut carregar de l’iCloud. Comprova la connexió a internet.
+Actualitza l’app a l’última versió i després restaura.
+Restaura el que s’ha carregat
+Es desa en aquest dispositiu i al teu iCloud
+Si tornes a instal·lar l’app, ho pots restaurar tot de l’iCloud.
+Només al teu dispositiu i al teu iCloud
+El desenvolupador no pot veure les teves dades.
+No es recullen dades personals. Les fotos dels llibres, les notes, els diaris i la configuració es desen només en aquest dispositiu i al teu propi iCloud. El desenvolupador no els pot veure.
+Si elimines l’app, s’eliminen les dades del dispositiu. La còpia de l’iCloud es conserva. La pots desactivar o eliminar a la configuració.
+Sense una còpia a l’iCloud, les dades no es poden recuperar. Conserva també els diaris importants com a fitxers.
+Tot es desa només al teu dispositiu i al teu iCloud.
+Les fotos es desen només en aquest dispositiu i al teu iCloud.
+Sense compte, sense anuncis, només al teu iPhone i al teu iCloud
+Només a l’iPhone i l’iCloud
+Inclou compres dins de l’app

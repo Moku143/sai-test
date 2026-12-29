@@ -1,0 +1,564 @@
+## ko
+iCloud 백업
+책, 직접 찍은 사진, 일기, 달력, 설정을 내 iCloud에 저장합니다. 개발자는 볼 수 없습니다.
+자동 백업
+마지막 백업
+지금 백업
+백업에서 복원
+백업 삭제
+켜짐
+꺼짐
+복원
+다시 시도
+새로 시작
+이 기기
+다른 기기
+백업하는 중
+iCloud에 올리는 중
+아직 백업하지 않았습니다
+iCloud를 사용할 수 없습니다
+아이폰 설정에서 iCloud Drive와 책일기를 켜세요.
+iCloud 저장 공간이 부족합니다
+iCloud에 있는 백업을 삭제할까요? 이 기기의 책과 일기는 그대로 있습니다.
+백업을 삭제했습니다
+백업에 있는 책과 일기장을 책장에 더합니다. 지금 있는 것은 그대로 둡니다.
+iCloud에서 찾는 중
+저장된 백업이 없습니다
+iCloud에 백업이 있습니다
+복원하면 책장과 일기장이 그대로 돌아옵니다.
+설정에서 나중에 복원할 수도 있습니다.
+복원하는 중
+복원했습니다
+복원하지 못했습니다
+iCloud에서 불러오지 못했습니다. 인터넷 연결을 확인하세요.
+앱을 최신 버전으로 업데이트한 뒤 복원하세요.
+불러온 것만 복원
+기록은 이 기기와 내 iCloud에 저장됩니다
+앱을 다시 설치하면 iCloud에서 복원할 수 있습니다.
+내 기기와 내 iCloud에만 저장
+개발자는 기록을 볼 수 없습니다.
+개인정보를 수집하지 않습니다. 책 사진, 독후감, 일기, 설정은 이 기기와 본인의 iCloud에만 저장되며, 개발자는 볼 수 없습니다.
+앱을 삭제하면 기기의 기록은 삭제되고 iCloud 백업은 남습니다. 백업은 설정에서 끄거나 삭제할 수 있습니다.
+iCloud 백업이 없으면 기록을 복구할 수 없습니다. 중요한 일기장은 파일로도 보관하세요.
+기록은 내 기기와 내 iCloud에만 저장됩니다.
+사진은 이 기기와 내 iCloud에만 저장됩니다.
+계정 없이, 광고 없이, 내 폰과 내 iCloud에만
+내 폰과 내 iCloud에만
+유료 상품 포함
+## en
+iCloud Backup
+Saves your books, the photos you took, diaries, calendar and settings to your own iCloud. The developer cannot see them.
+Automatic backup
+Last backup
+Back up now
+Restore from backup
+Delete backup
+On
+Off
+Restore
+Try again
+Start fresh
+This device
+Another device
+Backing up
+Uploading to iCloud
+Not backed up yet
+iCloud is not available
+Turn on iCloud Drive and 책일기 in iPhone Settings.
+iCloud storage is full
+Delete the backup in iCloud? The books and diaries on this device stay.
+Backup deleted
+Adds the books and diaries in the backup to your shelf. What is there now stays.
+Looking in iCloud
+No backups found
+There is a backup in iCloud
+Restore it to get your shelf and diaries back as they were.
+You can also restore it later in Settings.
+Restoring
+Restored
+Could not restore
+Could not load from iCloud. Check your internet connection.
+Update the app to the latest version, then restore.
+Restore what was loaded
+Stored on this device and in your iCloud
+If you reinstall the app, you can restore from iCloud.
+Only on your device and in your iCloud
+The developer cannot see your records.
+No personal data is collected. Book photos, notes, diaries and settings are stored only on this device and in your own iCloud. The developer cannot see them.
+Deleting the app deletes the records on the device. The iCloud backup stays. You can turn it off or delete it in Settings.
+Without an iCloud backup, records cannot be recovered. Keep important diaries as files too.
+Everything is stored only on your device and in your iCloud.
+Photos are stored only on this device and in your iCloud.
+No account, no ads, only on your iPhone and in your iCloud
+Only on your iPhone and iCloud
+Includes in-app purchases
+## ja
+iCloudバックアップ
+本、自分で撮った写真、日記、カレンダー、設定を自分のiCloudに保存します。開発者は見られません。
+自動バックアップ
+前回のバックアップ
+今すぐバックアップ
+バックアップから復元
+バックアップを削除
+オン
+オフ
+復元
+もう一度試す
+新しく始める
+この端末
+別の端末
+バックアップ中
+iCloudにアップロード中
+まだバックアップしていません
+iCloudを利用できません
+iPhoneの設定でiCloud Driveと책일기をオンにしてください。
+iCloudの空き容量が足りません
+iCloudにあるバックアップを削除しますか？この端末の本と日記はそのまま残ります。
+バックアップを削除しました
+バックアップにある本と日記帳を本棚に追加します。今あるものはそのまま残ります。
+iCloudで検索中
+バックアップがありません
+iCloudにバックアップがあります
+復元すると、本棚と日記帳が元どおりに戻ります。
+あとで設定から復元することもできます。
+復元中
+復元しました
+復元できませんでした
+iCloudから読み込めませんでした。インターネット接続を確認してください。
+アプリを最新バージョンに更新してから復元してください。
+読み込めた分だけ復元
+記録はこの端末と自分のiCloudに保存されます
+アプリを入れ直しても、iCloudから復元できます。
+自分の端末とiCloudにだけ保存
+開発者は記録を見られません。
+個人情報は収集しません。本の写真、読書ノート、日記、設定はこの端末と本人のiCloudにだけ保存され、開発者は見られません。
+アプリを削除すると端末の記録は削除され、iCloudのバックアップは残ります。バックアップは設定でオフにしたり削除したりできます。
+iCloudのバックアップがないと記録は復旧できません。大切な日記帳はファイルでも保管してください。
+記録は自分の端末とiCloudにだけ保存されます。
+写真はこの端末と自分のiCloudにだけ保存されます。
+アカウントも広告もなし。自分のiPhoneとiCloudだけに
+iPhoneとiCloudにだけ保存
+アプリ内課金あり
+## zh-Hans
+iCloud 备份
+把图书、自己拍的照片、日记、日历和设置保存到您自己的 iCloud。开发者无法查看。
+自动备份
+上次备份
+立即备份
+从备份恢复
+删除备份
+开
+关
+恢复
+重试
+重新开始
+此设备
+其他设备
+正在备份
+正在上传到 iCloud
+尚未备份
+无法使用 iCloud
+请在 iPhone 设置中打开 iCloud 云盘和책일기。
+iCloud 储存空间不足
+要删除 iCloud 中的备份吗？此设备上的图书和日记会保留。
+已删除备份
+把备份中的图书和日记本加到书架。现有的内容保持不变。
+正在 iCloud 中查找
+没有备份
+iCloud 中有备份
+恢复后，书架和日记本会回到原来的样子。
+以后也可以在设置中恢复。
+正在恢复
+已恢复
+无法恢复
+无法从 iCloud 载入。请检查网络连接。
+请先把应用更新到最新版本，再恢复。
+只恢复已载入的内容
+记录保存在此设备和您的 iCloud 中
+重新安装应用后，可以从 iCloud 恢复。
+只保存在我的设备和 iCloud
+开发者无法查看您的记录。
+不收集个人信息。图书照片、读书笔记、日记和设置只保存在此设备和您自己的 iCloud 中，开发者无法查看。
+删除应用后，设备上的记录会删除，iCloud 备份会保留。可以在设置中关闭或删除备份。
+没有 iCloud 备份时，记录无法恢复。重要的日记本请同时保存为文件。
+所有记录只保存在您的设备和 iCloud 中。
+照片只保存在此设备和您的 iCloud 中。
+没有账号，没有广告，只存在手机和 iCloud 里
+只存在手机和 iCloud
+包含 App 内购买项目
+## zh-Hant
+iCloud 備份
+把書籍、自己拍的照片、日記、行事曆和設定儲存到您自己的 iCloud。開發者無法查看。
+自動備份
+上次備份
+立即備份
+從備份還原
+刪除備份
+開
+關
+還原
+重試
+重新開始
+此裝置
+其他裝置
+正在備份
+正在上傳到 iCloud
+尚未備份
+無法使用 iCloud
+請在 iPhone 設定中開啟 iCloud 雲碟和책일기。
+iCloud 儲存空間不足
+要刪除 iCloud 中的備份嗎？此裝置上的書籍和日記會保留。
+已刪除備份
+把備份中的書籍和日記本加到書架。現有的內容保持不變。
+正在 iCloud 中尋找
+沒有備份
+iCloud 中有備份
+還原後，書架和日記本會回到原來的樣子。
+之後也可以在設定中還原。
+正在還原
+已還原
+無法還原
+無法從 iCloud 載入。請檢查網路連線。
+請先把App更新到最新版本，再還原。
+只還原已載入的內容
+紀錄儲存在此裝置和您的 iCloud 中
+重新安裝App後，可以從 iCloud 還原。
+只儲存在我的裝置和 iCloud
+開發者無法查看您的紀錄。
+不收集個人資料。書籍照片、讀書筆記、日記和設定只儲存在此裝置和您自己的 iCloud 中，開發者無法查看。
+刪除App後，裝置上的紀錄會刪除，iCloud 備份會保留。可以在設定中關閉或刪除備份。
+沒有 iCloud 備份時，紀錄無法復原。重要的日記本請同時儲存為檔案。
+所有紀錄只儲存在您的裝置和 iCloud 中。
+照片只儲存在此裝置和您的 iCloud 中。
+沒有帳號，沒有廣告，只存在手機和 iCloud 裡
+只存在手機和 iCloud
+包含 App 內購買項目
+## es
+Copia en iCloud
+Guarda tus libros, las fotos que has hecho, los diarios, el calendario y los ajustes en tu propio iCloud. El desarrollador no puede verlos.
+Copia automática
+Última copia
+Hacer copia ahora
+Restaurar de una copia
+Eliminar copia
+Sí
+No
+Restaurar
+Reintentar
+Empezar de cero
+Este dispositivo
+Otro dispositivo
+Haciendo la copia
+Subiendo a iCloud
+Aún no hay copia
+iCloud no está disponible
+Activa iCloud Drive y 책일기 en los Ajustes del iPhone.
+No queda espacio en iCloud
+¿Eliminar la copia de iCloud? Los libros y diarios de este dispositivo se conservan.
+Copia eliminada
+Añade a tu estantería los libros y diarios de la copia. Lo que ya tienes se conserva.
+Buscando en iCloud
+No hay copias
+Hay una copia en iCloud
+Al restaurarla, tu estantería y tus diarios vuelven tal como estaban.
+También puedes restaurarla más tarde en Ajustes.
+Restaurando
+Restaurado
+No se pudo restaurar
+No se pudo cargar de iCloud. Comprueba la conexión a internet.
+Actualiza la app a la última versión y después restaura.
+Restaurar lo que se ha cargado
+Se guarda en este dispositivo y en tu iCloud
+Si reinstalas la app, puedes restaurar desde iCloud.
+Solo en tu dispositivo y en tu iCloud
+El desarrollador no puede ver tus registros.
+No se recogen datos personales. Las fotos de libros, notas, diarios y ajustes se guardan solo en este dispositivo y en tu propio iCloud. El desarrollador no puede verlos.
+Si eliminas la app se eliminan los registros del dispositivo. La copia de iCloud se conserva. Puedes desactivarla o eliminarla en Ajustes.
+Sin una copia en iCloud, los registros no se pueden recuperar. Guarda también los diarios importantes como archivos.
+Todo se guarda solo en tu dispositivo y en tu iCloud.
+Las fotos se guardan solo en este dispositivo y en tu iCloud.
+Sin cuenta, sin anuncios, solo en tu iPhone y tu iCloud
+Solo en tu iPhone e iCloud
+Incluye compras dentro de la app
+## fr
+Sauvegarde iCloud
+Enregistre vos livres, les photos que vous avez prises, vos journaux, le calendrier et les réglages dans votre propre iCloud. Le développeur ne peut pas les voir.
+Sauvegarde automatique
+Dernière sauvegarde
+Sauvegarder maintenant
+Restaurer une sauvegarde
+Supprimer la sauvegarde
+Oui
+Non
+Restaurer
+Réessayer
+Repartir de zéro
+Cet appareil
+Autre appareil
+Sauvegarde en cours
+Envoi vers iCloud
+Pas encore de sauvegarde
+iCloud n’est pas disponible
+Activez iCloud Drive et 책일기 dans les Réglages de l’iPhone.
+Espace iCloud insuffisant
+Supprimer la sauvegarde iCloud ? Les livres et journaux de cet appareil sont conservés.
+Sauvegarde supprimée
+Ajoute à votre étagère les livres et journaux de la sauvegarde. Ce qui s’y trouve déjà est conservé.
+Recherche dans iCloud
+Aucune sauvegarde
+Une sauvegarde existe dans iCloud
+En la restaurant, vous retrouvez votre étagère et vos journaux tels quels.
+Vous pouvez aussi la restaurer plus tard dans les réglages.
+Restauration en cours
+Restauré
+Restauration impossible
+Chargement depuis iCloud impossible. Vérifiez votre connexion internet.
+Mettez l’app à jour, puis restaurez.
+Restaurer ce qui a été chargé
+Stocké sur cet appareil et dans votre iCloud
+Si vous réinstallez l’app, vous pouvez restaurer depuis iCloud.
+Uniquement sur votre appareil et dans votre iCloud
+Le développeur ne peut pas voir vos données.
+Aucune donnée personnelle n’est collectée. Photos de livres, notes, journaux et réglages sont stockés uniquement sur cet appareil et dans votre propre iCloud. Le développeur ne peut pas les voir.
+Supprimer l’app supprime les données de l’appareil. La sauvegarde iCloud est conservée. Vous pouvez la désactiver ou la supprimer dans les réglages.
+Sans sauvegarde iCloud, les données ne peuvent pas être récupérées. Conservez aussi les journaux importants comme fichiers.
+Tout est stocké uniquement sur votre appareil et dans votre iCloud.
+Les photos sont stockées uniquement sur cet appareil et dans votre iCloud.
+Sans compte, sans pub, seulement sur votre iPhone et votre iCloud
+Sur votre iPhone et iCloud
+Comprend des achats intégrés
+## de
+iCloud-Backup
+Sichert deine Bücher, selbst gemachte Fotos, Tagebücher, den Kalender und die Einstellungen in deiner eigenen iCloud. Der Entwickler kann sie nicht sehen.
+Automatisches Backup
+Letztes Backup
+Jetzt sichern
+Aus Backup wiederherstellen
+Backup löschen
+Ein
+Aus
+Wiederherstellen
+Erneut versuchen
+Neu anfangen
+Dieses Gerät
+Anderes Gerät
+Wird gesichert
+Wird in iCloud geladen
+Noch kein Backup
+iCloud ist nicht verfügbar
+Schalte iCloud Drive und 책일기 in den iPhone-Einstellungen ein.
+Der iCloud-Speicher ist voll
+Backup in iCloud löschen? Die Bücher und Tagebücher auf diesem Gerät bleiben erhalten.
+Backup gelöscht
+Fügt die Bücher und Tagebücher aus dem Backup deinem Regal hinzu. Was schon da ist, bleibt.
+Suche in iCloud
+Kein Backup vorhanden
+In iCloud liegt ein Backup
+Damit bekommst du dein Regal und deine Tagebücher genau so zurück.
+Du kannst es auch später in den Einstellungen wiederherstellen.
+Wird wiederhergestellt
+Wiederhergestellt
+Wiederherstellen nicht möglich
+Laden aus iCloud nicht möglich. Prüfe deine Internetverbindung.
+Aktualisiere zuerst die App und stelle dann wieder her.
+Nur Geladenes wiederherstellen
+Auf diesem Gerät und in deiner iCloud gespeichert
+Nach einer Neuinstallation kannst du alles aus iCloud wiederherstellen.
+Nur auf deinem Gerät und in deiner iCloud
+Der Entwickler kann deine Daten nicht sehen.
+Es werden keine personenbezogenen Daten erhoben. Buchfotos, Notizen, Tagebücher und Einstellungen werden nur auf diesem Gerät und in deiner eigenen iCloud gespeichert. Der Entwickler kann sie nicht sehen.
+Beim Löschen der App werden die Daten auf dem Gerät gelöscht. Das iCloud-Backup bleibt erhalten. Du kannst es in den Einstellungen ausschalten oder löschen.
+Ohne iCloud-Backup können Daten nicht wiederhergestellt werden. Bewahre wichtige Tagebücher auch als Datei auf.
+Alles wird nur auf deinem Gerät und in deiner iCloud gespeichert.
+Fotos werden nur auf diesem Gerät und in deiner iCloud gespeichert.
+Kein Konto, keine Werbung, nur auf deinem iPhone und in deiner iCloud
+Nur auf iPhone und iCloud
+Enthält In-App-Käufe
+## it
+Backup su iCloud
+Salva libri, foto scattate da te, diari, calendario e impostazioni nel tuo iCloud. Lo sviluppatore non può vederli.
+Backup automatico
+Ultimo backup
+Esegui backup ora
+Ripristina da backup
+Elimina backup
+Sì
+No
+Ripristina
+Riprova
+Ricomincia da zero
+Questo dispositivo
+Altro dispositivo
+Backup in corso
+Caricamento su iCloud
+Nessun backup ancora
+iCloud non è disponibile
+Attiva iCloud Drive e 책일기 nelle Impostazioni dell’iPhone.
+Spazio iCloud esaurito
+Eliminare il backup su iCloud? I libri e i diari su questo dispositivo restano.
+Backup eliminato
+Aggiunge alla tua libreria i libri e i diari del backup. Quello che c’è già resta.
+Ricerca in iCloud
+Nessun backup trovato
+C’è un backup su iCloud
+Ripristinandolo ritrovi la libreria e i diari com’erano.
+Puoi ripristinarlo anche più tardi dalle impostazioni.
+Ripristino in corso
+Ripristinato
+Ripristino non riuscito
+Caricamento da iCloud non riuscito. Controlla la connessione a internet.
+Aggiorna l’app all’ultima versione, poi ripristina.
+Ripristina ciò che è stato caricato
+Salvato su questo dispositivo e nel tuo iCloud
+Se reinstalli l’app puoi ripristinare tutto da iCloud.
+Solo sul tuo dispositivo e nel tuo iCloud
+Lo sviluppatore non può vedere i tuoi dati.
+Non vengono raccolti dati personali. Foto dei libri, note, diari e impostazioni sono salvati solo su questo dispositivo e nel tuo iCloud. Lo sviluppatore non può vederli.
+Eliminando l’app si eliminano i dati sul dispositivo. Il backup su iCloud resta. Puoi disattivarlo o eliminarlo nelle impostazioni.
+Senza un backup su iCloud i dati non si possono recuperare. Conserva i diari importanti anche come file.
+Tutto è salvato solo sul tuo dispositivo e nel tuo iCloud.
+Le foto sono salvate solo su questo dispositivo e nel tuo iCloud.
+Niente account, niente pubblicità, solo sul tuo iPhone e nel tuo iCloud
+Solo su iPhone e iCloud
+Include acquisti in-app
+## pt-BR
+Backup no iCloud
+Salva seus livros, as fotos que você tirou, diários, calendário e ajustes no seu próprio iCloud. O desenvolvedor não pode vê-los.
+Backup automático
+Último backup
+Fazer backup agora
+Restaurar do backup
+Excluir backup
+Sim
+Não
+Restaurar
+Tentar de novo
+Começar do zero
+Este aparelho
+Outro aparelho
+Fazendo backup
+Enviando para o iCloud
+Ainda sem backup
+O iCloud não está disponível
+Ative o iCloud Drive e 책일기 nos Ajustes do iPhone.
+O espaço do iCloud acabou
+Excluir o backup do iCloud? Os livros e diários deste aparelho continuam aqui.
+Backup excluído
+Adiciona à sua estante os livros e diários do backup. O que já está lá continua.
+Procurando no iCloud
+Nenhum backup encontrado
+Há um backup no iCloud
+Ao restaurar, sua estante e seus diários voltam como estavam.
+Você também pode restaurar depois nos ajustes.
+Restaurando
+Restaurado
+Não foi possível restaurar
+Não foi possível carregar do iCloud. Verifique sua conexão com a internet.
+Atualize o app para a versão mais recente e depois restaure.
+Restaurar o que foi carregado
+Salvo neste aparelho e no seu iCloud
+Se reinstalar o app, você pode restaurar do iCloud.
+Só no seu aparelho e no seu iCloud
+O desenvolvedor não pode ver seus registros.
+Nenhum dado pessoal é coletado. Fotos de livros, notas, diários e ajustes ficam salvos apenas neste aparelho e no seu próprio iCloud. O desenvolvedor não pode vê-los.
+Ao excluir o app, os registros do aparelho são excluídos. O backup no iCloud continua. Você pode desativá-lo ou excluí-lo nos ajustes.
+Sem um backup no iCloud, os registros não podem ser recuperados. Guarde os diários importantes também como arquivos.
+Tudo fica salvo só no seu aparelho e no seu iCloud.
+As fotos ficam salvas só neste aparelho e no seu iCloud.
+Sem conta, sem anúncios, só no seu iPhone e no seu iCloud
+Só no iPhone e no iCloud
+Inclui compras dentro do app
+## pt-PT
+Cópia no iCloud
+Guarda os seus livros, as fotos que tirou, os diários, o calendário e as definições no seu próprio iCloud. O programador não os pode ver.
+Cópia automática
+Última cópia
+Copiar agora
+Restaurar de uma cópia
+Eliminar cópia
+Sim
+Não
+Restaurar
+Tentar novamente
+Começar do zero
+Este dispositivo
+Outro dispositivo
+A fazer a cópia
+A enviar para o iCloud
+Ainda não há cópia
+O iCloud não está disponível
+Ative o iCloud Drive e 책일기 nas Definições do iPhone.
+O espaço do iCloud está cheio
+Eliminar a cópia do iCloud? Os livros e diários deste dispositivo mantêm-se.
+Cópia eliminada
+Adiciona à sua estante os livros e diários da cópia. O que já lá está mantém-se.
+A procurar no iCloud
+Nenhuma cópia encontrada
+Há uma cópia no iCloud
+Ao restaurá-la, a sua estante e os seus diários voltam como estavam.
+Também a pode restaurar mais tarde nas definições.
+A restaurar
+Restaurado
+Não foi possível restaurar
+Não foi possível carregar do iCloud. Verifique a ligação à internet.
+Atualize a app para a versão mais recente e depois restaure.
+Restaurar o que foi carregado
+Guardado neste dispositivo e no seu iCloud
+Se reinstalar a app, pode restaurar a partir do iCloud.
+Só no seu dispositivo e no seu iCloud
+O programador não pode ver os seus registos.
+Nenhum dado pessoal é recolhido. Fotos de livros, notas, diários e definições ficam guardados apenas neste dispositivo e no seu próprio iCloud. O programador não os pode ver.
+Ao eliminar a app, os registos do dispositivo são eliminados. A cópia no iCloud mantém-se. Pode desativá-la ou eliminá-la nas definições.
+Sem uma cópia no iCloud, os registos não podem ser recuperados. Guarde os diários importantes também como ficheiros.
+Tudo fica guardado só no seu dispositivo e no seu iCloud.
+As fotos ficam guardadas só neste dispositivo e no seu iCloud.
+Sem conta, sem anúncios, só no seu iPhone e no seu iCloud
+Só no iPhone e no iCloud
+Inclui compras integradas na app
+## nl
+iCloud-back-up
+Bewaart je boeken, eigen foto’s, dagboeken, kalender en instellingen in je eigen iCloud. De ontwikkelaar kan ze niet zien.
+Automatische back-up
+Laatste back-up
+Nu back-up maken
+Zet back-up terug
+Verwijder back-up
+Aan
+Uit
+Zet terug
+Opnieuw proberen
+Opnieuw beginnen
+Dit apparaat
+Ander apparaat
+Back-up maken
+Uploaden naar iCloud
+Nog geen back-up
+iCloud is niet beschikbaar
+Zet iCloud Drive en 책일기 aan in de Instellingen van je iPhone.
+Je iCloud-opslag is vol
+Back-up in iCloud verwijderen? De boeken en dagboeken op dit apparaat blijven.
+Back-up verwijderd
+Zet de boeken en dagboeken uit de back-up in je kast. Wat er al staat, blijft.
+Zoeken in iCloud
+Geen back-up gevonden
+Er staat een back-up in iCloud
+Zet je hem terug, dan krijg je je kast en dagboeken terug zoals ze waren.
+Je kunt dit later ook doen bij de instellingen.
+Terugzetten
+Teruggezet
+Terugzetten is niet gelukt
+Laden uit iCloud is niet gelukt. Controleer je internetverbinding.
+Werk de app bij naar de nieuwste versie en zet dan terug.
+Zet terug wat is geladen
+Bewaard op dit apparaat en in je iCloud
+Als je de app opnieuw installeert, kun je alles terugzetten uit iCloud.
+Alleen op je apparaat en in je iCloud
+De ontwikkelaar kan je gegevens niet zien.
+Er worden geen persoonsgegevens verzameld. Boekfoto’s, notities, dagboeken en instellingen worden alleen op dit apparaat en in je eigen iCloud bewaard. De ontwikkelaar kan ze niet zien.
+Als je de app verwijdert, worden de gegevens op het apparaat verwijderd. De iCloud-back-up blijft. Je kunt hem uitzetten of verwijderen bij de instellingen.
+Zonder iCloud-back-up kunnen gegevens niet worden hersteld. Bewaar belangrijke dagboeken ook als bestand.
+Alles wordt alleen op je apparaat en in je iCloud bewaard.
+Foto’s worden alleen op dit apparaat en in je iCloud bewaard.
+Geen account, geen reclame, alleen op je iPhone en in je iCloud
+Alleen op iPhone en iCloud
+Bevat in-app-aankopen

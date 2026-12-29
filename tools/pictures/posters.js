@@ -5,7 +5,7 @@ const T=JSON.parse(fs.readFileSync(__dirname+'/text.json','utf8'))[LG];
 // each script in its own letters; no squeezing where letters join
 const FAM=({ja:"'Noto Sans CJK JP'",'zh-Hans':"'Noto Sans CJK SC'",'zh-Hant':"'Noto Sans CJK TC'",ko:'Pretendard',ar:"Inter,'Noto Sans Arabic'",ur:"Inter,'Noto Sans Arabic'",he:"Inter,'Noto Sans Hebrew Thin','Noto Sans Hebrew'",hi:"Inter,'Noto Sans Devanagari'",mr:"Inter,'Noto Sans Devanagari'",bn:"Inter,'Noto Sans Bengali'",gu:"Inter,'Noto Sans Gujarati'",pa:"Inter,'Noto Sans Gurmukhi'",kn:"Inter,'Noto Sans Kannada'",ml:"Inter,'Noto Sans Malayalam'",or:"Inter,'Noto Sans Oriya'",ta:"Inter,'Noto Sans Tamil'",te:"Inter,'Noto Sans Telugu'",th:"Inter,'Noto Sans Thai'"}[LG]||'Inter')+',Pretendard,sans-serif';
 const JOIN=/^(ar|ur|he|hi|mr|bn|gu|pa|kn|ml|or|ta|te|th)$/.test(LG),CJ=/^(ja|zh)/.test(LG),RTL=/^(ar|ur|he)$/.test(LG);
-const MORE=(JOIN?'h1,h2,p,.lb,.cap{letter-spacing:0!important}h1{line-height:1.3!important}h2{line-height:1.45!important}':CJ?'h1{letter-spacing:-.01em!important}h2,p{letter-spacing:0!important}':LG==='ko'?'':'h1{letter-spacing:-.03em}body{word-break:normal!important}')+(RTL?'h1,h2,.t p{direction:rtl;text-align:right}.t p{line-height:1.15!important;bottom:18px!important}':'');
+const MORE=(JOIN?'h1,h2,p,.lb,.cap{letter-spacing:0!important}h1{line-height:1.3!important}h2{line-height:1.45!important}':CJ?'h1{letter-spacing:-.01em!important}h2,p{letter-spacing:0!important}':LG==='ko'?'':'h1{letter-spacing:-.03em}body{word-break:normal!important}')+(RTL?'h1,h2,.paid,.t p{direction:rtl;text-align:right}.t p{line-height:1.15!important;bottom:18px!important}':'');
 // the words are made to fit: the heading as large as two lines allow (three smaller ones if it must be), the line under it in one, or two smaller ones
 const FIT=(LIM)=>{const H=document.querySelector('h1'),S=document.querySelector('h2');if(!H||!S)return;const lh=e=>parseFloat(getComputedStyle(e).lineHeight),n=e=>Math.round(e.getBoundingClientRect().height/lh(e)),wide=e=>e.scrollWidth>e.clientWidth+1;
   const rot=getComputedStyle(H).fontSize;let f=parseFloat(rot),best=null;const parts=(H.textContent.match(/\n/g)||[]).length+1;for(let k=f;k>=104;k-=4){H.style.fontSize=k+'px';if(!wide(H)&&n(H)<=Math.max(2,parts)){best=k;break}}
@@ -13,6 +13,7 @@ const FIT=(LIM)=>{const H=document.querySelector('h1'),S=document.querySelector(
   let g=null;for(let k=54;k>=44;k-=2){S.style.fontSize=k+'px';if(!wide(S)&&n(S)<=1){g=k;break}}if(!g)for(let k=50;k>=36;k-=2){S.style.fontSize=k+'px';if(!wide(S)&&n(S)<=2){g=k;break}}
   const put=()=>{const h=H.getBoundingClientRect().height,s=S.getBoundingClientRect().height,gap=14;let t=178;if(t+h+gap+s>LIM)t=Math.max(112,LIM-h-gap-s);H.style.top=t+'px';S.style.top=t+h+gap+'px';return t+h+gap+s};
   let end=put(),z=0;while(end>LIM&&z++<14){best-=4;H.style.fontSize=best+'px';end=put()}
+  {const Q=document.querySelector('.paid');if(Q)Q.style.top=end+10+'px'}
   for(const e of document.querySelectorAll('.lb,.t p,.cap,.fit')){let k=parseFloat(getComputedStyle(e).fontSize),i=0;const max=e.dataset.max?+e.dataset.max:0;while(i++<24&&(e.scrollWidth>e.clientWidth+1||(max&&e.getBoundingClientRect().width>max)||e.getBoundingClientRect().height>lh(e)*(e.matches('.t p')?1.3:2.1))){k*=.95;e.style.fontSize=k+'px'}}
   return {h1:best,h2:g,end:Math.round(end)}};
 const CSS=`*{box-sizing:border-box;margin:0;padding:0}html,body{width:1320px;height:2868px;overflow:hidden;background:#111}
@@ -20,8 +21,9 @@ const CSS=`*{box-sizing:border-box;margin:0;padding:0}html,body{width:1320px;hei
 body{font-family:${FAM};color:#f7eddb;position:relative;word-break:keep-all;-webkit-font-smoothing:antialiased}
 .abs{position:absolute}img{display:block}
 h1{position:absolute;left:84px;right:84px;top:178px;font-weight:800;font-size:152px;line-height:1.16;letter-spacing:-.035em;text-wrap:balance}
-h2{position:absolute;left:90px;right:84px;font-weight:600;font-size:54px;line-height:1.4;letter-spacing:-.02em;text-wrap:pretty}
-.br{white-space:pre-line}`;
+h2{position:absolute;left:90px;right:84px;font-weight:600;font-size:54px;line-height:1.4;letter-spacing:-.02em;text-wrap:balance}
+.br{white-space:pre-line}
+.paid{position:absolute;left:92px;right:92px;font-weight:600;font-size:36px;line-height:1.35;opacity:.82}`;
 const P={};
 P[1]=()=>`<style>.w{left:0;top:0;width:1320px}.sh{inset:0;background:linear-gradient(180deg,rgba(18,9,4,.42) 0,rgba(18,9,4,.30) 640px,rgba(10,5,2,.05) 900px,rgba(10,5,2,0) 1500px,rgba(10,5,2,.45) 2868px),radial-gradient(1500px 1100px at 24% 4%,rgba(255,214,150,.20),rgba(255,214,150,0) 70%)}
  .bk{right:-34px;top:1690px;width:800px;transform:rotate(7deg);filter:drop-shadow(-70px 90px 60px rgba(0,0,0,.55)) drop-shadow(-16px 22px 16px rgba(0,0,0,.5)) brightness(1.06)}
