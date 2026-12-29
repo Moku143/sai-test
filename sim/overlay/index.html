@@ -2864,7 +2864,7 @@ lg-x{display:block}
 .lg-ref,.lg-shadow,.lg-thumb,.lg-track,.lg-fill{position:absolute;display:block;pointer-events:none;font-style:normal}
 /* choices side by side */
 .lg>.lg-ref{inset:-16px;z-index:2}
-.lg>.lg-ref lg-x{position:absolute;display:grid;place-items:center;white-space:nowrap;font:inherit;color:inherit;letter-spacing:inherit}
+.lg>.lg-ref lg-x{position:absolute;display:grid;place-items:center;text-align:center;box-sizing:border-box;font:inherit;color:inherit;letter-spacing:inherit}
 .lg>.lg-shadow{left:0;top:0;z-index:1;box-shadow:0 8px 18px rgba(0,0,0,.24),0 1px 3px rgba(0,0,0,.18)}
 /* a switch */
 html body .lg-sw.lg-sw.lg-sw.lg-sw{--p:0;position:relative;display:block;flex:none;width:64px;min-width:64px;height:28px;margin:0;padding:0;border:0;border-radius:14px;background:none!important;isolation:isolate;transition:none}
@@ -13020,7 +13020,7 @@ function seg(box){
   if(kids().length<2||box.scrollWidth>box.clientWidth+2)return null;let look=read();if(!look)return null;
   box.classList.add('lg');if(getComputedStyle(box).position==='static')box.style.position='relative';
   const sh=el('lg-shadow'),ref=el('lg-ref'),glass=createGlass(ref,{clip:true,hidden:true,refraction:8,bezel:.42,curvature:4,chroma:alpha(look.bg)<.98?0:.2,specular:.65,specularWidth:1.5});
-  let L=[],x=0,v=0,p=0,hold=null,dead=false,shown=false,due=0;const idx=()=>L.findIndex(isOn);
+  let L=[],x=0,v=0,p=0,hold=null,dead=false,shown=false,due=0,bezel=.42;const idx=()=>L.findIndex(isOn);
   const at=t=>{const n=L.length-1,i=clamp(Math.floor(t),0,n),j=Math.min(n,i+1),f=clamp(t-i,0,1),a=L[i],b=L[j];return {l:lerp(a.offsetLeft,b.offsetLeft,f),w:lerp(a.offsetWidth,b.offsetWidth,f),t:lerp(a.offsetTop,b.offsetTop,f),h:lerp(a.offsetHeight,b.offsetHeight,f)}};
   // held, the lens is a little larger; carried, it stretches with its speed
   function render(){if(dead||!shown||!L.length)return;const q=at(x),st=Math.min(12,Math.abs(v)*2.4),w=q.w+8*p+st,h=q.h+6*p-st*.2,l=q.l+q.w/2-w/2,t=q.t+q.h/2-h/2,r=Math.min(look.rad||h/2,h/2,w/2);if(w<2||h<2)return;
@@ -13030,7 +13030,12 @@ function seg(box){
   function lay(){due=0;if(dead||!box.isConnected)return;L=kids();if(ref.parentNode!==box||sh.parentNode!==box)box.append(sh,ref);
     for(const b of L){b.style.setProperty('background','none','important');b.style.setProperty('box-shadow','none','important');b.style.setProperty('color',look.off,'important');b.style.setProperty('font-weight',look.offw,'important')}
     Object.assign(ref.style,{background:look.bg,color:look.ink,fontWeight:look.w,fontSize:look.fs,fontFamily:look.ff,letterSpacing:look.ls});
-    ref.innerHTML=L.map(b=>`<lg-x style="left:${b.offsetLeft+B}px;top:${b.offsetTop+B}px;width:${b.offsetWidth}px;height:${b.offsetHeight}px">${b.innerHTML}</lg-x>`).join('');
+    // each copy is laid out as its button is: a long name breaks into two lines in the same place (a button's words wrap; in Spanish "Madera y piedra" does)
+    ref.innerHTML=L.map(b=>{const c=getComputedStyle(b),fx=/flex/.test(c.display)?`display:flex;flex-direction:${c.flexDirection};align-items:${c.alignItems};justify-content:${c.justifyContent};gap:${c.gap};`:'';
+      return `<lg-x style="left:${b.offsetLeft+B}px;top:${b.offsetTop+B}px;width:${b.offsetWidth}px;height:${b.offsetHeight}px;${fx}white-space:${c.whiteSpace};line-height:${c.lineHeight};padding:${c.paddingTop} ${c.paddingRight} ${c.paddingBottom} ${c.paddingLeft}">${b.innerHTML}</lg-x>`}).join('');
+    // words that fill the height (a name in two lines) would be bent by the rim: the rim is then as thin as the room they leave
+    let th=0,hm=1e4;const rg=document.createRange();for(const c of ref.children){rg.selectNodeContents(c);th=Math.max(th,rg.getBoundingClientRect().height);hm=Math.min(hm,c.offsetHeight)}
+    if(hm<1e4&&hm>0){const bz=clamp(((hm-th)/2)/Math.max(1,Math.min(look.rad||hm/2,hm/2)),.12,.42);if(Math.abs(bz-bezel)>.02){bezel=bz;glass.update({bezel:bz})}}
     const i=idx();if(i<0||!box.offsetWidth){shown=false;glass.update({hidden:true});sh.style.opacity='0';return}
     if(!shown){shown=true;x=i;xs.set(i,{immediate:true})}else if(!hold||!hold.moved)xs.set(i);render()}
   const ask=()=>{if(!due)due=requestAnimationFrame(lay)};
