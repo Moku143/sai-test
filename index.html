@@ -2705,7 +2705,7 @@ html.rw-rtl :is(.chev,.go:not(.de-tool),.set-act>svg,.set-val>svg:last-child,.dm
 html.rw-rtl #settings :is(.set-top){padding-left:0;padding-right:4px}
 html.rw-rtl .set-row input[type=checkbox]{transform:scaleX(-1)}
 html.rw-rtl .obp-skip{right:auto!important;left:max(10px,env(safe-area-inset-left))!important}
-html.rw-rtl body #modal #rwJournal.rw-primary::after{transform:rotate(-135deg)!important}
+html.rw-rtl body #modal #rwJournal.rw-primary::after{margin-inline-start:auto!important;margin-inline-end:4px!important;transform:rotate(-135deg)!important}
 /* a stretch of days: its round ends change places */
 html.rw-rtl .tm-c.in.l::before{border-radius:0 19px 19px 0}html.rw-rtl .tm-c.in.r::before{border-radius:19px 0 0 19px}html.rw-rtl .tm-c.in.l.r::before{border-radius:19px}
 html.rw-rtl .tm-mon svg{transform:scaleX(-1)}
@@ -7634,7 +7634,8 @@ function cleanAuth(a){a=squash(a).split('/')[0];return squash(a.replace(/\s*(글
 // The pictures are loaded from YES24 each time they are shown, never stored (src/v75.js, livePics).
 const BOOKS_AT=window.__BOOKS||'https://book-diary.oo0785.workers.dev';
 const bare=t=>{const c=squash(String(t||'').replace(/^(\s*\[[^\]]*\]\s*)+/,''));return c||squash(t)};
-async function y24(isbn){const r=await tries(()=>withTimeout(getJSON(`${BOOKS_AT}/v1/book/${isbn}`),11000),2);if(!r||!r.goods)return null;const goods=String(r.goods);
+async function y24(isbn){const r=await tries(()=>withTimeout(getJSON(`${BOOKS_AT}/v1/book/${isbn}`),11000).catch(e=>{if(e&&e.status===400)return null;throw e}),2);if(!r||!r.goods)return null;      // (400: no such number)
+ const goods=String(r.goods);
   return {isbn,goods,title:bare(r.title),auth:cleanAuth(r.auth),pub:squash(r.pub),mm:Array.isArray(r.mm)&&r.mm.length===3?r.mm.map(Number):null,pages:+r.pages||null,front:null,back:null,spine:null,lv:await livePics(goods).catch(()=>null),from:'y24'}}
 
 // ---------- v146: books from abroad ----------
