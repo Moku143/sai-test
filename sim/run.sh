@@ -1,5 +1,5 @@
 #!/bin/bash
-# LAB: the page that went up as build 332 — slider first, then the settings without split colours
+# LAB: v168 — what a real finger does to a glass button of the phone, to a row in a group and to a wide button: does anything jump?
 # after 24 minutes whatever there is goes up: everything this script began is ended, so that the step ends and the files are sent
 ( sleep 1440; echo "WATCHDOG"; pkill -f recordVideo; pkill -f "simctl launch"; pkill -f xcodebuild; sleep 1; kill -9 $$ ) &
 . lab/sim/lib.sh
@@ -13,18 +13,17 @@ C="$(cat lab/sim/page.js)"; ID=app.readwood.ios
 VP=''; film(){ [ -z "$VP" ] || { kill -INT $VP; sleep 2; }; VP=''; [ -z "$1" ] || { xcrun simctl io $U recordVideo --codec h264 --force $OUT/$1.mp4 >/dev/null 2>&1 & VP=$!; sleep 2; }; }
 start; step used "(()=>{const s=localStorage;s.setItem('sai-lang','ko');s.setItem('sai-consent','{\"v\":4}');for(const k of ['sai-tutorial-v1','sai-tutorial-v2','sai-guide-spine','sai-guide-cover','sai-hint-v4','rw-shelf149'])s.setItem(k,'1');s.setItem('rw-theme','light');s.setItem('sai-myname','하늘');s.setItem('sai-shelf-saved',JSON.stringify([{style:'oak',base:true,tint:{},name:'오크'}]));return 1})()" 1
 echo "" > "$PUB/step.txt"; xcrun simctl terminate $U $ID; sleep 2; start
-step ver "[SAI_VER,!!window.RWGLASS,Capacitor.isNativePlatform(),document.documentElement.classList.contains('native-nav'),window.RWGLASS&&RWGLASS.ready()]" 1
-# the bookcase: a part chosen by a tap, a slider of colour carried by a real finger
-step sty "(document.getElementById('navStyle').click(),1)" 4; step scr "(document.getElementById('ink-m').scrollIntoView({block:'center'}),1)" 1.2; shot k_rest; xcrun simctl io $U screenshot --type=png "$OUT/k_rest.png" >/dev/null 2>&1
-P=$(pt "document.querySelectorAll('#tintParts button')[1]"); step ink0 "(()=>{const i=document.getElementById('ink-m'),r=i.getBoundingClientRect();return [i.value,Math.round(r.left+18+(+i.value)/100*(r.width-36))+' '+Math.round(r.top+r.height/2),Math.round(r.width),!!i.__lg]})()" 1
-T=$(grep "STEP //STEP ink0 " $OUT/console.txt | tail -1 | sed 's/.*,"\([0-9]* [0-9]*\)",.*/\1/'); TX=${T% *}; TY=${T#* }; say "part $P ink thumb $T"
-film k_ink; hands "wait .4;hold $TX $TY 1.2;wait .6;drag $TX $TY $((TX+90)) $TY 60 1.0;wait 1.2;snap k_ink;tap $P;wait 1.2;snap k_part"; film
-step ink1 "[document.getElementById('ink-m').value,(document.getElementById('inkv-m')||{}).textContent,document.getElementById('ink-m').__lg.state,[...document.querySelectorAll('#tintParts button')].findIndex(b=>b.classList.contains('on')||b.getAttribute('aria-pressed')==='true'),document.getElementById('tintParts').__lg.state]" 1
-grep -E "STEPERR|//STEP" $OUT/console.txt | grep -v CHHaptic | grep -v "//STEP ready" | cut -c1-600 > $OUT/look.txt
-# the settings again with the last page (no splitting of colours): at rest, carried from light to dark
-step shut "(document.getElementById('styleClose').click(),1)" 2; step set "(document.querySelector('.set-btn').click(),1)" 2.5; xcrun simctl io $U screenshot --type=png "$OUT/s_rest.png" >/dev/null 2>&1
-L1=$(pt "document.querySelectorAll('.set-seg')[0].children[1]"); L2=$(pt "document.querySelectorAll('.set-seg')[0].children[2]"); F=$(pt "document.getElementById('setFx')"); say "theme $L1 / $L2 switch $F"
-film s_seg; hands "wait .4;hold $F 1.2;wait .8;drag $L1 $L2 70 1.0;wait 1.6;snap s_dark"; film; xcrun simctl io $U screenshot --type=png "$OUT/s_dark.png" >/dev/null 2>&1
-step th1 "[localStorage.getItem('rw-theme'),document.documentElement.dataset.theme,document.querySelector('.set-seg').__lg.state]" 1
-grep -E "STEPERR|//STEP" $OUT/console.txt | grep -v CHHaptic | grep -v "//STEP ready" | cut -c1-600 > $OUT/look.txt; cat $OUT/look.txt; say done
+step ver "[SAI_VER,Capacitor.isNativePlatform(),document.documentElement.classList.contains('native-nav'),getComputedStyle(document.documentElement).getPropertyValue('--x')]" 1
+SAMP(){ step "$1" "(window.__s=[],clearInterval(window.__t),window.__t=setInterval(()=>{__s.push([Math.round(performance.now())].concat([$2].map(i=>{const e=document.getElementById(i);if(!e)return 'x';const r=e.getBoundingClientRect();return r.width.toFixed(1)+(e.matches(':active')?'A':'')+(e.classList.contains('rw-ng')?'n':'')})))},40),1)" .6; }
+READ(){ step "$1" "(clearInterval(window.__t),JSON.stringify(__s.filter((x,i,a)=>!i||x.slice(1).join()!==a[i-1].slice(1).join())).slice(0,520))" 1; }
+# 1. the two glass buttons at the top of the shelf, each held for more than a second
+G=$(pt "document.getElementById('gridBtn')"); S2=$(pt "document.getElementById('setBtn')"); say "grid $G gear $S2"; shot g_rest
+SAMP s1 "'gridBtn','setBtn'"; film g_press; hands "wait .6;hold $G 1.3;wait 1.4;snap g_after"; film; READ r1
+step gp "(document.getElementById('gridPop').hidden=true,document.body.click(),1)" 1.5
+grep -E "STEPERR|//STEP" $OUT/console.txt | grep -v CHHaptic | grep -v "//STEP ready" | cut -c1-700 > $OUT/look.txt
+# 2. the add sheet: a row in a group held, then the wide button held
+step add "(document.getElementById('navAdd').click(),1)" 2.5; R=$(pt "document.getElementById('addDiary')"); B=$(pt "document.getElementById('addBarcode')"); say "row $R button $B"
+SAMP s2 "'addDiary','addBarcode'"; film r_press; hands "wait .5;hold $R 1.3;wait .9;snap r_row;hold $B 1.3;wait .9;snap r_after"; film; READ r2
+step fin "[document.getElementById('addMenu').hidden,getComputedStyle(document.getElementById('addDiary')).transform,document.getElementById('addBarcode').style.getPropertyValue('--give')]" 1
+grep -E "STEPERR|//STEP" $OUT/console.txt | grep -v CHHaptic | grep -v "//STEP ready" | cut -c1-700 > $OUT/look.txt; cat $OUT/look.txt; say done
 pkill -f recordVideo; pkill -f "simctl launch"; exit 0
