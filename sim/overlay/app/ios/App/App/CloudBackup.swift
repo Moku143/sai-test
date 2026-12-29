@@ -183,7 +183,7 @@ final class CloudBackup {
 
     /// Is iCloud there, whose is it, which phone is this, and what did this phone keep last (also an app that has been deleted since).
     private func state(_ id: String) -> [String: Any] {
-        var mark = CloudMark.read()
+        guard var mark = CloudMark.look() else { return ["on": false, "dev": ""] }   // (the keychain does not answer just now: another time)
         if mark.dev.isEmpty {
             mark.dev = String(UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased().prefix(12))
             mark.write()
@@ -375,7 +375,10 @@ struct CloudMark: Codable {
         [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "app.readwood.ios.cloud", kSecAttrAccount as String: "mark"]
     }
 
-    static func read() -> CloudMark {
+    static func read() -> CloudMark { look() ?? CloudMark() }
+
+    /// Nil when the keychain could not be asked, which is not the same as nothing being there: the phone's own name must not be made anew then.
+    static func look() -> CloudMark? {
         var kept: Data?
         #if targetEnvironment(simulator)
         if let path = ProcessInfo.processInfo.environment["RW_CLOUD"] { kept = try? Data(contentsOf: URL(fileURLWithPath: path + ".mark")) }
@@ -384,7 +387,8 @@ struct CloudMark: Codable {
         ask[kSecReturnData as String] = true
         ask[kSecMatchLimit as String] = kSecMatchLimitOne
         var found: CFTypeRef?
-        if SecItemCopyMatching(ask as CFDictionary, &found) == errSecSuccess { kept = found as? Data }
+        let answer = SecItemCopyMatching(ask as CFDictionary, &found)
+        if answer == errSecSuccess { kept = found as? Data } else if answer != errSecItemNotFound, spare == nil { return nil }
         #endif
         if let data = kept, let mark = try? JSONDecoder().decode(CloudMark.self, from: data) { return mark }
         return spare ?? CloudMark()
