@@ -937,7 +937,9 @@ final class GlassBits: NSObject {
         held = id
         if let id = id, let view = views[id], !UIAccessibility.isReduceMotionEnabled {
             UIView.animate(withDuration: 0.13, delay: 0, options: [.allowUserInteraction, .beginFromCurrentState, .curveEaseOut]) {
-                view.transform = CGAffineTransform(scaleX: 0.93, y: 0.93)
+                // (v168: by about 2½ points at each side whatever its size — 7 in 100 was nearly 6 points of the "2칸" pill; the page gives its own buttons the same)
+                let give = min(0.985, max(0.94, 1 - 5 / max(view.bounds.width, view.bounds.height, 1)))
+                view.transform = CGAffineTransform(scaleX: give, y: give)
             }
         }
     }

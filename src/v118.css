@@ -1,0 +1,23 @@
+/* ===== v168 — one way of giving way under a finger =====
+   사용자(12월 29일 22:09, 테스트플라이트 332): "버튼이 계속 깨지는데?" (책 추가 창의 "일기장 만들기"를 누른 사진: 밝은 네모가 둥근 틀 안에 작게 떠 있음) / "버튼도 누르면 큰틀이랑
+   작은틀 차이가 너무 커" / "유리 버튼들이 뭔가 계속 타닥타닥 깨져"
+   Three layers each made a pressed thing smaller: the first (transform:scale .97), the second (transform:scale .96) and the Apple layer (scale .965, src/v98.css). transform and
+   scale are two properties, and they multiply: a wide button lost 7 in 100 (13pt at each side); a row in a group was lit as a square that was smaller than its group; and a button
+   the phone draws as glass (src/v83.js) was told of a smaller place while its glass was already giving way, so the glass was fitted round it in jumps.
+   Now (1) nothing of the old layers is left; (2) a row in a group does not move: it is lit from edge to edge and cut by the group's corners; (3) a button gives way by about 2½pt
+   at each side whatever its size (src/v118.js measures it and says so in --give); (4) the page leaves alone what the phone draws as glass; (5) a choice under a lens does not move
+   either, the lens answers (src/v117.js). */
+html.ap body :is(.app-nav button,.app-nav .nav-add,.ob-go,.ob-skip,.so-main,.so-row button,.qf-btns button,.set-act,.bk-row button,.guide-go,.ss-go,.sheet-save,.grid-btn,.set-btn,.dy-pen,.add-menu button,.obp .obp-go,#camSkip,.rw-primary,#qfOk,.obp-go,.rw-tab,.rw-add,.rw-row,.rw-face,.rw-round,.rw-more,#dmShoot,#dmDraw,#dmClear,.grid-pop button,.ss-other,.rw-qshot):active{transform:none!important}
+html.ap body :is(button,.rw-row,[role=menuitem],.style-opt,.nt-card):not(:disabled):not(.book-slot):not(.cal-c):active{scale:var(--give,.97)}
+html.ap body :is(.dy-top button,.dv-mo,.dv-seg button,.de-tool):not(.rw-ng):active{scale:var(--give,.95)}
+/* a button that stands alone (바코드로 추가): it gives way a little and is a shade darker; a row in a group stays (src/v98.css) */
+html.ap body :not(.rw-group)>.rw-row:not(.rw-ng):active{scale:var(--give,.985)!important;filter:brightness(.96)}
+html.ap body .rw-ng:active{transform:none!important;scale:1!important}
+html.ap body .lg>button:active{transform:none!important;scale:1!important}
+/* a line of a menu is a row too: it stays and is lit */
+html.ap body :is(.rw-menu,.dv-menu,.grid-pop) button:not(:disabled):active{transform:none!important;scale:1!important;background-color:color-mix(in srgb,var(--rw-t1) 9%,transparent)!important}
+/* (the book's menu forbids its lines a ground by its ids: said as strongly here) */
+html.ap body #modal #rwMoreMenu#rwMoreMenu button:not(:disabled):active,html.ap body #rwMoreMenu#rwMoreMenu button:not(:disabled):active{background:color-mix(in srgb,var(--rw-t1) 9%,transparent)!important}
+/* the bar at the foot is the phone's own as well, and the page tells it where each tab is (src/v83.js): a tab under a finger keeps its place and its size, or the bar would be
+   laid out anew in the middle of the press. The phone's bar answers the finger itself. */
+html.native-nav body .app-nav :is(button,.rw-tab,.rw-add):active{transform:none!important;scale:1!important}
