@@ -12251,7 +12251,8 @@ const ROOT=document.documentElement,APP=!!(window.Capacitor&&typeof Capacitor.is
 const still=()=>!!window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 // a spring: stiffness and damping, mass one; it tells its place and its speed at every frame and comes to rest by itself
 function createSpring(first,tell,o){const k=(o&&o.stiffness)||420,c=(o&&o.damping)||30;let x=first,v=0,to=first,raf=0,last=0;
-  const step=t=>{const dt=Math.min(.034,Math.max(.001,(t-last)/1000));last=t;const n=Math.max(1,Math.ceil(dt/.004)),h=dt/n;for(let i=0;i<n;i++){v+=(-k*(x-to)-c*v)*h;x+=v*h}
+  const step=t=>{const dt=Math.min(.25,Math.max(.001,(t-last)/1000));last=t;   // (the clock's own time, also when frames come slowly: it arrives when it should, in fewer pictures)
+    const n=Math.max(1,Math.ceil(dt/.004)),h=dt/n;for(let i=0;i<n;i++){v+=(-k*(x-to)-c*v)*h;x+=v*h}
     if(Math.abs(x-to)<.0008&&Math.abs(v)<.008){x=to;v=0;raf=0;tell(x,v);return}tell(x,v);raf=requestAnimationFrame(step)};
   return {set(t,q){to=t;if(q&&q.immediate||still()){cancelAnimationFrame(raf);raf=0;x=t;v=0;tell(x,v);return}if(!raf){last=performance.now();raf=requestAnimationFrame(step)}},get value(){return x},get target(){return to},stop(){cancelAnimationFrame(raf);raf=0}}}
 const B=16,lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),live=new Set();
