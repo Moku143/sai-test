@@ -651,8 +651,8 @@ Ubegrenset pass gjenopprettet
 책일기
 Sett bøkene på hyllen og skriv hver dag
 Godta alt og start
-Lagres bare på denne enheten
-Hvis du sletter appen, slettes dataene dine.
+Bare på enheten din og i din iCloud
+Utvikleren kan ikke se dataene dine.
 Bokbilder er bare for deg
 Fotografer bare dine egne bøker. Bildene forlater ikke appen.
 Felles dagbøker blir mellom to
@@ -672,19 +672,19 @@ Lilla
 #62
 Brun
 Skann på nytt
-Ingen personopplysninger samles inn. Bokbilder, notater, dagbøker og innstillinger lagres bare på denne enheten.
+Ingen personopplysninger samles inn. Bokbilder, notater, dagbøker og innstillinger lagres bare på denne enheten og i din egen iCloud. Utvikleren kan ikke se dem.
 For å slå opp en bok sendes bare nummeret på strekkoden til YES24, openBD eller Open Library. Forespørsler til YES24 går via serveren vår (Cloudflare), som ikke lagrer noe. Omslag hentes derfra hver gang de vises.
 Dagbøker sendes kryptert direkte mellom de to enhetene, uten server. Bare hvis lenken ikke åpnes, brukes en nettside som åpner appen (GitHub Pages); dagboken sendes aldri til den siden.
 Betalinger håndteres av Apple. Appen sjekker bare om det finnes et kjøp og mottar ingen betalingsopplysninger.
 Kamera, bilder og lokalt nettverk brukes bare til funksjonene som trenger dem.
-Hvis du sletter appen, slettes alle data. Det finnes ingen sikkerhetskopi eller synkronisering.
+Hvis du sletter appen, slettes dataene på enheten. Kopien i iCloud blir. Du kan slå den av eller slette den i innstillingene.
 책일기 er en app for å holde oversikt over bøkene dine og skrive dagbøker.
 Bokbilder er kopier til privat bruk. Fotografer bare bøker du eier, ikke del andres verk, og ikke bruk dem kommersielt.
 #63
 En dagbok du selv har skrevet, kan sendes til hvem som helst. Utvekslede innlegg åpnes bare på deres to enheter, og en mottatt dagbok kan bare sendes tilbake til avsenderen.
 Den første dagboken er gratis i opptil 30 dager. Et 100-dagerspass gjelder for én dagbok. Med det ubegrensede passet kan du lage så mange dagbøker du vil, hver opptil 365 dager.
 Pass er engangskjøp og fornyes ikke. Refusjon søkes hos Apple etter Apples regler.
-Data på enheten kan ikke gjenopprettes. Lagre viktige dagbøker som filer.
+Uten en kopi i iCloud kan data ikke gjenopprettes. Lagre også viktige dagbøker som filer.
 Søk
 I bruk
 Cyan
@@ -709,3 +709,43 @@ Y Gul
 K Svart
 책일기 {1}
 Prøv igjen om et øyeblikk
+iCloud-kopi
+Lagrer bøkene dine, bilder du selv har tatt, dagbøker, kalender og innstillinger i din egen iCloud. Utvikleren kan ikke se dem.
+Automatisk kopi
+Siste kopi
+#66
+Ta kopi nå
+Gjenopprett fra kopi
+Slett kopien
+På
+Av
+Gjenopprett
+Prøv igjen
+Begynn på nytt
+Denne enheten
+En annen enhet
+#67
+Kopierer
+Laster opp til iCloud
+Ingen kopi ennå
+iCloud er ikke tilgjengelig
+Slå på iCloud Drive og 책일기 i Innstillinger på iPhone.
+iCloud er fullt
+Vil du slette kopien i iCloud? Bøker og dagbøker på denne enheten blir.
+Kopien er slettet
+Legger bøker og dagbøker fra kopien til på hyllen din. Det som allerede står der, blir.
+Søker i iCloud
+#68
+Fant ingen kopi
+Det finnes en kopi i iCloud
+Når du gjenoppretter den, får du tilbake hyllen og dagbøkene slik de var.
+Du kan også gjenopprette den senere i innstillingene.
+Gjenoppretter
+Gjenopprettet
+Kunne ikke gjenopprette
+Kunne ikke hente fra iCloud. Kontroller internettforbindelsen.
+Oppdater appen til nyeste versjon, og gjenopprett deretter.
+Gjenopprett det som ble hentet
+#69
+Lagres på denne enheten og i din iCloud
+Hvis du installerer appen på nytt, kan du gjenopprette fra iCloud.

@@ -32,6 +32,7 @@
 		B00C5CA000000000000000A2 /* BookScan.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00C5CA000000000000000A1 /* BookScan.swift */; };
 		D1A47D000000000000000002 /* DiaryDrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A47D000000000000000001 /* DiaryDrop.swift */; };
 		5409000000000000000000A2 /* Shop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5409000000000000000000A1 /* Shop.swift */; };
+		5409000000000000000000B2 /* CloudBackup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5409000000000000000000B1 /* CloudBackup.swift */; };
 		7A11D0E12F0000010000B001 /* Words.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11D0E12F0000010000B002 /* Words.swift */; };
 /* End PBXBuildFile section */
 
@@ -106,6 +107,8 @@
 		B00C5CA000000000000000A1 /* BookScan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookScan.swift; sourceTree = "<group>"; };
 		D1A47D000000000000000001 /* DiaryDrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiaryDrop.swift; sourceTree = "<group>"; };
 		5409000000000000000000A1 /* Shop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shop.swift; sourceTree = "<group>"; };
+		5409000000000000000000B1 /* CloudBackup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudBackup.swift; sourceTree = "<group>"; };
+		5409000000000000000000B3 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		7A11D0E12F0000010000B002 /* Words.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Words.swift; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
@@ -146,6 +149,8 @@
 				B00C5CA000000000000000A1 /* BookScan.swift */,
 				D1A47D000000000000000001 /* DiaryDrop.swift */,
 				5409000000000000000000A1 /* Shop.swift */,
+				5409000000000000000000B1 /* CloudBackup.swift */,
+				5409000000000000000000B3 /* App.entitlements */,
 				7A11D0E12F0000010000B002 /* Words.swift */,
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
 				504EC3071FED79650016851F /* AppDelegate.swift */,
@@ -315,6 +320,7 @@
 				B00C5CA000000000000000A2 /* BookScan.swift in Sources */,
 				D1A47D000000000000000002 /* DiaryDrop.swift in Sources */,
 				5409000000000000000000A2 /* Shop.swift in Sources */,
+				5409000000000000000000B2 /* CloudBackup.swift in Sources */,
 				7A11D0E12F0000010000B001 /* Words.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -519,6 +525,7 @@
 				MARKETING_VERSION = 1.0;
 				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
 				PRODUCT_BUNDLE_IDENTIFIER = app.readwood.ios;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_VERSION = 5.0;
@@ -541,6 +548,7 @@
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.readwood.ios;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
 				SWIFT_VERSION = 5.0;

@@ -1,6 +1,6 @@
 "CFBundleDisplayName" = "Book Diary";
 "CFBundleName" = "Book Diary";
-"NSCameraUsageDescription" = "Used to photograph books, scan barcodes and copy lines from a page. Photos stay on this device.";
+"NSCameraUsageDescription" = "Used to photograph books, scan barcodes and copy lines from a page. Photos are stored only on this device and in your iCloud.";
 "NSLocalNetworkUsageDescription" = "Used only to send a diary directly to an iPhone nearby or to receive one. No server is involved.";
-"NSPhotoLibraryUsageDescription" = "Used to choose photos you have already taken. They stay on this device.";
+"NSPhotoLibraryUsageDescription" = "Used to choose photos you have already taken. Photos are stored only on this device and in your iCloud.";
 "책일기 일기장" = "Diary";

@@ -651,8 +651,8 @@ Pas tanpa had dipulihkan
 책일기
 Susun buku di rak dan tulis setiap hari
 Setuju semua dan mula
-Disimpan pada peranti ini sahaja
-Memadam aplikasi akan memadam data anda.
+Pada peranti dan iCloud anda sahaja
+Pembangun tidak dapat melihat data anda.
 Foto buku hanya untuk anda
 Ambil gambar buku sendiri sahaja. Foto tidak keluar dari aplikasi.
 Diari bersama hanya antara dua orang
@@ -672,19 +672,19 @@ Ungu
 #62
 Coklat
 Imbas semula
-Tiada data peribadi dikumpul. Foto buku, nota, diari dan tetapan disimpan pada peranti ini sahaja.
+Tiada data peribadi dikumpul. Foto buku, nota, diari dan tetapan disimpan pada peranti ini dan dalam iCloud anda sendiri sahaja. Pembangun tidak dapat melihatnya.
 Untuk mencari buku, hanya nombor kod bar dihantar ke YES24, openBD atau Open Library. Permintaan ke YES24 melalui pelayan kami (Cloudflare), yang tidak menyimpan apa-apa. Kulit buku dimuatkan dari sana setiap kali dipaparkan.
 Diari dihantar secara disulitkan terus antara dua peranti, tanpa pelayan. Hanya jika pautan tidak terbuka, halaman web yang membuka aplikasi (GitHub Pages) digunakan; diari tidak pernah dihantar ke halaman itu.
 Pembayaran diproses oleh Apple. Aplikasi hanya menyemak sama ada pembelian wujud dan tidak menerima maklumat pembayaran.
 Kamera, foto dan rangkaian setempat hanya digunakan untuk fungsi yang memerlukannya.
-Memadam aplikasi akan memadam semua data. Tiada sandaran atau penyegerakan.
+Memadam aplikasi akan memadam data pada peranti. Sandaran iCloud kekal. Anda boleh mematikan atau memadamnya dalam tetapan.
 책일기 ialah aplikasi untuk merekod buku anda dan menulis diari.
 Foto buku ialah salinan untuk kegunaan peribadi. Ambil gambar buku milik anda sahaja, jangan kongsi karya orang lain dan jangan gunakan untuk tujuan komersial.
 #63
 Diari yang anda tulis sendiri boleh dihantar kepada sesiapa sahaja. Catatan yang ditukar hanya dibuka pada dua peranti anda berdua, dan diari yang diterima hanya boleh dihantar balik kepada penghantarnya.
 Diari pertama percuma sehingga 30 hari. Pas 100 hari adalah untuk satu diari. Dengan pas tanpa had, anda boleh membuat seberapa banyak diari, setiap satu sehingga 365 hari.
 Pas ialah pembelian sekali dan tidak diperbaharui. Bayaran balik dipohon daripada Apple mengikut dasar Apple.
-Data pada peranti tidak dapat dipulihkan. Simpan diari penting sebagai fail.
+Tanpa sandaran iCloud, data tidak dapat dipulihkan. Simpan juga diari penting sebagai fail.
 Cari
 Sedang digunakan
 Sian
@@ -709,3 +709,43 @@ Y Kuning
 K Hitam
 책일기 {1}
 Cuba lagi sebentar lagi
+Sandaran iCloud
+Menyimpan buku, foto yang anda ambil, diari, kalendar dan tetapan dalam iCloud anda sendiri. Pembangun tidak dapat melihatnya.
+Sandaran automatik
+Sandaran terakhir
+#66
+Sandarkan sekarang
+Pulihkan daripada sandaran
+Padam sandaran
+Hidup
+Mati
+Pulihkan
+Cuba lagi
+Mula baharu
+Peranti ini
+Peranti lain
+#67
+Menyandarkan
+Memuat naik ke iCloud
+Belum ada sandaran
+iCloud tidak tersedia
+Hidupkan iCloud Drive dan 책일기 dalam Tetapan iPhone.
+Ruang iCloud penuh
+Padam sandaran dalam iCloud? Buku dan diari pada peranti ini kekal.
+Sandaran dipadam
+Menambah buku dan diari daripada sandaran ke rak anda. Yang sedia ada kekal.
+Mencari dalam iCloud
+#68
+Tiada sandaran
+Ada sandaran dalam iCloud
+Selepas dipulihkan, rak dan diari kembali seperti asal.
+Anda juga boleh memulihkannya nanti dalam tetapan.
+Memulihkan
+Dipulihkan
+Tidak dapat dipulihkan
+Tidak dapat dimuatkan daripada iCloud. Semak sambungan internet.
+Kemas kini aplikasi kepada versi terkini, kemudian pulihkan.
+Pulihkan yang telah dimuatkan
+#69
+Disimpan pada peranti ini dan dalam iCloud anda
+Jika aplikasi dipasang semula, anda boleh memulihkan daripada iCloud.

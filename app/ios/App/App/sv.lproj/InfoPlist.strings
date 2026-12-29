@@ -1,6 +1,6 @@
 "CFBundleDisplayName" = "Bokdagbok";
 "CFBundleName" = "Bokdagbok";
-"NSCameraUsageDescription" = "Används för att fotografera böcker, skanna streckkoder och kopiera meningar från en sida. Foton stannar på den här enheten.";
+"NSCameraUsageDescription" = "Används för att fotografera böcker, skanna streckkoder och kopiera meningar från en sida. Foton sparas bara på den här enheten och i din iCloud.";
 "NSLocalNetworkUsageDescription" = "Används bara för att skicka eller ta emot en dagbok direkt med en iPhone i närheten, utan server.";
-"NSPhotoLibraryUsageDescription" = "Används för att välja foton du redan har tagit. De stannar på den här enheten.";
+"NSPhotoLibraryUsageDescription" = "Används för att välja foton du redan har tagit. Foton sparas bara på den här enheten och i din iCloud.";
 "책일기 일기장" = "Dagbok";

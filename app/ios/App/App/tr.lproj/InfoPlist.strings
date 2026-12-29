@@ -1,6 +1,6 @@
 "CFBundleDisplayName" = "Kitap Günlüğü";
 "CFBundleName" = "Kitap Günlüğü";
-"NSCameraUsageDescription" = "Kitap fotoğrafı çekmek, barkod taramak ve sayfadan cümle kopyalamak için kullanılır. Fotoğraflar bu cihazda kalır.";
+"NSCameraUsageDescription" = "Kitap fotoğrafı çekmek, barkod taramak ve sayfadan cümle kopyalamak için kullanılır. Fotoğraflar yalnızca bu cihazda ve iCloud’unuzda saklanır.";
 "NSLocalNetworkUsageDescription" = "Yalnızca yakındaki bir iPhone ile sunucu olmadan doğrudan günlük göndermek veya almak için kullanılır.";
-"NSPhotoLibraryUsageDescription" = "Daha önce çektiğiniz fotoğrafları seçmek için kullanılır. Bu cihazda kalırlar.";
+"NSPhotoLibraryUsageDescription" = "Daha önce çektiğiniz fotoğrafları seçmek için kullanılır. Fotoğraflar yalnızca bu cihazda ve iCloud’unuzda saklanır.";
 "책일기 일기장" = "Günlük";

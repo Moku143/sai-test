@@ -1,6 +1,6 @@
 "CFBundleDisplayName" = "ବୁକ୍ ଡାଏରୀ";
 "CFBundleName" = "ବୁକ୍ ଡାଏରୀ";
-"NSCameraUsageDescription" = "ବହିର ଫଟୋ ନେବା, ବାରକୋଡ୍ ସ୍କାନ୍ କରିବା ଓ ପୃଷ୍ଠାରୁ ବାକ୍ୟ କପି କରିବା ପାଇଁ। ଫଟୋ ଏହି ଡିଭାଇସ୍‌ରେ ରହେ।";
+"NSCameraUsageDescription" = "ବହିର ଫଟୋ ନେବା, ବାରକୋଡ୍ ସ୍କାନ୍ କରିବା ଓ ପୃଷ୍ଠାରୁ ବାକ୍ୟ କପି କରିବା ପାଇଁ। ଫଟୋ କେବଳ ଏହି ଡିଭାଇସ୍ ଓ ଆପଣଙ୍କ iCloud ରେ ରହେ।";
 "NSLocalNetworkUsageDescription" = "କେବଳ ପାଖ iPhone ସହ ସର୍ଭର ବିନା ସିଧା ଡାଏରୀ ପଠାଇବା କିମ୍ବା ନେବା ପାଇଁ।";
-"NSPhotoLibraryUsageDescription" = "ଆଗରୁ ନେଇଥିବା ଫଟୋ ବାଛିବା ପାଇଁ। ଏହା ଏହି ଡିଭାଇସ୍‌ରେ ରହେ।";
+"NSPhotoLibraryUsageDescription" = "ଆଗରୁ ନେଇଥିବା ଫଟୋ ବାଛିବା ପାଇଁ। ଫଟୋ କେବଳ ଏହି ଡିଭାଇସ୍ ଓ ଆପଣଙ୍କ iCloud ରେ ରହେ।";
 "책일기 일기장" = "ଡାଏରୀ";

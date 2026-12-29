@@ -14,8 +14,8 @@ iap1n: 100-Tage-Tagebuch
 iap1d: Ein Tagebuch mit bis zu 100 Tagen
 iap2n: Unbegrenzte Tagebücher
 iap2d: Beliebig viele, je bis zu 365 Tage
-cam: Zum Fotografieren von Büchern, Scannen von Barcodes und Übernehmen von Sätzen einer Seite. Fotos bleiben auf diesem Gerät.
-photos: Zum Auswählen bereits aufgenommener Fotos. Sie bleiben auf diesem Gerät.
+cam: Zum Fotografieren von Büchern, Scannen von Barcodes und Übernehmen von Sätzen einer Seite. Fotos werden nur auf diesem Gerät und in deiner iCloud gespeichert.
+photos: Zum Auswählen bereits aufgenommener Fotos. Fotos werden nur auf diesem Gerät und in deiner iCloud gespeichert.
 net: Nur um ein Tagebuch direkt an ein iPhone in der Nähe zu senden oder von dort zu empfangen. Ohne Server.
 doc: Tagebuch
 shot: Diese Seite fotografieren
@@ -42,7 +42,8 @@ TAGEBUCH
 • Per AirDrop austauschen. Verschlossen: Nur zwei Personen können es öffnen.
 
 DATENSCHUTZ
-• Alles bleibt auf deinem Gerät. Kein Konto, keine Werbung.
+• Alles wird nur auf deinem Gerät und in deiner iCloud gespeichert. Kein Konto, keine Werbung.
+• Nach einer Neuinstallation kannst du alles aus iCloud wiederherstellen.
 
 TAGEBUCH-PASS
 • Erstes Tagebuch: bis zu 30 Tage gratis

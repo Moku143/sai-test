@@ -651,8 +651,8 @@ Unbegrenzter Pass wiederhergestellt
 책일기
 Bücher ins Regal, jeden Tag eine Seite
 Zustimmen und starten
-Nur auf diesem Gerät gespeichert
-Beim Löschen der App werden deine Daten gelöscht.
+Nur auf deinem Gerät und in deiner iCloud
+Der Entwickler kann deine Daten nicht sehen.
 Buchfotos sind nur für dich
 Nur eigene Bücher fotografieren. Fotos verlassen die App nicht.
 Gemeinsame Tagebücher bleiben zu zweit
@@ -672,19 +672,19 @@ Violett
 #62
 Braun
 Erneut scannen
-Es werden keine personenbezogenen Daten erhoben. Buchfotos, Notizen, Tagebücher und Einstellungen werden nur auf diesem Gerät gespeichert.
+Es werden keine personenbezogenen Daten erhoben. Buchfotos, Notizen, Tagebücher und Einstellungen werden nur auf diesem Gerät und in deiner eigenen iCloud gespeichert. Der Entwickler kann sie nicht sehen.
 Um ein Buch zu finden, wird nur die Barcodenummer an YES24, openBD oder Open Library gesendet. Anfragen an YES24 laufen über unseren Server (Cloudflare), der nichts speichert. Cover werden bei jeder Anzeige von dort geladen.
 Tagebücher werden verschlüsselt direkt zwischen den beiden Geräten gesendet, ohne Server. Nur wenn sich der Link nicht öffnet, wird eine Webseite verwendet, die die App öffnet (GitHub Pages); das Tagebuch wird nie an diese Seite gesendet.
 Zahlungen wickelt Apple ab. Die App prüft nur, ob etwas gekauft wurde, und erhält keine Zahlungsdaten.
 Kamera, Fotos und lokales Netzwerk werden nur für die Funktionen verwendet, die sie brauchen.
-Beim Löschen der App werden alle Daten gelöscht. Es gibt kein Backup und keine Synchronisierung.
+Beim Löschen der App werden die Daten auf dem Gerät gelöscht. Das iCloud-Backup bleibt erhalten. Du kannst es in den Einstellungen ausschalten oder löschen.
 책일기 ist eine App, um eigene Bücher zu erfassen und Tagebuch zu schreiben.
 Buchfotos sind Kopien für den eigenen Gebrauch. Fotografiere nur Bücher, die dir gehören, gib keine Werke anderer weiter und nutze sie nicht gewerblich.
 #63
 Ein selbst geschriebenes Tagebuch kannst du an jeden senden. Ausgetauschte Einträge lassen sich nur auf euren beiden Geräten öffnen, und ein erhaltenes Tagebuch kann nur an den Absender zurückgesendet werden.
 Das erste Tagebuch ist bis zu 30 Tage gratis. Ein 100-Tage-Pass gilt für ein Tagebuch. Mit dem unbegrenzten Pass sind beliebig viele Tagebücher mit je bis zu 365 Tagen möglich.
 Pässe sind einmalige Käufe und verlängern sich nicht. Erstattungen werden bei Apple nach dessen Richtlinien beantragt.
-Auf dem Gerät gespeicherte Daten können nicht wiederhergestellt werden. Bewahre wichtige Tagebücher als Datei auf.
+Ohne iCloud-Backup können Daten nicht wiederhergestellt werden. Bewahre wichtige Tagebücher auch als Datei auf.
 Suchen
 Aktiv
 Cyan
@@ -709,3 +709,43 @@ Y Gelb
 K Schwarz
 책일기 {1}
 Versuche es gleich noch einmal
+iCloud-Backup
+Sichert deine Bücher, selbst gemachte Fotos, Tagebücher, den Kalender und die Einstellungen in deiner eigenen iCloud. Der Entwickler kann sie nicht sehen.
+Automatisches Backup
+Letztes Backup
+#66
+Jetzt sichern
+Aus Backup wiederherstellen
+Backup löschen
+Ein
+Aus
+Wiederherstellen
+Erneut versuchen
+Neu anfangen
+Dieses Gerät
+Anderes Gerät
+#67
+Wird gesichert
+Wird in iCloud geladen
+Noch kein Backup
+iCloud ist nicht verfügbar
+Schalte iCloud Drive und 책일기 in den iPhone-Einstellungen ein.
+Der iCloud-Speicher ist voll
+Backup in iCloud löschen? Die Bücher und Tagebücher auf diesem Gerät bleiben erhalten.
+Backup gelöscht
+Fügt die Bücher und Tagebücher aus dem Backup deinem Regal hinzu. Was schon da ist, bleibt.
+Suche in iCloud
+#68
+Kein Backup vorhanden
+In iCloud liegt ein Backup
+Damit bekommst du dein Regal und deine Tagebücher genau so zurück.
+Du kannst es auch später in den Einstellungen wiederherstellen.
+Wird wiederhergestellt
+Wiederhergestellt
+Wiederherstellen nicht möglich
+Laden aus iCloud nicht möglich. Prüfe deine Internetverbindung.
+Aktualisiere zuerst die App und stelle dann wieder her.
+Nur Geladenes wiederherstellen
+#69
+Auf diesem Gerät und in deiner iCloud gespeichert
+Nach einer Neuinstallation kannst du alles aus iCloud wiederherstellen.

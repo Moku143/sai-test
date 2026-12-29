@@ -1,6 +1,6 @@
 "CFBundleDisplayName" = "બુક ડાયરી";
 "CFBundleName" = "બુક ડાયરી";
-"NSCameraUsageDescription" = "પુસ્તકોના ફોટા લેવા, બારકોડ સ્કૅન કરવા અને પાનામાંથી વાક્યો કૉપિ કરવા માટે. ફોટા આ ઉપકરણ પર જ રહે છે.";
+"NSCameraUsageDescription" = "પુસ્તકોના ફોટા લેવા, બારકોડ સ્કૅન કરવા અને પાનામાંથી વાક્યો કૉપિ કરવા માટે. ફોટા ફક્ત આ ઉપકરણ અને તમારા iCloud માં રહે છે.";
 "NSLocalNetworkUsageDescription" = "ફક્ત નજીકના iPhone સાથે સર્વર વગર સીધી ડાયરી મોકલવા કે મેળવવા માટે.";
-"NSPhotoLibraryUsageDescription" = "પહેલેથી લીધેલા ફોટા પસંદ કરવા માટે. તે આ ઉપકરણ પર જ રહે છે.";
+"NSPhotoLibraryUsageDescription" = "પહેલેથી લીધેલા ફોટા પસંદ કરવા માટે. ફોટા ફક્ત આ ઉપકરણ અને તમારા iCloud માં રહે છે.";
 "책일기 일기장" = "ડાયરી";

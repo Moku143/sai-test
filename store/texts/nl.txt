@@ -14,8 +14,8 @@ iap1n: Dagboek van 100 dagen
 iap1d: Eén dagboek tot 100 dagen
 iap2n: Onbeperkt dagboeken
 iap2d: Zoveel je wilt, elk tot 365 dagen
-cam: Om boeken te fotograferen, streepjescodes te scannen en zinnen van een pagina over te nemen. Foto’s blijven op dit apparaat.
-photos: Om foto’s te kiezen die je al hebt gemaakt. Ze blijven op dit apparaat.
+cam: Om boeken te fotograferen, streepjescodes te scannen en zinnen van een pagina over te nemen. Foto’s worden alleen op dit apparaat en in je iCloud bewaard.
+photos: Om foto’s te kiezen die je al hebt gemaakt. Foto’s worden alleen op dit apparaat en in je iCloud bewaard.
 net: Alleen om een dagboek direct naar een iPhone in de buurt te sturen of te ontvangen, zonder server.
 doc: Dagboek
 shot: Deze pagina fotograferen
@@ -42,7 +42,8 @@ DAGBOEK
 • Wissel een dagboek uit met AirDrop. Het is vergrendeld: alleen twee personen kunnen het openen.
 
 PRIVACY
-• Alles blijft op je apparaat. Geen account, geen reclame.
+• Alles wordt alleen op je apparaat en in je iCloud bewaard. Geen account, geen reclame.
+• Als je de app opnieuw installeert, kun je alles terugzetten uit iCloud.
 
 DAGBOEKPAS
 • Eerste dagboek: gratis tot 30 dagen

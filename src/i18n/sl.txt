@@ -651,8 +651,8 @@ Neomejeni paket obnovljen
 책일기
 Postavite knjige na polico in pišite vsak dan
 Strinjam se in začnem
-Shranjeno samo v tej napravi
-Z izbrisom aplikacije se izbrišejo zapisi.
+Samo v vaši napravi in v vašem iCloudu
+Razvijalec ne vidi vaših zapisov.
 Fotografije knjig vidite samo vi
 Fotografirajte samo svoje knjige. Fotografije ne zapustijo aplikacije.
 Skupni dnevnik je samo za dva
@@ -672,19 +672,19 @@ Vijolična
 #62
 Rjava
 Optično preberi znova
-Osebni podatki se ne zbirajo. Fotografije knjig, zapiski, dnevniki in nastavitve so shranjeni samo v tej napravi.
+Osebni podatki se ne zbirajo. Fotografije knjig, zapiski, dnevniki in nastavitve so shranjeni samo v tej napravi in v vašem lastnem iCloudu. Razvijalec jih ne vidi.
 Za iskanje knjige se v YES24, openBD ali Open Library pošlje samo številka črtne kode. Poizvedbe na YES24 gredo prek našega strežnika (Cloudflare), ki ničesar ne shranjuje. Platnice se od tam naložijo ob vsakem prikazu.
 Dnevniki se pošiljajo šifrirani, neposredno med napravama, brez strežnika. Samo če se povezava ne odpre, se uporabi spletna stran, ki odpre aplikacijo (GitHub Pages); dnevnik se na to stran nikoli ne pošlje.
 Plačila obdeluje Apple. Aplikacija preveri samo, ali nakup obstaja, in ne prejme podatkov o plačilu.
 Kamera, fotografije in lokalno omrežje se uporabljajo samo za funkcije, ki jih potrebujejo.
-Z izbrisom aplikacije se izbrišejo vsi zapisi. Varnostne kopije in sinhronizacije ni.
+Z izbrisom aplikacije se izbrišejo zapisi v napravi. Kopija v iCloudu ostane. V nastavitvah jo lahko izklopite ali izbrišete.
 책일기 je aplikacija za evidenco svojih knjig in pisanje dnevnikov.
 Fotografije knjig so kopije za osebno uporabo. Fotografirajte samo knjige, ki so vaše, ne delite tujih del in jih ne uporabljajte v komercialne namene.
 #63
 Dnevnik, ki ste ga napisali sami, lahko pošljete komur koli. Izmenjani vnosi se odprejo samo v vajinih dveh napravah, prejeti dnevnik pa se lahko vrne samo pošiljatelju.
 Prvi dnevnik je brezplačen do 30 dni. Paket za 100 dni velja za en dnevnik. Neomejeni paket omogoča poljubno število dnevnikov, vsak do 365 dni.
 Paketi so enkratni nakupi in se ne podaljšujejo. Za vračilo zaprosite pri Applu po njegovih pravilih.
-Zapisov v napravi ni mogoče obnoviti. Pomembne dnevnike shranite kot datoteke.
+Brez kopije v iCloudu zapisov ni mogoče obnoviti. Pomembne dnevnike shranite tudi kot datoteke.
 Išči
 V uporabi
 Cian
@@ -709,3 +709,43 @@ Y Rumena
 K Črna
 책일기 {1}
 Poskusite znova čez trenutek
+Kopija v iCloudu
+Shranjuje vaše knjige, fotografije, ki ste jih posneli, dnevnike, koledar in nastavitve v vaš lastni iCloud. Razvijalec jih ne vidi.
+Samodejna kopija
+Zadnja kopija
+#66
+Ustvari kopijo zdaj
+Obnovi iz kopije
+Izbriši kopijo
+Vklopljeno
+Izklopljeno
+Obnovi
+Poskusi znova
+Začni na novo
+Ta naprava
+Druga naprava
+#67
+Ustvarjanje kopije
+Nalaganje v iCloud
+Kopije še ni
+iCloud ni na voljo
+V Nastavitvah iPhona vklopite iCloud Drive in 책일기.
+V iCloudu ni prostora
+Želite izbrisati kopijo v iCloudu? Knjige in dnevniki v tej napravi ostanejo.
+Kopija je izbrisana
+Na vašo polico doda knjige in dnevnike iz kopije. Kar je že tam, ostane.
+Iskanje v iCloudu
+#68
+Ni nobene kopije
+V iCloudu je kopija
+Z obnovitvijo se polica in dnevniki vrnejo takšni, kot so bili.
+Obnovite jo lahko tudi pozneje v nastavitvah.
+Obnavljanje
+Obnovljeno
+Obnovitev ni uspela
+Nalaganje iz iClouda ni uspelo. Preverite internetno povezavo.
+Najprej posodobite aplikacijo na najnovejšo različico, nato obnovite.
+Obnovi, kar je naloženo
+#69
+Shranjeno v tej napravi in v vašem iCloudu
+Če aplikacijo znova namestite, lahko vse obnovite iz iClouda.

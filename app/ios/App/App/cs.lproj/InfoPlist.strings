@@ -1,6 +1,6 @@
 "CFBundleDisplayName" = "Knižní deník";
 "CFBundleName" = "Knižní deník";
-"NSCameraUsageDescription" = "Slouží k focení knih, skenování čárových kódů a kopírování vět ze stránky. Fotky zůstávají v tomto zařízení.";
+"NSCameraUsageDescription" = "Slouží k focení knih, skenování čárových kódů a kopírování vět ze stránky. Fotky jsou uloženy jen v tomto zařízení a na vašem iCloudu.";
 "NSLocalNetworkUsageDescription" = "Slouží jen k přímému odeslání nebo přijetí deníku s iPhonem poblízku, bez serveru.";
-"NSPhotoLibraryUsageDescription" = "Slouží k výběru už pořízených fotek. Zůstávají v tomto zařízení.";
+"NSPhotoLibraryUsageDescription" = "Slouží k výběru už pořízených fotek. Fotky jsou uloženy jen v tomto zařízení a na vašem iCloudu.";
 "책일기 일기장" = "Deník";

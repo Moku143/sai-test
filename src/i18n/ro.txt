@@ -651,8 +651,8 @@ Pachet nelimitat restabilit
 책일기
 Pune-ți cărțile pe raft și scrie zilnic
 Accept tot și încep
-Păstrat doar pe acest dispozitiv
-Ștergerea aplicației șterge însemnările.
+Doar pe dispozitivul tău și în iCloud-ul tău
+Dezvoltatorul nu îți poate vedea însemnările.
 Fotografiile cărților le vezi doar tu
 Fotografiază doar cărțile tale. Fotografiile nu părăsesc aplicația.
 Jurnalul comun rămâne între voi doi
@@ -672,19 +672,19 @@ Mov
 #62
 Maro
 Scanează din nou
-Nu se colectează date personale. Fotografiile cărților, notele, jurnalele și setările se păstrează doar pe acest dispozitiv.
+Nu se colectează date personale. Fotografiile cărților, notele, jurnalele și setările se păstrează doar pe acest dispozitiv și în propriul tău iCloud. Dezvoltatorul nu le poate vedea.
 Pentru a căuta o carte, către YES24, openBD sau Open Library se trimite doar numărul codului de bare. Cererile către YES24 trec prin serverul nostru (Cloudflare), care nu păstrează nimic. Copertele se încarcă de acolo la fiecare afișare.
 Jurnalele se trimit criptate, direct între cele două dispozitive, fără server. Doar dacă linkul nu se deschide se folosește o pagină web care deschide aplicația (GitHub Pages); jurnalul nu ajunge niciodată pe acea pagină.
 Plățile sunt procesate de Apple. Aplicația verifică doar dacă există o achiziție și nu primește date de plată.
 Camera, fotografiile și rețeaua locală se folosesc doar pentru funcțiile care au nevoie de ele.
-Ștergerea aplicației șterge toate însemnările. Nu există copie de rezervă sau sincronizare.
+Ștergerea aplicației șterge însemnările de pe dispozitiv. Copia din iCloud rămâne. O poți dezactiva sau șterge din setări.
 책일기 este o aplicație pentru evidența cărților tale și pentru scris jurnale.
 Fotografiile cărților sunt copii pentru uz personal. Fotografiază doar cărțile tale, nu distribui lucrările altora și nu le folosi comercial.
 #63
 Un jurnal scris de tine poate fi trimis oricui. Însemnările schimbate se deschid doar pe cele două dispozitive ale voastre, iar un jurnal primit poate fi trimis înapoi doar expeditorului.
 Primul jurnal este gratuit până la 30 de zile. Pachetul de 100 de zile este valabil pentru un jurnal. Pachetul nelimitat permite oricâte jurnale, fiecare până la 365 de zile.
 Pachetele sunt achiziții unice și nu se reînnoiesc. Rambursările se cer la Apple, conform politicii Apple.
-Datele păstrate pe dispozitiv nu pot fi recuperate. Păstrează jurnalele importante ca fișiere.
+Fără o copie în iCloud, însemnările nu pot fi recuperate. Păstrează jurnalele importante și ca fișiere.
 Caută
 Activ
 Cyan
@@ -709,3 +709,43 @@ Y Galben
 K Negru
 책일기 {1}
 Încercați din nou peste câteva momente
+Copie în iCloud
+Salvează cărțile, fotografiile făcute de tine, jurnalele, calendarul și setările în propriul tău iCloud. Dezvoltatorul nu le poate vedea.
+Copie automată
+Ultima copie
+#66
+Fă o copie acum
+Restaurează din copie
+Șterge copia
+Activat
+Dezactivat
+Restaurează
+Încearcă din nou
+Ia-o de la capăt
+Acest dispozitiv
+Alt dispozitiv
+#67
+Se face copia
+Se încarcă în iCloud
+Încă nu există o copie
+iCloud nu este disponibil
+Activează iCloud Drive și 책일기 în Configurările iPhone-ului.
+Spațiul iCloud este plin
+Ștergi copia din iCloud? Cărțile și jurnalele de pe acest dispozitiv rămân.
+Copie ștearsă
+Adaugă pe raftul tău cărțile și jurnalele din copie. Ce este deja acolo rămâne.
+Se caută în iCloud
+#68
+Nu s-a găsit nicio copie
+Există o copie în iCloud
+Dacă o restaurezi, raftul și jurnalele revin așa cum erau.
+O poți restaura și mai târziu, din setări.
+Se restaurează
+Restaurat
+Restaurarea nu a reușit
+Nu s-a putut încărca din iCloud. Verifică conexiunea la internet.
+Actualizează aplicația la ultima versiune, apoi restaurează.
+Restaurează ce s-a încărcat
+#69
+Se păstrează pe acest dispozitiv și în iCloud-ul tău
+Dacă reinstalezi aplicația, poți restaura totul din iCloud.

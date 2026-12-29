@@ -651,8 +651,8 @@ Pass illimité restauré
 책일기
 Rangez vos livres, écrivez chaque jour
 Tout accepter et commencer
-Stocké uniquement sur cet appareil
-Supprimer l’app supprime vos données.
+Uniquement sur votre appareil et dans votre iCloud
+Le développeur ne peut pas voir vos données.
 Vos photos de livres restent à vous
 Photographiez seulement vos livres. Les photos ne quittent pas l’app.
 Un journal partagé reste à deux
@@ -672,19 +672,19 @@ Violet
 #62
 Marron
 Scanner à nouveau
-Aucune donnée personnelle n’est collectée. Photos de livres, notes, journaux et réglages sont stockés uniquement sur cet appareil.
+Aucune donnée personnelle n’est collectée. Photos de livres, notes, journaux et réglages sont stockés uniquement sur cet appareil et dans votre propre iCloud. Le développeur ne peut pas les voir.
 Pour chercher un livre, seul le numéro du code-barres est envoyé à YES24, openBD ou Open Library. Les requêtes vers YES24 passent par notre serveur (Cloudflare), qui ne conserve rien. Les couvertures y sont chargées à chaque affichage.
 Les journaux sont envoyés chiffrés, directement entre les deux appareils, sans serveur. Seulement si le lien ne s’ouvre pas, une page web qui ouvre l’app (GitHub Pages) est utilisée ; le journal n’est jamais envoyé à cette page.
 Les paiements sont gérés par Apple. L’app vérifie seulement si un achat a été fait et ne reçoit aucune donnée de paiement.
 L’appareil photo, les photos et le réseau local ne servent qu’aux fonctions qui en ont besoin.
-Supprimer l’app supprime toutes les données. Il n’y a ni sauvegarde ni synchronisation.
+Supprimer l’app supprime les données de l’appareil. La sauvegarde iCloud est conservée. Vous pouvez la désactiver ou la supprimer dans les réglages.
 책일기 est une app pour répertorier vos livres et tenir des journaux.
 Les photos de livres sont des copies réservées à votre usage. Photographiez uniquement des livres que vous possédez, ne partagez pas les œuvres d’autrui et n’en faites pas un usage commercial.
 #63
 Vous pouvez envoyer à n’importe qui un journal que vous avez écrit. Les entrées échangées ne s’ouvrent que sur vos deux appareils, et un journal reçu ne peut être renvoyé qu’à son expéditeur.
 Le premier journal est gratuit jusqu’à 30 jours. Un pass de 100 jours sert pour un journal. Le pass illimité permet autant de journaux que vous voulez, de 365 jours maximum chacun.
 Les pass sont des achats uniques, sans renouvellement. Les remboursements se demandent à Apple, selon ses règles.
-Les données stockées sur l’appareil ne peuvent pas être récupérées. Conservez les journaux importants comme fichiers.
+Sans sauvegarde iCloud, les données ne peuvent pas être récupérées. Conservez aussi les journaux importants comme fichiers.
 Rechercher
 En cours
 Cyan
@@ -709,3 +709,43 @@ Y Jaune
 K Noir
 책일기 {1}
 Réessayez dans un instant
+Sauvegarde iCloud
+Enregistre vos livres, les photos que vous avez prises, vos journaux, le calendrier et les réglages dans votre propre iCloud. Le développeur ne peut pas les voir.
+Sauvegarde automatique
+Dernière sauvegarde
+#66
+Sauvegarder maintenant
+Restaurer une sauvegarde
+Supprimer la sauvegarde
+Oui
+Non
+Restaurer
+Réessayer
+Repartir de zéro
+Cet appareil
+Autre appareil
+#67
+Sauvegarde en cours
+Envoi vers iCloud
+Pas encore de sauvegarde
+iCloud n’est pas disponible
+Activez iCloud Drive et 책일기 dans les Réglages de l’iPhone.
+Espace iCloud insuffisant
+Supprimer la sauvegarde iCloud ? Les livres et journaux de cet appareil sont conservés.
+Sauvegarde supprimée
+Ajoute à votre étagère les livres et journaux de la sauvegarde. Ce qui s’y trouve déjà est conservé.
+Recherche dans iCloud
+#68
+Aucune sauvegarde
+Une sauvegarde existe dans iCloud
+En la restaurant, vous retrouvez votre étagère et vos journaux tels quels.
+Vous pouvez aussi la restaurer plus tard dans les réglages.
+Restauration en cours
+Restauré
+Restauration impossible
+Chargement depuis iCloud impossible. Vérifiez votre connexion internet.
+Mettez l’app à jour, puis restaurez.
+Restaurer ce qui a été chargé
+#69
+Stocké sur cet appareil et dans votre iCloud
+Si vous réinstallez l’app, vous pouvez restaurer depuis iCloud.

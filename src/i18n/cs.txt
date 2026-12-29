@@ -651,8 +651,8 @@ Neomezená vstupenka obnovena
 책일기
 Dejte knihy do police a pište každý den
 Souhlasím a začít
-Uloženo jen v tomto zařízení
-Smazáním aplikace smažete i záznamy.
+Jen ve vašem zařízení a na vašem iCloudu
+Vývojář vaše záznamy nevidí.
 Fotky knih vidíte jen vy
 Foťte jen vlastní knihy. Fotky neopustí aplikaci.
 Společný deník je jen pro dva
@@ -672,19 +672,19 @@ Fialová
 #62
 Hnědá
 Skenovat znovu
-Neshromažďují se žádné osobní údaje. Fotky knih, poznámky, deníky a nastavení jsou uloženy jen v tomto zařízení.
+Neshromažďují se žádné osobní údaje. Fotky knih, poznámky, deníky a nastavení jsou uloženy jen v tomto zařízení a na vašem vlastním iCloudu. Vývojář je nevidí.
 K vyhledání knihy se do YES24, openBD nebo Open Library posílá jen číslo čárového kódu. Dotazy na YES24 procházejí naším serverem (Cloudflare), který nic neukládá. Obálky se odtud načítají při každém zobrazení.
 Deníky se posílají zašifrované, přímo mezi dvěma zařízeními, bez serveru. Jen když se odkaz neotevře, použije se webová stránka, která otevře aplikaci (GitHub Pages); deník se na ni nikdy neposílá.
 Platby zpracovává Apple. Aplikace jen ověří, zda byl nákup proveden, a nedostává platební údaje.
 Fotoaparát, fotky a místní síť se používají jen pro funkce, které je potřebují.
-Smazáním aplikace smažete všechny záznamy. Zálohování ani synchronizace nejsou k dispozici.
+Smazáním aplikace smažete záznamy v zařízení. Záloha na iCloudu zůstane. V nastavení ji můžete vypnout nebo smazat.
 책일기 je aplikace pro evidenci vlastních knih a psaní deníků.
 Fotky knih jsou kopie pro vlastní potřebu. Foťte jen knihy, které vlastníte, nesdílejte cizí díla a nepoužívejte je komerčně.
 #63
 Deník, který jste napsali, můžete poslat komukoli. Vyměněné záznamy se otevřou jen na vašich dvou zařízeních a přijatý deník lze vrátit jen odesílateli.
 První deník je zdarma do 30 dní. Vstupenka na 100 dní platí pro jeden deník. Neomezená vstupenka umožňuje libovolný počet deníků, každý až 365 dní.
 Vstupenky jsou jednorázové nákupy a neobnovují se. O vrácení peněz se žádá u Applu podle jeho zásad.
-Záznamy uložené v zařízení nelze obnovit. Důležité deníky si uložte jako soubory.
+Bez zálohy na iCloudu nelze záznamy obnovit. Důležité deníky si uložte i jako soubory.
 Hledat
 Aktivní
 Azurová
@@ -709,3 +709,43 @@ Y Žlutá
 K Černá
 책일기 {1}
 Zkuste to za chvíli znovu
+Záloha na iCloudu
+Ukládá vaše knihy, fotky, které jste pořídili, deníky, kalendář a nastavení na váš vlastní iCloud. Vývojář je nevidí.
+Automatická záloha
+Poslední záloha
+#66
+Zálohovat teď
+Obnovit ze zálohy
+Smazat zálohu
+Zapnuto
+Vypnuto
+Obnovit
+Zkusit znovu
+Začít znovu
+Toto zařízení
+Jiné zařízení
+#67
+Zálohuje se
+Nahrává se na iCloud
+Zatím žádná záloha
+iCloud není k dispozici
+V Nastavení iPhonu zapněte iCloud Drive a 책일기.
+Na iCloudu není místo
+Smazat zálohu na iCloudu? Knihy a deníky v tomto zařízení zůstanou.
+Záloha smazána
+Přidá do vaší police knihy a deníky ze zálohy. To, co tam už je, zůstane.
+Hledá se na iCloudu
+#68
+Žádná záloha nenalezena
+Na iCloudu je záloha
+Obnovením se police i deníky vrátí tak, jak byly.
+Obnovit ji můžete i později v nastavení.
+Obnovuje se
+Obnoveno
+Obnovení se nezdařilo
+Z iCloudu se nepodařilo načíst data. Zkontrolujte připojení k internetu.
+Nejdřív aktualizujte aplikaci na nejnovější verzi, pak obnovte.
+Obnovit, co se načetlo
+#69
+Uloženo v tomto zařízení a na vašem iCloudu
+Po opětovné instalaci aplikace můžete vše obnovit z iCloudu.

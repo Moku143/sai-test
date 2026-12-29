@@ -651,8 +651,8 @@ Rajaton passi palautettu
 책일기
 Laita kirjasi hyllyyn ja kirjoita joka päivä
 Hyväksy kaikki ja aloita
-Tallennetaan vain tälle laitteelle
-Sovelluksen poistaminen poistaa tietosi.
+Vain laitteellasi ja omassa iCloudissasi
+Kehittäjä ei näe tietojasi.
 Kirjakuvat näkyvät vain sinulle
 Kuvaa vain omia kirjojasi. Kuvat eivät poistu sovelluksesta.
 Yhteinen päiväkirja pysyy kahden kesken
@@ -672,19 +672,19 @@ Violetti
 #62
 Ruskea
 Skannaa uudelleen
-Henkilötietoja ei kerätä. Kirjakuvat, muistiinpanot, päiväkirjat ja asetukset tallennetaan vain tälle laitteelle.
+Henkilötietoja ei kerätä. Kirjakuvat, muistiinpanot, päiväkirjat ja asetukset tallennetaan vain tälle laitteelle ja omaan iCloudiisi. Kehittäjä ei näe niitä.
 Kirjan hakua varten YES24-, openBD- tai Open Library -palveluun lähetetään vain viivakoodin numero. Pyynnöt YES24:lle kulkevat palvelimemme (Cloudflare) kautta, eikä se tallenna mitään. Kannet ladataan sieltä aina, kun ne näytetään.
 Päiväkirjat lähetetään salattuina suoraan kahden laitteen välillä ilman palvelinta. Vain jos linkki ei avaudu, käytetään verkkosivua, joka avaa sovelluksen (GitHub Pages); päiväkirjaa ei koskaan lähetetä tälle sivulle.
 Maksut käsittelee Apple. Sovellus tarkistaa vain, onko ostos tehty, eikä saa maksutietoja.
 Kameraa, kuvia ja paikallisverkkoa käytetään vain niitä vaativiin toimintoihin.
-Sovelluksen poistaminen poistaa kaikki tiedot. Varmuuskopiota tai synkronointia ei ole.
+Sovelluksen poistaminen poistaa laitteen tiedot. iCloud-kopio säilyy. Voit laittaa sen pois päältä tai poistaa sen asetuksista.
 책일기 on sovellus omien kirjojen kirjaamiseen ja päiväkirjan kirjoittamiseen.
 Kirjakuvat ovat kopioita omaan käyttöön. Kuvaa vain omistamiasi kirjoja, älä jaa muiden teoksia äläkä käytä niitä kaupallisesti.
 #63
 Itse kirjoittamasi päiväkirjan voit lähettää kenelle tahansa. Vaihdetut merkinnät avautuvat vain teidän kahdessa laitteessanne, ja saadun päiväkirjan voi lähettää takaisin vain lähettäjälle.
 Ensimmäinen päiväkirja on ilmainen 30 päivään asti. 100 päivän passi koskee yhtä päiväkirjaa. Rajattomalla passilla voit luoda niin monta päiväkirjaa kuin haluat, kukin enintään 365 päivää.
 Passit ovat kertaostoksia eivätkä uusiudu. Hyvitystä haetaan Applelta sen käytäntöjen mukaan.
-Laitteelle tallennettuja tietoja ei voi palauttaa. Säilytä tärkeät päiväkirjat tiedostoina.
+Ilman iCloud-kopiota tietoja ei voi palauttaa. Säilytä tärkeät päiväkirjat myös tiedostoina.
 Hae
 Käytössä
 Syaani
@@ -709,3 +709,43 @@ Y Keltainen
 K Musta
 책일기 {1}
 Yritä hetken kuluttua uudelleen
+iCloud-kopio
+Tallentaa kirjasi, itse ottamasi kuvat, päiväkirjat, kalenterin ja asetukset omaan iCloudiisi. Kehittäjä ei näe niitä.
+Automaattinen kopio
+Viimeisin kopio
+#66
+Kopioi nyt
+Palauta kopiosta
+Poista kopio
+Päällä
+Pois
+Palauta
+Yritä uudelleen
+Aloita alusta
+Tämä laite
+Toinen laite
+#67
+Kopioidaan
+Lähetetään iCloudiin
+Ei vielä kopiota
+iCloud ei ole käytettävissä
+Laita iCloud Drive ja 책일기 päälle iPhonen asetuksista.
+iCloud-tila on täynnä
+Poistetaanko kopio iCloudista? Tämän laitteen kirjat ja päiväkirjat säilyvät.
+Kopio poistettu
+Lisää kopion kirjat ja päiväkirjat hyllyysi. Siellä jo olevat säilyvät.
+Haetaan iCloudista
+#68
+Kopiota ei löytynyt
+iCloudissa on kopio
+Kun palautat sen, saat hyllysi ja päiväkirjasi takaisin sellaisina kuin ne olivat.
+Voit palauttaa sen myös myöhemmin asetuksista.
+Palautetaan
+Palautettu
+Palautus ei onnistunut
+Lataus iCloudista ei onnistunut. Tarkista verkkoyhteys.
+Päivitä sovellus uusimpaan versioon ja palauta sitten.
+Palauta ladatut
+#69
+Tallennetaan tälle laitteelle ja omaan iCloudiisi
+Jos asennat sovelluksen uudelleen, voit palauttaa kaiken iCloudista.

@@ -14,8 +14,8 @@ iap1n: 100 napos napló
 iap1d: Egy napló, legfeljebb 100 nap
 iap2n: Korlátlan napló
 iap2d: Bármennyi, egyenként legfeljebb 365 nap
-cam: Könyvek fényképezéséhez, vonalkódok beolvasásához és mondatok átmásolásához kell. A fotók ezen az eszközön maradnak.
-photos: A már elkészült fotók kiválasztásához kell. A fotók ezen az eszközön maradnak.
+cam: Könyvek fényképezéséhez, vonalkódok beolvasásához és mondatok átmásolásához kell. A fotók csak ezen az eszközön és az Ön iCloudjában tárolódnak.
+photos: A már elkészült fotók kiválasztásához kell. A fotók csak ezen az eszközön és az Ön iCloudjában tárolódnak.
 net: Csak ahhoz kell, hogy naplót küldjön vagy fogadjon közvetlenül egy közeli iPhone-nal, szerver nélkül.
 doc: Napló
 shot: Oldal fényképezése
@@ -42,7 +42,8 @@ NAPLÓ
 • Cseréljen naplót AirDroppal. Zárolva van: csak két ember nyithatja meg.
 
 ADATVÉDELEM
-• Minden az eszközén marad. Nincs fiók, nincs reklám.
+• Minden csak az Ön eszközén és iCloudjában tárolódik. Nincs fiók, nincs reklám.
+• Az alkalmazás újratelepítése után minden visszaállítható az iCloudból.
 
 NAPLÓBÉRLET
 • Első napló: 30 napig ingyenes

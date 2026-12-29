@@ -651,8 +651,8 @@ S’ha restaurat el passi il·limitat
 책일기
 Posa els llibres al prestatge i escriu cada dia
 Accepta-ho tot i comença
-Només es desa en aquest dispositiu
-Si elimines l’app, s’eliminen les teves dades.
+Només al teu dispositiu i al teu iCloud
+El desenvolupador no pot veure les teves dades.
 Les fotos dels llibres només les veus tu
 Fotografia només els teus llibres. Les fotos no surten de l’app.
 El diari compartit queda entre dues persones
@@ -672,19 +672,19 @@ Lila
 #62
 Marró
 Torna a escanejar
-No es recullen dades personals. Les fotos dels llibres, les notes, els diaris i la configuració es desen només en aquest dispositiu.
+No es recullen dades personals. Les fotos dels llibres, les notes, els diaris i la configuració es desen només en aquest dispositiu i al teu propi iCloud. El desenvolupador no els pot veure.
 Per cercar un llibre només s’envia el número del codi de barres a YES24, openBD o Open Library. Les consultes a YES24 passen pel nostre servidor (Cloudflare), que no desa res. Les cobertes es carreguen d’allà cada vegada que es mostren.
 Els diaris s’envien xifrats, directament entre els dos dispositius, sense servidor. Només si l’enllaç no s’obre es fa servir una pàgina web que obre l’app (GitHub Pages); el diari no s’envia mai a aquesta pàgina.
 Els pagaments els gestiona Apple. L’app només comprova si hi ha una compra i no rep cap dada de pagament.
 La càmera, les fotos i la xarxa local només es fan servir per a les funcions que les necessiten.
-Si elimines l’app, s’elimina tot. No hi ha còpia de seguretat ni sincronització.
+Si elimines l’app, s’eliminen les dades del dispositiu. La còpia de l’iCloud es conserva. La pots desactivar o eliminar a la configuració.
 책일기 és una app per portar el registre dels teus llibres i escriure diaris.
 Les fotos dels llibres són còpies per a ús personal. Fotografia només llibres teus, no comparteixis obres d’altres persones i no en facis ús comercial.
 #63
 Un diari escrit per tu es pot enviar a qualsevol persona. Les entrades intercanviades només s’obren als vostres dos dispositius, i un diari rebut només es pot tornar a qui l’ha enviat.
 El primer diari és gratuït fins a 30 dies. Un passi de 100 dies val per a un diari. Amb el passi il·limitat pots crear tants diaris com vulguis, fins a 365 dies cadascun.
 Els passis són compres úniques i no es renoven. Els reemborsaments es demanen a Apple, segons les seves normes.
-Les dades del dispositiu no es poden recuperar. Conserva els diaris importants com a fitxers.
+Sense una còpia a l’iCloud, les dades no es poden recuperar. Conserva també els diaris importants com a fitxers.
 Cerca
 En ús
 Cian
@@ -709,3 +709,43 @@ Y Groc
 K Negre
 책일기 {1}
 Torna-ho a provar d’aquí a un moment
+Còpia a l’iCloud
+Desa els teus llibres, les fotos que has fet, els diaris, el calendari i la configuració al teu propi iCloud. El desenvolupador no els pot veure.
+Còpia automàtica
+Última còpia
+#66
+Fes una còpia ara
+Restaura d’una còpia
+Elimina la còpia
+Sí
+No
+Restaura
+Torna-ho a provar
+Comença de zero
+Aquest dispositiu
+Un altre dispositiu
+#67
+S’està fent la còpia
+S’està pujant a l’iCloud
+Encara no hi ha cap còpia
+L’iCloud no està disponible
+Activa l’iCloud Drive i 책일기 a la Configuració de l’iPhone.
+No queda espai a l’iCloud
+Vols eliminar la còpia de l’iCloud? Els llibres i diaris d’aquest dispositiu es conserven.
+Còpia eliminada
+Afegeix al teu prestatge els llibres i diaris de la còpia. El que ja hi ha es conserva.
+S’està cercant a l’iCloud
+#68
+No hi ha cap còpia
+Hi ha una còpia a l’iCloud
+Si la restaures, recuperes el prestatge i els diaris tal com eren.
+També la pots restaurar més tard a la configuració.
+S’està restaurant
+Restaurat
+No s’ha pogut restaurar
+No s’ha pogut carregar de l’iCloud. Comprova la connexió a internet.
+Actualitza l’app a l’última versió i després restaura.
+Restaura el que s’ha carregat
+#69
+Es desa en aquest dispositiu i al teu iCloud
+Si tornes a instal·lar l’app, ho pots restaurar tot de l’iCloud.

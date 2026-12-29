@@ -651,8 +651,8 @@ Przywrócono karnet bez limitu
 책일기
 Ustaw książki na półce i pisz codziennie
 Zgadzam się, zaczynamy
-Zapisane tylko na tym urządzeniu
-Usunięcie aplikacji usuwa zapisy.
+Tylko na twoim urządzeniu i w twoim iCloud
+Deweloper nie widzi twoich zapisów.
 Zdjęcia książek widzisz tylko ty
 Fotografuj tylko własne książki. Zdjęcia nie opuszczają aplikacji.
 Wspólny dziennik jest tylko dla dwojga
@@ -672,19 +672,19 @@ Fioletowy
 #62
 Brązowy
 Skanuj ponownie
-Nie są zbierane żadne dane osobowe. Zdjęcia książek, notatki, dzienniki i ustawienia są zapisane tylko na tym urządzeniu.
+Nie są zbierane żadne dane osobowe. Zdjęcia książek, notatki, dzienniki i ustawienia są zapisane tylko na tym urządzeniu i w twoim własnym iCloud. Deweloper ich nie widzi.
 Aby znaleźć książkę, do YES24, openBD lub Open Library wysyłany jest tylko numer kodu kreskowego. Zapytania do YES24 przechodzą przez nasz serwer (Cloudflare), który niczego nie zapisuje. Okładki są stamtąd wczytywane przy każdym wyświetleniu.
 Dzienniki są wysyłane zaszyfrowane, bezpośrednio między dwoma urządzeniami, bez serwera. Tylko gdy link się nie otwiera, używana jest strona internetowa otwierająca aplikację (GitHub Pages); dziennik nigdy nie jest na nią wysyłany.
 Płatności obsługuje Apple. Aplikacja sprawdza tylko, czy coś kupiono, i nie otrzymuje danych płatniczych.
 Aparat, zdjęcia i sieć lokalna są używane tylko do funkcji, które ich potrzebują.
-Usunięcie aplikacji usuwa wszystkie zapisy. Nie ma kopii zapasowej ani synchronizacji.
+Usunięcie aplikacji usuwa zapisy z urządzenia. Kopia w iCloud zostaje. Możesz ją wyłączyć lub usunąć w ustawieniach.
 책일기 to aplikacja do zapisywania swoich książek i pisania dzienników.
 Zdjęcia książek to kopie na własny użytek. Fotografuj tylko książki, które posiadasz, nie udostępniaj cudzych utworów i nie używaj ich w celach zarobkowych.
 #63
 Dziennik napisany przez siebie możesz wysłać każdemu. Wymieniane wpisy otwierają się tylko na waszych dwóch urządzeniach, a otrzymany dziennik można odesłać tylko nadawcy.
 Pierwszy dziennik jest darmowy do 30 dni. Karnet na 100 dni obejmuje jeden dziennik. Karnet bez limitu pozwala utworzyć dowolną liczbę dzienników, każdy do 365 dni.
 Karnety to jednorazowe zakupy i się nie odnawiają. O zwrot pieniędzy występuje się do Apple zgodnie z zasadami Apple.
-Zapisów na urządzeniu nie da się odzyskać. Ważne dzienniki zachowaj jako pliki.
+Bez kopii w iCloud zapisów nie da się odzyskać. Ważne dzienniki zachowaj też jako pliki.
 Szukaj
 W użyciu
 Cyjan
@@ -709,3 +709,43 @@ Y Żółty
 K Czarny
 책일기 {1}
 Spróbuj ponownie za chwilę
+Kopia w iCloud
+Zapisuje książki, zrobione przez ciebie zdjęcia, dzienniki, kalendarz i ustawienia w twoim własnym iCloud. Deweloper ich nie widzi.
+Automatyczna kopia
+Ostatnia kopia
+#66
+Utwórz kopię teraz
+Odtwórz z kopii
+Usuń kopię
+Wł.
+Wył.
+Odtwórz
+Spróbuj ponownie
+Zacznij od nowa
+To urządzenie
+Inne urządzenie
+#67
+Tworzenie kopii
+Wysyłanie do iCloud
+Nie ma jeszcze kopii
+iCloud jest niedostępne
+Włącz iCloud Drive i 책일기 w Ustawieniach iPhone’a.
+Brak miejsca w iCloud
+Usunąć kopię w iCloud? Książki i dzienniki na tym urządzeniu zostaną.
+Kopia usunięta
+Dodaje na półkę książki i dzienniki z kopii. To, co już tam jest, zostaje.
+Szukanie w iCloud
+#68
+Nie znaleziono kopii
+W iCloud jest kopia
+Po odtworzeniu półka i dzienniki wrócą takie, jakie były.
+Możesz ją też odtworzyć później w ustawieniach.
+Odtwarzanie
+Odtworzono
+Nie udało się odtworzyć
+Nie udało się pobrać z iCloud. Sprawdź połączenie z internetem.
+Zaktualizuj aplikację do najnowszej wersji, a potem odtwórz kopię.
+Odtwórz to, co pobrano
+#69
+Zapisane na tym urządzeniu i w twoim iCloud
+Po ponownej instalacji aplikacji wszystko można odtworzyć z iCloud.

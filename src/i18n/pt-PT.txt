@@ -651,8 +651,8 @@ Passe ilimitado restaurado
 책일기
 Coloque os seus livros na estante e escreva todo dia
 Aceitar e começar
-Guardado apenas neste dispositivo
-Ao eliminar a app, os seus registos são eliminados.
+Só no seu dispositivo e no seu iCloud
+O programador não pode ver os seus registos.
 As fotos dos livros são só para si
 Fotografe apenas os seus livros. As fotos não saem da app.
 Diários partilhados são só de dois
@@ -672,19 +672,19 @@ Roxo
 #62
 Castanho
 Digitalizar novamente
-Nenhum dado pessoal é coletado. Fotos de livros, notas, diários e definições ficam guardados apenas neste dispositivo.
+Nenhum dado pessoal é recolhido. Fotos de livros, notas, diários e definições ficam guardados apenas neste dispositivo e no seu próprio iCloud. O programador não os pode ver.
 Para procurar um livro, só o número do código de barras é enviado ao YES24, openBD ou Open Library. Os pedidos à YES24 passam pelo nosso servidor (Cloudflare), que não guarda nada. As capas são carregadas de lá sempre que são exibidas.
 Os diários são enviados encriptados, diretamente entre os dois dispositivos, sem servidor. Só se o link não abrir é usada uma página web que abre a app (GitHub Pages); o diário nunca é enviado a essa página.
 Os pagamentos são processados pela Apple. A app só verifica se algo foi comprado e não recebe dados de pagamento.
 Câmara, fotos e rede local são usadas apenas nos recursos que precisam delas.
-Ao eliminar a app, todos os registos são eliminados. Não há cópia de segurança nem sincronização.
+Ao eliminar a app, os registos do dispositivo são eliminados. A cópia no iCloud mantém-se. Pode desativá-la ou eliminá-la nas definições.
 책일기 é uma app para registar os seus livros e escrever diários.
 As fotos de livros são cópias para uso próprio. Fotografe apenas livros que são seus, não partilhe obras de outras pessoas nem as use comercialmente.
 #63
 Pode enviar a qualquer pessoa um diário escrito por si. Os registos trocados só abrem nos vossos dois dispositivos, e um diário recebido só pode ser devolvido a quem o enviou.
 O primeiro diário é grátis por até 30 dias. Um passe de 100 dias vale para um diário. O passe ilimitado permite quantos diários quiser, de até 365 dias cada.
 Os passes são compras únicas e não se renovam. Reembolsos são solicitados à Apple, conforme as políticas da Apple.
-Registos guardados no dispositivo não podem ser recuperados. Guarde os diários importantes como ficheiros.
+Sem uma cópia no iCloud, os registos não podem ser recuperados. Guarde os diários importantes também como ficheiros.
 Procurar
 Em uso
 Ciano
@@ -709,3 +709,43 @@ Y Amarelo
 K Preto
 책일기 {1}
 Tente novamente dentro de momentos
+Cópia no iCloud
+Guarda os seus livros, as fotos que tirou, os diários, o calendário e as definições no seu próprio iCloud. O programador não os pode ver.
+Cópia automática
+Última cópia
+#66
+Copiar agora
+Restaurar de uma cópia
+Eliminar cópia
+Sim
+Não
+Restaurar
+Tentar novamente
+Começar do zero
+Este dispositivo
+Outro dispositivo
+#67
+A fazer a cópia
+A enviar para o iCloud
+Ainda não há cópia
+O iCloud não está disponível
+Ative o iCloud Drive e 책일기 nas Definições do iPhone.
+O espaço do iCloud está cheio
+Eliminar a cópia do iCloud? Os livros e diários deste dispositivo mantêm-se.
+Cópia eliminada
+Adiciona à sua estante os livros e diários da cópia. O que já lá está mantém-se.
+A procurar no iCloud
+#68
+Nenhuma cópia encontrada
+Há uma cópia no iCloud
+Ao restaurá-la, a sua estante e os seus diários voltam como estavam.
+Também a pode restaurar mais tarde nas definições.
+A restaurar
+Restaurado
+Não foi possível restaurar
+Não foi possível carregar do iCloud. Verifique a ligação à internet.
+Atualize a app para a versão mais recente e depois restaure.
+Restaurar o que foi carregado
+#69
+Guardado neste dispositivo e no seu iCloud
+Se reinstalar a app, pode restaurar a partir do iCloud.

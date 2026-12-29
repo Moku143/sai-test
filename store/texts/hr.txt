@@ -14,8 +14,8 @@ iap1n: Dnevnik za 100 dana
 iap1d: Jedan dnevnik do 100 dana
 iap2n: Neograničeni dnevnici
 iap2d: Koliko god želite, svaki do 365 dana
-cam: Služi za fotografiranje knjiga, skeniranje crtičnih kodova i kopiranje rečenica sa stranica. Fotografije ostaju na ovom uređaju.
-photos: Služi za odabir već snimljenih fotografija. Ostaju na ovom uređaju.
+cam: Služi za fotografiranje knjiga, skeniranje crtičnih kodova i kopiranje rečenica sa stranica. Fotografije se spremaju samo na ovaj uređaj i na vaš iCloud.
+photos: Služi za odabir već snimljenih fotografija. Fotografije se spremaju samo na ovaj uređaj i na vaš iCloud.
 net: Služi samo za izravno slanje ili primanje dnevnika s iPhoneom u blizini, bez poslužitelja.
 doc: Dnevnik
 shot: Fotografiraj stranicu
@@ -42,7 +42,8 @@ DNEVNIK
 • Razmjenjujte dnevnik AirDropom. Zaključan je: otvaraju ga samo dvije osobe.
 
 PRIVATNOST
-• Sve ostaje na vašem uređaju. Bez računa i bez oglasa.
+• Sve se sprema samo na vaš uređaj i na vaš iCloud. Bez računa i bez oglasa.
+• Ako ponovno instalirate aplikaciju, sve možete vratiti s iClouda.
 
 PAKET ZA DNEVNIKE
 • Prvi dnevnik: besplatno do 30 dana

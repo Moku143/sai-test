@@ -18,7 +18,7 @@ Object.assign(PH,{
 // ---------- the first page ----------
 const nameOf=l=>(OB_LANGS.find(([c])=>c===l)||OB_LANGS.find(([c])=>c==='en')||OB_LANGS[0])[1];
 function startPage(){return new Promise(res=>{const o=obShell();let l=get('sai-lang');if(!l){l=window.RWGUESS?RWGUESS():'ko';put('sai-lang',l);try{DY_LANG=l}catch(e){}window.RWSPEAK&&RWSPEAK(l);tongue()}
-  const draw=()=>{const sc=t61Scene('shelve'),P=[['device-mobile','모든 기록은 이 기기에만 저장','앱을 삭제하면 기록도 삭제됩니다.'],['lock-key','책 사진은 나만 보기','내 책만 찍고, 밖으로 내보낼 수 없습니다.'],['users','주고받는 일기장은 두 사람만','잠가서 보내고 두 기기에서만 열립니다.']];
+  const draw=()=>{const sc=t61Scene('shelve'),P=[['device-mobile','내 기기와 내 iCloud에만 저장','개발자는 기록을 볼 수 없습니다.'],['lock-key','책 사진은 나만 보기','내 책만 찍고, 밖으로 내보낼 수 없습니다.'],['users','주고받는 일기장은 두 사람만','잠가서 보내고 두 기기에서만 열립니다.']];
     obpPage(o,{vis:sc.html,title:'책일기',sub:'내 책을 꽂고 매일 쓰는 일기장',go:'모두 동의하고 시작',cls:'obp-tut obp-start',
       body:`<ul class="st-list">${P.map(([k,h,p])=>`<li><span class="i">${PH[k]}</span><span><b>${h}</b><small>${p}</small></span></li>`).join('')}</ul>`});
     o.querySelector('.obp-page').insertAdjacentHTML('afterbegin',`<button type="button" class="st-lang" id="stLang" aria-label="언어">${PH['globe-simple']}<span data-own="1">${t61esc(nameOf(l))}</span>${PH['caret-down']}</button>`);
@@ -26,7 +26,7 @@ function startPage(){return new Promise(res=>{const o=obShell();let l=get('sai-l
     t61Dress(o);
     $i('stTerms').onclick=()=>law('terms');$i('stPrivacy').onclick=()=>law('privacy');
     $i('stLang').onclick=async()=>{await obLang();draw()};
-    o.querySelector('.obp-go').onclick=()=>{put('sai-consent',JSON.stringify({v:3,lang:l,at:new Date().toISOString()}));res()}};
+    o.querySelector('.obp-go').onclick=()=>{put('sai-consent',JSON.stringify({v:4,lang:l,at:new Date().toISOString()}));res()}};
   draw()})}
 // the languages: a tap on one takes it (there was a button to press as well)
 obLang=function(){return new Promise(res=>{const o=obShell(),now=get('sai-lang')||(window.RWGUESS?RWGUESS():'ko');o.className='ob obp obp-lang';o.hidden=false;
@@ -35,8 +35,8 @@ obLang=function(){return new Promise(res=>{const o=obShell(),now=get('sai-lang')
   const end=l=>{if(l&&l!==now){put('sai-lang',l);try{document.body.style.transition='opacity .18s';document.body.style.opacity='0'}catch(e){}setTimeout(()=>location.reload(),200);return}res(now)};
   o.onclick=e=>{const b=e.target.closest('button');if(!b||!o.classList.contains('obp-lang'))return;if(b.id==='lgX')end();else if(b.dataset.c)end(b.dataset.c)}})};
 const law=part=>{showLegal();const b=$i('legalBox'),h=b&&b.querySelector(`[data-part="${part}"]`);if(h)requestAnimationFrame(()=>h.scrollIntoView({block:'start'}))};
-if(typeof firstDesign==='function')firstDesign=async function(){const seen=!!get('sai-consent'),tut=!!get('sai-tutorial-v2'),wood=!savedLooks.some(d=>d.base);if(seen&&tut&&!wood)return;
-  const o=obShell();if(!seen)await startPage();const l=t61Lang(),N=4,all=N+(wood?1:0);
+if(typeof firstDesign==='function')firstDesign=async function(){const C=window.RWCLOUD;if(C&&C.back())await C.first();const seen=!!get('sai-consent'),tut=!!get('sai-tutorial-v2'),wood=!savedLooks.some(d=>d.base);if(seen&&tut&&!wood)return;
+  const o=obShell();if(!seen){await startPage();if(C)await C.first()}const l=t61Lang(),N=4,all=N+(wood?1:0);
   if(!tut){for(let i=0;i<N;i++){const r=await t61TutPage(i,[i,all],!wood&&i===N-1);if(r==='skip')break}put('sai-tutorial-v2','1');put('sai-tutorial-v1','1')}
   if(wood)await obWood(l,tut?null:[N,all]);o.hidden=true;o.innerHTML='';o.className='ob'};
 
@@ -57,8 +57,8 @@ let icon=get('rw-icon')||'';const native=o=>typeof SAI_APP!=='undefined'&&SAI_AP
 // ---------- 이용약관, 개인정보 처리방침 ----------
 // Said plainly and as it is now: what stays on the phone, what little goes out, what a paid diary is. (Not checked by a lawyer.) The licences that follow stay
 // as they were (base page).
-const DOC=[['privacy','개인정보 처리방침',['개인정보를 수집하지 않습니다. 책 사진, 독후감, 일기, 설정은 이 기기에만 저장됩니다.','책을 찾을 때 바코드 번호만 예스24, openBD, Open Library에 보냅니다. 예스24에는 책일기 서버(Cloudflare)를 거쳐 보내며, 서버에는 저장하지 않습니다. 표지는 볼 때마다 그곳에서 불러옵니다.','일기장은 두 기기 사이에서 암호화해 직접 보냅니다. 서버를 거치지 않습니다. 링크가 열리지 않을 때만 앱을 여는 웹 페이지(GitHub Pages)를 거치며, 일기장은 그 페이지로 전송되지 않습니다.','결제는 Apple이 처리합니다. 앱은 구매 여부만 확인하며 결제 정보를 받지 않습니다.','카메라, 사진, 로컬 네트워크는 해당 기능을 쓸 때만 사용합니다.','앱을 삭제하면 모든 기록이 삭제됩니다. 백업과 동기화는 제공하지 않습니다.']],
-  ['terms','이용약관',['책일기는 내 책을 기록하고 일기를 쓰는 앱입니다.','책 사진은 본인만 보는 사본입니다. 소유한 책만 찍고, 타인의 저작물을 나누거나 영리 목적으로 쓰지 마세요.','내가 쓴 일기장은 누구에게나 보낼 수 있습니다. 주고받은 일기는 두 사람의 기기에서만 열리며, 받은 일기장은 보낸 사람에게만 다시 보낼 수 있습니다.','첫 일기장은 30일까지 무료입니다. 100일 이용권은 일기장 1권에 사용됩니다. 무제한 이용권은 권수 제한 없이 권당 최대 365일까지 만들 수 있습니다.','이용권은 1회 결제이며 자동으로 갱신되지 않습니다. 환불은 Apple의 정책에 따라 Apple에 신청합니다.','기기에 저장된 기록은 복구할 수 없습니다. 중요한 일기장은 파일로 보관하세요.']]];
+const DOC=[['privacy','개인정보 처리방침',['개인정보를 수집하지 않습니다. 책 사진, 독후감, 일기, 설정은 이 기기와 본인의 iCloud에만 저장되며, 개발자는 볼 수 없습니다.','책을 찾을 때 바코드 번호만 예스24, openBD, Open Library에 보냅니다. 예스24에는 책일기 서버(Cloudflare)를 거쳐 보내며, 서버에는 저장하지 않습니다. 표지는 볼 때마다 그곳에서 불러옵니다.','일기장은 두 기기 사이에서 암호화해 직접 보냅니다. 서버를 거치지 않습니다. 링크가 열리지 않을 때만 앱을 여는 웹 페이지(GitHub Pages)를 거치며, 일기장은 그 페이지로 전송되지 않습니다.','결제는 Apple이 처리합니다. 앱은 구매 여부만 확인하며 결제 정보를 받지 않습니다.','카메라, 사진, 로컬 네트워크는 해당 기능을 쓸 때만 사용합니다.','앱을 삭제하면 기기의 기록은 삭제되고 iCloud 백업은 남습니다. 백업은 설정에서 끄거나 삭제할 수 있습니다.']],
+  ['terms','이용약관',['책일기는 내 책을 기록하고 일기를 쓰는 앱입니다.','책 사진은 본인만 보는 사본입니다. 소유한 책만 찍고, 타인의 저작물을 나누거나 영리 목적으로 쓰지 마세요.','내가 쓴 일기장은 누구에게나 보낼 수 있습니다. 주고받은 일기는 두 사람의 기기에서만 열리며, 받은 일기장은 보낸 사람에게만 다시 보낼 수 있습니다.','첫 일기장은 30일까지 무료입니다. 100일 이용권은 일기장 1권에 사용됩니다. 무제한 이용권은 권수 제한 없이 권당 최대 365일까지 만들 수 있습니다.','이용권은 1회 결제이며 자동으로 갱신되지 않습니다. 환불은 Apple의 정책에 따라 Apple에 신청합니다.','iCloud 백업이 없으면 기록을 복구할 수 없습니다. 중요한 일기장은 파일로도 보관하세요.']]];
 if(typeof showLegal==='function'){const o=showLegal;showLegal=function(){const r=o.apply(this,arguments),b=document.querySelector('#legalBox .legal-body');if(!b)return r;const H=[...b.querySelectorAll('h3')],lic=H[H.length-1];while(b.firstChild&&b.firstChild!==lic)b.firstChild.remove();
   lic.insertAdjacentHTML('beforebegin',DOC.map(([k,h,L])=>`<h3 data-part="${k}">${h}</h3><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>`).join(''));const ul=lic.nextElementSibling;if(ul&&!ul.querySelector('.old'))ul.insertAdjacentHTML('beforeend','<li class="old" data-own="1">Baldwin Library of Historical Children’s Literature, University of Florida (1873–1900) — Public domain</li>');const t=document.querySelector('#legalBox h2');if(t)t.textContent='이용약관, 개인정보, 라이선스';return r}}
 // 쓰기 is a pencil in the languages whose word for it would push the title away (asked each time the diary opens: the language is chosen on the first page)

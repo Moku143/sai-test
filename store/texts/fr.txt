@@ -14,8 +14,8 @@ iap1n: Journal de 100 jours
 iap1d: Un journal de 100 jours maximum
 iap2n: Journaux illimités
 iap2d: Sans limite, 365 jours maximum chacun
-cam: Sert à photographier vos livres, scanner les codes-barres et copier des phrases d’une page. Les photos restent sur cet appareil.
-photos: Sert à choisir des photos déjà prises. Elles restent sur cet appareil.
+cam: Sert à photographier vos livres, scanner les codes-barres et copier des phrases d’une page. Les photos sont stockées uniquement sur cet appareil et dans votre iCloud.
+photos: Sert à choisir des photos déjà prises. Les photos sont stockées uniquement sur cet appareil et dans votre iCloud.
 net: Sert uniquement à envoyer ou recevoir un journal directement avec un iPhone à proximité, sans serveur.
 doc: Journal
 shot: Photographier cette page
@@ -42,7 +42,8 @@ JOURNAL
 • Échangez un journal par AirDrop. Il est verrouillé : seules deux personnes peuvent l’ouvrir.
 
 CONFIDENTIALITÉ
-• Tout est stocké sur votre appareil. Sans compte ni publicité.
+• Tout est stocké uniquement sur votre appareil et dans votre iCloud. Sans compte ni publicité.
+• Si vous réinstallez l’app, vous pouvez restaurer depuis iCloud.
 
 PASS JOURNAL
 • Premier journal : gratuit jusqu’à 30 jours

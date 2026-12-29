@@ -651,8 +651,8 @@ Thanh toán không thành công
 책일기
 Xếp sách lên kệ và viết mỗi ngày
 Đồng ý tất cả và bắt đầu
-Chỉ lưu trên thiết bị này
-Xóa ứng dụng sẽ xóa dữ liệu của bạn.
+Chỉ trên thiết bị và trong iCloud của bạn
+Nhà phát triển không xem được dữ liệu của bạn.
 Ảnh sách chỉ mình bạn xem
 Chỉ chụp sách của bạn. Ảnh không rời khỏi ứng dụng.
 Nhật ký chung chỉ giữa hai người
@@ -672,19 +672,19 @@ Tím
 #62
 Nâu
 Quét lại
-Không thu thập dữ liệu cá nhân. Ảnh sách, ghi chép, nhật ký và cài đặt chỉ lưu trên thiết bị này.
+Không thu thập dữ liệu cá nhân. Ảnh sách, ghi chép, nhật ký và cài đặt chỉ lưu trên thiết bị này và trong iCloud của chính bạn. Nhà phát triển không xem được.
 Để tra sách, chỉ số mã vạch được gửi tới YES24, openBD hoặc Open Library. Yêu cầu đến YES24 đi qua máy chủ của chúng tôi (Cloudflare), nơi không lưu gì cả. Bìa được tải từ đó mỗi lần hiển thị.
 Nhật ký được mã hóa và gửi trực tiếp giữa hai thiết bị, không qua máy chủ. Chỉ khi liên kết không mở được mới dùng một trang web để mở ứng dụng (GitHub Pages); nhật ký không bao giờ được gửi tới trang đó.
 Apple xử lý thanh toán. Ứng dụng chỉ kiểm tra đã mua hay chưa và không nhận thông tin thanh toán.
 Camera, ảnh và mạng cục bộ chỉ dùng cho các tính năng cần đến.
-Xóa ứng dụng sẽ xóa mọi dữ liệu. Không có sao lưu hay đồng bộ.
+Xóa ứng dụng sẽ xóa dữ liệu trên thiết bị. Bản sao lưu iCloud vẫn còn. Bạn có thể tắt hoặc xóa trong cài đặt.
 책일기 là ứng dụng để ghi lại sách của bạn và viết nhật ký.
 Ảnh sách là bản sao để dùng cá nhân. Chỉ chụp sách bạn sở hữu, không chia sẻ tác phẩm của người khác và không dùng cho mục đích thương mại.
 #63
 Nhật ký do bạn viết có thể gửi cho bất kỳ ai. Bài trao đổi chỉ mở trên hai thiết bị của hai bạn, và nhật ký đã nhận chỉ gửi lại được cho người gửi.
 Nhật ký đầu tiên miễn phí tối đa 30 ngày. Gói 100 ngày dùng cho một cuốn. Với gói không giới hạn, bạn tạo bao nhiêu nhật ký tùy ý, mỗi cuốn tối đa 365 ngày.
 Các gói là mua một lần, không gia hạn. Yêu cầu hoàn tiền gửi tới Apple theo chính sách của Apple.
-Dữ liệu lưu trên thiết bị không thể khôi phục. Hãy lưu nhật ký quan trọng thành tệp.
+Không có bản sao lưu iCloud thì dữ liệu không thể khôi phục. Hãy lưu nhật ký quan trọng thành tệp nữa.
 Tìm
 Đang dùng
 Lục lam
@@ -709,3 +709,43 @@ Y Vàng
 K Đen
 책일기 {1}
 Hãy thử lại sau giây lát
+Sao lưu iCloud
+Lưu sách, ảnh bạn đã chụp, nhật ký, lịch và cài đặt vào iCloud của chính bạn. Nhà phát triển không xem được.
+Tự động sao lưu
+Lần sao lưu gần nhất
+#66
+Sao lưu ngay
+Khôi phục từ bản sao lưu
+Xóa bản sao lưu
+Bật
+Tắt
+Khôi phục
+Thử lại
+Bắt đầu mới
+Thiết bị này
+Thiết bị khác
+#67
+Đang sao lưu
+Đang tải lên iCloud
+Chưa có bản sao lưu
+Không dùng được iCloud
+Hãy bật iCloud Drive và 책일기 trong Cài đặt của iPhone.
+iCloud đã hết chỗ
+Xóa bản sao lưu trong iCloud? Sách và nhật ký trên thiết bị này vẫn còn.
+Đã xóa bản sao lưu
+Thêm sách và nhật ký trong bản sao lưu vào kệ của bạn. Những gì đang có vẫn giữ nguyên.
+Đang tìm trong iCloud
+#68
+Không có bản sao lưu nào
+Có một bản sao lưu trong iCloud
+Khi khôi phục, kệ sách và nhật ký trở lại như cũ.
+Bạn cũng có thể khôi phục sau trong cài đặt.
+Đang khôi phục
+Đã khôi phục
+Không khôi phục được
+Không tải được từ iCloud. Hãy kiểm tra kết nối internet.
+Hãy cập nhật ứng dụng lên phiên bản mới nhất rồi khôi phục.
+Khôi phục phần đã tải
+#69
+Lưu trên thiết bị này và trong iCloud của bạn
+Nếu cài lại ứng dụng, bạn có thể khôi phục từ iCloud.

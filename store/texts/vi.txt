@@ -14,8 +14,8 @@ iap1n: Nhật ký 100 ngày
 iap1d: Một nhật ký tối đa 100 ngày
 iap2n: Nhật ký không giới hạn
 iap2d: Bao nhiêu tùy ý, mỗi cuốn đến 365 ngày
-cam: Dùng để chụp sách, quét mã vạch và chép câu từ trang sách. Ảnh chỉ ở trên thiết bị này.
-photos: Dùng để chọn ảnh bạn đã chụp. Ảnh chỉ ở trên thiết bị này.
+cam: Dùng để chụp sách, quét mã vạch và chép câu từ trang sách. Ảnh chỉ ở trên thiết bị này và trong iCloud của bạn.
+photos: Dùng để chọn ảnh bạn đã chụp. Ảnh chỉ ở trên thiết bị này và trong iCloud của bạn.
 net: Chỉ dùng để gửi hoặc nhận nhật ký trực tiếp với iPhone ở gần, không qua máy chủ.
 doc: Nhật ký
 shot: Chụp trang này
@@ -42,7 +42,8 @@ NHẬT KÝ
 • Trao đổi nhật ký bằng AirDrop. Nhật ký được khóa: chỉ hai người mở được.
 
 QUYỀN RIÊNG TƯ
-• Mọi thứ ở trên thiết bị của bạn. Không tài khoản, không quảng cáo.
+• Mọi thứ chỉ ở trên thiết bị và trong iCloud của bạn. Không tài khoản, không quảng cáo.
+• Nếu cài lại ứng dụng, bạn có thể khôi phục từ iCloud.
 
 GÓI NHẬT KÝ
 • Nhật ký đầu tiên: miễn phí tối đa 30 ngày

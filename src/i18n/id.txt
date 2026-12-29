@@ -651,8 +651,8 @@ Paket tanpa batas dipulihkan
 책일기
 Taruh buku di rak dan menulislah setiap hari
 Setuju semua dan mulai
-Hanya disimpan di perangkat ini
-Menghapus aplikasi akan menghapus data Anda.
+Hanya di perangkat dan iCloud Anda
+Pengembang tidak dapat melihat data Anda.
 Foto buku hanya untuk Anda
 Foto hanya buku milik sendiri. Foto tidak keluar dari aplikasi.
 Diari bersama hanya untuk berdua
@@ -672,19 +672,19 @@ Ungu
 #62
 Cokelat
 Pindai lagi
-Tidak ada data pribadi yang dikumpulkan. Foto buku, catatan, diari, dan pengaturan hanya disimpan di perangkat ini.
+Tidak ada data pribadi yang dikumpulkan. Foto buku, catatan, diari, dan pengaturan hanya disimpan di perangkat ini dan di iCloud Anda sendiri. Pengembang tidak dapat melihatnya.
 Untuk mencari buku, hanya nomor barcode yang dikirim ke YES24, openBD, atau Open Library. Permintaan ke YES24 melewati server kami (Cloudflare), yang tidak menyimpan apa pun. Sampul dimuat dari sana setiap kali ditampilkan.
 Diari dikirim terenkripsi langsung di antara dua perangkat, tanpa server. Hanya jika tautan tidak terbuka, halaman web yang membuka aplikasi (GitHub Pages) digunakan; diari tidak pernah dikirim ke halaman itu.
 Pembayaran diproses oleh Apple. Aplikasi hanya memeriksa ada tidaknya pembelian dan tidak menerima data pembayaran.
 Kamera, foto, dan jaringan lokal hanya digunakan untuk fitur yang memerlukannya.
-Menghapus aplikasi akan menghapus semua data. Tidak ada cadangan atau sinkronisasi.
+Menghapus aplikasi akan menghapus data di perangkat. Cadangan iCloud tetap ada. Anda dapat mematikan atau menghapusnya di pengaturan.
 책일기 adalah aplikasi untuk mencatat buku Anda dan menulis diari.
 Foto buku adalah salinan untuk penggunaan pribadi. Foto hanya buku yang Anda miliki, jangan bagikan karya orang lain, dan jangan gunakan untuk tujuan komersial.
 #63
 Diari yang Anda tulis sendiri bisa dikirim ke siapa saja. Tulisan yang saling dikirim hanya terbuka di kedua perangkat kalian, dan diari yang diterima hanya bisa dikirim kembali ke pengirimnya.
 Diari pertama gratis hingga 30 hari. Paket 100 hari berlaku untuk satu diari. Dengan paket tanpa batas, Anda bisa membuat diari sebanyak apa pun, masing-masing hingga 365 hari.
 Paket adalah pembelian sekali dan tidak diperpanjang. Pengembalian dana diajukan ke Apple sesuai kebijakan Apple.
-Data di perangkat tidak dapat dipulihkan. Simpan diari penting sebagai berkas.
+Tanpa cadangan iCloud, data tidak dapat dipulihkan. Simpan juga diari penting sebagai berkas.
 Cari
 Digunakan
 Sian
@@ -709,3 +709,43 @@ Y Kuning
 K Hitam
 책일기 {1}
 Coba lagi sebentar lagi
+Cadangan iCloud
+Menyimpan buku, foto yang Anda ambil, diari, kalender, dan pengaturan di iCloud Anda sendiri. Pengembang tidak dapat melihatnya.
+Cadangan otomatis
+Cadangan terakhir
+#66
+Cadangkan sekarang
+Pulihkan dari cadangan
+Hapus cadangan
+Aktif
+Mati
+Pulihkan
+Coba lagi
+Mulai baru
+Perangkat ini
+Perangkat lain
+#67
+Mencadangkan
+Mengunggah ke iCloud
+Belum ada cadangan
+iCloud tidak tersedia
+Aktifkan iCloud Drive dan 책일기 di Pengaturan iPhone.
+Ruang iCloud penuh
+Hapus cadangan di iCloud? Buku dan diari di perangkat ini tetap ada.
+Cadangan dihapus
+Menambahkan buku dan diari dari cadangan ke rak Anda. Yang sudah ada tetap di sana.
+Mencari di iCloud
+#68
+Tidak ada cadangan
+Ada cadangan di iCloud
+Setelah dipulihkan, rak dan diari kembali seperti semula.
+Anda juga dapat memulihkannya nanti di pengaturan.
+Memulihkan
+Dipulihkan
+Tidak dapat memulihkan
+Tidak dapat memuat dari iCloud. Periksa koneksi internet.
+Perbarui aplikasi ke versi terbaru, lalu pulihkan.
+Pulihkan yang sudah dimuat
+#69
+Disimpan di perangkat ini dan di iCloud Anda
+Jika aplikasi dipasang ulang, Anda dapat memulihkan dari iCloud.

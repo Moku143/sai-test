@@ -651,8 +651,8 @@ Sınırsız hak geri yüklendi
 책일기
 Kitaplarınızı rafa koyun, her gün yazın
 Hepsini kabul et ve başla
-Yalnızca bu cihazda saklanır
-Uygulamayı silerseniz kayıtlar da silinir.
+Yalnızca cihazınızda ve iCloud’unuzda
+Geliştirici kayıtlarınızı göremez.
 Kitap fotoğraflarını yalnızca siz görürsünüz
 Yalnızca kendi kitaplarınızı çekin. Fotoğraflar uygulamadan çıkmaz.
 Ortak günlük ikinizin arasında kalır
@@ -672,19 +672,19 @@ Mor
 #62
 Kahverengi
 Yeniden tara
-Kişisel veri toplanmaz. Kitap fotoğrafları, notlar, günlükler ve ayarlar yalnızca bu cihazda saklanır.
+Kişisel veri toplanmaz. Kitap fotoğrafları, notlar, günlükler ve ayarlar yalnızca bu cihazda ve kendi iCloud’unuzda saklanır. Geliştirici bunları göremez.
 Kitap aramak için YES24, openBD veya Open Library’ye yalnızca barkod numarası gönderilir. YES24’e giden istekler sunucumuzdan (Cloudflare) geçer; sunucu hiçbir şey saklamaz. Kapaklar her gösterildiğinde oradan yüklenir.
 Günlükler şifrelenir ve sunucu olmadan doğrudan iki cihaz arasında gönderilir. Yalnızca bağlantı açılmazsa uygulamayı açan bir web sayfası (GitHub Pages) kullanılır; günlük o sayfaya hiç gönderilmez.
 Ödemeleri Apple işler. Uygulama yalnızca satın alma olup olmadığını denetler, ödeme bilgisi almaz.
 Kamera, fotoğraflar ve yerel ağ yalnızca gerektiren işlevler için kullanılır.
-Uygulamayı silerseniz tüm kayıtlar silinir. Yedekleme ve eşzamanlama yoktur.
+Uygulamayı silerseniz cihazdaki kayıtlar silinir. iCloud yedeği kalır. Ayarlardan kapatabilir veya silebilirsiniz.
 책일기, kendi kitaplarınızı kaydetmek ve günlük yazmak için bir uygulamadır.
 Kitap fotoğrafları kişisel kullanım için kopyalardır. Yalnızca sahip olduğunuz kitapları çekin, başkalarının eserlerini paylaşmayın ve ticari amaçla kullanmayın.
 #63
 Kendi yazdığınız günlüğü istediğiniz kişiye gönderebilirsiniz. Karşılıklı yazılanlar yalnızca ikinizin cihazında açılır; size gelen günlük yalnızca gönderene geri gönderilebilir.
 İlk günlük 30 güne kadar ücretsizdir. 100 günlük hak bir günlük için geçerlidir. Sınırsız hakla, her biri en çok 365 gün olmak üzere istediğiniz kadar günlük oluşturabilirsiniz.
 Haklar tek seferlik satın alımlardır, yenilenmez. İade, Apple’ın kurallarına göre Apple’dan istenir.
-Cihazda saklanan kayıtlar geri getirilemez. Önemli günlükleri dosya olarak saklayın.
+iCloud yedeği yoksa kayıtlar geri getirilemez. Önemli günlükleri dosya olarak da saklayın.
 Ara
 Kullanımda
 Camgöbeği
@@ -709,3 +709,43 @@ Y Sarı
 K Siyah
 책일기 {1}
 Biraz sonra yeniden deneyin
+iCloud Yedeklemesi
+Kitaplarınızı, çektiğiniz fotoğrafları, günlükleri, takvimi ve ayarları kendi iCloud’unuza kaydeder. Geliştirici bunları göremez.
+Otomatik yedekleme
+Son yedekleme
+#66
+Şimdi yedekle
+Yedekten geri yükle
+Yedeği sil
+Açık
+Kapalı
+Geri yükle
+Yeniden dene
+Baştan başla
+Bu cihaz
+Başka bir cihaz
+#67
+Yedekleniyor
+iCloud’a yükleniyor
+Henüz yedeklenmedi
+iCloud kullanılamıyor
+iPhone Ayarları’nda iCloud Drive’ı ve 책일기 uygulamasını açın.
+iCloud alanı dolu
+iCloud’daki yedek silinsin mi? Bu cihazdaki kitaplar ve günlükler kalır.
+Yedek silindi
+Yedekteki kitapları ve günlükleri rafınıza ekler. Şu an orada olanlar kalır.
+iCloud’da aranıyor
+#68
+Yedek bulunamadı
+iCloud’da bir yedek var
+Geri yüklerseniz rafınız ve günlükleriniz olduğu gibi geri gelir.
+Daha sonra ayarlardan da geri yükleyebilirsiniz.
+Geri yükleniyor
+Geri yüklendi
+Geri yüklenemedi
+iCloud’dan yüklenemedi. İnternet bağlantınızı denetleyin.
+Önce uygulamayı en son sürüme güncelleyin, sonra geri yükleyin.
+Yüklenenleri geri getir
+#69
+Bu cihazda ve iCloud’unuzda saklanır
+Uygulamayı yeniden yüklerseniz iCloud’dan geri yükleyebilirsiniz.

@@ -1,6 +1,6 @@
 "CFBundleDisplayName" = "Jurnal Cărți";
 "CFBundleName" = "Jurnal Cărți";
-"NSCameraUsageDescription" = "Folosită pentru a fotografia cărți, a scana coduri de bare și a copia fraze din pagini. Fotografiile rămân pe acest dispozitiv.";
+"NSCameraUsageDescription" = "Folosită pentru a fotografia cărți, a scana coduri de bare și a copia fraze din pagini. Fotografiile se păstrează doar pe acest dispozitiv și în iCloud-ul tău.";
 "NSLocalNetworkUsageDescription" = "Folosită doar pentru a trimite sau primi un jurnal direct cu un iPhone din apropiere, fără server.";
-"NSPhotoLibraryUsageDescription" = "Folosite pentru a alege fotografii deja făcute. Rămân pe acest dispozitiv.";
+"NSPhotoLibraryUsageDescription" = "Folosite pentru a alege fotografii deja făcute. Fotografiile se păstrează doar pe acest dispozitiv și în iCloud-ul tău.";
 "책일기 일기장" = "Jurnal";

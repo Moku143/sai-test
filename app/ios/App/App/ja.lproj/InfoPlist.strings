@@ -1,6 +1,6 @@
 "CFBundleDisplayName" = "本の日記";
 "CFBundleName" = "本の日記";
-"NSCameraUsageDescription" = "本の撮影、バーコードの読み取り、ページの文章の取り込みに使います。写真はこの端末にだけ保存されます。";
+"NSCameraUsageDescription" = "本の撮影、バーコードの読み取り、ページの文章の取り込みに使います。写真はこの端末と自分のiCloudにだけ保存されます。";
 "NSLocalNetworkUsageDescription" = "近くのiPhoneと日記帳を直接やりとりするときだけ使います。サーバーは経由しません。";
-"NSPhotoLibraryUsageDescription" = "撮影済みの写真を選ぶときに使います。写真はこの端末にだけ保存されます。";
+"NSPhotoLibraryUsageDescription" = "撮影済みの写真を選ぶときに使います。写真はこの端末と自分のiCloudにだけ保存されます。";
 "책일기 일기장" = "日記帳";

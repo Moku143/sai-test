@@ -651,8 +651,8 @@ Obegränsat pass återställt
 책일기
 Ställ dina böcker på hyllan och skriv varje dag
 Godkänn allt och börja
-Sparas bara på den här enheten
-Om du raderar appen raderas dina uppgifter.
+Bara på din enhet och i din iCloud
+Utvecklaren kan inte se dina uppgifter.
 Bokfoton är bara för dig
 Fotografera bara dina egna böcker. Foton lämnar inte appen.
 Gemensamma dagböcker stannar mellan två
@@ -672,19 +672,19 @@ Lila
 #62
 Brun
 Skanna igen
-Inga personuppgifter samlas in. Bokfoton, anteckningar, dagböcker och inställningar sparas bara på den här enheten.
+Inga personuppgifter samlas in. Bokfoton, anteckningar, dagböcker och inställningar sparas bara på den här enheten och i din egen iCloud. Utvecklaren kan inte se dem.
 För att slå upp en bok skickas bara streckkodens nummer till YES24, openBD eller Open Library. Förfrågningar till YES24 går via vår server (Cloudflare), som inte sparar något. Omslag hämtas därifrån varje gång de visas.
 Dagböcker skickas krypterade direkt mellan de två enheterna, utan server. Bara om länken inte öppnas används en webbsida som öppnar appen (GitHub Pages); dagboken skickas aldrig till den sidan.
 Betalningar hanteras av Apple. Appen kontrollerar bara om ett köp finns och tar inte emot några betalningsuppgifter.
 Kamera, foton och lokalt nätverk används bara för de funktioner som behöver dem.
-Om du raderar appen raderas allt. Det finns ingen säkerhetskopia eller synkronisering.
+Om du raderar appen raderas uppgifterna på enheten. Kopian i iCloud blir kvar. Du kan stänga av eller radera den i inställningarna.
 책일기 är en app för att hålla ordning på dina böcker och skriva dagböcker.
 Bokfoton är kopior för eget bruk. Fotografera bara böcker du äger, dela inte andras verk och använd dem inte kommersiellt.
 #63
 En dagbok du själv skrivit kan skickas till vem som helst. Utväxlade inlägg öppnas bara på era två enheter, och en mottagen dagbok kan bara skickas tillbaka till avsändaren.
 Den första dagboken är gratis i upp till 30 dagar. Ett 100-dagarspass gäller för en dagbok. Med det obegränsade passet kan du skapa så många dagböcker du vill, upp till 365 dagar var.
 Pass är engångsköp och förnyas inte. Återbetalning begärs hos Apple enligt Apples regler.
-Uppgifter på enheten kan inte återställas. Spara viktiga dagböcker som filer.
+Utan en kopia i iCloud kan uppgifter inte återställas. Spara även viktiga dagböcker som filer.
 Sök
 Används
 Cyan
@@ -709,3 +709,43 @@ Y Gul
 K Svart
 책일기 {1}
 Försök igen om en stund
+iCloud-kopia
+Sparar dina böcker, foton du själv har tagit, dagböcker, kalendern och inställningar i din egen iCloud. Utvecklaren kan inte se dem.
+Automatisk kopia
+Senaste kopian
+#66
+Kopiera nu
+Återställ från kopia
+Radera kopian
+På
+Av
+Återställ
+Försök igen
+Börja om
+Den här enheten
+En annan enhet
+#67
+Kopierar
+Laddar upp till iCloud
+Ingen kopia ännu
+iCloud är inte tillgängligt
+Slå på iCloud Drive och 책일기 i Inställningar på din iPhone.
+iCloud är fullt
+Vill du radera kopian i iCloud? Böcker och dagböcker på den här enheten blir kvar.
+Kopian raderad
+Lägger till böcker och dagböcker från kopian på din hylla. Det som redan står där blir kvar.
+Söker i iCloud
+#68
+Ingen kopia hittades
+Det finns en kopia i iCloud
+Återställ den så får du tillbaka hyllan och dagböckerna som de var.
+Du kan också återställa den senare i inställningarna.
+Återställer
+Återställt
+Det gick inte att återställa
+Det gick inte att hämta från iCloud. Kontrollera din internetanslutning.
+Uppdatera appen till den senaste versionen och återställ sedan.
+Återställ det som hämtades
+#69
+Sparas på den här enheten och i din iCloud
+Om du installerar appen igen kan du återställa från iCloud.

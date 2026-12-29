@@ -14,8 +14,8 @@ iap1n: Dagbog på 100 dage
 iap1d: Én dagbog på op til 100 dage
 iap2n: Ubegrænsede dagbøger
 iap2d: Så mange du vil, op til 365 dage hver
-cam: Bruges til at fotografere bøger, scanne stregkoder og kopiere sætninger fra en side. Fotos bliver på denne enhed.
-photos: Bruges til at vælge fotos, du allerede har taget. De bliver på denne enhed.
+cam: Bruges til at fotografere bøger, scanne stregkoder og kopiere sætninger fra en side. Fotos gemmes kun på denne enhed og i din iCloud.
+photos: Bruges til at vælge fotos, du allerede har taget. Fotos gemmes kun på denne enhed og i din iCloud.
 net: Bruges kun til at sende eller modtage en dagbog direkte med en iPhone i nærheden, uden server.
 doc: Dagbog
 shot: Fotografer denne side
@@ -42,7 +42,8 @@ DAGBOG
 • Udveksl en dagbog med AirDrop. Den er låst: kun to personer kan åbne den.
 
 PRIVATLIV
-• Alt bliver på din enhed. Ingen konto, ingen reklamer.
+• Alt gemmes kun på din enhed og i din iCloud. Ingen konto, ingen reklamer.
+• Hvis du installerer appen igen, kan du gendanne fra iCloud.
 
 DAGBOGSPAS
 • Første dagbog: gratis i op til 30 dage

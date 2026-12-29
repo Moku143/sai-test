@@ -14,8 +14,8 @@ iap1n: Diari de 100 dies
 iap1d: Un diari de fins a 100 dies
 iap2n: Diaris il·limitats
 iap2d: Sense límit, fins a 365 dies cadascun
-cam: Es fa servir per fotografiar llibres, escanejar codis de barres i copiar frases d’una pàgina. Les fotos es queden en aquest dispositiu.
-photos: Es fa servir per triar fotos que ja has fet. Es queden en aquest dispositiu.
+cam: Es fa servir per fotografiar llibres, escanejar codis de barres i copiar frases d’una pàgina. Les fotos es desen només en aquest dispositiu i al teu iCloud.
+photos: Es fa servir per triar fotos que ja has fet. Les fotos es desen només en aquest dispositiu i al teu iCloud.
 net: Només es fa servir per enviar o rebre un diari directament amb un iPhone proper, sense servidor.
 doc: Diari
 shot: Fotografia la pàgina
@@ -42,7 +42,8 @@ DIARI
 • Intercanvieu un diari per AirDrop. Està bloquejat: només el poden obrir dues persones.
 
 PRIVACITAT
-• Tot es queda al teu dispositiu. Sense compte ni anuncis.
+• Tot es desa només al teu dispositiu i al teu iCloud. Sense compte ni anuncis.
+• Si tornes a instal·lar l’app, ho pots restaurar tot de l’iCloud.
 
 PASSI DE DIARIS
 • Primer diari: gratuït fins a 30 dies

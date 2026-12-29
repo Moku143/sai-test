@@ -66,6 +66,29 @@ jobs:
           echo "== icon"; plutil -extract CFBundleIcons json -o - "$A/Info.plist"; echo; ls "$A" | grep -i icon
           xcrun assetutil --info "$A/Assets.car" | grep -E '"(Name|Appearance|AssetType)"' | sort | uniq -c
           mkdir -p seen; for f in "$A"/AppIcon*.png; do sips -s format png "$f" --out "seen/$(basename "$f")" >/dev/null; done; true
+      - name: iCloud rights into the archive (built unsigned; the export signs it again and keeps them)
+        run: |
+          A="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
+          find "$A" -depth -name '*.framework' | while read -r f; do codesign --force --sign - --timestamp=none "$f"; done
+          codesign --force --sign - --entitlements app/ios/App/App/App.entitlements --timestamp=none --generate-entitlement-der "$A"
+          codesign -d --entitlements - --xml "$A" 2>/dev/null | plutil -convert json -o - -
+      - name: Signed once into a file, to see what the build will carry (without the iCloud rights the backup would be off for everyone)
+        run: |
+          sed 's#<string>upload</string>#<string>export</string>#' app/ios/ExportOptions.plist > "$RUNNER_TEMP/check.plist"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/check.plist" -exportPath "$RUNNER_TEMP/check" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" > check.log 2>&1 || { grep -E "error:|Error:|No profiles|Provisioning" check.log | sort -u | head -12 | while read -r l; do echo "::error::${l:0:300}"; done; tail -30 check.log; exit 1; }
+          rm -rf x && mkdir x && unzip -q "$RUNNER_TEMP"/check/*.ipa -d x
+          codesign -d --entitlements - --xml x/Payload/App.app 2>/dev/null | plutil -convert json -o rights.json -
+          python3 - <<'P'
+          import json
+          r=json.load(open('rights.json'));print({k:r[k] for k in r if 'cloud' in k or 'ubiquity' in k})
+          for k in ('com.apple.developer.icloud-container-identifiers','com.apple.developer.ubiquity-container-identifiers'):assert 'iCloud.app.readwood.ios' in r.get(k,[]),k+' is missing'
+          assert 'CloudDocuments' in r.get('com.apple.developer.icloud-services',[]) or r.get('com.apple.developer.icloud-services')=='*','no iCloud Documents'
+          P
+          rm -rf x "$RUNNER_TEMP/check"
       - name: Sign and upload to App Store Connect
         run: |
           set +e
@@ -89,5 +112,6 @@ jobs:
           path: |
             archive.log
             export.log
+            check.log
             seen
           if-no-files-found: ignore

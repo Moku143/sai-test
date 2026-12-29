@@ -14,8 +14,8 @@ iap1n: Deník na 100 dní
 iap1d: Jeden deník, až 100 dní
 iap2n: Deníky bez omezení
 iap2d: Libovolný počet, každý až 365 dní
-cam: Slouží k focení knih, skenování čárových kódů a kopírování vět ze stránky. Fotky zůstávají v tomto zařízení.
-photos: Slouží k výběru už pořízených fotek. Zůstávají v tomto zařízení.
+cam: Slouží k focení knih, skenování čárových kódů a kopírování vět ze stránky. Fotky jsou uloženy jen v tomto zařízení a na vašem iCloudu.
+photos: Slouží k výběru už pořízených fotek. Fotky jsou uloženy jen v tomto zařízení a na vašem iCloudu.
 net: Slouží jen k přímému odeslání nebo přijetí deníku s iPhonem poblízku, bez serveru.
 doc: Deník
 shot: Vyfotit tuto stránku
@@ -42,7 +42,8 @@ DENÍK
 • Vyměňujte si deník přes AirDrop. Je zamčený: otevřou ho jen dva lidé.
 
 SOUKROMÍ
-• Vše zůstává ve vašem zařízení. Bez účtu a bez reklam.
+• Vše je uloženo jen ve vašem zařízení a na vašem iCloudu. Bez účtu a bez reklam.
+• Po opětovné instalaci aplikace můžete vše obnovit z iCloudu.
 
 DENÍKOVÁ VSTUPENKA
 • První deník: zdarma do 30 dní

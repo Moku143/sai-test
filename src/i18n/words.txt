@@ -617,8 +617,8 @@ App Store에 연결할 수 없습니다‖Cannot reach the App Store‖App Store
 책일기‖책일기‖책일기
 내 책을 꽂고 매일 쓰는 일기장‖Shelve your books, write every day‖本を並べて、毎日書く日記帳
 모두 동의하고 시작‖Agree and start‖すべて同意して始める
-모든 기록은 이 기기에만 저장‖Stored on this device only‖記録はこの端末にだけ保存
-앱을 삭제하면 기록도 삭제됩니다.‖Deleting the app deletes your records.‖アプリを削除すると記録も削除されます。
+내 기기와 내 iCloud에만 저장‖Only on your device and in your iCloud‖自分の端末とiCloudにだけ保存
+개발자는 기록을 볼 수 없습니다.‖The developer cannot see your records.‖開発者は記録を見られません。
 책 사진은 나만 보기‖Book photos are for you only‖本の写真は自分だけ
 내 책만 찍고, 밖으로 내보낼 수 없습니다.‖Photograph only your own books. Photos cannot leave the app.‖自分の本だけを撮り、外へは出せません。
 주고받는 일기장은 두 사람만‖Shared diaries stay between two‖交換日記は二人だけ
@@ -637,18 +637,18 @@ App Store에 연결할 수 없습니다‖Cannot reach the App Store‖App Store
 갈색‖Brown‖茶
 다시 읽기‖Scan again‖もう一度読み取る
 # ---- 이용약관과 개인정보 (v161)
-개인정보를 수집하지 않습니다. 책 사진, 독후감, 일기, 설정은 이 기기에만 저장됩니다.‖No personal data is collected. Book photos, notes, diaries and settings are stored on this device only.‖個人情報は収集しません。本の写真、読書ノート、日記、設定はこの端末にだけ保存されます。
+개인정보를 수집하지 않습니다. 책 사진, 독후감, 일기, 설정은 이 기기와 본인의 iCloud에만 저장되며, 개발자는 볼 수 없습니다.‖No personal data is collected. Book photos, notes, diaries and settings are stored only on this device and in your own iCloud. The developer cannot see them.‖個人情報は収集しません。本の写真、読書ノート、日記、設定はこの端末と本人のiCloudにだけ保存され、開発者は見られません。
 책을 찾을 때 바코드 번호만 예스24, openBD, Open Library에 보냅니다. 예스24에는 책일기 서버(Cloudflare)를 거쳐 보내며, 서버에는 저장하지 않습니다. 표지는 볼 때마다 그곳에서 불러옵니다.‖To look up a book, only its barcode number is sent to YES24, openBD or Open Library. Requests to YES24 pass through our server (Cloudflare), which stores nothing. Covers are loaded from there each time they are shown.‖本を検索するとき、バーコード番号だけをYES24、openBD、Open Libraryに送ります。YES24へは当アプリのサーバー（Cloudflare）を経由して送り、サーバーには保存しません。表紙は表示するたびにそこから読み込みます。
 일기장은 두 기기 사이에서 암호화해 직접 보냅니다. 서버를 거치지 않습니다. 링크가 열리지 않을 때만 앱을 여는 웹 페이지(GitHub Pages)를 거치며, 일기장은 그 페이지로 전송되지 않습니다.‖Diaries are sent encrypted, directly between the two devices, without a server. Only if the link does not open, a web page that opens the app (GitHub Pages) is used; the diary is never sent to that page.‖日記帳は二つの端末の間で暗号化して直接送ります。サーバーは経由しません。リンクが開かないときだけ、アプリを開くためのウェブページ（GitHub Pages）を経由しますが、日記帳はそのページに送信されません。
 결제는 Apple이 처리합니다. 앱은 구매 여부만 확인하며 결제 정보를 받지 않습니다.‖Payments are handled by Apple. The app only checks whether something was purchased and receives no payment details.‖決済はAppleが処理します。アプリは購入の有無だけを確認し、決済情報は受け取りません。
 카메라, 사진, 로컬 네트워크는 해당 기능을 쓸 때만 사용합니다.‖Camera, photos and local network are used only for the features that need them.‖カメラ、写真、ローカルネットワークは該当する機能を使うときだけ利用します。
-앱을 삭제하면 모든 기록이 삭제됩니다. 백업과 동기화는 제공하지 않습니다.‖Deleting the app deletes all records. There is no backup or sync.‖アプリを削除するとすべての記録が削除されます。バックアップと同期は提供しません。
+앱을 삭제하면 기기의 기록은 삭제되고 iCloud 백업은 남습니다. 백업은 설정에서 끄거나 삭제할 수 있습니다.‖Deleting the app deletes the records on the device. The iCloud backup stays. You can turn it off or delete it in Settings.‖アプリを削除すると端末の記録は削除され、iCloudのバックアップは残ります。バックアップは設定でオフにしたり削除したりできます。
 책일기는 내 책을 기록하고 일기를 쓰는 앱입니다.‖책일기 is an app for recording your books and writing diaries.‖책일기は自分の本を記録し、日記を書くアプリです。
 책 사진은 본인만 보는 사본입니다. 소유한 책만 찍고, 타인의 저작물을 나누거나 영리 목적으로 쓰지 마세요.‖Book photos are copies for your own use. Photograph only books you own, and do not share other people’s works or use them commercially.‖本の写真は本人だけが見る複製です。所有する本だけを撮影し、他人の著作物を共有したり営利目的で使ったりしないでください。
 내가 쓴 일기장은 누구에게나 보낼 수 있습니다. 주고받은 일기는 두 사람의 기기에서만 열리며, 받은 일기장은 보낸 사람에게만 다시 보낼 수 있습니다.‖You can send a diary you wrote to anyone. Entries you exchange open only on your two devices, and a diary you received can only be sent back to its sender.‖自分が書いた日記帳は誰にでも送れます。やりとりした日記は二人の端末でだけ開き、受け取った日記帳は送信者にだけ送り返せます。
 첫 일기장은 30일까지 무료입니다. 100일 이용권은 일기장 1권에 사용됩니다. 무제한 이용권은 권수 제한 없이 권당 최대 365일까지 만들 수 있습니다.‖The first diary is free for up to 30 days. A 100-day pass is used for one diary. The unlimited pass allows any number of diaries of up to 365 days each.‖最初の日記帳は30日まで無料です。100日パスは日記帳1冊に使われます。無制限パスは冊数の制限なく、1冊最大365日まで作成できます。
 이용권은 1회 결제이며 자동으로 갱신되지 않습니다. 환불은 Apple의 정책에 따라 Apple에 신청합니다.‖Passes are one-time purchases and do not renew. Refunds are requested from Apple under Apple’s policies.‖パスは買い切りで、自動更新されません。返金はAppleのポリシーに従い、Appleに申請してください。
-기기에 저장된 기록은 복구할 수 없습니다. 중요한 일기장은 파일로 보관하세요.‖Records stored on the device cannot be recovered. Keep important diaries as files.‖端末に保存された記録は復旧できません。大切な日記帳はファイルで保管してください。
+iCloud 백업이 없으면 기록을 복구할 수 없습니다. 중요한 일기장은 파일로도 보관하세요.‖Without an iCloud backup, records cannot be recovered. Keep important diaries as files too.‖iCloudのバックアップがないと記録は復旧できません。大切な日記帳はファイルでも保管してください。
 찾기‖Search‖検索
 이용 중‖In use‖利用中
 시안‖Cyan‖シアン
@@ -671,6 +671,43 @@ Y 옐로‖Y yellow‖Y イエロー
 K 블랙‖K black‖K ブラック
 책일기 {}‖책일기 {1}‖책일기 {1}
 잠시 후 다시 시도하세요‖Try again in a moment‖しばらくしてからもう一度お試しください
+# ---- iCloud 백업 (v165)
+iCloud 백업‖iCloud Backup‖iCloudバックアップ
+책, 직접 찍은 사진, 일기, 달력, 설정을 내 iCloud에 저장합니다. 개발자는 볼 수 없습니다.‖Saves your books, the photos you took, diaries, calendar and settings to your own iCloud. The developer cannot see them.‖本、自分で撮った写真、日記、カレンダー、設定を自分のiCloudに保存します。開発者は見られません。
+자동 백업‖Automatic backup‖自動バックアップ
+마지막 백업‖Last backup‖前回のバックアップ
+지금 백업‖Back up now‖今すぐバックアップ
+백업에서 복원‖Restore from backup‖バックアップから復元
+백업 삭제‖Delete backup‖バックアップを削除
+켜짐‖On‖オン
+꺼짐‖Off‖オフ
+복원‖Restore‖復元
+다시 시도‖Try again‖もう一度試す
+새로 시작‖Start fresh‖新しく始める
+이 기기‖This device‖この端末
+다른 기기‖Another device‖別の端末
+백업하는 중‖Backing up‖バックアップ中
+iCloud에 올리는 중‖Uploading to iCloud‖iCloudにアップロード中
+아직 백업하지 않았습니다‖Not backed up yet‖まだバックアップしていません
+iCloud를 사용할 수 없습니다‖iCloud is not available‖iCloudを利用できません
+아이폰 설정에서 iCloud Drive와 책일기를 켜세요.‖Turn on iCloud Drive and 책일기 in iPhone Settings.‖iPhoneの設定でiCloud Driveと책일기をオンにしてください。
+iCloud 저장 공간이 부족합니다‖iCloud storage is full‖iCloudの空き容量が足りません
+iCloud에 있는 백업을 삭제할까요? 이 기기의 책과 일기는 그대로 있습니다.‖Delete the backup in iCloud? The books and diaries on this device stay.‖iCloudにあるバックアップを削除しますか？この端末の本と日記はそのまま残ります。
+백업을 삭제했습니다‖Backup deleted‖バックアップを削除しました
+백업에 있는 책과 일기장을 책장에 더합니다. 지금 있는 것은 그대로 둡니다.‖Adds the books and diaries in the backup to your shelf. What is there now stays.‖バックアップにある本と日記帳を本棚に追加します。今あるものはそのまま残ります。
+iCloud에서 찾는 중‖Looking in iCloud‖iCloudで検索中
+저장된 백업이 없습니다‖No backups found‖バックアップがありません
+iCloud에 백업이 있습니다‖There is a backup in iCloud‖iCloudにバックアップがあります
+복원하면 책장과 일기장이 그대로 돌아옵니다.‖Restore it to get your shelf and diaries back as they were.‖復元すると、本棚と日記帳が元どおりに戻ります。
+설정에서 나중에 복원할 수도 있습니다.‖You can also restore it later in Settings.‖あとで設定から復元することもできます。
+복원하는 중‖Restoring‖復元中
+복원했습니다‖Restored‖復元しました
+복원하지 못했습니다‖Could not restore‖復元できませんでした
+iCloud에서 불러오지 못했습니다. 인터넷 연결을 확인하세요.‖Could not load from iCloud. Check your internet connection.‖iCloudから読み込めませんでした。インターネット接続を確認してください。
+앱을 최신 버전으로 업데이트한 뒤 복원하세요.‖Update the app to the latest version, then restore.‖アプリを最新バージョンに更新してから復元してください。
+불러온 것만 복원‖Restore what was loaded‖読み込めた分だけ復元
+기록은 이 기기와 내 iCloud에 저장됩니다‖Stored on this device and in your iCloud‖記録はこの端末と自分のiCloudに保存されます
+앱을 다시 설치하면 iCloud에서 복원할 수 있습니다.‖If you reinstall the app, you can restore from iCloud.‖アプリを入れ直しても、iCloudから復元できます。
 # ==== 여기부터는 영어로만
 # ---- 아래 메뉴와 큰 화면
 {n}칸‖{1} bays‖{1}マス

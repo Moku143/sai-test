@@ -651,8 +651,8 @@ Ubegrænset pas gendannet
 책일기
 Stil dine bøger op, og skriv hver dag
 Acceptér alt og start
-Gemmes kun på denne enhed
-Sletter du appen, slettes dine data.
+Kun på din enhed og i din iCloud
+Udvikleren kan ikke se dine data.
 Bogfotos er kun for dig
 Fotografer kun dine egne bøger. Fotos forlader ikke appen.
 Fælles dagbøger bliver mellem to
@@ -672,19 +672,19 @@ Violet
 #62
 Brun
 Scan igen
-Der indsamles ingen personlige data. Bogfotos, noter, dagbøger og indstillinger gemmes kun på denne enhed.
+Der indsamles ingen personlige data. Bogfotos, noter, dagbøger og indstillinger gemmes kun på denne enhed og i din egen iCloud. Udvikleren kan ikke se dem.
 For at slå en bog op sendes kun stregkodens nummer til YES24, openBD eller Open Library. Forespørgsler til YES24 går gennem vores server (Cloudflare), som ikke gemmer noget. Omslag hentes derfra, hver gang de vises.
 Dagbøger sendes krypteret direkte mellem de to enheder uden server. Kun hvis linket ikke åbner, bruges en webside, der åbner appen (GitHub Pages); dagbogen sendes aldrig til den side.
 Betalinger håndteres af Apple. Appen tjekker kun, om der er foretaget et køb, og modtager ingen betalingsoplysninger.
 Kamera, fotos og lokalt netværk bruges kun til de funktioner, der kræver dem.
-Sletter du appen, slettes alle data. Der er ingen sikkerhedskopi eller synkronisering.
+Sletter du appen, slettes dataene på enheden. Kopien i iCloud bliver. Du kan slå den fra eller slette den i indstillinger.
 책일기 er en app til at holde styr på dine bøger og skrive dagbøger.
 Bogfotos er kopier til privat brug. Fotografer kun bøger, du ejer, del ikke andres værker, og brug dem ikke kommercielt.
 #63
 En dagbog, du selv har skrevet, kan sendes til hvem som helst. Udvekslede indlæg åbnes kun på jeres to enheder, og en modtaget dagbog kan kun sendes tilbage til afsenderen.
 Den første dagbog er gratis i op til 30 dage. Et 100-dages pas gælder for én dagbog. Med det ubegrænsede pas kan du lave så mange dagbøger, du vil, hver op til 365 dage.
 Pas er engangskøb og fornyes ikke. Refusion søges hos Apple efter Apples regler.
-Data på enheden kan ikke gendannes. Gem vigtige dagbøger som filer.
+Uden en kopi i iCloud kan data ikke gendannes. Gem også vigtige dagbøger som filer.
 Søg
 I brug
 Cyan
@@ -709,3 +709,43 @@ Y Gul
 K Sort
 책일기 {1}
 Prøv igen om et øjeblik
+iCloud-kopi
+Gemmer dine bøger, fotos du selv har taget, dagbøger, kalender og indstillinger i din egen iCloud. Udvikleren kan ikke se dem.
+Automatisk kopi
+Seneste kopi
+#66
+Tag en kopi nu
+Gendan fra kopi
+Slet kopi
+Til
+Fra
+Gendan
+Prøv igen
+Begynd forfra
+Denne enhed
+En anden enhed
+#67
+Kopierer
+Sender til iCloud
+Ingen kopi endnu
+iCloud er ikke tilgængelig
+Slå iCloud Drive og 책일기 til i iPhones Indstillinger.
+Der er ikke mere plads i iCloud
+Vil du slette kopien i iCloud? Bøger og dagbøger på denne enhed bliver.
+Kopi slettet
+Lægger bøger og dagbøger fra kopien på din reol. Det, der allerede står der, bliver.
+Søger i iCloud
+#68
+Ingen kopi fundet
+Der er en kopi i iCloud
+Når du gendanner den, får du din reol og dine dagbøger tilbage, som de var.
+Du kan også gendanne den senere i indstillinger.
+Gendanner
+Gendannet
+Kunne ikke gendanne
+Kunne ikke hente fra iCloud. Tjek din internetforbindelse.
+Opdater appen til nyeste version, og gendan derefter.
+Gendan det, der blev hentet
+#69
+Gemmes på denne enhed og i din iCloud
+Hvis du installerer appen igen, kan du gendanne fra iCloud.

@@ -1,6 +1,6 @@
 "CFBundleDisplayName" = "书日记";
 "CFBundleName" = "书日记";
-"NSCameraUsageDescription" = "用于拍摄图书、扫描条形码和提取书页上的句子。照片只保存在此设备上。";
+"NSCameraUsageDescription" = "用于拍摄图书、扫描条形码和提取书页上的句子。照片只保存在此设备和您的 iCloud 中。";
 "NSLocalNetworkUsageDescription" = "仅用于与旁边的iPhone直接收发日记本，不经过服务器。";
-"NSPhotoLibraryUsageDescription" = "用于选择已拍好的照片。照片只保存在此设备上。";
+"NSPhotoLibraryUsageDescription" = "用于选择已拍好的照片。照片只保存在此设备和您的 iCloud 中。";
 "책일기 일기장" = "日记本";

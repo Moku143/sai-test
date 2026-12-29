@@ -38,7 +38,7 @@ for(const [id,k] of [['stripPrev','r-caret-left'],['stripNext','r-caret-right'],
 // ---------- 설정: icons from the one set, no notes that repeat the row ----------
 {const st=$('settings');if(st){const tidy=()=>{const c=st.querySelector('.set-card');if(!c||c.dataset.v72)return;c.dataset.v72='1';
     const x=c.querySelector('.set-x');if(x)x.innerHTML=svg('x');
-    for(const v of c.querySelectorAll('.set-val')){const keep=v.closest('#setLang');v.innerHTML=(keep||v.closest('#setPlan')?`<span></span>`:'')+svg('r-caret-right');if(keep)v.firstChild.textContent=keep.dataset.name||(keep.dataset.name=(()=>{let l='ko';try{l=localStorage.getItem('sai-lang')||'ko'}catch(e){}return (OB_LANGS.find(([k])=>k===l)||OB_LANGS[0])[1]})())}
+    for(const v of c.querySelectorAll('.set-val')){const keep=v.closest('#setLang');v.innerHTML=(keep||v.closest('#setPlan,#setCloud')?`<span></span>`:'')+svg('r-caret-right');if(keep)v.firstChild.textContent=keep.dataset.name||(keep.dataset.name=(()=>{let l='ko';try{l=localStorage.getItem('sai-lang')||'ko'}catch(e){}return (OB_LANGS.find(([k])=>k===l)||OB_LANGS[0])[1]})())}
     };
   new MutationObserver(()=>{tidy();{const x=st.querySelector('.set-x');if(x&&!x.querySelector('svg'))x.innerHTML=svg('x')}const v=st.querySelectorAll('.set-row:not([data-t]) .set-val');for(const e of v){e.closest('.set-row').dataset.t='1';if(!e.querySelector('svg')){e.innerHTML=svg('r-caret-right')}}
     for(const s of st.querySelectorAll('.set-sub:not([data-t])')){s.dataset.t='1';if(/45MB/.test(s.textContent))s.textContent='처음 한 번 45MB를 내려받아요'}}).observe(st,{childList:true,subtree:true})}}

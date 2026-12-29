@@ -113,11 +113,11 @@
 		<string>_chaekilgi._tcp</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>Used to photograph books, scan barcodes and copy lines from a page. Photos stay on this device.</string>
+	<string>Used to photograph books, scan barcodes and copy lines from a page. Photos are stored only on this device and in your iCloud.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Used only to send a diary directly to an iPhone nearby or to receive one. No server is involved.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Used to choose photos you have already taken. They stay on this device.</string>
+	<string>Used to choose photos you have already taken. Photos are stored only on this device and in your iCloud.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

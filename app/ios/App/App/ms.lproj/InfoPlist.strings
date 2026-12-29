@@ -1,6 +1,6 @@
 "CFBundleDisplayName" = "Diari Buku";
 "CFBundleName" = "Diari Buku";
-"NSCameraUsageDescription" = "Digunakan untuk mengambil gambar buku, mengimbas kod bar dan menyalin ayat daripada halaman. Foto kekal pada peranti ini.";
+"NSCameraUsageDescription" = "Digunakan untuk mengambil gambar buku, mengimbas kod bar dan menyalin ayat daripada halaman. Foto disimpan pada peranti ini dan dalam iCloud anda sahaja.";
 "NSLocalNetworkUsageDescription" = "Hanya digunakan untuk menghantar atau menerima diari terus dengan iPhone berdekatan, tanpa pelayan.";
-"NSPhotoLibraryUsageDescription" = "Digunakan untuk memilih foto yang telah diambil. Foto kekal pada peranti ini.";
+"NSPhotoLibraryUsageDescription" = "Digunakan untuk memilih foto yang telah diambil. Foto disimpan pada peranti ini dan dalam iCloud anda sahaja.";
 "책일기 일기장" = "Diari";

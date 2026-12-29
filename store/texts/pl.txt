@@ -14,8 +14,8 @@ iap1n: Dziennik na 100 dni
 iap1d: Jeden dziennik, do 100 dni
 iap2n: Dzienniki bez limitu
 iap2d: Dowolna liczba, każdy do 365 dni
-cam: Służy do fotografowania książek, skanowania kodów i kopiowania zdań ze stron. Zdjęcia zostają na tym urządzeniu.
-photos: Służy do wybierania zrobionych już zdjęć. Zostają one na tym urządzeniu.
+cam: Służy do fotografowania książek, skanowania kodów i kopiowania zdań ze stron. Zdjęcia są zapisane tylko na tym urządzeniu i w twoim iCloud.
+photos: Służy do wybierania zrobionych już zdjęć. Zdjęcia są zapisane tylko na tym urządzeniu i w twoim iCloud.
 net: Służy tylko do bezpośredniego wysyłania i odbierania dziennika z iPhone’em w pobliżu, bez serwera.
 doc: Dziennik
 shot: Sfotografuj tę stronę
@@ -42,7 +42,8 @@ DZIENNIK
 • Wymieniaj się dziennikiem przez AirDrop. Jest zablokowany: otworzą go tylko dwie osoby.
 
 PRYWATNOŚĆ
-• Wszystko zostaje na twoim urządzeniu. Bez konta i bez reklam.
+• Wszystko jest zapisane tylko na twoim urządzeniu i w twoim iCloud. Bez konta i bez reklam.
+• Po ponownej instalacji aplikacji wszystko można odtworzyć z iCloud.
 
 KARNET NA DZIENNIKI
 • Pierwszy dziennik: darmowy do 30 dni

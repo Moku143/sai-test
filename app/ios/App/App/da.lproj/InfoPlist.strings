@@ -1,6 +1,6 @@
 "CFBundleDisplayName" = "Bogdagbog";
 "CFBundleName" = "Bogdagbog";
-"NSCameraUsageDescription" = "Bruges til at fotografere bøger, scanne stregkoder og kopiere sætninger fra en side. Fotos bliver på denne enhed.";
+"NSCameraUsageDescription" = "Bruges til at fotografere bøger, scanne stregkoder og kopiere sætninger fra en side. Fotos gemmes kun på denne enhed og i din iCloud.";
 "NSLocalNetworkUsageDescription" = "Bruges kun til at sende eller modtage en dagbog direkte med en iPhone i nærheden, uden server.";
-"NSPhotoLibraryUsageDescription" = "Bruges til at vælge fotos, du allerede har taget. De bliver på denne enhed.";
+"NSPhotoLibraryUsageDescription" = "Bruges til at vælge fotos, du allerede har taget. Fotos gemmes kun på denne enhed og i din iCloud.";
 "책일기 일기장" = "Dagbog";

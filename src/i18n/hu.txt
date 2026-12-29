@@ -651,8 +651,8 @@ Korlátlan bérlet visszaállítva
 책일기
 Tegye polcra könyveit, és írjon minden nap
 Elfogadom, kezdés
-Csak ezen az eszközön tárolódik
-Az alkalmazás törlésével a bejegyzések is törlődnek.
+Csak az Ön eszközén és iCloudjában
+A fejlesztő nem láthatja a bejegyzéseit.
 A könyvfotókat csak Ön látja
 Csak saját könyveit fényképezze. A fotók nem hagyják el az alkalmazást.
 A közös napló csak kettejüké
@@ -672,19 +672,19 @@ Lila
 #62
 Barna
 Beolvasás újra
-Az alkalmazás nem gyűjt személyes adatot. A könyvfotók, jegyzetek, naplók és beállítások csak ezen az eszközön tárolódnak.
+Az alkalmazás nem gyűjt személyes adatot. A könyvfotók, jegyzetek, naplók és beállítások csak ezen az eszközön és az Ön saját iCloudjában tárolódnak. A fejlesztő nem láthatja őket.
 Könyv kereséséhez csak a vonalkód száma megy el a YES24, az openBD vagy az Open Library felé. A YES24 felé küldött kérések a szerverünkön (Cloudflare) mennek át, amely semmit sem tárol. A borítók minden megjelenítéskor onnan töltődnek be.
 A naplók titkosítva, közvetlenül a két eszköz között mennek, szerver nélkül. Csak ha a hivatkozás nem nyílik meg, akkor használunk egy weboldalt, amely megnyitja az alkalmazást (GitHub Pages); a napló sosem kerül erre az oldalra.
 A fizetéseket az Apple kezeli. Az alkalmazás csak azt ellenőrzi, hogy történt-e vásárlás, fizetési adatot nem kap.
 A kamera, a fotók és a helyi hálózat csak azokhoz a funkciókhoz kell, amelyek használják őket.
-Az alkalmazás törlésével minden adat törlődik. Nincs biztonsági mentés és szinkronizálás.
+Az alkalmazás törlésével az eszközön lévő adatok törlődnek. Az iCloud-mentés megmarad. A beállításokban kikapcsolhatja vagy törölheti.
 A(z) 책일기 a saját könyvek nyilvántartására és naplóírásra szolgál.
 A könyvfotók személyes használatra készült másolatok. Csak saját könyveit fényképezze, ne ossza meg mások műveit, és ne használja őket kereskedelmi célra.
 #63
 Az Ön által írt napló bárkinek elküldhető. A kicserélt bejegyzések csak a két eszközön nyílnak meg, a kapott napló pedig csak a feladónak küldhető vissza.
 Az első napló 30 napig ingyenes. A 100 napos bérlet egy naplóra szól. A korlátlan bérlettel bármennyi napló készíthető, egyenként legfeljebb 365 napra.
 A bérletek egyszeri vásárlások, nem újulnak meg. Visszatérítést az Apple-től, az Apple szabályai szerint lehet kérni.
-Az eszközön tárolt adatok nem állíthatók helyre. A fontos naplókat mentse fájlként.
+iCloud-mentés nélkül az adatok nem állíthatók helyre. A fontos naplókat fájlként is mentse el.
 Keresés
 Használatban
 Cián
@@ -709,3 +709,43 @@ Y Sárga
 K Fekete
 책일기 {1}
 Próbáld újra egy kis idő múlva
+iCloud-mentés
+A könyveit, a saját fotóit, a naplóit, a naptárt és a beállításokat a saját iCloudjába menti. A fejlesztő nem láthatja őket.
+Automatikus mentés
+Utolsó mentés
+#66
+Mentés most
+Visszaállítás mentésből
+Mentés törlése
+Be
+Ki
+Visszaállítás
+Újra
+Új kezdés
+Ez az eszköz
+Másik eszköz
+#67
+Mentés folyamatban
+Feltöltés az iCloudba
+Még nincs mentés
+Az iCloud nem érhető el
+Kapcsolja be az iCloud Drive-ot és a(z) 책일기 appot az iPhone Beállításaiban.
+Megtelt az iCloud-tárhely
+Törli az iCloudban lévő mentést? Az ezen az eszközön lévő könyvek és naplók megmaradnak.
+Mentés törölve
+A mentésben lévő könyveket és naplókat a polchoz adja. Ami már ott van, megmarad.
+Keresés az iCloudban
+#68
+Nincs mentés
+Van egy mentés az iCloudban
+Visszaállítás után a polc és a naplók olyanok lesznek, mint voltak.
+Később a beállításokban is visszaállíthatja.
+Visszaállítás folyamatban
+Visszaállítva
+A visszaállítás nem sikerült
+Nem sikerült betölteni az iCloudból. Ellenőrizze az internetkapcsolatot.
+Frissítse az alkalmazást a legújabb verzióra, majd állítsa vissza.
+A betöltött rész visszaállítása
+#69
+Ezen az eszközön és az Ön iCloudjában tárolódik
+Az alkalmazás újratelepítése után minden visszaállítható az iCloudból.

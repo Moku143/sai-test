@@ -1,6 +1,6 @@
 "CFBundleDisplayName" = "Buchtagebuch";
 "CFBundleName" = "Buchtagebuch";
-"NSCameraUsageDescription" = "Zum Fotografieren von Büchern, Scannen von Barcodes und Übernehmen von Sätzen einer Seite. Fotos bleiben auf diesem Gerät.";
+"NSCameraUsageDescription" = "Zum Fotografieren von Büchern, Scannen von Barcodes und Übernehmen von Sätzen einer Seite. Fotos werden nur auf diesem Gerät und in deiner iCloud gespeichert.";
 "NSLocalNetworkUsageDescription" = "Nur um ein Tagebuch direkt an ein iPhone in der Nähe zu senden oder von dort zu empfangen. Ohne Server.";
-"NSPhotoLibraryUsageDescription" = "Zum Auswählen bereits aufgenommener Fotos. Sie bleiben auf diesem Gerät.";
+"NSPhotoLibraryUsageDescription" = "Zum Auswählen bereits aufgenommener Fotos. Fotos werden nur auf diesem Gerät und in deiner iCloud gespeichert.";
 "책일기 일기장" = "Tagebuch";

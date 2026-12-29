@@ -26,6 +26,7 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
         CAPPluginMethod(name: "tap", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "drop", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "shop", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "cloud", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "icon", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "tongue", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "seal", returnType: CAPPluginReturnPromise)
@@ -103,6 +104,23 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
             default: call.resolve(await Shop.shared.state())
             }
         }
+    }
+
+    // The copy in the reader's own iCloud (CloudBackup.swift, src/v114.js).
+    @objc func cloud(_ call: CAPPluginCall) {
+        let ask = CloudBackup.Ask(
+            op: call.getString("op") ?? "",
+            id: call.getString("id") ?? "",
+            name: call.getString("name") ?? "",
+            names: call.getArray("names", String.self) ?? [],
+            text: call.getString("text"),
+            data: call.getString("data"),
+            more: call.getBool("more") ?? false,
+            at: call.getInt("at") ?? 0,
+            time: call.getDouble("time") ?? 0,
+            books: call.getInt("nb") ?? 0,
+            diaries: call.getInt("nd") ?? 0)
+        CloudBackup.shared.answer(ask) { call.resolve($0) }
     }
 
     // The language chosen in the app (src/v110.js): the few words of the camera and of the share sheet follow it (Words.swift).

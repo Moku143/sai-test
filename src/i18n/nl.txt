@@ -651,8 +651,8 @@ Onbeperkte pas hersteld
 책일기
 Zet je boeken neer en schrijf elke dag
 Akkoord en beginnen
-Alleen op dit apparaat bewaard
-Als je de app verwijdert, worden je gegevens verwijderd.
+Alleen op je apparaat en in je iCloud
+De ontwikkelaar kan je gegevens niet zien.
 Boekfoto’s zijn alleen voor jou
 Fotografeer alleen je eigen boeken. Foto’s verlaten de app niet.
 Gedeelde dagboeken blijven onder twee
@@ -672,19 +672,19 @@ Paars
 #62
 Bruin
 Opnieuw scannen
-Er worden geen persoonsgegevens verzameld. Boekfoto’s, notities, dagboeken en instellingen worden alleen op dit apparaat bewaard.
+Er worden geen persoonsgegevens verzameld. Boekfoto’s, notities, dagboeken en instellingen worden alleen op dit apparaat en in je eigen iCloud bewaard. De ontwikkelaar kan ze niet zien.
 Om een boek op te zoeken wordt alleen het nummer van de streepjescode naar YES24, openBD of Open Library gestuurd. Verzoeken aan YES24 lopen via onze server (Cloudflare), die niets bewaart. Omslagen worden bij elke weergave daarvandaan geladen.
 Dagboeken worden versleuteld en direct tussen de twee apparaten verstuurd, zonder server. Alleen als de link niet opent, wordt een webpagina gebruikt die de app opent (GitHub Pages); het dagboek wordt nooit naar die pagina gestuurd.
 Betalingen worden door Apple verwerkt. De app controleert alleen of er iets is gekocht en ontvangt geen betaalgegevens.
 Camera, foto’s en lokaal netwerk worden alleen gebruikt voor de functies die ze nodig hebben.
-Als je de app verwijdert, worden alle gegevens verwijderd. Er is geen back-up of synchronisatie.
+Als je de app verwijdert, worden de gegevens op het apparaat verwijderd. De iCloud-back-up blijft. Je kunt hem uitzetten of verwijderen bij de instellingen.
 책일기 is een app om je boeken bij te houden en dagboeken te schrijven.
 Boekfoto’s zijn kopieën voor eigen gebruik. Fotografeer alleen boeken die van jou zijn, deel geen werk van anderen en gebruik het niet commercieel.
 #63
 Een dagboek dat je zelf schreef, kun je naar iedereen sturen. Uitgewisselde teksten openen alleen op jullie twee apparaten, en een ontvangen dagboek kan alleen naar de afzender terug.
 Het eerste dagboek is gratis tot 30 dagen. Een pas van 100 dagen geldt voor één dagboek. Met de onbeperkte pas maak je zoveel dagboeken als je wilt, elk tot 365 dagen.
 Passen zijn eenmalige aankopen en worden niet verlengd. Terugbetaling vraag je aan bij Apple, volgens het beleid van Apple.
-Gegevens op het apparaat kunnen niet worden hersteld. Bewaar belangrijke dagboeken als bestand.
+Zonder iCloud-back-up kunnen gegevens niet worden hersteld. Bewaar belangrijke dagboeken ook als bestand.
 Zoeken
 In gebruik
 Cyaan
@@ -709,3 +709,43 @@ Y Geel
 K Zwart
 책일기 {1}
 Probeer het zo nog eens
+iCloud-back-up
+Bewaart je boeken, eigen foto’s, dagboeken, kalender en instellingen in je eigen iCloud. De ontwikkelaar kan ze niet zien.
+Automatische back-up
+Laatste back-up
+#66
+Nu back-up maken
+Zet back-up terug
+Verwijder back-up
+Aan
+Uit
+Zet terug
+Opnieuw proberen
+Opnieuw beginnen
+Dit apparaat
+Ander apparaat
+#67
+Back-up maken
+Uploaden naar iCloud
+Nog geen back-up
+iCloud is niet beschikbaar
+Zet iCloud Drive en 책일기 aan in de Instellingen van je iPhone.
+Je iCloud-opslag is vol
+Back-up in iCloud verwijderen? De boeken en dagboeken op dit apparaat blijven.
+Back-up verwijderd
+Zet de boeken en dagboeken uit de back-up in je kast. Wat er al staat, blijft.
+Zoeken in iCloud
+#68
+Geen back-up gevonden
+Er staat een back-up in iCloud
+Zet je hem terug, dan krijg je je kast en dagboeken terug zoals ze waren.
+Je kunt dit later ook doen bij de instellingen.
+Terugzetten
+Teruggezet
+Terugzetten is niet gelukt
+Laden uit iCloud is niet gelukt. Controleer je internetverbinding.
+Werk de app bij naar de nieuwste versie en zet dan terug.
+Zet terug wat is geladen
+#69
+Bewaard op dit apparaat en in je iCloud
+Als je de app opnieuw installeert, kun je alles terugzetten uit iCloud.

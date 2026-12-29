@@ -14,8 +14,8 @@ iap1n: 100 päivän päiväkirja
 iap1d: Yksi päiväkirja, enintään 100 päivää
 iap2n: Rajattomasti päiväkirjoja
 iap2d: Ilman ylärajaa, kukin enintään 365 päivää
-cam: Käytetään kirjojen kuvaamiseen, viivakoodien skannaamiseen ja lauseiden kopioimiseen sivuilta. Kuvat pysyvät tällä laitteella.
-photos: Käytetään jo otettujen kuvien valitsemiseen. Kuvat pysyvät tällä laitteella.
+cam: Käytetään kirjojen kuvaamiseen, viivakoodien skannaamiseen ja lauseiden kopioimiseen sivuilta. Kuvat tallennetaan vain tälle laitteelle ja omaan iCloudiisi.
+photos: Käytetään jo otettujen kuvien valitsemiseen. Kuvat tallennetaan vain tälle laitteelle ja omaan iCloudiisi.
 net: Käytetään vain päiväkirjan lähettämiseen tai vastaanottamiseen suoraan lähellä olevan iPhonen kanssa ilman palvelinta.
 doc: Päiväkirja
 shot: Kuvaa tämä sivu
@@ -42,7 +42,8 @@ PÄIVÄKIRJA
 • Vaihda päiväkirjaa AirDropilla. Se on lukittu: vain kaksi henkilöä voi avata sen.
 
 TIETOSUOJA
-• Kaikki pysyy laitteellasi. Ei tiliä, ei mainoksia.
+• Kaikki tallennetaan vain laitteellesi ja omaan iCloudiisi. Ei tiliä, ei mainoksia.
+• Jos asennat sovelluksen uudelleen, voit palauttaa kaiken iCloudista.
 
 PÄIVÄKIRJAPASSI
 • Ensimmäinen päiväkirja: ilmainen 30 päivään asti

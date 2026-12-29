@@ -1,6 +1,6 @@
 "CFBundleDisplayName" = "Carnet Livres";
 "CFBundleName" = "Carnet Livres";
-"NSCameraUsageDescription" = "Sert à photographier vos livres, scanner les codes-barres et copier des phrases d’une page. Les photos restent sur cet appareil.";
+"NSCameraUsageDescription" = "Sert à photographier vos livres, scanner les codes-barres et copier des phrases d’une page. Les photos sont stockées uniquement sur cet appareil et dans votre iCloud.";
 "NSLocalNetworkUsageDescription" = "Sert uniquement à envoyer ou recevoir un journal directement avec un iPhone à proximité, sans serveur.";
-"NSPhotoLibraryUsageDescription" = "Sert à choisir des photos déjà prises. Elles restent sur cet appareil.";
+"NSPhotoLibraryUsageDescription" = "Sert à choisir des photos déjà prises. Les photos sont stockées uniquement sur cet appareil et dans votre iCloud.";
 "책일기 일기장" = "Journal";

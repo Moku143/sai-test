@@ -14,8 +14,8 @@ iap1n: 100 günlük günlük
 iap1d: Bir günlük, en çok 100 gün
 iap2n: Sınırsız günlük
 iap2d: İstediğiniz kadar, her biri 365 güne dek
-cam: Kitap fotoğrafı çekmek, barkod taramak ve sayfadan cümle kopyalamak için kullanılır. Fotoğraflar bu cihazda kalır.
-photos: Daha önce çektiğiniz fotoğrafları seçmek için kullanılır. Bu cihazda kalırlar.
+cam: Kitap fotoğrafı çekmek, barkod taramak ve sayfadan cümle kopyalamak için kullanılır. Fotoğraflar yalnızca bu cihazda ve iCloud’unuzda saklanır.
+photos: Daha önce çektiğiniz fotoğrafları seçmek için kullanılır. Fotoğraflar yalnızca bu cihazda ve iCloud’unuzda saklanır.
 net: Yalnızca yakındaki bir iPhone ile sunucu olmadan doğrudan günlük göndermek veya almak için kullanılır.
 doc: Günlük
 shot: Bu sayfayı çek
@@ -42,7 +42,8 @@ GÜNLÜK
 • AirDrop ile günlük paylaşın. Kilitlidir: yalnızca iki kişi açabilir.
 
 GİZLİLİK
-• Her şey cihazınızda kalır. Hesap yok, reklam yok.
+• Her şey yalnızca cihazınızda ve iCloud’unuzda saklanır. Hesap yok, reklam yok.
+• Uygulamayı yeniden yüklerseniz iCloud’dan geri yükleyebilirsiniz.
 
 GÜNLÜK HAKKI
 • İlk günlük: 30 güne kadar ücretsiz

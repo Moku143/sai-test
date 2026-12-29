@@ -14,8 +14,8 @@ iap1n: Jurnal de 100 de zile
 iap1d: Un jurnal de până la 100 de zile
 iap2n: Jurnale nelimitate
 iap2d: Oricâte, fiecare până la 365 de zile
-cam: Folosită pentru a fotografia cărți, a scana coduri de bare și a copia fraze din pagini. Fotografiile rămân pe acest dispozitiv.
-photos: Folosite pentru a alege fotografii deja făcute. Rămân pe acest dispozitiv.
+cam: Folosită pentru a fotografia cărți, a scana coduri de bare și a copia fraze din pagini. Fotografiile se păstrează doar pe acest dispozitiv și în iCloud-ul tău.
+photos: Folosite pentru a alege fotografii deja făcute. Fotografiile se păstrează doar pe acest dispozitiv și în iCloud-ul tău.
 net: Folosită doar pentru a trimite sau primi un jurnal direct cu un iPhone din apropiere, fără server.
 doc: Jurnal
 shot: Fotografiază pagina
@@ -42,7 +42,8 @@ JURNAL
 • Faceți schimb de jurnal prin AirDrop. Este blocat: doar două persoane îl pot deschide.
 
 CONFIDENȚIALITATE
-• Totul rămâne pe dispozitivul tău. Fără cont și fără reclame.
+• Totul se păstrează doar pe dispozitivul tău și în iCloud-ul tău. Fără cont și fără reclame.
+• Dacă reinstalezi aplicația, poți restaura totul din iCloud.
 
 PACHET PENTRU JURNALE
 • Primul jurnal: gratuit până la 30 de zile

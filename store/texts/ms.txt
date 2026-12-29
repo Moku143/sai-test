@@ -14,8 +14,8 @@ iap1n: Diari 100 hari
 iap1d: Satu diari sehingga 100 hari
 iap2n: Diari tanpa had
 iap2d: Seberapa banyak, setiap satu 365 hari
-cam: Digunakan untuk mengambil gambar buku, mengimbas kod bar dan menyalin ayat daripada halaman. Foto kekal pada peranti ini.
-photos: Digunakan untuk memilih foto yang telah diambil. Foto kekal pada peranti ini.
+cam: Digunakan untuk mengambil gambar buku, mengimbas kod bar dan menyalin ayat daripada halaman. Foto disimpan pada peranti ini dan dalam iCloud anda sahaja.
+photos: Digunakan untuk memilih foto yang telah diambil. Foto disimpan pada peranti ini dan dalam iCloud anda sahaja.
 net: Hanya digunakan untuk menghantar atau menerima diari terus dengan iPhone berdekatan, tanpa pelayan.
 doc: Diari
 shot: Ambil gambar halaman ini
@@ -42,7 +42,8 @@ DIARI
 • Bertukar diari melalui AirDrop. Diari berkunci: hanya dua orang boleh membukanya.
 
 PRIVASI
-• Semuanya kekal pada peranti anda. Tiada akaun, tiada iklan.
+• Semuanya disimpan pada peranti dan dalam iCloud anda sahaja. Tiada akaun, tiada iklan.
+• Jika aplikasi dipasang semula, anda boleh memulihkan daripada iCloud.
 
 PAS DIARI
 • Diari pertama: percuma sehingga 30 hari

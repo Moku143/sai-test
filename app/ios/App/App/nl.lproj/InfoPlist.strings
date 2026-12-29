@@ -1,6 +1,6 @@
 "CFBundleDisplayName" = "Boekdagboek";
 "CFBundleName" = "Boekdagboek";
-"NSCameraUsageDescription" = "Om boeken te fotograferen, streepjescodes te scannen en zinnen van een pagina over te nemen. Foto’s blijven op dit apparaat.";
+"NSCameraUsageDescription" = "Om boeken te fotograferen, streepjescodes te scannen en zinnen van een pagina over te nemen. Foto’s worden alleen op dit apparaat en in je iCloud bewaard.";
 "NSLocalNetworkUsageDescription" = "Alleen om een dagboek direct naar een iPhone in de buurt te sturen of te ontvangen, zonder server.";
-"NSPhotoLibraryUsageDescription" = "Om foto’s te kiezen die je al hebt gemaakt. Ze blijven op dit apparaat.";
+"NSPhotoLibraryUsageDescription" = "Om foto’s te kiezen die je al hebt gemaakt. Foto’s worden alleen op dit apparaat en in je iCloud bewaard.";
 "책일기 일기장" = "Dagboek";

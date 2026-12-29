@@ -14,8 +14,8 @@ iap1n: Diario de 100 días
 iap1d: Un diario de hasta 100 días
 iap2n: Diarios ilimitados
 iap2d: Sin límite, hasta 365 días cada uno
-cam: Se usa para fotografiar libros, escanear códigos de barras y copiar frases de una página. Las fotos se quedan en este dispositivo.
-photos: Se usa para elegir fotos que ya has tomado. Se quedan en este dispositivo.
+cam: Se usa para fotografiar libros, escanear códigos de barras y copiar frases de una página. Las fotos se guardan solo en este dispositivo y en tu iCloud.
+photos: Se usa para elegir fotos que ya has tomado. Las fotos se guardan solo en este dispositivo y en tu iCloud.
 net: Se usa solo para enviar o recibir un diario directamente con un iPhone cercano, sin servidor.
 doc: Diario
 shot: Fotografiar esta página
@@ -42,7 +42,8 @@ DIARIO
 • Intercambia un diario por AirDrop. Está bloqueado: solo dos personas pueden abrirlo.
 
 PRIVACIDAD
-• Todo se guarda en tu dispositivo. Sin cuenta ni anuncios.
+• Todo se guarda solo en tu dispositivo y en tu iCloud. Sin cuenta ni anuncios.
+• Si reinstalas la app, puedes restaurar desde iCloud.
 
 PASE DE DIARIO
 • Primer diario: gratis hasta 30 días

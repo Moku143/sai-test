@@ -14,8 +14,8 @@ iap1n: 100-Day Diary
 iap1d: One diary of up to 100 days
 iap2n: Unlimited Diaries
 iap2d: Any number of diaries, up to 365 days
-cam: Used to photograph books, scan barcodes and copy lines from a page. Photos stay on this device.
-photos: Used to choose photos you have already taken. They stay on this device.
+cam: Used to photograph books, scan barcodes and copy lines from a page. Photos are stored only on this device and in your iCloud.
+photos: Used to choose photos you have already taken. Photos are stored only on this device and in your iCloud.
 net: Used only to send a diary directly to an iPhone nearby or to receive one. No server is involved.
 doc: Diary
 shot: Photograph this page
@@ -42,7 +42,8 @@ DIARY
 • Exchange a diary by AirDrop. It is locked so that only two people can open it.
 
 PRIVACY
-• Everything is stored on your device. No account, no ads.
+• Everything is stored only on your device and in your iCloud. No account, no ads.
+• If you reinstall the app, you can restore from iCloud.
 
 DIARY PASS
 • First diary: free for up to 30 days
