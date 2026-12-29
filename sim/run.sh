@@ -1,5 +1,5 @@
 #!/bin/bash
-# LAB: v167 — the glass controls of the whole app (src/v117.js on gentpan's engine) under real fingers, in the phone's own WebKit
+# LAB: the page that went up as build 332 — slider first, then the settings without split colours
 # after 24 minutes whatever there is goes up: everything this script began is ended, so that the step ends and the files are sent
 ( sleep 1440; echo "WATCHDOG"; pkill -f recordVideo; pkill -f "simctl launch"; pkill -f xcodebuild; sleep 1; kill -9 $$ ) &
 . lab/sim/lib.sh
