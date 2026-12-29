@@ -3220,7 +3220,7 @@ function drawWorld(w){for(const [id,b] of w.bodies){const p=b.getPosition();draw
 function capture(){for(const w of phys.worlds.values())for(const [id,b] of w.bodies){const p=b.getPosition();place.set(id,{bay:w.bi,x:p.x*PX,y:p.y*PX,a:b.getAngle()})}}
 // Display pose of a book glides toward a target; returns true once it is there.
 function glide(w,id,to,k){
-  const cur=w.disp.get(id)||(w.bodies.has(id)?bodyPose(w.bodies.get(id)):to);const n={x:cur.x+(to.x-cur.x)*k,y:cur.y+(to.y-cur.y)*k,a:cur.a+(to.a-cur.a)*k};
+  const cur=w.disp.get(id)||to;const n={x:cur.x+(to.x-cur.x)*k,y:cur.y+(to.y-cur.y)*k,a:cur.a+(to.a-cur.a)*k};
   w.disp.set(id,n);drawBook(id,n.x,n.y,n.a);return Math.abs(n.x-to.x)<.3&&Math.abs(n.y-to.y)<.3&&Math.abs(n.a-to.a)<.004;
 }
 const bodyPose=b=>{const p=b.getPosition();return {x:p.x*PX,y:p.y*PX,a:b.getAngle()}};
@@ -3454,7 +3454,7 @@ function planDrop(w,id,xc,gap,squeeze){
   const sorted=bodies.slice().sort((p,q)=>p.c-q.c),fixed=gap!=null&&gap>=0&&gap<=sorted.length;
   const fL=fixed?sorted.slice(0,gap):null,fR=fixed?sorted.slice(gap):null;
   if(fixed){const gL=fL.length?Math.max(...fL.map(o=>o.hi)):0,gR=fR.length?Math.min(...fR.map(o=>o.lo)):W;
-    xc=RWPUT(xc,gL,gR,wd,W,fL,fR)}
+    xc=gR-gL>wd+2?Math.max(gL+wd/2+.5,Math.min(gR-wd/2-.5,xc)):(gL+gR)/2}
   const cL=fixed&&fL.length?fL[fL.length-1].c:-Infinity,cR=fixed&&fR.length?fR[0].c:Infinity;
   const angs=new Set([0]);for(const o of bodies)if(Math.abs(o.c-xc)<160&&Math.abs(o.a)<.75)angs.add(+o.a.toFixed(3));
   for(let d=6;d<=30;d+=6){angs.add(d*Math.PI/180);angs.add(-d*Math.PI/180)}
@@ -3473,12 +3473,12 @@ function planDrop(w,id,xc,gap,squeeze){
       const left=fixed?fL:bodies.filter(o=>o.c<=x),right=fixed?fR:bodies.filter(o=>o.c>x);
       const roomL=left.length?Math.min(...left.map(o=>o.lo)):0,roomR=right.length?W-Math.max(...right.map(o=>o.hi)):0;
       const l=slide(P,left,-1,roomL);if(l===null)continue;const r=slide(P,right,1,roomR);if(r===null)continue;
-      const cost=(l+r)*(fixed?.3:1)+Math.abs(a)*57.3*.9+dx*(fixed?1:.35);
+      const cost=l+r+Math.abs(a)*57.3*.9+dx*.35;
       if(!best||cost<best.cost)best={cost,slot:{x,y,a},shift:{l,r,left:left.map(o=>o.id),right:right.map(o=>o.id)}};
       if(cost<3)break search; // fits right there with almost nothing moved: no need to look further
     }
   }
-  if(best)return {slot:best.slot,shift:best.shift,open:null,aim:xc};
+  if(best)return {slot:best.slot,shift:best.shift,open:null};
   // squeeze: widen the gap with two boards, which pushes leaning books upright only where they are in the way
   const all=sorted,left=fixed?fL:all.filter(o=>o.c<=xc),right=fixed?fR:all.filter(o=>o.c>xc);
   const gL=left.length?Math.max(...left.map(o=>o.hi)):0,gR=right.length?Math.min(...right.map(o=>o.lo)):W;
@@ -3486,9 +3486,9 @@ function planDrop(w,id,xc,gap,squeeze){
   const liftLying=roomLevel(w,wd+1)===2,lifted=liftLying?bodies.filter(o=>lyingDown(o.b)).map(o=>o.id):[];
   const need=wd+.5-(gR-gL),thick=g=>g.reduce((t,o)=>t+(lyingDown(o.b)&&!liftLying?o.hi-o.lo:bw0(o.id)),0);
   const roomL=Math.max(0,gL-thick(left)),roomR=Math.max(0,(W-gR)-thick(right));
-  let l=fixed?gL-xc+wd/2+.25:Math.min(roomL,need/2);if(fixed&&l>roomL)l=roomL;let r=need-l;if(r>roomR){r=roomR;l=need-r}
+  let l=Math.min(roomL,need/2),r=need-l;if(r>roomR){r=roomR;l=need-r}
   if(l>roomL+.5)return null;
-  return {slot:{x:(gL-l+gR+r)/2,y:ht/2+.6,a:0},open:{gL,gR,l,r,ht},lifted,aim:xc};
+  return {slot:{x:(gL-l+gR+r)/2,y:ht/2+.6,a:0},open:{gL,gR,l,r,ht},lifted};
 }
 // Play the drop out in a scratch copy of the bay. When the gap has to be widened, two thin boards stand where the
 // book's sides will be and slowly part, shoving the neighbours aside the way a book being pushed in does: a book
@@ -3516,8 +3516,8 @@ function planOrdered(w,id,xc,gap){
   let plan=planDrop(w,id,xc,gap);if(!plan)return null;plan.final=simulateDrop(w,id,plan);
   const ok=f=>{const cs=[...w.bodies.keys()].sort((p,q)=>w.bodies.get(p).getPosition().x-w.bodies.get(q).getPosition().x);
     const L=cs[gap-1],Rr=cs[gap],x=f.get(id).x;return (L==null||f.get(L).x<x)&&(Rr==null||f.get(Rr).x>x)};
-  plan.stage=1;if(gap==null)return plan;const off=q=>Math.abs(q.final.get(id).x-plan.aim),fine=ok(plan.final);if(fine&&off(plan)<10)return plan;
-  const p2=planDrop(w,id,xc,gap,true);if(!p2)return plan;p2.final=simulateDrop(w,id,p2);p2.stage=2;if(ok(p2.final)&&(!fine||off(p2)+3<off(plan)))return p2;if(fine)return plan;
+  plan.stage=1;if(gap==null||ok(plan.final))return plan;
+  const p2=planDrop(w,id,xc,gap,true);if(!p2)return plan;p2.final=simulateDrop(w,id,p2);p2.stage=2;if(ok(p2.final))return p2;
   // a row leaning hard: like a person would, stand the books up first, then push the gap open
   const p3=planDrop(w,id,xc,gap,true);p3.lifted=[...w.bodies.keys()];p3.final=simulateDrop(w,id,p3);p3.stage=3;if(ok(p3.final))return p3;
   // last resort: stand the row upright in order with the book in its gap, each kept as near its old place as fits
@@ -3544,8 +3544,8 @@ function setDown(d,bi,xc,a,vx,wobble){const w=worldFor(bi),plan=planDrop(w,d.id,
 function dropInto(d,bi){
   const r=bayEl(bi).getBoundingClientRect(),v=handVelocity(d);
   const xc=(d.x-d.offX-r.left)/(lib.s*ZM.z),w=worldFor(bi),plan=planOrdered(w,d.id,xc,gapAt(w,xc,null).k);
-  if(plan){applyPlan(d,w,plan,...RWTHROW(d,v));return true}
-  return setDown(d,bi,xc,...RWTHROW(d,v));
+  if(plan){applyPlan(d,w,plan,-d.ang,Math.max(-5,Math.min(5,v.x/(lib.s*ZM.z)/PX*.5)),true);return true}
+  return setDown(d,bi,xc,-d.ang,Math.max(-5,Math.min(5,v.x/(lib.s*ZM.z)/PX*.5)),true);
 }
 // ---- Live preview while a book is held over a bay ----
 function slotMarker(d){if(!d.slotEl){const m=d.source.cloneNode(true);m.className='book-slot drop-slot';m.removeAttribute('aria-label');m.style.removeProperty('transform');d.slotEl=m}return d.slotEl}
@@ -3590,13 +3590,13 @@ function updatePreview(d){
   const w=worldFor(bi),gap=gapAt(w,xc,d.pv&&d.pv.bi===bi?d.pv.gap:null);
   // the plan only changes when the book moves to another gap between two books, so the preview holds still
   // while the finger hovers, and each step from one gap to the next is felt and seen
-  if(d.pv&&d.pv.bi===bi&&d.pv.gap.k===gap.k&&(Math.abs(d.pv.xc-xc)<5||performance.now()-d.pv.t<Math.max(60,5*d.pv.ms)||Math.abs(handVelocity(d).x)>240)&&!(worldAwake(w)&&performance.now()-d.pv.t>250))return; // books still settling: refresh
+  if(d.pv&&d.pv.bi===bi&&d.pv.gap.k===gap.k&&(gap.edge==null||Math.abs(d.pv.xc-xc)<6)&&!(worldAwake(w)&&performance.now()-d.pv.t>250))return; // books still settling: refresh
   if(d.pv&&d.pv.bi!==bi)endPreview(d);
-  const t0=performance.now(),plan=planOrdered(w,d.id,xc,gap.k);
+  const plan=planOrdered(w,d.id,xc,gap.k);
   d.noRoom=!plan;d.ghost.classList.toggle('no-room',d.noRoom);
   if(!plan){endPreview(d);if(!w.bodies.size)phys.worlds.delete(bi);return}
   if(d.pv&&(d.pv.bi!==bi||d.pv.gap.k!==gap.k))try{navigator.vibrate?.(4)}catch(e){}
-  w.returning=false;w.preview={poses:plan.final};d.pv={bi,xc,plan,gap,t:performance.now(),ms:performance.now()-t0};
+  w.returning=false;w.preview={poses:plan.final};d.pv={bi,xc,plan,gap,t:performance.now()};
   showGapLabel(d,bay,gap);
   // books that end up very differently (stood up, toppled) are shown see-through while they move
   for(const [id,b] of w.bodies){const f=plan.final.get(id),c=bodyPose(b);bookButtons[id].classList.toggle('pv-change',Math.abs(f.a-c.a)>.35||Math.abs(f.y-c.y)>bh0(id)*.25)}
@@ -3613,8 +3613,8 @@ function finishShelfMove(cancel=false){
   lastShelfDrop=Date.now();libraryEl.classList.remove('is-sorting');hideGapLabel();
   let ok=false;
   const bay=bayAt(d.x,d.y),bi=bay?Number(bay.dataset.index):-1;
-  if(!cancel&&d.pv&&d.pv.bi===bi&&Math.abs(d.pv.xc-(d.x-d.offX-bay.getBoundingClientRect().left)/(lib.s*ZM.z))<5){const w=phys.worlds.get(bi),v=handVelocity(d);d.slotEl?.remove();for(const el of rowsEl.querySelectorAll('.pv-change'))el.classList.remove('pv-change');
-    applyPlan(d,w,d.pv.plan,...RWTHROW(d,v));d.pv=null;ok=true}
+  if(!cancel&&d.pv&&d.pv.bi===bi){const w=phys.worlds.get(bi),v=handVelocity(d);d.slotEl?.remove();for(const el of rowsEl.querySelectorAll('.pv-change'))el.classList.remove('pv-change');
+    applyPlan(d,w,d.pv.plan,-d.ang,Math.max(-5,Math.min(5,v.x/(lib.s*ZM.z)/PX*.5)),true);d.pv=null;ok=true}
   else{endPreview(d);if(!cancel&&bay)ok=dropInto(d,bi)}
   if(!ok){ // no room there (or cancelled): the book floats back to where it came from
     // its old spot may have been taken by books that slumped into the gap, so it is set back the same careful way
@@ -3626,7 +3626,7 @@ function finishShelfMove(cancel=false){
       g.style.setProperty('transform',`rotate(${(-(place.get(d.id).a||0)).toFixed(4)}rad)`,'important');
       anim.onfinish=()=>{g.remove();d.source.classList.remove('sorting-source')};wakePhysics();return}
   }
-  if(!RWLAND(d)){d.ghost?.remove();d.source.classList.remove('sorting-source')}
+  d.ghost?.remove();d.source.classList.remove('sorting-source');
   wakePhysics();
 }
 rowsEl.addEventListener('pointerdown',e=>{
@@ -7299,7 +7299,7 @@ function v78Sharpen(c,amt){try{const w=c.width,h=c.height;if(w<8||h<8||w*h>9e6)r
 // runtime comes from the site itself instead of a CDN, and a test panel in 설정 shows what is running and keeps a
 // test record — each corner screen's photo with the corners the net proposed and the corners the user settled on —
 // on this device only, until the user exports it as a file to send. The panel goes before the release.
-const SAI_VER='v171',SAI_SHOWN='1.0';
+const SAI_VER='v172',SAI_SHOWN='1.0';
 const SAI_APP=location.protocol==='capacitor:'||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); // the TestFlight app (Capacitor)
 const SAI_SITE=/^https?:$/.test(location.protocol)&&!window.claude&&!!document.querySelector('link[rel=manifest]')&&!SAI_APP; // the test site build (public.py adds the manifest), served over http(s)
 const SAI_STANDALONE=()=>{try{return SAI_APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return SAI_APP}};
@@ -11826,37 +11826,15 @@ window.RWLETTERS=(()=>{const name=f=>String(f||'').replace(/["']/g,''),wait=ms=>
   const mend=async()=>{const L=refused();if(!L.length)return true;return (await Promise.all(L.map(again))).every(Boolean)};
   return {mend,again,refused,log}})();
 {const _r=dyFontsReady;dyFontsReady=async function(){const r=await _r.apply(this,arguments);try{if(RWLETTERS.refused().length)await Promise.race([RWLETTERS.mend(),new Promise(r=>setTimeout(r,4000))])}catch(e){}return r}}
-// ===== v162 — a book goes in where it is held =====
-// 사용자: "책을 저기까지 옮겼는데 실제 위치는 그 절반도 안 갔어 … 옮긴 위치에 정확하게 실제 책들 자연스럽게 밀어내고 들어가야지".
-// The bookcase made larger with two fingers was measured as if it were its own size: at 1.85 times the book went in nearly twice as far along as it was held.
-// The finger's way is now taken in the size the shelf is seen in (build.py), and the place is the one under the book: the books beside it make way as far as that takes.
+// ===== v162, all but this taken back in v172 — a book carried to the edge of an enlarged bookcase takes the bookcase along =====
+// v162 also put a book "where it is held" (RWPUT), pushed leaning books upright to make that place, let the book glide into it (RWLAND) and, in doing so, took the lean
+// and the speed of the hand away. With that the books stood stiff: 사용자(12월 30일 05:18) "책이 굳게 서있는데? 좌우로 안 쓰러지고? … 롤백해줘", "책 자유도가 그냥 다 죽어버렸어".
+// The handling of a book is the base page's own again (v89 … v161); of v162 only the measure on an enlarged bookcase (build.py) and this stay.
 (()=>{
-const NEAR=9,clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
-// where the middle of the book goes: under the hand, as far as the books on either side can go, stood up if they must; a slit too thin to be meant is closed
-window.RWPUT=(x,gL,gR,wd,W,L,R)=>{const sum=g=>g.reduce((t,o)=>t+(lyingDown(o.b)?o.hi-o.lo:bw0(o.id)),0),h=wd/2+.5,lo=sum(L)+h,hi=W-sum(R)-h,a=gL+h,b=gR-h;
-  let t=hi>=lo?clampN(x,lo,hi):(lo+hi)/2;const fits=v=>v>=lo-.01&&v<=hi+.01;
-  if(t>a&&t-a<NEAR&&fits(a))t=a;else if(t<b&&b-t<NEAR&&fits(b))t=b;return t};
-// v171 — let go, the book keeps the lean and the sideways speed it had in the hand, and from there the shelf's own physics decides: pushed over to one side with room
-// there it falls that way, comes to lean on the next book or the post, or lies down; set down straight and at rest it stands. v162 had taken lean and speed away
-// (0, 0, no wobble) together with the wrong measure, and every book stood upright where it was put.
-// 사용자(12월 30일 03:50): "책이 그 쓰러지고 하는 그 자연스러운 모션들이 다 사라졌다 원래 힘주는 방향대로 위치에 따라 쓰러지고 책에 기대고 하는 자연스러움이 있었는데".
-// The place is still the one under the hand (RWPUT); the speed is measured in the size the shelf is seen in.
-window.RWTHROW=(d,v)=>[-d.ang,clampN((v&&v.x||0)/(lib.s*ZM.z)/PX*.5,-5,5),true];
-// let go: the book in the hand goes the last bit by itself, with the speed the hand had, and becomes the one on the shelf where it arrives
-let fly=null;const end=()=>{const f=fly;if(!f)return;fly=null;cancelAnimationFrame(f.raf);f.g.remove();f.el.classList.remove('sorting-source')};
-window.RWLAND=d=>{end();const g=d.ghost,el=d.source,[w,b]=bodyOf(d.id);if(!g||!b||reducedMotionOK())return false;
-  const v=handVelocity(d),W=2*Math.PI/.27,S=()=>lib.s*ZM.z,cap=q=>clampN(q,-1500,1500);
-  const f=fly={g,el,x:d.x-d.offX,y:d.y-d.offY,a:d.ang,vx:cap(v.x),vy:cap(v.y),va:0,t:performance.now(),n:0,raf:0};g.classList.add('landing');
-  const go=now=>{if(fly!==f)return;const [w2,b2]=bodyOf(d.id);if(!b2||shelfDrag&&shelfDrag.id===d.id)return end();
-    const r=bayEl(w2.bi).getBoundingClientRect(),p=bodyPose(b2),X=r.left+p.x*S(),Y=r.bottom-p.y*S(),A=-p.a;let dt=clampN((now-f.t)/1000,.001,.04);f.t=now;
-    for(const [k,vk,to] of [['x','vx',X],['y','vy',Y],['a','va',A]]){const q=f[k]-to,c=f[vk]+W*q,e=Math.exp(-W*dt);f[k]=to+(q+c*dt)*e;f[vk]=(f[vk]-W*c*dt)*e}   // (a spring that does not swing past)
-    g.style.left=(f.x-bw(d.id)/2)+'px';g.style.top=(f.y-bh(d.id)/2)+'px';g.style.setProperty('transform',`rotate(${f.a.toFixed(4)}rad)`,'important');
-    if(Math.abs(f.x-X)<.4&&Math.abs(f.y-Y)<.4&&Math.abs(f.a-A)<.004||++f.n>60)return end();f.raf=requestAnimationFrame(go)};
-  f.raf=requestAnimationFrame(go);return true};
-// an enlarged bookcase is wider than the screen: a book carried to its edge takes the bookcase along
-const _b=beginShelfMove;beginShelfMove=function(){if(fly&&shelfDrag&&fly.el===shelfDrag.source)end();_b.apply(this,arguments);const d=shelfDrag;if(!d||!d.active)return;
+const clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
+const _b=beginShelfMove;beginShelfMove=function(){_b.apply(this,arguments);const d=shelfDrag;if(!d||!d.active)return;
   const pan=()=>{if(shelfDrag!==d||!d.active)return;if(ZM.z>1&&performance.now()-d.hist0>450){const m=46,dx=d.x-d.startX;let v=0;if(d.x<m&&dx<-16)v=-(m-d.x)/4;else if(d.x>innerWidth-m&&dx>16)v=(d.x-innerWidth+m)/4;
-      if(v){const x=ZM.px;ZM.px+=clampN(v,-13,13);zoomApply();if(ZM.px!==x)d.pv&&(d.pv.xc=NaN)}}requestAnimationFrame(pan)};requestAnimationFrame(pan)};
+      if(v){ZM.px+=clampN(v,-13,13);zoomApply()}}requestAnimationFrame(pan)};requestAnimationFrame(pan)};
 })();
 // ===== v165 — iCloud 백업 =====
 // 사용자(12월 29일 13:57): "근데 앱을 지우면 다 사라지잖아 자체 코드 복원 그런거 넣으면 신경쓸게 더 많아지나?" / "실수로 삭제를 할 수도 있잖아" / (14:19) "그렇게 해줘 넣어도 될꺼 같은데".

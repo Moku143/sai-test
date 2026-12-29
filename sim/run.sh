@@ -1,5 +1,5 @@
 #!/bin/bash
-# LAB: v171 — a book let go while the finger moves falls that way and leans (filmed); the empty side of a book of reading notes; the field above the languages
+# LAB: v172 — the handling of a book as before 29 December (filmed: let go at rest, moving right, moving left, onto a row); the other four things of v171 as they were
 ( sleep 1200; echo "WATCHDOG"; pkill -f recordVideo; pkill -f "simctl launch"; sleep 1; kill -9 $$ ) &
 . lab/sim/lib.sh; setup
 cp lab/sim/lean.js "$PUB/lean.js"; cp lab/sim/art.js "$PUB/art.js"
@@ -9,7 +9,7 @@ quit(){ echo "" > "$PUB/step.txt"; xcrun simctl terminate $U app.readwood.ios; s
 png(){ xcrun simctl io $U screenshot --type=png "$OUT/$1.png" >/dev/null 2>&1; }
 look(){ grep -E "STEPERR|//STEP|LEAN" $OUT/console.txt | grep -v CHHaptic | grep -v "//STEP ready" | cut -c1-900 > $OUT/look.txt; }
 start; step pre "$PRE" 8; quit; start
-step ver "[SAI_VER,Capacitor.isNativePlatform(),document.documentElement.classList.contains('native-nav'),document.documentElement.dataset.theme,typeof Intl.DisplayNames,typeof RWTHROW]" 1
+step ver "[SAI_VER,Capacitor.isNativePlatform(),document.documentElement.classList.contains('native-nav'),document.documentElement.dataset.theme,typeof Intl.DisplayNames,typeof RWTHROW,typeof RWPUT,typeof RWLAND]" 1
 xcrun simctl io $U recordVideo --codec h264 --force $OUT/v_lean.mp4 >/dev/null 2>&1 & VP=$!; sleep 2
 step lean "(Promise.all(['/art.js','/lean.js'].map(f=>fetch(f).then(r=>r.text()))).then(async T=>{for(const t of T)(0,eval)(t);await __lean();console.log('LEAN over')}).catch(e=>console.log('LEAN over ERR '+e)),1)" 1; hear "LEAN over" 150; kill -INT $VP; sleep 3
 look; png shelf
