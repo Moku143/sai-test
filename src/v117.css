@@ -2,7 +2,7 @@
    v169: nothing here is drawn through a filter any more. On a real iPhone the bent rims of v167 (an SVG filter) stayed half drawn or broke on every second frame while any
    control moved. A lens is now a layer cut to its shape, with a rim of light over it; a knob is a white knob. */
 .lg{isolation:isolate;touch-action:pan-y}
-.lg>button{position:relative;z-index:0}
+.lg>button{position:relative;z-index:0;transition:none!important}   /* (v170: its words fade as the lens comes over them, frame by frame: nothing of the app's may lag behind) */
 lg-x{display:block}
 .lg-ref,.lg-shadow,.lg-rim,.lg-thumb,.lg-track{position:absolute;display:block;pointer-events:none;font-style:normal}
 /* choices side by side */

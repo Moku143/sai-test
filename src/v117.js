@@ -1,5 +1,5 @@
 
-// ===== v167, without its filter since v169 — what a finger chooses, turns and carries: choices side by side, switches, sliders =====
+// ===== v167, without its filter since v169, no words twice since v170 — what a finger chooses, turns and carries: choices side by side, switches, sliders =====
 // 사용자(12월 29일 17:48): "오픈소스 스킬 찾아서 적용 가능할까? 아이폰 처럼 유리질감 추가한다던데" → (18:33) "괜찮은거 같은데 모든 ui에 설정하고 유리질감이나 그런거 잘 표현해줘
 //   ui오류 없는지도 전부 체크해주고" → (실제 아이폰, 22:09~23:32) "버튼이 계속 깨지는데?" "유리 버튼들이 뭔가 계쏙 타닥타닥 꺠져" "봐바 버튼이 계속 깨져"
 // The buttons at the top and the bar at the foot are the phone's own glass (BookScan.swift). What the page itself draws under a finger moves the way the phone's own controls
@@ -31,7 +31,7 @@ const own=(o,name,after)=>{const d=Object.getOwnPropertyDescriptor(HTMLInputElem
 
 // ---------- choices side by side: the mark is a lens ----------
 // Over the buttons lies a copy of their words as they look when chosen, on the colour of the mark; it is cut to the lens. Where the lens is, that choice looks chosen.
-const SEG='.set-seg,.nt-chips,#styleGroups,#tintParts,#dmFaces,#dmMat,#dmFoil,#dvSeg',PROPS=['background','box-shadow','color','font-weight'];
+const SEG='.set-seg,.nt-chips,#styleGroups,#tintParts,#dmFaces,#dmMat,#dmFoil,#dvSeg',PROPS=['background','box-shadow','color','font-weight','opacity'];
 const isOn=b=>b.classList.contains('on')||b.getAttribute('aria-pressed')==='true'||b.getAttribute('aria-checked')==='true';
 function seg(box){
   const kids=()=>[...box.children].filter(e=>e.tagName==='BUTTON'&&!e.hidden),bare=L=>{for(const b of L)for(const p of PROPS)b.style.removeProperty(p)};
@@ -42,27 +42,37 @@ function seg(box){
   if(kids().length<2||box.scrollWidth>box.clientWidth+2)return null;let look=read();if(!look)return null;
   box.classList.add('lg');if(getComputedStyle(box).position==='static')box.style.position='relative';
   const sh=el('lg-shadow'),ref=el('lg-ref'),rim=el('lg-rim');ref.style.visibility='hidden';rim.style.opacity='0';
-  let L=[],x=0,v=0,p=0,hold=null,dead=false,shown=false,due=0,RW=0,RH=0;const idx=()=>L.findIndex(isOn);
+  let L=[],TX=[],OP=[],x=0,v=0,p=0,hold=null,dead=false,shown=false,due=0,RW=0,RH=0;const idx=()=>L.findIndex(isOn);
+  // v170: under the lens a button's own words are not drawn. The lens may be see-through (the brown look, the dark sheets): the plain words under it showed beside the
+  // bold ones over it — on a real iPhone, whose letters stand a hair elsewhere, as words written twice (사용자, 12월 30일 01:30: "버튼에 글씨가 겹쳐서 보이고").
+  // As much of a button's words as the lens covers, so much they fade; under a lens at rest there are none.
+  const under=(l,t,w,h)=>{for(let i=0;i<L.length;i++){const m=TX[i];let o=1;if(m&&w>0){const ox=Math.min(l+w,m.l+m.w)-Math.max(l,m.l),oy=Math.min(t+h,m.t+m.h)-Math.max(t,m.t),c=ox>0&&oy>0?clamp(ox*oy/(m.w*m.h),0,1):0;o=c>.97?0:Math.round((1-c)*50)/50}
+    if(OP[i]!==o){OP[i]=o;if(o===1)L[i].style.removeProperty('opacity');else L[i].style.setProperty('opacity',String(o),'important')}}};
   const at=t=>{const n=L.length-1,i=clamp(Math.floor(t),0,n),j=Math.min(n,i+1),f=clamp(t-i,0,1),a=L[i],b=L[j];return {l:lerp(a.offsetLeft,b.offsetLeft,f),w:lerp(a.offsetWidth,b.offsetWidth,f),t:lerp(a.offsetTop,b.offsetTop,f),h:lerp(a.offsetHeight,b.offsetHeight,f)}};
   // held, the lens is a little larger; carried, it stretches with its speed
   function render(){if(dead||!shown||!L.length)return;const q=at(x),st=Math.min(12,Math.abs(v)*2.4),w=q.w+8*p+st,h=q.h+6*p-st*.2,l=q.l+q.w/2-w/2,t=q.t+q.h/2-h/2,r=Math.min(look.rad||h/2,h/2,w/2);if(w<2||h<2)return;
     // the layer of chosen looks is cut to the lens (top, right, bottom, left; the layer lies B outside the row all round)
     ref.style.visibility='';ref.style.clipPath=`inset(${(t+B).toFixed(2)}px ${Math.max(0,RW-l-B-w).toFixed(2)}px ${Math.max(0,RH-t-B-h).toFixed(2)}px ${(l+B).toFixed(2)}px round ${r.toFixed(2)}px)`;
     for(const e of [sh,rim])Object.assign(e.style,{width:w.toFixed(1)+'px',height:h.toFixed(1)+'px',borderRadius:r+'px',transform:`translate(${l.toFixed(1)}px,${t.toFixed(1)}px)`});
-    sh.style.opacity=(.28+.72*p).toFixed(3);rim.style.opacity='1'}
+    sh.style.opacity=(.28+.72*p).toFixed(3);rim.style.opacity='1';under(l,t,w,h)}
   const xs=createSpring(0,(val,vel)=>{x=val;v=vel;render()},{stiffness:420,damping:30}),ps=createSpring(0,val=>{p=val;render()},{stiffness:600,damping:36});
   function lay(){due=0;if(dead||!box.isConnected)return;L=kids();if(ref.parentNode!==box||sh.parentNode!==box||rim.parentNode!==box)box.append(sh,ref,rim);RW=box.clientWidth+2*B;RH=box.clientHeight+2*B;
-    for(const b of L){b.style.setProperty('background','none','important');b.style.setProperty('box-shadow','none','important');b.style.setProperty('color',look.off,'important');b.style.setProperty('font-weight',look.offw,'important')}
+    for(const b of L){b.style.setProperty('background','none','important');b.style.setProperty('box-shadow','none','important');b.style.setProperty('color',look.off,'important');b.style.setProperty('font-weight',look.offw,'important');b.style.removeProperty('opacity')}OP=[];
     Object.assign(ref.style,{background:look.bg,color:look.ink,fontWeight:look.w,fontSize:look.fs,fontFamily:look.ff,letterSpacing:look.ls});
     // each copy is laid out as its button is: a long name breaks into two lines in the same place (a button's words wrap; in Spanish "Madera y piedra" does)
     ref.innerHTML=L.map(b=>{const c=getComputedStyle(b),fx=/flex/.test(c.display)?`display:flex;flex-direction:${c.flexDirection};align-items:${c.alignItems};justify-content:${c.justifyContent};gap:${c.gap};`:'';
       return `<lg-x style="left:${b.offsetLeft+B}px;top:${b.offsetTop+B}px;width:${b.offsetWidth}px;height:${b.offsetHeight}px;${fx}white-space:${c.whiteSpace};line-height:${c.lineHeight};padding:${c.paddingTop} ${c.paddingRight} ${c.paddingBottom} ${c.paddingLeft}">${b.innerHTML}</lg-x>`}).join('');
     const rg=document.createRange(),fs0=parseFloat(look.fs)||15;
+    // where each button's own words stand in the row (the row may be drawn smaller or larger for a moment: a sheet that opens)
+    {const br=box.getBoundingClientRect(),k=br.width/(box.offsetWidth||1)||1;TX=L.map(b=>{rg.selectNodeContents(b);const q=rg.getBoundingClientRect();
+      const o={l:b.offsetLeft,t:b.offsetTop,w:b.offsetWidth,h:b.offsetHeight};if(q.width<1||q.height<1)return o;
+      // (never beyond its own button: one long word may reach a hair into the next button, and the lens over that one is not over these words)
+      const l=Math.max(o.l,(q.left-br.left)/k-box.clientLeft-1),t=Math.max(o.t,(q.top-br.top)/k-box.clientTop-1),r=Math.min(o.l+o.w,(q.right-br.left)/k-box.clientLeft+1),bt=Math.min(o.t+o.h,(q.bottom-br.top)/k-box.clientTop+1);return r-l>1&&bt-t>1?{l,t,w:r-l,h:bt-t}:o})}
     for(const c of ref.children){rg.selectNodeContents(c);let q=rg.getBoundingClientRect();const w=c.offsetWidth;
       // (one long word, bolder when chosen, may be a hair wider than its button — Finnish "Lukumuistiinpanot": it is set that much smaller, never under 85 in 100)
       if(q.width>w-4&&w>8){c.style.fontSize=(fs0*Math.max(.85,(w-4)/q.width)).toFixed(2)+'px';q=rg.getBoundingClientRect()}}
 
-    const i=idx();if(i<0||!box.offsetWidth){shown=false;ref.style.visibility='hidden';sh.style.opacity='0';rim.style.opacity='0';return}
+    const i=idx();if(i<0||!box.offsetWidth){shown=false;ref.style.visibility='hidden';sh.style.opacity='0';rim.style.opacity='0';under(0,0,0,0);return}
     if(!shown){shown=true;x=i;xs.set(i,{immediate:true})}else if(!hold||!hold.moved)xs.set(i);render()}
   const ask=()=>{if(!due)due=requestAnimationFrame(lay)};
   const mine=m=>ref.contains(m.target)||m.target===sh||m.target===rim||m.type==='childList'&&m.target===box&&[...m.addedNodes,...m.removedNodes].every(n=>n===sh||n===ref||n===rim);
@@ -78,7 +88,7 @@ function seg(box){
     up(e,cancel){if(!hold||e.pointerId!==hold.id)return;const h=hold;hold=null;ps.set(0);if(!h.moved)return;const i=cancel?idx():Math.round(tOf(e.clientX)),b=L[i];if(b&&!isOn(b)&&!b.disabled)b.click();const j=idx();xs.set(j<0?i:j)},
     refresh(){if(dead)return;const r=read();if(r)look=r;lay()},
     destroy(){dead=true;cancelAnimationFrame(due);mo.disconnect();ro.disconnect();xs.stop();ps.stop();sh.remove();ref.remove();rim.remove();bare(kids());box.classList.remove('lg');box.removeEventListener('pointerdown',down);delete box.__lg},
-    get state(){return {x,p,shown,n:L.length}},press:n=>ps.set(n),to:t=>xs.set(t)};
+    get state(){return {x,p,shown,n:L.length,under:OP.slice()}},press:n=>ps.set(n),to:t=>xs.set(t)};
   box.__lg=o;lay();return o}
 
 // A wrapper of ours is taken away again, whatever has become of it: what it still holds takes its place (also in a piece of the page that is out of the page for the moment —

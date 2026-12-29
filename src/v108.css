@@ -105,3 +105,13 @@ html body #dvWrite.ico{width:44px;padding:0!important;justify-content:center;gap
 /* the page inside a book: its small heading and its number can be read */
 .inside-page .page-label{font-size:11px;color:#6b6555}.t3d-page small{color:#6b6555}html body #diaryMaker #dmTitle{min-height:44px}.page-number{color:#6f6858}
 [data-fit]{text-wrap:balance}
+
+/* v170 — a dark paper (밤, the two monitors) with a page a day: the large date and the "쓰기" of an empty day took the dark ink of the light papers and could not be seen
+   (사용자, 12월 30일 01:30: "일기에 속지 색상 바꾸니까 글씨가 앙 보여 날짜"). They take the light ink of the page, in the book and on the writing page alike. */
+.dated .dy-p-night .dy-date,.de-page.dated.dy-p-night .de-date{color:color-mix(in srgb,#ece6da 86%,var(--pc,#2a2c33))!important}
+.dated .dy-crt .dy-date,.de-page.dated.dy-crt .de-date{color:var(--ph)!important}
+.dy-p-night.dy-day .dy-put{color:color-mix(in srgb,#ece6da 78%,var(--pc,#2a2c33));border-color:#ece6da66}
+.dy-crt.dy-day .dy-put{color:var(--ph);border-color:color-mix(in srgb,var(--ph) 55%,transparent)}
+/* (found by measuring every word on every paper: the count of sheets in the corner — "1/2" — stood 2 to 3 to 1 against the light papers; it takes the ink of the other small words) */
+.dy-pg:not(.dy-p-night):not(.dy-crt) .dy-part,.de-page:not(.dy-p-night):not(.dy-crt) .dy-part{color:color-mix(in srgb,#2b231c 76%,var(--pc,#fbf6ec))}
+.dy-p-night .dy-part{color:#b9b2a5}

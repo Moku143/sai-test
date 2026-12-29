@@ -15,7 +15,7 @@ i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
 # v161: left and right of a text are its beginning and its end (the same thing in Korean, the other way round in Arabic, Hebrew and Urdu)
 for a,b in (('text-align:left','text-align:start'),('text-align:right','text-align:end'),('margin-left:auto','margin-inline-start:auto'),('margin-right:auto','margin-inline-end:auto')):s=s.replace(a,b)
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v169',SAI_SHOWN='1.0'",1)   # (the second: what the settings show, the version of the App Store)
+rep("const SAI_VER='v89'","const SAI_VER='v170',SAI_SHOWN='1.0'",1)   # (the second: what the settings show, the version of the App Store)
 # v145: a turning leaf rose along its own face, so near upright it stood 8 pt off the spine and past upright its near edge went under the page.
 # It rises straight up from the book now, and a cover, which is hinged on the spine, does not rise at all (src/v90.js)
 rep("T.leaf.style.transform=`rotateY(${a.toFixed(2)}deg) translateZ(${(lift*16).toFixed(1)}px)`;","T.leaf.style.transform=`translateZ(${(1.5+(T.cover?0:lift*9)).toFixed(1)}px) rotateY(${a.toFixed(2)}deg)`;",1)
