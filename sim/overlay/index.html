@@ -2619,6 +2619,10 @@ html.rw-kb body #pagePick .pp-bar{transform:translateY(calc(env(safe-area-inset-
 #pagePick .pp-bar::after{content:'';position:absolute;left:0;right:0;top:100%;height:70vh;background:inherit;pointer-events:none}html.rw-kb body #pagePick .pp-bar{position:relative}
 html:not(.rw-kb) body #pagePick .pp-bar::after{display:none}
 html.rw-kb body #diaryMaker .dm-panel{transform:translateY(calc(-1*var(--kb-push,0px)))}
+/* the writing page of a diary (v166) ends where the keyboard begins: 저장 stays at the top, the tools stand on the keys, and what is seldom wanted waits (src/v81.js moves the paper to the caret) */
+html body #diaryEdit{transition:padding-bottom var(--kb-s,.25s) cubic-bezier(.38,.7,.125,1)}
+html.rw-kb body #diaryEdit{top:var(--kb-pan,0px);padding-bottom:var(--kb-lift)!important}
+html.rw-kb body #diaryEdit .de-foot{display:none}html.rw-kb body #diaryEdit .de-tools{padding-bottom:6px}
 
 /* ===== v161 — 날짜가 있는 일기장: 기간, 날짜 띠, 달력으로 바로 가기, 이용권 (src/v108.js, v109.js) ===== */
 /* a row in the maker, like the name above it */
@@ -2836,7 +2840,7 @@ html body .dy-pg .dy-ans{position:absolute;left:17px;bottom:3px;height:23px;padd
 .dy-pg .dy-ans svg{width:13px;height:13px}.dy-pg .dy-ans::after{content:'';position:absolute;inset:-12px -8px -4px}
 :is(.dy-p-night,.dy-crt).dy-pg .dy-ans{background:#ffffff1f;color:#efe9dd}
 html.rw-rtl .dy-pg .dy-ans svg{transform:scaleX(-1)}
-.dy-folk{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin-top:22px!important}.dy-folk span{display:inline-flex;align-items:center;gap:5px;color:var(--i)}.dy-folk i{width:9px;height:9px;border-radius:50%;background:currentColor}:is(.dy-p-night,.dy-crt) .dy-folk span{color:var(--l)}
+.dy-folk{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin-top:22px!important}.dy-folk span{display:inline-flex;align-items:center;gap:5px;color:var(--i)}.dy-folk i{width:9px;height:9px;border-radius:50%;background:var(--q,currentColor);box-shadow:inset 0 0 0 .7px color-mix(in srgb,currentColor 50%,transparent)}:is(.dy-p-night,.dy-crt) .dy-folk span{color:var(--l)}
 /* who writes in it: in the sheet, and over the month; one's own name opens the colours */
 .dy-date:has(.dy-by){display:flex;align-items:baseline}.dy-date>span:first-child{flex:none;white-space:nowrap}.dy-date:has(.dy-by)>span:first-child::after{content:' ·';white-space:pre;opacity:.7}.dy-date .dy-by{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-inline-start:.35em}
 .dy-p-kraft :is(.dy-by,.dy-rn b,.dy-folk span).pc{color:color-mix(in srgb,var(--i) 78%,#000)!important}
@@ -9062,7 +9066,7 @@ const empty=()=>ta.classList.toggle('empty',!readText().replace(/\n$/,''));
 // (a paste brings words only, also where the phone would bring their looks along)
 ta.addEventListener('paste',e=>{const t=e.clipboardData&&e.clipboardData.getData('text/plain');if(t==null)return;e.preventDefault();document.execCommand('insertText',false,t.replace(/\r\n?/g,'\n'))});
 ta.addEventListener('drop',e=>e.preventDefault());
-ta.addEventListener('input',e=>{if(e.isComposing!==true||!ta.lang)ta.lang=dyLangOf(readText());empty();deFit();if(e.data!==' ')typeClick()});
+ta.addEventListener('input',e=>{if(e.isComposing!==true||!ta.lang)ta.lang=dyLangOf(readText());empty();deFit();see();if(e.data!==' ')typeClick()});
 
 const ED={list:[],sel:null,ptr:new Map(),g:null,f:0,P:1,re:null,was:''};
 const K=()=>page.clientWidth/DY.PW||1,TOP=p=>(p-1)*(DY.PH+GAP),yE=s=>TOP(s.pg)+s.y;
@@ -9100,12 +9104,27 @@ function tools(){const s=ED.sel;for(const i of ['deStkBar','deStkDel'])$i(i).hid
 function paint(){layer.innerHTML=ED.list.map(s=>`<i data-id="${s.id}" role="img" aria-label="${s.d?'내 그림':'붙인 사진'}"></i>`).join('');ED.list.forEach(place);tools()}
 function select(s){if(ED.sel===s)return;ED.sel=s;if(s){ED.list.splice(ED.list.indexOf(s),1);ED.list.push(s)}ED.list.forEach(place);tools()}
 
+// ---------- the keyboard ----------
+// (seen on the virtual iPhone, 29 Dec: the phone pushed the whole page up to the line that was being written. 저장 went off the top of the screen, and what was typed at the end
+//  of a long entry stood behind the keys.) The writing page ends where the keyboard begins (src/v107.css), and its paper moves by itself until the caret is to be seen.
+const room=document.querySelector('#diaryEdit .de-scroll');{const f=HTMLElement.prototype.focus;ta.focus=o=>f.call(ta,{...o,preventScroll:true})}
+function caret(){const s=getSelection(),n=s&&s.focusNode;if(!n||!(n===ta||ta.contains(n)))return null;const r=document.createRange();r.setStart(n,s.focusOffset);r.collapse(true);let q=[...r.getClientRects()].pop();if(q&&q.height)return {top:q.top,bottom:q.bottom};
+  // (on a new line with nothing on it yet: one line below the words before it)
+  const a=document.createRange();a.selectNodeContents(ta);a.setEnd(n,s.focusOffset);const t=a.toString(),L=a.getClientRects(),lh=parseFloat(getComputedStyle(ta).lineHeight)||24,z=L[L.length-1]||(b=>({top:b.top,bottom:b.top+lh}))(ta.getBoundingClientRect()),d=t.endsWith('\n')?lh:0;return {top:z.top+d,bottom:z.bottom+d}}
+function see(){if(document.activeElement!==ta||ED.ptr.size)return;const q=caret();if(!q)return;const b=room.getBoundingClientRect(),d=q.bottom+16>b.bottom?q.bottom+16-b.bottom:q.top-10<b.top?q.top-10-b.top:0;if(Math.abs(d)>.5)room.scrollTop+=d}
+if(window.ResizeObserver)new ResizeObserver(see).observe(room);
+// A tap on the paper puts the caret there from here: left to itself, the phone first pushes the page about to show the field.
+let tp=null;const write=(x,y)=>{let r=null;try{r=document.caretRangeFromPoint&&document.caretRangeFromPoint(x,y)}catch(e){}ta.focus();if(!r||!ta.contains(r.startContainer)){r=document.createRange();r.selectNodeContents(ta);r.collapse(!ED.re&&y<ta.getBoundingClientRect().top)}const s=getSelection();s.removeAllRanges();s.addRange(r);see()};
+page.addEventListener('touchstart',e=>{const t=e.touches[0];tp=e.touches.length===1&&document.activeElement!==ta&&!e.target.closest('.dy-stk,.de-date')?{x:t.clientX,y:t.clientY,t:performance.now()}:null},{passive:true});
+page.addEventListener('touchmove',e=>{const t=e.touches[0];if(tp&&Math.hypot(t.clientX-tp.x,t.clientY-tp.y)>10)tp=null},{passive:true});
+page.addEventListener('touchend',e=>{const t=tp;tp=null;if(!t||!e.cancelable||performance.now()-t.t>480)return;e.preventDefault();write(t.x,t.y)},{passive:false});
+
 const state=()=>JSON.stringify([readText().trimEnd(),ED.list.map(s=>[s.id,s.pg,n1(s.x),n1(s.y),n1(s.w),n1(s.r),s.f,s.src.length]).sort()]);
 const _open=openEditor;
 openEditor=function(e,re){ED.re=null;const r=_open.apply(this,arguments);if($i('diaryEdit').hidden)return r;
   // (an old drawing is a picture like the others from here on)
   ED.list=(clean(picsOf(DE.e))||[]).map(s=>({...s}));DE.drawing=null;ED.sel=null;ED.ptr.clear();ED.g=null;ED.re=re?{...re,id:DE.e.id}:null;ta.lang=dyLangOf(readText());document.querySelector('#diaryEdit .de-scroll').scrollTop=0;
-  $i('deTools').hidden=false;const id=DE.e.id,go=()=>{if(DE.e.id!==id||$i('diaryEdit').hidden)return;deFit();paint();if(ED.re){const r=ta.getBoundingClientRect(),s=document.querySelector('#diaryEdit .de-scroll'),b=s.getBoundingClientRect();if(r.bottom>b.bottom-60)s.scrollTop+=r.bottom-b.bottom+120}};go();requestAnimationFrame(()=>requestAnimationFrame(go));ED.was=state();return r};
+  $i('deTools').hidden=false;const id=DE.e.id,go=()=>{if(DE.e.id!==id||$i('diaryEdit').hidden)return;deFit();paint();if(ED.re){const r=ta.getBoundingClientRect(),b=room.getBoundingClientRect();if(r.bottom>b.bottom-60)room.scrollTop+=r.bottom-b.bottom+120}see()};go();requestAnimationFrame(()=>requestAnimationFrame(go));ED.was=state();return r};
 $i('deCancel').onclick=async()=>{if(state()!==ED.was&&!await askDialog('저장하지 않은 글이 있습니다. 닫으면 삭제됩니다.',{ok:'닫기',cancel:'계속 쓰기',danger:true}))return;$i('diaryEdit').hidden=true};
 
 // ---------- a new picture ----------
@@ -9169,7 +9188,7 @@ layer.addEventListener('pointermove',e=>{const p=ED.ptr.get(e.pointerId),g=ED.g,
 const up=e=>{if(!ED.ptr.delete(e.pointerId))return;snap();if(!ED.ptr.size&&ED.sel){keepIn(ED.sel);rest()}tools()};layer.addEventListener('pointerup',up);layer.addEventListener('pointercancel',up);
 page.addEventListener('pointerdown',e=>{if(!e.target.closest('.dy-stk')&&ED.sel)select(null)});
 // an empty place on the sheet is for writing too
-page.addEventListener('click',e=>{if(e.target.closest('.dy-stk,.de-date,#deText')||ED.ptr.size)return;ta.focus();const r=document.createRange();r.selectNodeContents(ta);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r)});
+page.addEventListener('click',e=>{if(e.target.closest('.dy-stk,.de-date,#deText')||ED.ptr.size)return;write(e.clientX,e.clientY)});
 
 // ---------- keeping them (called from the save button, see build.py) ----------
 const keep=e=>{e.drawing=null;if(ED.list.length)e.stickers=ED.list.map(s=>({id:s.id,src:s.src,pg:s.pg,x:n1(s.x),y:n1(clamp(s.y,0,DY.PH)),w:n1(s.w),r:n1(s.r),a:Math.round(s.a*1000)/1000,f:s.f,...(s.d?{d:1,...(s.o?{o:s.o}:{})}:{})}));else delete e.stickers};
@@ -10640,7 +10659,8 @@ function place(T,p,L){                                  // screen x of a point o
 const flatX=(T,p)=>-T.dir*p*T.w;
 const at=(T,p,L)=>T.flat?flatX(T,p):place(T,p,L);
 // how far the finger goes for the whole turn: as far as the spot it holds travels over the screen, but never less than two thirds of the screen
-const reach=(T,L)=>T.flat?T.w:Math.max(innerWidth*.66,Math.abs(at(T,1,L)-at(T,0,L)));
+// (one page at a time: the leaf stands on its edge when the finger has gone from there to the spine)
+const reach=(T,L)=>T.flat?T.w:T.thin?T.sweep/90*L*T.gc.s:Math.max(innerWidth*.66,Math.abs(at(T,1,L)-at(T,0,L)));
 // What a board or a sheet does once it is let go: it starts at the very speed the hand gave it, is carried on at about that speed (not slower than
 // it would sink by itself, not faster than the air lets a sheet go), and comes down softly. (A spring drew it over at up to 720 degrees a
 // second, however slowly it had been moved.) x 0…1 through the turn, v in turns a second.
@@ -10654,11 +10674,12 @@ function take(dir){const t=dvPrepare(dir);if(!t)return null;if(t.flat)t.w=book.g
 function land(yes){const t=T;if(!t)return;go&&go.stop();go=sp=null;T=null;DV.turning=false;back.style.opacity='';
   if(!yes){DV.keepWritten=true;dvRender(DV.vi);DV.keepWritten=false;return}
   dvShow(t.to);if(!t.same)book.animate([{opacity:.2,transform:`scale(${t.gn.s*.96})`},{opacity:1,transform:`scale(${t.gn.s})`}],{duration:240,easing:'ease-out'})}
-function settle(to,v,o){const t=T;if(!t)return;go&&go.stop();v=v||0;if(t.flat){sp=new Spring(t.p,{z:1,r:.42,...o});sp.aim(to,v)}else sp=new Fall(t.p,to,v,o&&o.go||(t.cover?Math.max(.72,Math.min(1.9,Math.abs(v))):Math.max(.85,Math.min(2.5,Math.abs(v)))));let said=false;
+function settle(to,v,o){const t=T;if(!t)return;go&&go.stop();v=v||0;if(t.flat){sp=new Spring(t.p,{z:1,r:.42,...o});sp.aim(to,v)}else{const q=180/(t.sweep||180),u=Math.abs(v)/q;sp=new Fall(t.p,to,v,q*(o&&o.go||(t.cover?Math.max(.72,Math.min(1.9,u)):Math.max(.85,Math.min(2.5,u)))))}   // (as many degrees a second, however far it goes)
+  const g=t.gone||[],hi=g[0]===1?g[1]:.997,lo=g[0]===0?g[1]:.003;let said=false;
   if(to===1&&t.p<.97){try{pageSfx(!!t.flat)}catch(e){}}
   go=run(sp,x=>{if(T!==t)return false;dvSetP(t,Math.max(0,Math.min(1,x)));
-    if(!said&&(to===1?x>.96:x<.04)){said=true;if(to===1)tick('page')}
-    if(to===1?x>=.997:x<=.003){land(to===1);return false}},()=>{if(T===t)land(to===1)},.0012)}
+    if(!said&&(to===1?x>hi-.037:x<lo+.037)){said=true;if(to===1)tick('page')}
+    if(to===1?x>=hi:x<=lo){land(to===1);return false}},()=>{if(T===t)land(to===1)},.0012)}
 // the book gives way a little when there is no page left on that side
 const shift=x=>{const v=Math.abs(x)>.05?`${x.toFixed(2)}px 0`:'';book.style.translate=back.style.translate=v};
 function give(){const b=B;if(!b)return;B=null;const s=new Spring(b.x,{z:Math.abs(b.v||0)>250?.8:1,r:.36});s.aim(0,b.v||0);b.go=run(s,x=>{if(T||B&&B!==b)return false;shift(x)},()=>shift(0));idle=b.go}
@@ -11273,7 +11294,7 @@ function bend(T){const W=DY.PW,w=W/N,leaf=T.leaf,left=leaf.classList.contains('d
       const n=document.createElement('div'),lit=film();n.className='dy-in';n.style.left=at-from[k]+'px';const g=pg.cloneNode(true);if(i)g.style.boxShadow='none';n.append(g);f.append(n,...lit);e.append(f);return {f,lit}});   // (the shadow at the seam reaches 26 px: only the strip there has to draw it)
     leaf.append(e);S.push({e,f:F[0],b:F[1],vis:null})};
   T.bend={S,left,w,x:0,v:0,t:now(),p:T.p,vp:0,on:false,wait:1,
-    see(){const a=(T.start+(T.end-T.start)*T.p)*R,f=Math.cos(a)>0,h=f?'':'hidden';for(const q of S)q.e.style.visibility=h;own[f?0:1].style.opacity=dusk((left?1:-1)*Math.abs(a),f).toFixed(3);T.shade.style.opacity=(.34*Math.sin(T.p*Math.PI)).toFixed(3)},   // (from behind, not every iOS hides their backs: they would show mirrored letters)
+    see(){const a=(T.start+(T.end-T.start)*T.p)*R,f=Math.cos(a)>0,h=f?'':'hidden';if(T.thin)T.fB.style.opacity=gone(a/R).toFixed(3);for(const q of S)q.e.style.visibility=h;own[f?0:1].style.opacity=dusk((left?1:-1)*Math.abs(a),f).toFixed(3);T.shade.style.opacity=(.34*Math.sin(T.p*Math.PI)).toFixed(3)},   // (from behind, not every iOS hides their backs: they would show mirrored letters)
     more(){if(S.length<N){one();if(now()-this.t<22&&S.length<N)one();this.see();this.t=now();return}if(this.wait-->0)return;
       this.on=true;for(const q of S)q.e.style.visibility='';leaf.classList.add('dy-bend');for(const f of [T.fF,T.fB])f.style.display='none';this.t=now();this.p=T.p;draw(T)}}}
 // how dark paper is that is turned by g (radians), seen on its front or on its back: the light comes from the upper left
@@ -11283,7 +11304,7 @@ function draw(T){const B=T.bend,p=T.p,s=Math.sin(p*Math.PI),dir=T.end>T.start?1:
   T.leaf.style.transform=`translateZ(${(1.5+s*9).toFixed(1)}px)`;T.shade.style.opacity=(.34*s).toFixed(3);
   const base=T.start+(T.end-T.start)*p,m=Math.abs(base),turn=i=>clamp(m+b*((i+.5)/N-.5),0,180),X0=B.left?DY.PW:0,mid=T.gc.two?DY.PW:DY.PW/2,off=B.left?0:(T.gc.two?DY.PW:0);let x=0,z=0;
   for(let i=0;i<N;i++){const q=B.S[i],a=sg*turn(i),r=a*R,c=Math.cos(r),n=Math.sin(r);
-    q.e.style.transform=`translate3d(${x.toFixed(2)}px,0,${z.toFixed(2)}px) rotateY(${a.toFixed(2)}deg)`;
+    q.e.style.transform=`translate3d(${x.toFixed(2)}px,0,${z.toFixed(2)}px) rotateY(${a.toFixed(2)}deg)`;if(T.thin)q.e.style.opacity=gone(a).toFixed(3);
     const hx=off+X0+x+sg*-1*B.w*c/2,front=n*(mid-hx)+c*(2200-z)>0;                  // which of its two faces looks at us
     if(front!==q.vis){q.vis=front;q.f.f.style.visibility=front?'':'hidden';q.b.f.style.visibility=front?'hidden':''}
     // its shade runs evenly from the seam before it to the seam after it, so no strip is to be seen
@@ -11292,9 +11313,16 @@ function draw(T){const B=T.bend,p=T.p,s=Math.sin(p*Math.PI),dir=T.end>T.start?1:
     x+=-sg*B.w*c;z+=sg*B.w*n}
 }
 // the bend follows the hand and the air with a little give, so the sheet moves on for a moment when the hand stops
-function live(T){const B=T.bend,t=now(),d=Math.min(.05,(t-B.t)/1000);if(d<=0)return;B.t=t;const vp=(T.p-B.p)/d;B.p=T.p;B.vp+=(vp-B.vp)*Math.min(1,d*18);
+function live(T){const B=T.bend,t=now(),d=Math.min(.05,(t-B.t)/1000);if(d<=0)return;B.t=t;const vp=(T.p-B.p)/d*(T.sweep||180)/180;B.p=T.p;B.vp+=(vp-B.vp)*Math.min(1,d*18);
   const h=A.page&&A.page.H&&A.page.H.drag,to=h?46+clamp(B.vp*16,-30,30):-clamp(B.vp*30,-52,52);
   for(let k=0;k<4;k++){const e=d/4;B.v+=((to-B.x)*210-B.v*15)*e;B.x+=B.v*e}}
+// One page at a time the book stands at the edge of the screen, and a leaf that has come to stand on its edge is out of sight (v166). It went on from there to lie
+// flat where nobody sees it, and one that was brought back began there: half of the way of the finger, and half the time, for nothing. So it goes no further than a
+// little past its edge, fades there where a screen is wide enough to see it, and the turn is done. T.sweep: how far it goes; T.gone: which end of the turn is
+// the one out of sight, and from where on.
+const gone=a=>clamp(1-(Math.abs(a)-90)/9,0,1);
+function thin(T){const far=T.cover?100:112;if(T.start)T.start=Math.sign(T.start)*100;else T.end=Math.sign(T.end)*far;T.thin=true;T.sweep=Math.abs(T.end-T.start);T.gone=T.start?[0,.06]:[1,T.cover?.94:.9];
+  if(T.cover){const cv=T.cv;T.cv=p=>{cv.call(T,p);T.leaf.style.opacity=gone(T.start+(T.end-T.start)*p).toFixed(3)}}dvSetP(T,0)}
 // ---------- the sheets under a cover come up a little with it and sink back ----------
 function follow(T,opening){const left=T.leaf.classList.contains('dy-l'),own=book.querySelector(T.gc.two?(left?'.dy-slot.dy-l':'.dy-slot.dy-r'):'.dy-slot.dy-one');if(!own||T.cover&&!opening||!T.cover&&!T.gc.two&&T.dir<0)return;
   const mk=()=>{const e=document.createElement('div');e.className=own.className;e.innerHTML=paper();own.before(e);return e};T.fs=left?1:-1;T.fol=[];
@@ -11303,8 +11331,8 @@ function follow(T,opening){const left=T.leaf.classList.contains('dy-l'),own=book
   // one after another, on the pictures after the first: what lies below them first
   T.jobs=T.cover?[()=>{mk();add(own,.84,31,.32,.95)},()=>add(mk(),.68,19,.26,.84),()=>{const e=mk();T.fol[1][0].before(e);add(e,.5,9,.2,.72)}]:[()=>{mk();add(own,.5,8,.24,.86)}]}
 const smooth=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
-function lift(T){T.fol.forEach(([e,k,max,a,b,l],i,F)=>{const m=Math.min(180*T.p*k,max*(1-smooth(a,b,T.p)));e.style.transform=`translateZ(${(.3*(F.length-i)).toFixed(1)}px) rotateY(${(T.fs*m).toFixed(2)}deg)`;l.style.opacity=(m/180).toFixed(3)})}
-{const _prep=dvPrepare;dvPrepare=function(dir){const shut=DV.b&&DV.views[DV.vi]&&isClosedView(DV.views[DV.vi]),T=_prep.apply(this,arguments);if(!T||T.flat||calm())return T;
+function lift(T){T.fol.forEach(([e,k,max,a,b,l],i,F)=>{const m=Math.min((T.sweep||180)*T.p*k,max*(1-smooth(a,b,T.p)));e.style.transform=`translateZ(${(.3*(F.length-i)).toFixed(1)}px) rotateY(${(T.fs*m).toFixed(2)}deg)`;l.style.opacity=(m/180).toFixed(3)})}
+{const _prep=dvPrepare;dvPrepare=function(dir){const shut=DV.b&&DV.views[DV.vi]&&isClosedView(DV.views[DV.vi]),T=_prep.apply(this,arguments);if(!T||T.flat||calm())return T;if(!T.gc.two)thin(T);
   const fail=e=>{if(T.bend)for(const s of T.bend.S)s.e.remove();for(const f of [T.fF,T.fB])if(f)f.style.display='';T.jobs=T.bend=null;console.warn('sheet',e);try{window.RWERR&&RWERR('sheet',e)}catch(x){}};
   try{if(T.cover||T.same)follow(T,shut);if(!T.cover)bend(T);let first=true;
     const run=()=>{if(!T.leaf.isConnected)return;try{const B=T.bend;if(first)first=false;else{if(T.jobs&&T.jobs.length){T.jobs.shift()();lift(T)}if(B&&!B.on)B.more()}if(B&&B.on){live(T);draw(T)}}catch(e){fail(e);return}
@@ -11373,7 +11401,7 @@ const OWN='#bcSheet,.rw-qsheet,.nb-sheet,#sendSheet .ss-card,#ask .ask-card,#pag
 // kb: how much of the page the keyboard covers; pan: how far the phone has pushed the page up by itself
 function put(kb,s){const up=kb>120,pan=Math.max(0,Math.round(vv.offsetTop)),st=H.style,was=H.classList.contains('rw-kb');if(s)st.setProperty('--kb-s',s.toFixed(3)+'s');
   if(up&&!was){const f=document.activeElement,p=field(f)&&f.closest('#diaryMaker .dm-panel');push=p?Math.max(0,Math.ceil(f.getBoundingClientRect().bottom+pan+16-(H.clientHeight-kb))):0;st.setProperty('--kb-push',push+'px')}
-  st.setProperty('--kb-lift',(up?Math.max(0,kb-pan):0)+'px');st.setProperty('--kb-see',(H.clientHeight-(up?kb:0))+'px');H.classList.toggle('rw-kb',up)}
+  st.setProperty('--kb-lift',(up?Math.max(0,kb-pan):0)+'px');st.setProperty('--kb-see',(H.clientHeight-(up?kb:0))+'px');st.setProperty('--kb-pan',(up?pan:0)+'px');H.classList.toggle('rw-kb',up)}
 // (the app announces every coming and going, so once it has spoken the page's own view only tells how far it was pushed)
 const see=()=>{if(app)put(said);else if(vv.scale<1.05)put(Math.max(0,H.clientHeight-Math.round(vv.height)))};
 vv.addEventListener('resize',see);vv.addEventListener('scroll',see);
@@ -12005,8 +12033,8 @@ const TW=[["#8f4a08","#f0b45c"],["#1c6c72","#6fc9cc"],["#7b3a79","#d9a0d6"],["#2
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]},far=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 const toward=(h,t,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*(1-k)+parseInt(t.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
 const readable=(h,paper,to)=>{let k=0,c=h;while(k<.9&&far(c,paper)<4.5){k+=.06;c=toward(h,to,k)}return c},SK=new Map();
-// how a person looks: --p for discs and dots, --i for his name on light paper, --l on dark
-const skin=p=>{const c=p.c;if(SK.has(c))return SK.get(c);const s=typeof c==='string'?`--p:${c};--i:${readable(c,'#f3ead6','#000000')};--l:${readable(c,'#2a2c33','#ffffff')}`:`--p:var(--c${c});--i:${TW[c][0]};--l:${TW[c][1]}`;SK.set(c,s);return s};
+// how a person looks: --p for discs and dots, --i for his name on light paper, --l on dark; --q: a colour of his own, for the dot on the first page
+const skin=p=>{const c=p.c;if(SK.has(c))return SK.get(c);const s=typeof c==='string'?`--p:${c};--q:${c};--i:${readable(c,'#f3ead6','#000000')};--l:${readable(c,'#2a2c33','#ffffff')}`:`--p:var(--c${c});--i:${TW[c][0]};--l:${TW[c][1]}`;SK.set(c,s);return s};
 const paintOf=c=>typeof c==='string'?c:`var(--c${c})`,dark=()=>document.documentElement.dataset.theme!=='light',flat=c=>typeof c==='string'?c:TW[c][dark()?1:0];
 function folk(b){const s=shr(b),L=new Map(),add=(id,name,t,k,h)=>{if(!id)return;const p=L.get(id);if(!p)L.set(id,{id,name:N20(name),t:+t||0,k:!!k,h});else{if(name&&!p.name)p.name=N20(name);p.k=p.k||!!k;if(+t<p.t)p.t=+t;if(h!=null)p.h=h}};
   if(!s)return [{id:ME,name:N20(myName()),t:0,c:hue(b.diary.hue)??0,me:true}];add(s.owner,s.ownerName,0,1);for(const p of A(s.people))add(p.id,p.name,p.id===s.owner?0:p.t||1,p.k,hue(p.h));if(s.pair)add(s.pair,s.pairName,1);
@@ -12099,20 +12127,21 @@ const told=(b,n)=>showToast(n.add&&n.ans?`'${b.title}': 새 일기 ${n.add}편, 
 const again=b=>{if(DV.b!==b||$i('diaryView').hidden)return;const v=DV.views[DV.vi]||[0],p=DV.pages[v[0]],e=p&&p.e;typeFinish();dvBuild();const i=e?DV.pages.findIndex(q=>q.e===e&&(q.part||1)===(p.part||1)):p&&p.kind==='day'?DV.pages.findIndex(q=>q.kind==='day'&&q.day===p.day||q.e&&(q.e.day===p.day)):v[0];dvShow(i<0?Math.min(DV.vi,DV.views.length-1):viewOfPage(i))};
 const imp=importDiary;importDiary=async function(file){let c;try{c=JSON.parse(await file.text())}catch(e){return imp.apply(this,arguments)}if(!c||c.sai!=='diary'||c.v!==4)return imp.apply(this,arguments);
   try{await ready;const sh={id:String(c.share?.id||'').slice(0,80),owner:S40(c.share?.owner),ownerName:N20(c.share?.ownerName)},from={id:S40(c.from?.id),name:N20(c.from?.name)};if(!sh.id||!sh.owner||!from.id)throw new Error('head');
-    if(from.id===ME){showToast('내가 보낸 일기장입니다',2000);return}
     const ex=liveBooks().find(b=>isDiary(b)&&b.diary.share&&b.diary.share.id===sh.id&&b.diary.share.owner===sh.owner&&(sh.owner!==ME||!b.diary.received));let P=c;
+    // (one I made and sent, or saved as a file: of use only where the diary itself is gone from the shelf. Then it comes back as mine)
+    const sent=from.id===ME;if(sent&&(ex||c.kind!=='in'||sh.owner!==ME)){showToast('내가 보낸 일기장입니다',2000);return}
     if(c.kind==='we'){if(!ex||!ex.diary.share.gk){showToast('만든 사람에게 먼저 받아야 하는 일기장입니다',3000);return}
       try{P=JSON.parse(td.decode(unb64((await lock({op:'open',...box(ex.diary.share),iv:String(c.box?.iv||''),data:String(c.box?.ct||'')})).data)))}catch(e){showToast('잠긴 일기장을 열지 못했습니다',2600);return}}
     else{if(from.id!==sh.owner)throw new Error('only its maker brings in new people');if(!KEY(c.key))throw new Error('key')}
     if(ex&&!folk(ex).some(p=>p.id===from.id)&&folk(ex).length>=CROWD){showToast(`최대 ${CROWD}명까지 함께 쓸 수 있습니다`,2800);return}
     // a third one in my diary asks for the pass; nothing of what came is lost, it can be sent again
-    if(sh.owner===ME&&!RWSHOP.all&&!others(ex).some(p=>p.id===from.id)&&others(ex).length>=1&&!await RWSHOP.more()){showToast('셋 이상은 무제한 이용권에서 함께 쓸 수 있습니다.',3000);return}
+    if(!sent&&sh.owner===ME&&!RWSHOP.all&&!others(ex).some(p=>p.id===from.id)&&others(ex).length>=1&&!await RWSHOP.more()){showToast('셋 이상은 무제한 이용권에서 함께 쓸 수 있습니다.',3000);return}
     if(ex){const s=ex.diary.share;if(c.kind==='in')s.gk=KEY(c.key);if(from.id===s.owner&&from.name)s.ownerName=from.name;const n=blend(ex,P,from);if(from.id===s.owner&&s.owner!==ME)dress(ex,P);meet(s,ME,myName(),1);await saveBook(ex);
       if(DV.b===ex)again(ex);else{render();fitTitles();placeDom();RWLOCK.spot(ex)}told(ex,n);return}
     const color=/^#[0-9a-f]{6}$/i.test(P.color||'')?P.color:'#6d3b2a',f=P.faces||{},plain={bg:color,img:null,title:true},t=window.RWDATED&&RWDATED.cleanTerm(P.term);
     const rec={uid:dyUid(),title:String(P.title||'일기장').slice(0,24),color,ink:dyInk(color),width:DY.W,height:DY.H,spine:PIC(f.spine)?f.spine:null,front:PIC(f.front)?f.front:null,back:PIC(f.back)?f.back:null,added:Date.now(),note:'',
-      diary:{faces:{front:{...plain},spine:{...plain},back:{...plain,title:false}},entries:[],...(t?{term:t}:{}),share:{id:sh.id,owner:sh.owner,ownerName:from.name||sh.ownerName,gk:KEY(c.key),people:[]},received:{at:c.sentAt||null,received:new Date().toISOString(),from:from.name||sh.ownerName||''},style:styles(P.style)}};
-    blend({diary:rec.diary},P,from);meet(rec.diary.share,ME,myName(),1);if(await RWLOCK.shelve(rec))showToast(`'${rec.title}' 일기장을 받았습니다`,2800)}
+      diary:{faces:{front:{...plain},spine:{...plain},back:{...plain,title:false}},entries:[],...(t?{term:sent?{...t,cap:RWDATED.days(t.from,t.to)}:t}:{}),share:{id:sh.id,owner:sh.owner,ownerName:from.name||sh.ownerName,gk:KEY(c.key),people:[],...(sent?{ownerKey:RWLOCK.pub(),asked:1}:{})},received:sent?null:{at:c.sentAt||null,received:new Date().toISOString(),from:from.name||sh.ownerName||''},style:styles(P.style)}};
+    blend({diary:rec.diary},P,from);meet(rec.diary.share,ME,myName(),1);if(await RWLOCK.shelve(rec))showToast(sent?'복원했습니다':`'${rec.title}' 일기장을 받았습니다`,2800)}
   catch(e){console.error(e);showToast('일기장 파일을 열지 못했습니다',2200)}};
 
 // ---------- whose day it was ----------

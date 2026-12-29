@@ -5,7 +5,10 @@ X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); sudo xcode-select -s
 RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;r=[x for x in json.load(sys.stdin)['runtimes'] if x.get('isAvailable') and x['platform']=='iOS'];r.sort(key=lambda x:[int(v) for v in x['version'].split('.')]);print(r[-1]['identifier'])")
 DT=$(xcrun simctl list devicetypes -j | python3 -c "import json,sys;d=[x['identifier'] for x in json.load(sys.stdin)['devicetypes']];w=['iPhone-17-Pro','iPhone-17','iPhone-16-Pro','iPhone-16','iPhone-15'];print(next('com.apple.CoreSimulator.SimDeviceType.'+n for n in w if 'com.apple.CoreSimulator.SimDeviceType.'+n in d))")
 say "runtime $RT device $DT"
-U=$(xcrun simctl create rw "$DT" "$RT") || exit 1; (xcrun simctl boot $U; xcrun simctl bootstatus $U -b >/dev/null 2>&1; echo booted > $OUT/booted.txt) &
+U=$(xcrun simctl create rw "$DT" "$RT") || exit 1; (xcrun simctl boot $U; xcrun simctl bootstatus $U -b >/dev/null 2>&1
+if [ -n "$KOREAN" ]; then G="xcrun simctl spawn $U defaults write"; $G .GlobalPreferences AppleLanguages -array ko-KR en-US; $G .GlobalPreferences AppleLocale ko_KR; $G .GlobalPreferences AppleKeyboards -array "ko_KR@sw=Korean;hw=Automatic" "en_US@sw=QWERTY;hw=Automatic"; $G com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true; $G com.apple.keyboard.preferences DidShowGestureKeyboardIntroduction -bool true
+xcrun simctl shutdown $U; sleep 2; xcrun simctl boot $U; xcrun simctl bootstatus $U -b >/dev/null 2>&1; fi
+echo booted > $OUT/booted.txt) &
 cp -R lab/sim/overlay/. proj/
 (cd proj/app && npm ci --no-audit --no-fund && npm run www && npx cap sync ios) > $OUT/sync.log 2>&1 || { tail -20 $OUT/sync.log; exit 1; }
 say "building"
