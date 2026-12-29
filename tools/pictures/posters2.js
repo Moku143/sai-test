@@ -25,6 +25,6 @@ P[21]=()=>{const S=[[1346,0,[['moon',232,21,'#1d43a4'],['arthur',668,22,'#3d6c80
 // fifteen designs of the case, one to a bay
 P[3]=()=>{const K=['oak','najeon','marble','rattan','burl','tartan','velvet','terrazzo','denim','leopard','floral','checker','houndstooth','croc','paisley'],w=440,h=Math.round(440*693/657),t0=660;return `<style>.c{position:absolute;width:${w}px;height:${h}px;display:block}.lb{position:absolute;z-index:3;padding:7px 20px 9px;border-radius:7px;background:#f6ecd8;color:#2b1d10;font-weight:700;font-size:34px;letter-spacing:-.02em;transform:translateX(-50%);box-shadow:0 3px 10px rgba(0,0,0,.5)}.hd{left:0;top:0;width:1320px;height:${t0+2}px;background:url(${u('head_tartan.png')}) 0 100%/1320px auto}.hd2{left:0;top:0;width:1320px;height:${t0+2}px;background:linear-gradient(rgba(14,6,8,.50),rgba(14,6,8,.34) 70%,rgba(14,6,8,.62))}h1,h2{text-shadow:0 4px 18px rgba(0,0,0,.8)}</style>
  <div class="abs hd"></div><div class="abs hd2"></div>
- ${K.map((k,i)=>`<img class="c" src="${u(`d_${k}.png`)}" style="left:${(i%3)*w}px;top:${t0+Math.floor(i/3)*h}px"><div class="lb" data-max="412" style="white-space:nowrap;left:${(i%3)*w+w/2}px;top:${t0+(Math.floor(i/3)+1)*h-50}px">${T.designs[k]}</div>`).join('')}
+ ${K.map((k,i)=>`<img class="c" src="${u(`d_${k}.png`)}" style="left:${(i%3)*w}px;top:${t0+Math.floor(i/3)*h}px">`).join('')}
  <h1 class="br">${T.h[2]}</h1><h2 class="br" style="top:540px">${T.s[2]}</h2>`};
 };
