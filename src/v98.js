@@ -266,7 +266,7 @@ comes($i('ask'),pop,'.ask-card');
 // ================= choices side by side =================
 // The mark under the chosen one slides to the next instead of jumping.
 const ROW='.set-seg,.nt-chips,#styleGroups,#tintParts,#dmFaces,#dmMat';
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button'),box=b&&b.closest(ROW);if(!box||!A.on||calm())return;const old=box.querySelector('button.on');if(!old||old===b)return;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button'),box=b&&b.closest(ROW);if(!box||box.classList.contains('lg')||!A.on||calm())return;   /* (lg: its mark is a lens that goes there by itself, src/v117.js) */const old=box.querySelector('button.on');if(!old||old===b)return;
   const R=box.getBoundingClientRect(),a=old.getBoundingClientRect(),cs=getComputedStyle(old),look={background:cs.background,borderRadius:cs.borderRadius,boxShadow:cs.boxShadow};if(!a.width||cs.backgroundColor==='rgba(0, 0, 0, 0)'&&cs.backgroundImage==='none')return;
   queueMicrotask(()=>requestAnimationFrame(()=>{const n=box.isConnected&&box.querySelector('button.on');if(!n||n===old)return;const z=n.getBoundingClientRect(),r0=box.getBoundingClientRect(),t=document.createElement('i');t.className='ap-thumb';t.setAttribute('aria-hidden','true');
     Object.assign(t.style,look,{left:(z.left-r0.left-box.clientLeft+box.scrollLeft)+'px',top:(z.top-r0.top-box.clientTop+box.scrollTop)+'px',width:z.width+'px',height:z.height+'px'});if(getComputedStyle(box).position==='static')box.style.position='relative';

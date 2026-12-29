@@ -1,0 +1,41 @@
+/* ===== v167 — glass under the finger (src/v117.js; the engine: src/lg.js) ===== */
+.lg{isolation:isolate;touch-action:pan-y}
+.lg>button{position:relative;z-index:0}
+lg-x{display:block}
+.lg-ref,.lg-shadow,.lg-thumb,.lg-track,.lg-fill{position:absolute;display:block;pointer-events:none;font-style:normal}
+/* choices side by side */
+.lg>.lg-ref{inset:-16px;z-index:2}
+.lg>.lg-ref lg-x{position:absolute;display:grid;place-items:center;place-content:center;text-align:center;box-sizing:border-box;font:inherit;color:inherit;letter-spacing:inherit}
+.lg>.lg-shadow{left:0;top:0;z-index:1;box-shadow:0 8px 18px rgba(0,0,0,.24),0 1px 3px rgba(0,0,0,.18)}
+/* a switch */
+html body .lg-sw.lg-sw.lg-sw.lg-sw{--p:0;position:relative;display:block;flex:none;width:64px;min-width:64px;height:28px;margin:0;padding:0;border:0;border-radius:14px;background:none!important;isolation:isolate;transition:none}
+html body .lg-sw>i{display:none}
+html body .lg-sw.lg-sw input{position:absolute!important;inset:0;width:100%!important;height:100%!important;margin:0!important;opacity:0!important;z-index:4;transform:none}
+.lg-sw .lg-track,.lg-sw .lg-fill{border-radius:14px;background:color-mix(in srgb,var(--lg-off),var(--rw-on,var(--rw-amber,#e2ad55)) calc(var(--p)*100%))}
+.lg-sw .lg-track{inset:0}
+.lg-sw .lg-ref{inset:-16px;background:var(--lg-under);z-index:1}
+.lg-sw .lg-fill{left:16px;top:16px;width:64px;height:28px}
+.lg-sw .lg-thumb,.lg-sl .lg-thumb{left:0;top:0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25),0 0 0 .5px rgba(0,0,0,.04);z-index:3}
+.lg-sw .lg-shadow,.lg-sl .lg-shadow{left:0;top:0;z-index:2;box-shadow:0 6px 16px rgba(0,0,0,.22),0 1px 3px rgba(0,0,0,.16);opacity:0}
+.lg-sw input:focus-visible~.lg-thumb,.lg-sl input:focus-visible~.lg-thumb{outline:2px solid var(--rw-amber,#c07a1f);outline-offset:2px}
+.lg-sw.off,.lg-sl.off{opacity:.45}
+/* what the knob lies on while it is glass */
+:root{--lg-under:#ead9bd;--lg-off:rgba(255,240,220,.2)}html[data-theme=light]{--lg-under:#fbfbfd;--lg-off:rgba(120,120,128,.22)}html[data-theme=dark]{--lg-under:#dcdce2;--lg-off:rgba(120,120,128,.42)}
+/* a slider */
+.lg-sl{position:relative;display:block;min-width:0;height:32px;isolation:isolate}
+.ink .lg-sl{width:100%;height:44px}.de-sl .lg-sl{flex:1}
+html body .lg-sl input[type=range]{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%!important;height:100%!important;margin:0!important;padding:0;opacity:0!important;background:none;z-index:4}
+html body .lg-sl input[type=range]::-webkit-slider-runnable-track{height:36px!important;background:none!important;box-shadow:none!important}
+html body .lg-sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px!important;height:36px!important;margin-top:0!important;border:0!important;border-radius:18px!important;box-shadow:none!important}
+html body .lg-sl input[type=range]::-moz-range-thumb{width:36px!important;height:36px!important;border:0!important}
+.lg-sl .lg-track{left:0;right:0;top:50%;height:6px;margin-top:-3px;border-radius:999px;background:linear-gradient(90deg,var(--rw-amber,#c07a1f) 0 var(--lg-f,0px),var(--lg-off) var(--lg-f,0px) 100%)}
+.lg-ink .lg-track{height:10px;margin-top:-5px;background:var(--lg-t,#777);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.lg-sl .lg-ref{inset:-16px;background:var(--lg-under);z-index:1}
+.lg-sl .lg-ref .lg-track{left:16px;right:16px}
+
+/* ---------- the large sheets: the edge of a thick pane ---------- */
+/* Light is caught along the top edge and fades into the pane; a hair of light runs round the rest. (What floats over a page — the bar, the round buttons — is the
+   phone's own glass from iOS 26 on, src/v83.js; these sheets are the page's.) */
+html.ap body :is(#addMenu.rw-sheet,.set-card,.bc-sheet,.ss-card){box-shadow:inset 0 1px 0 rgba(255,244,228,.34),inset 0 0 0 .5px rgba(255,244,228,.13),inset 0 14px 20px -16px rgba(255,244,228,.22),0 -2px 8px rgba(0,0,0,.08),0 -24px 70px rgba(0,0,0,.34)!important}
+html.ap[data-theme=light] body :is(#addMenu.rw-sheet,.set-card,.bc-sheet,.ss-card){box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 0 0 .5px rgba(255,255,255,.62),inset 0 14px 20px -16px rgba(255,255,255,.95),0 -2px 8px rgba(0,0,0,.08),0 -24px 70px rgba(0,0,0,.34)!important}
+html.ap[data-theme=dark] body :is(#addMenu.rw-sheet,.set-card,.bc-sheet,.ss-card){box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 .5px rgba(255,255,255,.12),inset 0 14px 20px -16px rgba(255,255,255,.2),0 -2px 8px rgba(0,0,0,.08),0 -24px 70px rgba(0,0,0,.34)!important}
