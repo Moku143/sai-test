@@ -1,0 +1,5 @@
+
+/* ===== v162: a book goes in where it is held (src/v113.js) ===== */
+.book-slot.sort-ghost.landing{box-shadow:inset -1px 0 2px #0005,inset 1px 0 1px #ffffff1c,7px -3px 12px #000a!important;filter:none!important;transition:box-shadow .2s,filter .2s}
+/* its place is under it and the books beside it part, so no words are needed to say where that is (they lay over the buttons) */
+#gapLabel{opacity:0!important}
