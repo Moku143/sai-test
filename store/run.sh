@@ -1,4 +1,3 @@
 #!/bin/bash
-# 1798513189
-node store/info.mjs 2>&1 | grep -v "Deprecation\|trace-dep"
-node store/shots.mjs 2>&1 | grep -v "Deprecation\|trace-dep"
+# 1798514407
+BUILD=321 node store/iapshot.mjs 2>&1 | grep -v "Deprecation\|trace-dep"
