@@ -15,7 +15,7 @@ i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
 # v161: left and right of a text are its beginning and its end (the same thing in Korean, the other way round in Arabic, Hebrew and Urdu)
 for a,b in (('text-align:left','text-align:start'),('text-align:right','text-align:end'),('margin-left:auto','margin-inline-start:auto'),('margin-right:auto','margin-inline-end:auto')):s=s.replace(a,b)
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v171',SAI_SHOWN='1.0'",1)   # (the second: what the settings show, the version of the App Store)
+rep("const SAI_VER='v89'","const SAI_VER='v172',SAI_SHOWN='1.0'",1)   # (the second: what the settings show, the version of the App Store)
 # v145: a turning leaf rose along its own face, so near upright it stood 8 pt off the spine and past upright its near edge went under the page.
 # It rises straight up from the book now, and a cover, which is hinged on the spine, does not rise at all (src/v90.js)
 rep("T.leaf.style.transform=`rotateY(${a.toFixed(2)}deg) translateZ(${(lift*16).toFixed(1)}px)`;","T.leaf.style.transform=`translateZ(${(1.5+(T.cover?0:lift*9)).toFixed(1)}px) rotateY(${a.toFixed(2)}deg)`;",1)
@@ -366,27 +366,15 @@ rep("""    $('setRestore').onclick=()=>showToast('구매 복원은 App Store 연
 rep("showToast(`${CAM_NAME[face]}을(를) 넣었어요`,1400)","showToast('저장했습니다',1400)",1)
 rep("showToast(`${CAM_NAME[r.mode]}을(를) 넣었어요`,1400)","showToast('저장했습니다',1400)",1)
 rep("'내보내지 못했어요: '","'저장하지 못했습니다: '",1)
-# ===== v162: a book goes in where it is held (src/v113.js) =====
-# the finger's way is measured in the size the shelf is seen in: made larger with two fingers, it was measured as if it were its own size
+# ===== v162, taken back in v172 =====
+# v162 changed how a book is put down in five functions at once (where it goes, how the books beside it make way, a leaning book pushed upright, the glide into place, no lean
+# and no speed at letting go). The complaint it answered had ONE cause: on a bookcase made larger with two fingers the finger's place was measured in the bookcase's own size.
+# 사용자(12월 30일 05:18, 1.0 (349)): "책이 굳게 서있는데? 좌우로 안 쓰러지고? … 원래는 잘 됐는데 뭘 건드리면서 빼버린거야 롤백해줘", "책 자유도가 그냥 다 죽어버렸어".
+# So: dropInto, finishShelfMove, planDrop, planOrdered and updatePreview are the base page's own again (as from v89 to v161), with nothing but that measure set right —
+# the finger's PLACE, in the two lines that read it. The speed handed to the shelf is left as it always was (not divided by the enlargement): nobody complained of it,
+# and divided, a book on an enlarged bookcase would need a faster hand to fall than it used to.
 rep("xc=(d.x-d.offX-bay.getBoundingClientRect().left)/lib.s;","xc=(d.x-d.offX-bay.getBoundingClientRect().left)/(lib.s*ZM.z);",1)
-rep("const xc=(d.x-d.offX-r.left)/lib.s,w=worldFor(bi),plan=planOrdered(w,d.id,xc,gapAt(w,xc,null).k);\n  if(plan){applyPlan(d,w,plan,-d.ang,Math.max(-5,Math.min(5,v.x/lib.s/PX*.5)),true);return true}\n  return setDown(d,bi,xc,-d.ang,Math.max(-5,Math.min(5,v.x/lib.s/PX*.5)),true);","const xc=(d.x-d.offX-r.left)/(lib.s*ZM.z),w=worldFor(bi),plan=planOrdered(w,d.id,xc,gapAt(w,xc,null).k);\n  if(plan){applyPlan(d,w,plan,...RWTHROW(d,v));return true}\n  return setDown(d,bi,xc,...RWTHROW(d,v));",1)
-# the place is the one under the hand, not the middle of what room there was; how far the books beside it have to go counts for less than that
-rep("xc=gR-gL>wd+2?Math.max(gL+wd/2+.5,Math.min(gR-wd/2-.5,xc)):(gL+gR)/2}","xc=RWPUT(xc,gL,gR,wd,W,fL,fR)}",1)
-rep("const cost=l+r+Math.abs(a)*57.3*.9+dx*.35;","const cost=(l+r)*(fixed?.3:1)+Math.abs(a)*57.3*.9+dx*(fixed?1:.35);",1)
-rep("let l=Math.min(roomL,need/2),r=need-l;if(r>roomR){r=roomR;l=need-r}","let l=fixed?gL-xc+wd/2+.25:Math.min(roomL,need/2);if(fixed&&l>roomL)l=roomL;let r=need-l;if(r>roomR){r=roomR;l=need-r}",1)
-# a book that leans far over is pushed up rather than the place given up
-rep("if(best)return {slot:best.slot,shift:best.shift,open:null};","if(best)return {slot:best.slot,shift:best.shift,open:null,aim:xc};",1)
-rep("return {slot:{x:(gL-l+gR+r)/2,y:ht/2+.6,a:0},open:{gL,gR,l,r,ht},lifted};","return {slot:{x:(gL-l+gR+r)/2,y:ht/2+.6,a:0},open:{gL,gR,l,r,ht},lifted,aim:xc};",1)
-rep("plan.stage=1;if(gap==null||ok(plan.final))return plan;\n  const p2=planDrop(w,id,xc,gap,true);if(!p2)return plan;p2.final=simulateDrop(w,id,p2);p2.stage=2;if(ok(p2.final))return p2;","plan.stage=1;if(gap==null)return plan;const off=q=>Math.abs(q.final.get(id).x-plan.aim),fine=ok(plan.final);if(fine&&off(plan)<10)return plan;\n  const p2=planDrop(w,id,xc,gap,true);if(!p2)return plan;p2.final=simulateDrop(w,id,p2);p2.stage=2;if(ok(p2.final)&&(!fine||off(p2)+3<off(plan)))return p2;if(fine)return plan;",1)
-# the books beside it make way from where they stand (the first time they were simply there), and follow the hand
-rep("const cur=w.disp.get(id)||to;const n=","const cur=w.disp.get(id)||(w.bodies.has(id)?bodyPose(w.bodies.get(id)):to);const n=",1)
-rep("d.pv.gap.k===gap.k&&(gap.edge==null||Math.abs(d.pv.xc-xc)<6)&&","d.pv.gap.k===gap.k&&(Math.abs(d.pv.xc-xc)<5||performance.now()-d.pv.t<Math.max(60,5*d.pv.ms)||Math.abs(handVelocity(d).x)>240)&&",1)
-rep("  const plan=planOrdered(w,d.id,xc,gap.k);\n","  const t0=performance.now(),plan=planOrdered(w,d.id,xc,gap.k);\n",1)
-rep("d.pv={bi,xc,plan,gap,t:performance.now()};","d.pv={bi,xc,plan,gap,t:performance.now(),ms:performance.now()-t0};",1)
-# let go, it goes in as shown, from the hand (it used to be thrown on, and to be there at once)
-rep("if(!cancel&&d.pv&&d.pv.bi===bi){const w=phys.worlds.get(bi),v=handVelocity(d);","if(!cancel&&d.pv&&d.pv.bi===bi&&Math.abs(d.pv.xc-(d.x-d.offX-bay.getBoundingClientRect().left)/(lib.s*ZM.z))<5){const w=phys.worlds.get(bi),v=handVelocity(d);",1)
-rep("applyPlan(d,w,d.pv.plan,-d.ang,Math.max(-5,Math.min(5,v.x/lib.s/PX*.5)),true);d.pv=null;ok=true}","applyPlan(d,w,d.pv.plan,...RWTHROW(d,v));d.pv=null;ok=true}",1)
-rep("  d.ghost?.remove();d.source.classList.remove('sorting-source');\n  wakePhysics();\n}","  if(!RWLAND(d)){d.ghost?.remove();d.source.classList.remove('sorting-source')}\n  wakePhysics();\n}",1)
+rep("const xc=(d.x-d.offX-r.left)/lib.s,w=worldFor(bi),plan=planOrdered(w,d.id,xc,gapAt(w,xc,null).k);","const xc=(d.x-d.offX-r.left)/(lib.s*ZM.z),w=worldFor(bi),plan=planOrdered(w,d.id,xc,gapAt(w,xc,null).k);",1)
 # ===== v171 (src/v119.js) =====
 # 기록의 가운데 단추: 독후감이 아니라 책 (사용자: "독후감이 아니라 책이나 이런식으로 기록에")
 rep('<button data-f="book">독후감</button>','<button data-f="book">책</button>',1)

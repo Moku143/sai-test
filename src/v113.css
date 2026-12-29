@@ -1,7 +1,4 @@
-
-/* ===== v162: a book goes in where it is held (src/v113.js) ===== */
-.book-slot.sort-ghost.landing{box-shadow:inset -1px 0 2px #0005,inset 1px 0 1px #ffffff1c,7px -3px 12px #000a!important;filter:none!important;transition:box-shadow .2s,filter .2s}
-/* its place is under it and the books beside it part, so no words are needed to say where that is (they lay over the buttons) */
-#gapLabel{opacity:0!important}
+/* ===== v162 (src/v113.js) — taken back in v172: the book in the hand glides nowhere any more, and the words that say between which books it will go ("맨 앞", "○○ ▼ ○○")
+   are shown again as they were before 29 December (v162 had hidden them) ===== */
 /* v163: two books on one day: the tick stood on the "2권" of the front one; it goes to the corner that is free */
 .cal-pile~.cal-ok{top:4px;bottom:auto}
