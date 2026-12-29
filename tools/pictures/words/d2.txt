@@ -1,0 +1,44 @@
+en|One more chapter on the park bench.
+ja|公園のベンチで、もう一章。
+zh-Hans|在公园长椅上又读了一章。
+zh-Hant|在公園長椅上又讀了一章。
+es|Otro capítulo en el banco del parque.
+fr|Encore un chapitre sur le banc du parc.
+de|Noch ein Kapitel auf der Parkbank.
+it|Un altro capitolo sulla panchina.
+pt-BR|Mais um capítulo no banco do parque.
+pt-PT|Mais um capítulo no banco do parque.
+nl|Nog een hoofdstuk op het bankje.
+ru|Ещё глава на скамейке в парке.
+uk|Ще розділ на лавці в парку.
+pl|Jeszcze rozdział na ławce w parku.
+cs|Ještě kapitola na lavičce v parku.
+sk|Ešte kapitola na lavičke v parku.
+hu|Még egy fejezet a parki padon.
+ro|Încă un capitol pe banca din parc.
+hr|Još jedno poglavlje na klupi.
+sl|Še eno poglavje na klopi v parku.
+el|Άλλο ένα κεφάλαιο στο παγκάκι.
+tr|Parktaki bankta bir bölüm daha.
+da|Et kapitel mere på bænken i parken.
+sv|Ett kapitel till på parkbänken.
+nb|Et kapittel til på benken i parken.
+fi|Vielä yksi luku puiston penkillä.
+ca|Un capítol més al banc del parc.
+ar|فصل آخر على مقعد الحديقة.
+he|עוד פרק אחד על ספסל בפארק.
+ur|پارک کی بینچ پر ایک اور باب۔
+hi|पार्क की बेंच पर एक और अध्याय।
+bn|পার্কের বেঞ্চে আরও এক অধ্যায়।
+gu|બગીચાના બાંકડે વધુ એક પ્રકરણ.
+kn|ಪಾರ್ಕ್ ಬೆಂಚ್ ಮೇಲೆ ಇನ್ನೊಂದು ಅಧ್ಯಾಯ.
+ml|പാർക്കിലെ ബെഞ്ചിൽ ഒരധ്യായം കൂടി.
+mr|बागेतल्या बाकावर आणखी एक प्रकरण.
+or|ପାର୍କ ବେଞ୍ଚରେ ଆଉ ଗୋଟିଏ ଅଧ୍ୟାୟ।
+pa|ਪਾਰਕ ਦੇ ਬੈਂਚ ਤੇ ਇੱਕ ਹੋਰ ਅਧਿਆਇ।
+ta|பூங்கா பெஞ்சில் இன்னொரு அத்தியாயம்.
+te|పార్కు బెంచీపై మరో అధ్యాయం.
+th|อ่านต่ออีกบทบนม้านั่งในสวน
+vi|Thêm một chương trên ghế đá công viên.
+id|Satu bab lagi di bangku taman.
+ms|Satu bab lagi di bangku taman.

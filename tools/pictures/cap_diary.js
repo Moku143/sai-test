@@ -1,0 +1,10 @@
+// P5–P7: diaries. node cap_diary.js <lang>
+const L=require('./lib.js'),fs=require('fs');const LG=process.argv[2]||'ko',T=JSON.parse(fs.readFileSync('text.json','utf8'))[LG];
+(async()=>{const S=await L.open({w:440,h:956,dpr:6,style:'oak',theme:'light',lang:LG});const {p,E,nap}=S;await E(fs.readFileSync('/home/claude/v90/store/art.js','utf8')+'\n;0');
+ await E(async T=>{RWSHOP.stand.st.all=true;await RWSHOP.use(RWSHOP.stand);await RWSHOP.load();
+  const day=(d,t,dr)=>({id:'d'+d+dyUid(),at:new Date(2027,0,d,21).toISOString(),day:`2027-01-${String(d).padStart(2,'0')}`,text:t,drawing:dr||null,by:ME,byName:'',edited:0});
+  window.__mk=async(t,color,o={})=>{const plain={bg:color,img:null,title:true};const b=addUserBook({uid:dyUid(),title:t,color,ink:dyInk(color),width:DY.W,height:DY.H,spine:null,front:null,back:null,added:Date.now()-(o.ago||0)*864e5,note:'',diary:{faces:{front:{...plain,pat:o.pat},spine:{...plain,pat:o.pat},back:{...plain,pat:o.pat,title:false}},entries:o.entries||[],received:null,style:{font:RWLANG==='ko'?'hand':'maru',paper:o.paper||'cream'},...(o.term?{term:o.term}:{})}});await applyFaces(b);render();fitTitles();await placeNew(b);placeDom();await store.put(userRecord(b));return b};
+  const E=[1,2,4,5,6,8,9].map((d,i)=>day(d,T.diary[i%2]));E.push(day(10,T.diary[0],__art.doodle('window')),day(11,T.diary[1],__art.doodle('park')));window.__d=await __mk('2027','#2c4a45',{term:{from:'2027-01-01',to:'2027-12-31',cap:365},entries:E})},T);
+ await nap(600);await E(()=>bookButtons[__d.id].click());await nap(3600);await E(()=>RWDATED.goDay('2027-01-11'));await nap(5200);await E(()=>{try{typeFinish()}catch(e){}});await nap(600);
+ console.log(await E(()=>[...document.querySelectorAll('#diaryView *')].filter(e=>e.id||/dy-|dv-/.test(e.className)).slice(0,40).map(e=>{const r=e.getBoundingClientRect();return (e.id?'#'+e.id:'')+'.'+String(e.className).slice(0,26)+' '+[r.left,r.top,r.width,r.height].map(Math.round)}).join('\n')));
+ await p.screenshot({path:`out/diary_${LG}.png`});await S.close()})().catch(e=>{console.log('CRASH',e);process.exit(1)});

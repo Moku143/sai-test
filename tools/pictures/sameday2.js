@@ -1,0 +1,9 @@
+// two people, one day: how it stands in the diary (a look, nothing kept)
+const L=require('./lib.js'),fs=require('fs');
+(async()=>{const S=await L.open({w:402,h:874,dpr:2,lang:'ko',theme:'light'});const {p,E,nap}=S;
+ const r=await E(async()=>{RWSHOP.stand.st.all=true;await RWSHOP.use(RWSHOP.stand);await RWSHOP.load();const day=(d,h,t,by,n)=>({id:'d'+d+h+dyUid(),at:new Date(2027,0,d,h).toISOString(),day:`2027-01-${String(d).padStart(2,'0')}`,text:t,drawing:null,by,byName:n||'',edited:0});
+  const f={bg:'#a84b3a',img:null,title:true},b=addUserBook({uid:dyUid(),title:'우리 일기',color:'#a84b3a',ink:'#f4ecdc',width:DY.W,height:DY.H,spine:null,front:null,back:null,added:Date.now(),note:'',diary:{faces:{front:{...f},spine:{...f},back:{...f,title:false}},entries:[day(5,9,'퇴근길에 책방에 들렀다. 너한테 어울리는 책을 찾았어.',ME),day(5,22,'나도 오늘 책 한 권 샀어! 주말에 바꿔 읽자.','zz','민지'),day(6,20,'벌써 반이나 읽었어.','zz','민지'),day(7,20,'오늘은 비가 왔다.',ME)],received:null,style:{font:'hand',paper:'cream'},term:{from:'2027-01-02',to:'2027-01-31',cap:100},share:{id:'q1',owner:ME,ownerName:'',ownerKey:RWLOCK.pub(),pair:'zz',pairName:'민지',pairKey:RWLOCK.pub()}}});
+  await applyFaces(b);render();fitTitles();await placeNew(b);placeDom();await store.put(userRecord(b));window.__b=b;return b.id});
+ await nap(500);await E(()=>bookButtons[__b.id].click());await nap(3800);await E(()=>{const i=DV.pages.findIndex(q=>q.e&&q.e.by===ME);dvShow(viewOfPage(i));try{typeFinish()}catch(e){}});await nap(4500);
+ console.log(JSON.stringify(await E(()=>DV.pages.map(q=>[q.kind,q.day||'',q.e?q.e.text+' / '+(q.e.by===ME?'나':q.e.byName):'']).slice(0,14))));await p.screenshot({path:'out/same_a.png'});
+ await E(()=>{const i=DV.pages.findIndex(q=>q.e&&q.e.by!==ME);dvShow(viewOfPage(i));try{typeFinish()}catch(e){}});await nap(3500);await p.screenshot({path:'out/same_b.png'});await S.close()})().catch(e=>{console.log('CRASH',String(e).slice(0,500));process.exit(1)});

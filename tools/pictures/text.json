@@ -1,0 +1,4295 @@
+{
+"ko": {
+"h": [
+"내 책장을\n폰 안에",
+"책마다\n그 책의 색으로",
+"책장은\n취향대로",
+"좋아하는 문장은\n형광펜으로",
+"하루 한 장\n일기장",
+"AirDrop으로\n교환일기",
+"표지도\n내 마음대로",
+"바코드만 찍으면\n실제 크기로",
+"읽은 책이\n달력에",
+"책과 일기를\n한곳에"
+],
+"s": [
+"표지도 책등도 실제 책 그대로",
+"책을 꺼내면 화면이 표지 색으로 물듭니다",
+"무늬 27가지, 색은 직접 조절",
+"페이지를 찍고 그으면 글자로 남습니다",
+"최대 365일. 글, 그림, 사진을 함께",
+"보내면 상대의 책장에 꽂힙니다. 둘만 열 수 있습니다",
+"무늬, 색, 사진, 그림",
+"책마다 다른 키와 두께 그대로",
+"다 읽은 날에 표지가 남습니다",
+"계정 없이, 광고 없이, 내 폰에만"
+],
+"sides": [
+"앞표지",
+"책등",
+"뒤표지"
+],
+"designs": {
+"oak": "나뭇결",
+"najeon": "자개",
+"marble": "마블",
+"rattan": "라탄",
+"burl": "버얼",
+"tartan": "타탄",
+"velvet": "벨벳",
+"terrazzo": "테라조",
+"denim": "데님",
+"leopard": "레오파드",
+"floral": "플로럴",
+"checker": "체커보드",
+"houndstooth": "하운드투스",
+"croc": "크로커다일",
+"paisley": "페이즐리"
+},
+"t": {
+"alice": "이상한 나라의 앨리스",
+"leagues": "해저 2만 리",
+"moon": "지구에서 달까지",
+"andersen": "안데르센 동화집",
+"grimm": "그림 동화집",
+"quixote": "돈키호테",
+"diary": "우리 일기",
+"snow": "눈의 여왕"
+},
+"quotes": [
+[
+"그림도 대화도 없는 책이 무슨 소용이람?",
+9,
+"2027-01-03"
+],
+[
+"처음부터 시작해서 끝까지 가거라. 그러고는 멈추어라.",
+142,
+"2027-01-08"
+],
+[
+"어제로 돌아가 봐야 소용없거든요. 그때의 나는 다른 사람이었으니까요.",
+121,
+"2027-01-11"
+]
+],
+"diary": [
+"첫눈이 왔다. 고양이랑 창가에 앉아 어제 산 책을 폈다. 커피가 식을 때까지 읽었다.",
+"공원을 한 바퀴 돌고 벤치에서 한 장 더 읽었다."
+],
+"two": [
+"오늘 우리 집에 온 고양이야. 이름은 네가 지어 줘!",
+"그럼 라떼 어때? 주말에 만나러 갈게."
+],
+"name": "민지",
+"page": {
+"a": [
+"“그럼 이제 네 모험 이야기를 들려줘.” 그리핀이 말했다."
+],
+"q": "“오늘 아침부터의 이야기라면 할 수 있어요. 어제로 돌아가 봐야 소용없거든요. 그때의 나는 다른 사람이었으니까요.” 앨리스가 조금 수줍게 말했다.",
+"b": [
+"“그게 다 무슨 뜻인지 설명해 봐.” 가짜 거북이 말했다.",
+"“아니, 아니! 모험 이야기가 먼저야. 설명은 시간이 너무 오래 걸린단 말이야.” 그리핀이 조바심을 내며 말했다.",
+"그래서 앨리스는 하얀 토끼를 처음 본 때부터 겪은 일을 차례로 들려주기 시작했다."
+],
+"p": 121
+},
+"marks": [
+"AirDrop"
+],
+"bento": {
+"looks": [
+"라이트",
+"다크",
+"우드"
+],
+"icons": "앱 아이콘 11색",
+"langs": "45개 언어",
+"noacc": "계정 없음",
+"noad": "광고 없음",
+"local": "내 폰에만 저장",
+"bays": "한 줄에 2, 3, 4칸"
+},
+"cam": "바코드를 비추면 바로 읽습니다"
+},
+"en": {
+"h": [
+"Your bookshelf,\non your phone",
+"Every book\nin its own color",
+"A bookcase\nto your taste",
+"Highlight\nthe lines you love",
+"A diary,\na page a day",
+"Swap diaries\nby AirDrop",
+"Covers,\nyour way",
+"Scan it.\nReal size on the shelf.",
+"Your reading\non a calendar",
+"Books and diary\nin one place"
+],
+"s": [
+"Covers and spines, just like the real books",
+"Take out a book and the screen takes on its color",
+"27 patterns, and colors you set yourself",
+"Photograph a page, draw over a line, keep the words",
+"Up to 365 days of words, drawings and photos",
+"It lands on their shelf. Only you two can open it",
+"Patterns, colors, photos, drawings",
+"Each book at its own height and thickness",
+"The cover stays on the day you finish",
+"No account, no ads, only on your phone"
+],
+"designs": {
+"oak": "Wood grain",
+"najeon": "Mother-of-pearl",
+"marble": "Marble",
+"rattan": "Rattan",
+"burl": "Burl",
+"tartan": "Tartan",
+"velvet": "Velvet",
+"terrazzo": "Terrazzo",
+"denim": "Denim",
+"leopard": "Leopard",
+"floral": "Floral",
+"checker": "Checkerboard",
+"houndstooth": "Houndstooth",
+"croc": "Crocodile",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "The Snow Queen",
+"diary": "Our Diary"
+},
+"quotes": [
+[
+"What is the use of a book without pictures or conversations?",
+9,
+"2027-01-03"
+],
+[
+"Begin at the beginning, and go on till you come to the end: then stop.",
+142,
+"2027-01-08"
+],
+[
+"It’s no use going back to yesterday, because I was a different person then.",
+121,
+"2027-01-11"
+]
+],
+"diary": [
+"First snow today. The cat and I sat by the window with the book I bought yesterday, and read until the coffee went cold.",
+"One more chapter on the park bench."
+],
+"two": [
+"Meet the cat who moved in today. You pick the name!",
+"How about Latte?"
+],
+"name": "Mina",
+"page": {
+"a": [
+"“Come, let’s hear some of your adventures,” said the Gryphon."
+],
+"q": "“I could tell you my adventures—beginning from this morning,” said Alice a little timidly: “but it’s no use going back to yesterday, because I was a different person then.”",
+"b": [
+"“Explain all that,” said the Mock Turtle.",
+"“No, no! The adventures first,” said the Gryphon in an impatient tone: “explanations take such a dreadful time.”",
+"So Alice began telling them her adventures from the time when she first saw the White Rabbit."
+],
+"p": 121
+},
+"bento": {
+"looks": [
+"Light",
+"Dark",
+"Wood"
+],
+"icons": "11 app icon colors",
+"langs": "45 languages",
+"noacc": "No account",
+"noad": "No ads",
+"local": "Stored on your phone"
+}
+},
+"ja": {
+"h": [
+"自分の本棚を\nスマホの中に",
+"本ごとに\nその本の色",
+"本棚は\n好みのままに",
+"好きな文章に\n蛍光ペン",
+"1日1ページの\n日記帳",
+"AirDropで\n交換日記",
+"表紙も\n思いのままに",
+"バーコードで\n実物の大きさのまま",
+"読んだ本が\nカレンダーに",
+"本と日記を\nひとつに"
+],
+"s": [
+"表紙も背表紙も、本物そのまま",
+"本を取り出すと、画面が表紙の色に染まります",
+"柄は27種類、色は自分で調整",
+"ページを撮ってなぞると、文字で残ります",
+"最大365日。文章、絵、写真を一緒に",
+"送ると相手の本棚に並びます。開けるのは二人だけ",
+"柄、色、写真、絵",
+"本ごとに違う高さと厚みのまま",
+"読み終えた日に表紙が残ります",
+"アカウントも広告もなし。自分のiPhoneだけに"
+],
+"designs": {
+"oak": "木目",
+"najeon": "螺鈿",
+"marble": "大理石",
+"rattan": "ラタン",
+"burl": "バール",
+"tartan": "タータン",
+"velvet": "ベルベット",
+"terrazzo": "テラゾー",
+"denim": "デニム",
+"leopard": "ヒョウ",
+"floral": "花柄",
+"checker": "市松",
+"houndstooth": "千鳥格子",
+"croc": "クロコダイル",
+"paisley": "ペイズリー"
+},
+"t": {
+"snow": "雪の女王",
+"diary": "ふたりの日記"
+},
+"quotes": [
+[
+"絵も会話もない本なんて、何の役に立つの?",
+9,
+"2027-01-03"
+],
+[
+"はじめから始めて、終わりまで行き、そこで止まりなさい。",
+142,
+"2027-01-08"
+],
+[
+"吾輩は猫である。名前はまだ無い。",
+5,
+"2027-01-11"
+]
+],
+"diary": [
+"初雪が降った。猫と窓辺に座って、昨日買った本を開いた。コーヒーが冷めるまで読んだ。",
+"公園のベンチで、もう一章。"
+],
+"two": [
+"今日うちに来た猫だよ。名前をつけて!",
+"じゃあラテはどう? 週末に会いに行くね。"
+],
+"name": "みな",
+"page": {
+"a": [],
+"q": "吾輩は猫である。名前はまだ無い。",
+"b": [
+"どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。吾輩はここで始めて人間というものを見た。しかもあとで聞くとそれは書生という人間中で一番獰悪な種族であったそうだ。この書生というのは時々我々を捕えて煮て食うという話である。"
+],
+"p": 5
+},
+"bento": {
+"looks": [
+"ライト",
+"ダーク",
+"ウッド"
+],
+"icons": "アイコンは11色",
+"langs": "45言語",
+"noacc": "アカウント不要",
+"noad": "広告なし",
+"local": "端末にだけ保存"
+}
+},
+"zh-Hans": {
+"h": [
+"我的书架\n放进手机",
+"每本书\n都有自己的颜色",
+"书架\n随你喜好",
+"喜欢的句子\n用荧光笔划下",
+"每天一页\n日记本",
+"隔空投送\n交换日记",
+"封面\n随心设计",
+"扫描条形码\n实际大小上架",
+"读过的书\n都在日历上",
+"书和日记\n放在一起"
+],
+"s": [
+"封面和书脊，都是真实的样子",
+"取出一本书，屏幕就染上封面的颜色",
+"27种花纹，颜色自己调",
+"拍下书页，划过句子，就变成文字",
+"最多365天，文字、绘画、照片都能放",
+"发送后插进对方的书架，只有你们俩能打开",
+"花纹、颜色、照片、绘画",
+"每本书都是真实的高度和厚度",
+"读完那天，封面留在日历上",
+"没有账号，没有广告，只存在手机里"
+],
+"designs": {
+"oak": "木纹",
+"najeon": "螺钿",
+"marble": "大理石",
+"rattan": "藤编",
+"burl": "树瘤纹",
+"tartan": "苏格兰格",
+"velvet": "天鹅绒",
+"terrazzo": "水磨石",
+"denim": "牛仔布",
+"leopard": "豹纹",
+"floral": "花卉",
+"checker": "棋盘格",
+"houndstooth": "千鸟格",
+"croc": "鳄鱼纹",
+"paisley": "佩斯利"
+},
+"t": {
+"snow": "白雪皇后",
+"diary": "我们的日记"
+},
+"quotes": [
+[
+"一本书没有图画也没有对话，有什么用呢？",
+9,
+"2027-01-03"
+],
+[
+"从开头开始，一直读到最后，然后停下来。",
+142,
+"2027-01-08"
+],
+[
+"子曰：“温故而知新，可以为师矣。”",
+12,
+"2027-01-11"
+]
+],
+"diary": [
+"今天下了初雪。和猫坐在窗边，翻开昨天买的书，一直读到咖啡变凉。",
+"在公园长椅上又读了一章。"
+],
+"two": [
+"这是今天来我们家的猫，名字你来取！",
+"叫拿铁怎么样？周末我去看它。"
+],
+"name": "小雨",
+"page": {
+"a": [
+"子曰：“学而时习之，不亦说乎？有朋自远方来，不亦乐乎？人不知而不愠，不亦君子乎？”"
+],
+"q": "子曰：“温故而知新，可以为师矣。”",
+"b": [
+"子曰：“学而不思则罔，思而不学则殆。”",
+"子曰：“由！诲女知之乎！知之为知之，不知为不知，是知也。”"
+],
+"p": 12
+},
+"bento": {
+"looks": [
+"浅色",
+"深色",
+"木质"
+],
+"icons": "11种图标颜色",
+"langs": "45种语言",
+"noacc": "无需账号",
+"noad": "没有广告",
+"local": "只存在手机里"
+}
+},
+"zh-Hant": {
+"h": [
+"我的書架\n放進手機",
+"每本書\n都有自己的顏色",
+"書架\n隨你喜好",
+"喜歡的句子\n用螢光筆劃下",
+"每天一頁\n日記本",
+"用AirDrop\n交換日記",
+"封面\n隨心設計",
+"掃描條碼\n實際大小上架",
+"讀過的書\n都在月曆上",
+"書和日記\n放在一起"
+],
+"s": [
+"封面和書背，都是真實的樣子",
+"取出一本書，螢幕就染上封面的顏色",
+"27種花紋，顏色自己調",
+"拍下書頁，劃過句子，就變成文字",
+"最多365天，文字、繪畫、照片都能放",
+"傳送後插進對方的書架，只有你們倆能打開",
+"花紋、顏色、照片、繪畫",
+"每本書都是真實的高度和厚度",
+"讀完那天，封面留在月曆上",
+"沒有帳號，沒有廣告，只存在手機裡"
+],
+"designs": {
+"oak": "木紋",
+"najeon": "螺鈿",
+"marble": "大理石",
+"rattan": "藤編",
+"burl": "樹瘤紋",
+"tartan": "蘇格蘭格",
+"velvet": "天鵝絨",
+"terrazzo": "磨石子",
+"denim": "丹寧",
+"leopard": "豹紋",
+"floral": "花卉",
+"checker": "棋盤格",
+"houndstooth": "千鳥格",
+"croc": "鱷魚紋",
+"paisley": "佩斯利"
+},
+"t": {
+"snow": "雪后",
+"diary": "我們的日記"
+},
+"quotes": [
+[
+"一本書沒有圖畫也沒有對話，有什麼用呢？",
+9,
+"2027-01-03"
+],
+[
+"從開頭開始，一直讀到最後，然後停下來。",
+142,
+"2027-01-08"
+],
+[
+"子曰：「溫故而知新，可以為師矣。」",
+12,
+"2027-01-11"
+]
+],
+"diary": [
+"今天下了初雪。和貓坐在窗邊，翻開昨天買的書，一直讀到咖啡變涼。",
+"在公園長椅上又讀了一章。"
+],
+"two": [
+"這是今天來我們家的貓，名字你來取！",
+"叫拿鐵怎麼樣？週末我去看牠。"
+],
+"name": "小雨",
+"page": {
+"a": [
+"子曰：「學而時習之，不亦說乎？有朋自遠方來，不亦樂乎？人不知而不慍，不亦君子乎？」"
+],
+"q": "子曰：「溫故而知新，可以為師矣。」",
+"b": [
+"子曰：「學而不思則罔，思而不學則殆。」",
+"子曰：「由！誨女知之乎！知之為知之，不知為不知，是知也。」"
+],
+"p": 12
+},
+"bento": {
+"looks": [
+"淺色",
+"深色",
+"木質"
+],
+"icons": "11種圖示顏色",
+"langs": "45種語言",
+"noacc": "不需帳號",
+"noad": "沒有廣告",
+"local": "只存在手機裡"
+}
+},
+"es": {
+"h": [
+"Tu estantería,\nen el móvil",
+"Cada libro,\ncon su color",
+"Una estantería\na tu gusto",
+"Subraya\ntus frases favoritas",
+"Un diario,\nuna página al día",
+"Diarios compartidos\npor AirDrop",
+"Portadas\na tu manera",
+"Escanéalo.\nTamaño real en la estantería.",
+"Tus lecturas\nen el calendario",
+"Libros y diario\nen un solo lugar"
+],
+"s": [
+"Portadas y lomos, como los libros reales",
+"Saca un libro y la pantalla toma el color de su portada",
+"27 estampados y colores que ajustas tú",
+"Fotografía una página, subraya y guarda el texto",
+"Hasta 365 días de textos, dibujos y fotos",
+"Aparece en la otra estantería. Solo dos personas pueden abrirlo",
+"Estampados, colores, fotos, dibujos",
+"Cada libro con su altura y su grosor",
+"La portada queda en el día en que lo terminas",
+"Sin cuenta, sin anuncios, solo en tu teléfono"
+],
+"designs": {
+"oak": "Veta de madera",
+"najeon": "Nácar",
+"marble": "Mármol",
+"rattan": "Ratán",
+"burl": "Raíz",
+"tartan": "Tartán",
+"velvet": "Terciopelo",
+"terrazzo": "Terrazo",
+"denim": "Vaquero",
+"leopard": "Leopardo",
+"floral": "Floral",
+"checker": "Tablero",
+"houndstooth": "Pata de gallo",
+"croc": "Cocodrilo",
+"paisley": "Cachemir"
+},
+"t": {
+"snow": "La reina de las nieves",
+"diary": "Nuestro diario"
+},
+"quotes": [
+[
+"¿De qué sirve un libro sin dibujos ni diálogos?",
+9,
+"2027-01-03"
+],
+[
+"Empieza por el principio y sigue hasta llegar al final: entonces, para.",
+142,
+"2027-01-08"
+],
+[
+"En un lugar de la Mancha, de cuyo nombre no quiero acordarme...",
+11,
+"2027-01-11"
+]
+],
+"diary": [
+"Hoy cayó la primera nieve. Me senté con el gato junto a la ventana y leí el libro de ayer hasta que se enfrió el café.",
+"Otro capítulo en el banco del parque."
+],
+"two": [
+"Este gato llegó hoy a casa. ¡Ponle tú el nombre!",
+"¿Qué tal Latte?"
+],
+"name": "Lucía",
+"page": {
+"a": [],
+"q": "En un lugar de la Mancha, de cuyo nombre no quiero acordarme,",
+"b": [
+"no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor. Una olla de algo más vaca que carnero, salpicón las más noches, duelos y quebrantos los sábados, lantejas los viernes, algún palomino de añadidura los domingos, consumían las tres partes de su hacienda."
+],
+"p": 11,
+"run": true
+},
+"bento": {
+"looks": [
+"Claro",
+"Oscuro",
+"Madera"
+],
+"icons": "11 colores de icono",
+"langs": "45 idiomas",
+"noacc": "Sin cuenta",
+"noad": "Sin anuncios",
+"local": "Solo en tu teléfono"
+}
+},
+"fr": {
+"h": [
+"Votre bibliothèque,\ndans le téléphone",
+"Chaque livre,\nsa couleur",
+"Une bibliothèque\nà votre goût",
+"Surlignez\nvos phrases préférées",
+"Un journal,\nune page par jour",
+"Un journal à deux\npar AirDrop",
+"Des couvertures\nà votre image",
+"Scannez.\nTaille réelle sur l’étagère.",
+"Vos lectures\nau calendrier",
+"Livres et journal\nau même endroit"
+],
+"s": [
+"Couvertures et dos comme les vrais livres",
+"Sortez un livre, l’écran prend la couleur de sa couverture",
+"27 motifs, des couleurs à régler vous-même",
+"Photographiez une page, surlignez, gardez le texte",
+"Jusqu’à 365 jours de textes, dessins et photos",
+"Il se range chez l’autre. Vous seuls pouvez l’ouvrir",
+"Motifs, couleurs, photos, dessins",
+"Chaque livre à sa hauteur et son épaisseur",
+"La couverture reste au jour où vous l’avez fini",
+"Sans compte, sans pub, seulement sur votre iPhone"
+],
+"designs": {
+"oak": "Fil du bois",
+"najeon": "Nacre",
+"marble": "Marbre",
+"rattan": "Rotin",
+"burl": "Loupe",
+"tartan": "Tartan",
+"velvet": "Velours",
+"terrazzo": "Terrazzo",
+"denim": "Denim",
+"leopard": "Léopard",
+"floral": "Floral",
+"checker": "Damier",
+"houndstooth": "Pied-de-poule",
+"croc": "Crocodile",
+"paisley": "Cachemire"
+},
+"t": {
+"snow": "La Reine des neiges",
+"diary": "Notre journal"
+},
+"quotes": [
+[
+"À quoi bon un livre sans images ni dialogues ?",
+9,
+"2027-01-03"
+],
+[
+"Commencez au commencement et continuez jusqu’à la fin ; là, arrêtez-vous.",
+142,
+"2027-01-08"
+],
+[
+"Longtemps, je me suis couché de bonne heure.",
+9,
+"2027-01-11"
+]
+],
+"diary": [
+"Première neige aujourd’hui. Assis à la fenêtre avec le chat, j’ai lu le livre d’hier jusqu’à ce que le café refroidisse.",
+"Encore un chapitre sur le banc du parc."
+],
+"two": [
+"Voici le chat arrivé chez nous aujourd’hui. À toi de le nommer !",
+"Pourquoi pas Latte ?"
+],
+"name": "Léa",
+"page": {
+"a": [],
+"q": "Longtemps, je me suis couché de bonne heure.",
+"b": [
+"Parfois, à peine ma bougie éteinte, mes yeux se fermaient si vite que je n’avais pas le temps de me dire : « Je m’endors. » Et, une demi-heure après, la pensée qu’il était temps de chercher le sommeil m’éveillait ; je voulais poser le volume que je croyais avoir encore dans les mains et souffler ma lumière."
+],
+"p": 9
+},
+"bento": {
+"looks": [
+"Clair",
+"Sombre",
+"Bois"
+],
+"icons": "11 couleurs d’icône",
+"langs": "45 langues",
+"noacc": "Sans compte",
+"noad": "Sans publicité",
+"local": "Sur votre iPhone"
+}
+},
+"de": {
+"h": [
+"Dein Bücherregal\nauf dem Handy",
+"Jedes Buch\nin seiner Farbe",
+"Ein Regal\nnach Maß",
+"Lieblingssätze\nmarkieren",
+"Ein Tagebuch,\njeden Tag eine Seite",
+"Tauschtagebuch\nper AirDrop",
+"Einbände,\nwie du willst",
+"Scannen.\nIn echter Größe im Regal.",
+"Gelesenes\nim Kalender",
+"Bücher und Tagebuch\nan einem Ort"
+],
+"s": [
+"Cover und Rücken wie beim echten Buch",
+"Nimm ein Buch heraus und alles färbt sich wie sein Cover",
+"27 Muster, Farben stellst du selbst ein",
+"Seite fotografieren, Zeile markieren, Text behalten",
+"Bis zu 365 Tage mit Text, Bildern und Fotos",
+"Es landet im Regal des anderen. Nur ihr zwei könnt es öffnen",
+"Muster, Farben, Fotos, Zeichnungen",
+"Jedes Buch in seiner Höhe und Dicke",
+"Das Cover bleibt an dem Tag, an dem du fertig bist",
+"Kein Konto, keine Werbung, nur auf deinem iPhone"
+],
+"designs": {
+"oak": "Maserung",
+"najeon": "Perlmutt",
+"marble": "Marmor",
+"rattan": "Rattan",
+"burl": "Wurzelholz",
+"tartan": "Tartan",
+"velvet": "Samt",
+"terrazzo": "Terrazzo",
+"denim": "Denim",
+"leopard": "Leopard",
+"floral": "Blumen",
+"checker": "Schachbrett",
+"houndstooth": "Hahnentritt",
+"croc": "Krokodil",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "Die Schneekönigin",
+"diary": "Unser Tagebuch"
+},
+"quotes": [
+[
+"Was nützt ein Buch ohne Bilder und Gespräche?",
+9,
+"2027-01-03"
+],
+[
+"Fang am Anfang an und lies bis zum Ende: Dann hör auf.",
+142,
+"2027-01-08"
+],
+[
+"Eine wunderbare Heiterkeit hat meine ganze Seele eingenommen, gleich den süßen Frühlingsmorgen, die ich mit ganzem Herzen genieße.",
+7,
+"2027-01-11"
+]
+],
+"diary": [
+"Heute der erste Schnee. Mit der Katze am Fenster das Buch von gestern gelesen, bis der Kaffee kalt war.",
+"Noch ein Kapitel auf der Parkbank."
+],
+"two": [
+"Diese Katze ist heute bei uns eingezogen. Du gibst ihr den Namen!",
+"Wie wäre Latte?"
+],
+"name": "Mia",
+"page": {
+"a": [
+"Am 10. Mai."
+],
+"q": "Eine wunderbare Heiterkeit hat meine ganze Seele eingenommen, gleich den süßen Frühlingsmorgen, die ich mit ganzem Herzen genieße.",
+"b": [
+"Ich bin allein und freue mich meines Lebens in dieser Gegend, die für solche Seelen geschaffen ist wie die meine. Ich bin so glücklich, mein Bester, so ganz in dem Gefühle von ruhigem Dasein versunken, daß meine Kunst darunter leidet."
+],
+"p": 7
+},
+"bento": {
+"looks": [
+"Hell",
+"Dunkel",
+"Holz"
+],
+"icons": "11 Symbolfarben",
+"langs": "45 Sprachen",
+"noacc": "Kein Konto",
+"noad": "Keine Werbung",
+"local": "Nur auf deinem iPhone"
+}
+},
+"it": {
+"h": [
+"La tua libreria,\nsul telefono",
+"Ogni libro\ncon il suo colore",
+"Una libreria\nsu misura",
+"Evidenzia\nle frasi che ami",
+"Un diario,\nuna pagina al giorno",
+"Un diario in due\ncon AirDrop",
+"Copertine\na modo tuo",
+"Scansiona.\nGrandezza reale in libreria.",
+"Le tue letture\nsul calendario",
+"Libri e diario\nin un solo posto"
+],
+"s": [
+"Copertine e dorsi come i libri veri",
+"Prendi un libro e lo schermo si tinge della sua copertina",
+"27 motivi e colori da regolare",
+"Fotografa la pagina, evidenzia e tieni il testo",
+"Fino a 365 giorni di testi, disegni e foto",
+"Finisce sulla sua libreria. Solo voi due potete aprirlo",
+"Motivi, colori, foto, disegni",
+"Ogni libro con la sua altezza e il suo spessore",
+"La copertina resta nel giorno in cui lo finisci",
+"Niente account, niente pubblicità, solo sul tuo iPhone"
+],
+"designs": {
+"oak": "Venatura",
+"najeon": "Madreperla",
+"marble": "Marmo",
+"rattan": "Rattan",
+"burl": "Radica",
+"tartan": "Tartan",
+"velvet": "Velluto",
+"terrazzo": "Terrazzo",
+"denim": "Denim",
+"leopard": "Leopardo",
+"floral": "Floreale",
+"checker": "Scacchiera",
+"houndstooth": "Pied de poule",
+"croc": "Coccodrillo",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "La regina della neve",
+"diary": "Il nostro diario"
+},
+"quotes": [
+[
+"A che serve un libro senza figure né dialoghi?",
+9,
+"2027-01-03"
+],
+[
+"Comincia dal principio e va’ avanti fino alla fine: poi fermati.",
+142,
+"2027-01-08"
+],
+[
+"C’era una volta un pezzo di legno.",
+5,
+"2027-01-11"
+]
+],
+"diary": [
+"Oggi la prima neve. Io e il gatto alla finestra, con il libro di ieri, finché il caffè si è raffreddato.",
+"Un altro capitolo sulla panchina."
+],
+"two": [
+"Questo gatto è arrivato oggi da noi. Il nome lo scegli tu!",
+"Che ne dici di Latte?"
+],
+"name": "Giulia",
+"page": {
+"a": [
+"— C’era una volta…",
+"— Un re! — diranno subito i miei piccoli lettori.",
+"— No, ragazzi, avete sbagliato."
+],
+"q": "C’era una volta un pezzo di legno.",
+"b": [
+"Non era un legno di lusso, ma un semplice pezzo da catasta, di quelli che d’inverno si mettono nelle stufe e nei caminetti per accendere il fuoco e per riscaldare le stanze.",
+"Non so come andasse, ma il fatto gli è che un bel giorno questo pezzo di legno capitò nella bottega di un vecchio falegname, il quale aveva nome mastr’Antonio."
+],
+"p": 5
+},
+"bento": {
+"looks": [
+"Chiaro",
+"Scuro",
+"Legno"
+],
+"icons": "11 colori per l’icona",
+"langs": "45 lingue",
+"noacc": "Nessun account",
+"noad": "Nessuna pubblicità",
+"local": "Solo sul tuo iPhone"
+}
+},
+"pt-BR": {
+"h": [
+"Sua estante,\nno celular",
+"Cada livro\nna sua cor",
+"Uma estante\ndo seu jeito",
+"Destaque\nas frases que você ama",
+"Um diário,\numa página por dia",
+"Diário a dois\npor AirDrop",
+"Capas\ndo seu jeito",
+"Escaneie.\nTamanho real na estante.",
+"Suas leituras\nno calendário",
+"Livros e diário\nnum só lugar"
+],
+"s": [
+"Capas e lombadas como as dos livros reais",
+"Pegue um livro e a tela ganha a cor da capa",
+"27 estampas e cores que você ajusta",
+"Fotografe a página, grife e guarde o texto",
+"Até 365 dias de textos, desenhos e fotos",
+"Ele aparece na estante da outra pessoa. Só vocês dois abrem",
+"Estampas, cores, fotos, desenhos",
+"Cada livro com sua altura e espessura",
+"A capa fica no dia em que você terminou",
+"Sem conta, sem anúncios, só no seu iPhone"
+],
+"designs": {
+"oak": "Veio da madeira",
+"najeon": "Madrepérola",
+"marble": "Mármore",
+"rattan": "Rattan",
+"burl": "Raiz",
+"tartan": "Tartan",
+"velvet": "Veludo",
+"terrazzo": "Granilite",
+"denim": "Jeans",
+"leopard": "Leopardo",
+"floral": "Floral",
+"checker": "Xadrez",
+"houndstooth": "Pied de poule",
+"croc": "Crocodilo",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "A Rainha da Neve",
+"diary": "Nosso diário"
+},
+"quotes": [
+[
+"De que serve um livro sem figuras nem conversas?",
+9,
+"2027-01-03"
+],
+[
+"Comece pelo começo e siga até chegar ao fim: então pare.",
+142,
+"2027-01-08"
+],
+[
+"Cumprimentou-me, sentou-se ao pé de mim, falou da lua e dos ministros, e acabou recitando-me versos.",
+7,
+"2027-01-11"
+]
+],
+"diary": [
+"Hoje caiu a primeira neve. Fiquei com o gato na janela, lendo o livro de ontem até o café esfriar.",
+"Mais um capítulo no banco do parque."
+],
+"two": [
+"Este gato chegou hoje em casa. Você escolhe o nome!",
+"Que tal Latte?"
+],
+"name": "Ana",
+"page": {
+"a": [
+"Uma noite destas, vindo da cidade para o Engenho Novo, encontrei no trem da Central um rapaz aqui do bairro, que eu conheço de vista e de chapéu."
+],
+"q": "Cumprimentou-me, sentou-se ao pé de mim, falou da lua e dos ministros, e acabou recitando-me versos.",
+"b": [
+"A viagem era curta, e os versos pode ser que não fossem inteiramente maus."
+],
+"p": 7
+},
+"bento": {
+"looks": [
+"Claro",
+"Escuro",
+"Madeira"
+],
+"icons": "11 cores de ícone",
+"langs": "45 idiomas",
+"noacc": "Sem conta",
+"noad": "Sem anúncios",
+"local": "Só no seu iPhone"
+}
+},
+"pt-PT": {
+"h": [
+"A sua estante,\nno telemóvel",
+"Cada livro\nna sua cor",
+"Uma estante\nao seu gosto",
+"Destaque\nas frases que adora",
+"Um diário,\numa página por dia",
+"Diário a dois\npor AirDrop",
+"Capas\nà sua maneira",
+"Digitalize.\nTamanho real na estante.",
+"As suas leituras\nno calendário",
+"Livros e diário\nnum só lugar"
+],
+"s": [
+"Capas e lombadas como as dos livros reais",
+"Tire um livro e o ecrã ganha a cor da capa",
+"27 padrões e cores que ajusta a gosto",
+"Fotografe a página, sublinhe e guarde o texto",
+"Até 365 dias de textos, desenhos e fotos",
+"Aparece na estante da outra pessoa. Só os dois o podem abrir",
+"Padrões, cores, fotos, desenhos",
+"Cada livro com a sua altura e espessura",
+"A capa fica no dia em que o terminou",
+"Sem conta, sem anúncios, só no seu iPhone"
+],
+"designs": {
+"oak": "Veio da madeira",
+"najeon": "Madrepérola",
+"marble": "Mármore",
+"rattan": "Rattan",
+"burl": "Raiz",
+"tartan": "Tartan",
+"velvet": "Veludo",
+"terrazzo": "Terrazzo",
+"denim": "Ganga",
+"leopard": "Leopardo",
+"floral": "Floral",
+"checker": "Xadrez",
+"houndstooth": "Pied de poule",
+"croc": "Crocodilo",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "A Rainha da Neve",
+"diary": "O nosso diário"
+},
+"quotes": [
+[
+"Para que serve um livro sem imagens nem conversas?",
+9,
+"2027-01-03"
+],
+[
+"Comece pelo princípio e siga até ao fim: então pare.",
+142,
+"2027-01-08"
+],
+[
+"Todos os seres humanos nascem livres e iguais em dignidade e em direitos.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"Hoje caiu a primeira neve. Fiquei com o gato à janela, a ler o livro de ontem até o café arrefecer.",
+"Mais um capítulo no banco do parque."
+],
+"two": [
+"Este gato chegou hoje a nossa casa. Escolhe tu o nome!",
+"Que tal Latte?"
+],
+"name": "Ana",
+"page": {
+"h": "Artigo 1.º",
+"a": [],
+"q": "Todos os seres humanos nascem livres e iguais em dignidade e em direitos.",
+"b": [
+"Dotados de razão e de consciência, devem agir uns para com os outros em espírito de fraternidade.",
+"Todos os seres humanos podem invocar os direitos e as liberdades proclamados na presente Declaração, sem distinção alguma, nomeadamente de raça, de cor, de sexo, de língua, de religião, de opinião política ou outra, de origem nacional ou social, de fortuna, de nascimento ou de qualquer outra situação."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Claro",
+"Escuro",
+"Madeira"
+],
+"icons": "11 cores de ícone",
+"langs": "45 idiomas",
+"noacc": "Sem conta",
+"noad": "Sem anúncios",
+"local": "Só no seu iPhone"
+}
+},
+"nl": {
+"h": [
+"Jouw boekenkast,\nop je telefoon",
+"Elk boek\nin zijn eigen kleur",
+"Een boekenkast\nnaar jouw smaak",
+"Markeer\nje favoriete zinnen",
+"Een dagboek,\nelke dag een pagina",
+"Dagboek ruilen\nvia AirDrop",
+"Omslagen\nzoals jij wilt",
+"Scan het.\nWare grootte in de kast.",
+"Gelezen boeken\nop de kalender",
+"Boeken en dagboek\nop één plek"
+],
+"s": [
+"Omslag en rug zoals bij het echte boek",
+"Pak een boek en het scherm krijgt de kleur van de omslag",
+"27 patronen, kleuren stel je zelf in",
+"Fotografeer een pagina, markeer en bewaar de tekst",
+"Tot 365 dagen met tekst, tekeningen en foto’s",
+"Het komt in de kast van de ander. Alleen jullie twee openen het",
+"Patronen, kleuren, foto’s, tekeningen",
+"Elk boek in zijn eigen hoogte en dikte",
+"De omslag blijft staan op de dag dat je het uit had",
+"Geen account, geen reclame, alleen op je iPhone"
+],
+"designs": {
+"oak": "Houtnerf",
+"najeon": "Parelmoer",
+"marble": "Marmer",
+"rattan": "Rotan",
+"burl": "Wortelhout",
+"tartan": "Tartan",
+"velvet": "Fluweel",
+"terrazzo": "Terrazzo",
+"denim": "Denim",
+"leopard": "Luipaard",
+"floral": "Bloemen",
+"checker": "Schaakbord",
+"houndstooth": "Pied-de-poule",
+"croc": "Krokodil",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "De Sneeuwkoningin",
+"diary": "Ons dagboek"
+},
+"quotes": [
+[
+"Wat heb je aan een boek zonder plaatjes of gesprekken?",
+9,
+"2027-01-03"
+],
+[
+"Begin bij het begin en ga door tot het eind: stop dan.",
+142,
+"2027-01-08"
+],
+[
+"Alle mensen worden vrij en gelijk in waardigheid en rechten geboren.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"Vandaag de eerste sneeuw. Met de kat bij het raam het boek van gisteren gelezen tot de koffie koud was.",
+"Nog een hoofdstuk op het bankje."
+],
+"two": [
+"Deze kat woont sinds vandaag bij ons. Jij mag de naam kiezen!",
+"Wat dacht je van Latte?"
+],
+"name": "Emma",
+"page": {
+"h": "Artikel 1",
+"a": [],
+"q": "Alle mensen worden vrij en gelijk in waardigheid en rechten geboren.",
+"b": [
+"Zij zijn begiftigd met verstand en geweten, en behoren zich jegens elkander in een geest van broederschap te gedragen.",
+"Een ieder heeft aanspraak op alle rechten en vrijheden, in deze Verklaring opgesomd, zonder enig onderscheid van welke aard ook, zoals ras, kleur, geslacht, taal, godsdienst, politieke of andere overtuiging, nationale of maatschappelijke afkomst, eigendom, geboorte of andere status."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Licht",
+"Donker",
+"Hout"
+],
+"icons": "11 icoonkleuren",
+"langs": "45 talen",
+"noacc": "Geen account",
+"noad": "Geen reclame",
+"local": "Alleen op je iPhone"
+}
+},
+"ru": {
+"h": [
+"Ваша книжная полка\nв телефоне",
+"Каждая книга\nв своём цвете",
+"Полка\nпо вашему вкусу",
+"Выделяйте\nлюбимые фразы",
+"Дневник:\nстраница в день",
+"Дневник на двоих\nчерез AirDrop",
+"Обложки\nкакие хотите",
+"Сканируйте.\nРеальный размер на полке.",
+"Прочитанное\nв календаре",
+"Книги и дневник\nв одном месте"
+],
+"s": [
+"Обложки и корешки как у настоящих книг",
+"Достаньте книгу, и экран примет цвет её обложки",
+"27 узоров, цвета настраиваете сами",
+"Снимите страницу, проведите по строке, текст сохранится",
+"До 365 дней: текст, рисунки и фото",
+"Он встанет на полку друга. Открыть могут только двое",
+"Узоры, цвета, фото, рисунки",
+"Каждая книга своей высоты и толщины",
+"Обложка остаётся в день, когда вы дочитали",
+"Без аккаунта, без рекламы, только на вашем iPhone"
+],
+"designs": {
+"oak": "Текстура дерева",
+"najeon": "Перламутр",
+"marble": "Мрамор",
+"rattan": "Ротанг",
+"burl": "Кап",
+"tartan": "Тартан",
+"velvet": "Бархат",
+"terrazzo": "Терраццо",
+"denim": "Деним",
+"leopard": "Леопард",
+"floral": "Цветы",
+"checker": "Шахматы",
+"houndstooth": "Гусиная лапка",
+"croc": "Крокодил",
+"paisley": "Пейсли"
+},
+"t": {
+"snow": "Снежная королева",
+"diary": "Наш дневник"
+},
+"quotes": [
+[
+"Что толку в книжке без картинок и разговоров?",
+9,
+"2027-01-03"
+],
+[
+"Начни с начала и продолжай, пока не дойдёшь до конца. Тогда остановись.",
+142,
+"2027-01-08"
+],
+[
+"Говорили, что на набережной появилось новое лицо: дама с собачкой.",
+5,
+"2027-01-11"
+]
+],
+"diary": [
+"Сегодня первый снег. Сидели с котом у окна и читали вчерашнюю книгу, пока не остыл кофе.",
+"Ещё глава на скамейке в парке."
+],
+"two": [
+"Этот кот сегодня поселился у нас. Имя придумай ты!",
+"Может, Латте?"
+],
+"name": "Аня",
+"page": {
+"a": [],
+"q": "Говорили, что на набережной появилось новое лицо: дама с собачкой.",
+"b": [
+"Дмитрий Дмитрич Гуров, проживший в Ялте уже две недели и привыкший тут, тоже стал интересоваться новыми лицами. Сидя в павильоне у Верне, он видел, как по набережной прошла молодая дама, невысокого роста блондинка, в берете; за нею бежал белый шпиц."
+],
+"p": 5
+},
+"bento": {
+"looks": [
+"Светлое",
+"Тёмное",
+"Дерево"
+],
+"icons": "11 цветов значка",
+"langs": "45 языков",
+"noacc": "Без аккаунта",
+"noad": "Без рекламы",
+"local": "Только на iPhone"
+}
+},
+"uk": {
+"h": [
+"Ваша книжкова\nполиця в телефоні",
+"Кожна книга\nу своєму кольорі",
+"Полиця\nна ваш смак",
+"Виділяйте\nулюблені фрази",
+"Щоденник:\nсторінка на день",
+"Щоденник на двох\nчерез AirDrop",
+"Обкладинки\nякі забажаєте",
+"Скануйте.\nРеальний розмір на полиці.",
+"Прочитане\nв календарі",
+"Книги й щоденник\nв одному місці"
+],
+"s": [
+"Обкладинки й корінці як у справжніх книг",
+"Візьміть книгу, і екран набуде кольору обкладинки",
+"27 візерунків, кольори налаштовуєте самі",
+"Зніміть сторінку, проведіть по рядку, текст збережеться",
+"До 365 днів: текст, малюнки та фото",
+"Він стане на полицю друга. Відкрити можуть лише двоє",
+"Візерунки, кольори, фото, малюнки",
+"Кожна книга своєї висоти й товщини",
+"Обкладинка лишається в день, коли ви дочитали",
+"Без акаунта, без реклами, лише на вашому iPhone"
+],
+"designs": {
+"oak": "Текстура дерева",
+"najeon": "Перламутр",
+"marble": "Мармур",
+"rattan": "Ротанг",
+"burl": "Кап",
+"tartan": "Тартан",
+"velvet": "Оксамит",
+"terrazzo": "Терацо",
+"denim": "Денім",
+"leopard": "Леопард",
+"floral": "Квіти",
+"checker": "Шахівниця",
+"houndstooth": "Гусяча лапка",
+"croc": "Крокодил",
+"paisley": "Пейслі"
+},
+"t": {
+"snow": "Снігова королева",
+"diary": "Наш щоденник"
+},
+"quotes": [
+[
+"Навіщо книжка без малюнків і розмов?",
+9,
+"2027-01-03"
+],
+[
+"Почни з початку й читай, доки не дійдеш до кінця. Тоді спинися.",
+142,
+"2027-01-08"
+],
+[
+"Всі люди народжуються вільними і рівними у своїй гідності та правах.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"Сьогодні перший сніг. Ми з котом сиділи біля вікна й читали вчорашню книгу, доки не вистигла кава.",
+"Ще розділ на лавці в парку."
+],
+"two": [
+"Цей кіт сьогодні оселився в нас. Ім’я вигадай ти!",
+"Може, Лате?"
+],
+"name": "Оля",
+"page": {
+"h": "Стаття 1.",
+"a": [],
+"q": "Всі люди народжуються вільними і рівними у своїй гідності та правах.",
+"b": [
+"Вони наділені розумом і совістю і повинні діяти у відношенні один до одного в дусі братерства.",
+"Кожна людина повинна мати всі права і всі свободи, проголошені цією Декларацією, незалежно від раси, кольору шкіри, статі, мови, релігії, політичних або інших переконань, національного чи соціального походження, майнового, станового або іншого становища."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Світле",
+"Темне",
+"Дерево"
+],
+"icons": "11 кольорів значка",
+"langs": "45 мов",
+"noacc": "Без акаунта",
+"noad": "Без реклами",
+"local": "Лише на iPhone"
+}
+},
+"pl": {
+"h": [
+"Twoja półka\nw telefonie",
+"Każda książka\nw swoim kolorze",
+"Regał\nw twoim guście",
+"Zakreślaj\nulubione zdania",
+"Dziennik,\nstrona dziennie",
+"Pamiętnik na dwoje\nprzez AirDrop",
+"Okładki\npo twojemu",
+"Zeskanuj.\nPrawdziwy rozmiar na półce.",
+"Przeczytane\nw kalendarzu",
+"Książki i dziennik\nw jednym miejscu"
+],
+"s": [
+"Okładki i grzbiety jak w prawdziwych książkach",
+"Wyjmij książkę, a ekran przybierze kolor okładki",
+"27 wzorów, kolory ustawiasz sam",
+"Zrób zdjęcie strony, zaznacz wers, zachowaj tekst",
+"Do 365 dni: tekst, rysunki i zdjęcia",
+"Trafia na półkę drugiej osoby. Otworzycie go tylko wy",
+"Wzory, kolory, zdjęcia, rysunki",
+"Każda książka ma swoją wysokość i grubość",
+"Okładka zostaje w dniu, w którym skończysz",
+"Bez konta, bez reklam, tylko na twoim iPhonie"
+],
+"designs": {
+"oak": "Słoje",
+"najeon": "Masa perłowa",
+"marble": "Marmur",
+"rattan": "Rattan",
+"burl": "Czeczota",
+"tartan": "Tartan",
+"velvet": "Aksamit",
+"terrazzo": "Lastryko",
+"denim": "Dżins",
+"leopard": "Lampart",
+"floral": "Kwiaty",
+"checker": "Szachownica",
+"houndstooth": "Pepitka",
+"croc": "Krokodyl",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "Królowa Śniegu",
+"diary": "Nasz dziennik"
+},
+"quotes": [
+[
+"Co komu po książce bez obrazków i rozmów?",
+9,
+"2027-01-03"
+],
+[
+"Zacznij od początku i czytaj, aż dojdziesz do końca. Wtedy przestań.",
+142,
+"2027-01-08"
+],
+[
+"Wszyscy ludzie rodzą się wolni i równi pod względem swej godności i swych praw.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"Dziś spadł pierwszy śnieg. Siedziałam z kotem przy oknie i czytałam, aż wystygła kawa.",
+"Jeszcze rozdział na ławce w parku."
+],
+"two": [
+"Ten kot dziś u nas zamieszkał. Imię wybierz ty!",
+"Może Latte?"
+],
+"name": "Ola",
+"page": {
+"h": "Artykuł 1",
+"a": [],
+"q": "Wszyscy ludzie rodzą się wolni i równi pod względem swej godności i swych praw.",
+"b": [
+"Są oni obdarzeni rozumem i sumieniem i powinni postępować wobec innych w duchu braterstwa.",
+"Każdy człowiek posiada wszystkie prawa i wolności zawarte w niniejszej Deklaracji bez względu na jakiekolwiek różnice rasy, koloru, płci, języka, wyznania, poglądów politycznych i innych, narodowości, pochodzenia społecznego, majątku, urodzenia lub jakiegokolwiek innego stanu."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Jasny",
+"Ciemny",
+"Drewno"
+],
+"icons": "11 kolorów ikony",
+"langs": "45 języków",
+"noacc": "Bez konta",
+"noad": "Bez reklam",
+"local": "Tylko na iPhonie"
+}
+},
+"cs": {
+"h": [
+"Vaše knihovna\nv telefonu",
+"Každá kniha\nve své barvě",
+"Knihovna\npodle vás",
+"Zvýrazněte\noblíbené věty",
+"Deník,\nstránka denně",
+"Deník pro dva\npřes AirDrop",
+"Obálky\npodle vás",
+"Naskenujte.\nSkutečná velikost v polici.",
+"Přečtené knihy\nv kalendáři",
+"Knihy a deník\nna jednom místě"
+],
+"s": [
+"Obálky a hřbety jako u skutečných knih",
+"Vyndejte knihu a obrazovka získá barvu obálky",
+"27 vzorů, barvy si nastavíte sami",
+"Vyfoťte stránku, přejeďte větu a text zůstane",
+"Až 365 dní textu, kreseb a fotek",
+"Objeví se v knihovně toho druhého. Otevřete ho jen vy dva",
+"Vzory, barvy, fotky, kresby",
+"Každá kniha má svou výšku i tloušťku",
+"Obálka zůstane u dne, kdy jste dočetli",
+"Bez účtu, bez reklam, jen ve vašem iPhonu"
+],
+"designs": {
+"oak": "Kresba dřeva",
+"najeon": "Perleť",
+"marble": "Mramor",
+"rattan": "Ratan",
+"burl": "Kořenice",
+"tartan": "Tartan",
+"velvet": "Samet",
+"terrazzo": "Teraco",
+"denim": "Džínovina",
+"leopard": "Leopard",
+"floral": "Květiny",
+"checker": "Šachovnice",
+"houndstooth": "Kohoutí stopa",
+"croc": "Krokodýl",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "Sněhová královna",
+"diary": "Náš deník"
+},
+"quotes": [
+[
+"K čemu je knížka bez obrázků a bez rozhovorů?",
+9,
+"2027-01-03"
+],
+[
+"Začni od začátku a čti, dokud nedojdeš na konec. Pak přestaň.",
+142,
+"2027-01-08"
+],
+[
+"Všichni lidé rodí se svobodní a sobě rovní co do důstojnosti a práv.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"Dnes napadl první sníh. Seděli jsme s kocourem u okna a četli, než vystydla káva.",
+"Ještě kapitola na lavičce v parku."
+],
+"two": [
+"Tenhle kocour se k nám dnes nastěhoval. Jméno vyber ty!",
+"Co třeba Latte?"
+],
+"name": "Jana",
+"page": {
+"h": "Článek 1",
+"a": [],
+"q": "Všichni lidé rodí se svobodní a sobě rovní co do důstojnosti a práv.",
+"b": [
+"Jsou nadáni rozumem a svědomím a mají spolu jednat v duchu bratrství.",
+"Každý má všechna práva a všechny svobody, stanovené touto deklarací, bez jakéhokoli rozlišování, zejména podle rasy, barvy, pohlaví, jazyka, náboženství, politického nebo jiného smýšlení, národnostního nebo sociálního původu, majetku, rodu nebo jiného postavení."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Světlý",
+"Tmavý",
+"Dřevo"
+],
+"icons": "11 barev ikony",
+"langs": "45 jazyků",
+"noacc": "Bez účtu",
+"noad": "Bez reklam",
+"local": "Jen ve vašem iPhonu"
+}
+},
+"sk": {
+"h": [
+"Vaša knižnica\nv telefóne",
+"Každá kniha\nvo svojej farbe",
+"Knižnica\npodľa vás",
+"Zvýraznite\nobľúbené vety",
+"Denník,\nstránka denne",
+"Denník pre dvoch\ncez AirDrop",
+"Obálky\npodľa vás",
+"Naskenujte.\nSkutočná veľkosť v polici.",
+"Prečítané knihy\nv kalendári",
+"Knihy a denník\nna jednom mieste"
+],
+"s": [
+"Obálky a chrbty ako pri skutočných knihách",
+"Vyberte knihu a obrazovka získa farbu obálky",
+"27 vzorov, farby si nastavíte sami",
+"Odfoťte stranu, prejdite po vete a text zostane",
+"Až 365 dní textu, kresieb a fotiek",
+"Objaví sa v knižnici toho druhého. Otvoríte ho len vy dvaja",
+"Vzory, farby, fotky, kresby",
+"Každá kniha má svoju výšku aj hrúbku",
+"Obálka zostane pri dni, keď ste dočítali",
+"Bez účtu, bez reklám, len vo vašom iPhone"
+],
+"designs": {
+"oak": "Kresba dreva",
+"najeon": "Perleť",
+"marble": "Mramor",
+"rattan": "Ratan",
+"burl": "Koreňovka",
+"tartan": "Tartan",
+"velvet": "Zamat",
+"terrazzo": "Terazzo",
+"denim": "Denim",
+"leopard": "Leopard",
+"floral": "Kvety",
+"checker": "Šachovnica",
+"houndstooth": "Kohútia stopa",
+"croc": "Krokodíl",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "Snehová kráľovná",
+"diary": "Náš denník"
+},
+"quotes": [
+[
+"Načo je kniha bez obrázkov a bez rozhovorov?",
+9,
+"2027-01-03"
+],
+[
+"Začni od začiatku a čítaj, kým neprídeš na koniec. Potom prestaň.",
+142,
+"2027-01-08"
+],
+[
+"Všetci ľudia sa rodia slobodní a sebe rovní, čo sa týka ich dostojnosti a práv.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"Dnes napadol prvý sneh. Sedeli sme s kocúrom pri okne a čítali, kým nevychladla káva.",
+"Ešte kapitola na lavičke v parku."
+],
+"two": [
+"Tento kocúr sa k nám dnes nasťahoval. Meno vyber ty!",
+"Čo tak Latte?"
+],
+"name": "Jana",
+"page": {
+"h": "Článok 1.",
+"a": [],
+"q": "Všetci ľudia sa rodia slobodní a sebe rovní, čo sa týka ich dostojnosti a práv.",
+"b": [
+"Sú obdarení rozumom a majú navzájom jednať v bratskom duchu.",
+"Každý má všetky práva a všetky slobody, vyhlášené v tejto deklarácii, bez hociakého rozlišovania najma pod ľa rasy, farby, pohlavia, jazyka, náboženstva, politického alebo iného smýšľania, národnostného alebo sociálného povodu, majetku, rodu alebo iného postavenia"
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Svetlý",
+"Tmavý",
+"Drevo"
+],
+"icons": "11 farieb ikony",
+"langs": "45 jazykov",
+"noacc": "Bez účtu",
+"noad": "Bez reklám",
+"local": "Len vo vašom iPhone"
+}
+},
+"hu": {
+"h": [
+"Könyvespolca\na telefonján",
+"Minden könyv\na maga színében",
+"Könyvespolc\nízlés szerint",
+"Emelje ki\nkedvenc mondatait",
+"Napló,\nnapi egy oldal",
+"Napló kettőnknek\nAirDroppal",
+"Borítók\nahogy tetszik",
+"Olvassa be.\nValódi méret a polcon.",
+"Olvasmányok\na naptárban",
+"Könyvek és napló\negy helyen"
+],
+"s": [
+"Borítók és gerincek, akár az igazi könyveken",
+"Vegyen le egy könyvet, és a képernyő a borító színét ölti",
+"27 minta, a színeket Ön állítja",
+"Fotózzon le egy oldalt, húzza ki a sort, a szöveg megmarad",
+"Akár 365 nap szöveggel, rajzzal, fotóval",
+"A másik polcára kerül. Csak ketten nyithatják meg",
+"Minták, színek, fotók, rajzok",
+"Minden könyv a saját magasságában és vastagságában",
+"A borító ott marad azon a napon, amikor kiolvasta",
+"Fiók nélkül, reklám nélkül, csak az iPhone-ján"
+],
+"designs": {
+"oak": "Faerezet",
+"najeon": "Gyöngyház",
+"marble": "Márvány",
+"rattan": "Rattan",
+"burl": "Gyökérfurnér",
+"tartan": "Skótkockás",
+"velvet": "Bársony",
+"terrazzo": "Terrazzo",
+"denim": "Farmer",
+"leopard": "Leopárd",
+"floral": "Virágos",
+"checker": "Sakktábla",
+"houndstooth": "Tyúklábmintás",
+"croc": "Krokodil",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "A Hókirálynő",
+"diary": "A mi naplónk"
+},
+"quotes": [
+[
+"Mit ér egy könyv képek és párbeszédek nélkül?",
+9,
+"2027-01-03"
+],
+[
+"Kezdd az elején, és folytasd, míg a végére nem érsz. Akkor állj meg.",
+142,
+"2027-01-08"
+],
+[
+"Minden emberi lény szabadon születik és egyenlő méltósága és joga van.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"Ma leesett az első hó. A cicával az ablaknál olvastunk, amíg ki nem hűlt a kávé.",
+"Még egy fejezet a parki padon."
+],
+"two": [
+"Ez a cica ma költözött hozzánk. A nevét te válaszd!",
+"Legyen Latte?"
+],
+"name": "Anna",
+"page": {
+"h": "1. cikk",
+"a": [],
+"q": "Minden emberi lény szabadon születik és egyenlő méltósága és joga van.",
+"b": [
+"Az emberek, ésszel és lelkiismerettel bírván, egymással szemben testvéri szellemben kell hogy viseltessenek.",
+"Mindenki, bármely megkülönböztetésre, nevezetesen fajra, színre, nemre, nyelvre, vallásra, politikai vagy bármely más véleményre, nemzeti vagy társadalmi eredetre, vagyonra, születésre, vagy bármely más körülményre való tekintet nélkül hivatkozhat a jelen Nyilatkozatban kinyilvánított összes jogokra és szabadságokra."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Világos",
+"Sötét",
+"Fa"
+],
+"icons": "11 ikonszín",
+"langs": "45 nyelv",
+"noacc": "Nincs fiók",
+"noad": "Nincs reklám",
+"local": "Csak az iPhone‑on"
+}
+},
+"ro": {
+"h": [
+"Biblioteca ta,\nîn telefon",
+"Fiecare carte\nîn culoarea ei",
+"O bibliotecă\npe gustul tău",
+"Subliniază\nfrazele preferate",
+"Un jurnal,\no pagină pe zi",
+"Jurnal în doi\nprin AirDrop",
+"Coperte\ncum vrei tu",
+"Scanează.\nMărime reală pe raft.",
+"Cărțile citite\nîn calendar",
+"Cărți și jurnal\nîntr-un singur loc"
+],
+"s": [
+"Coperte și cotoare ca la cărțile adevărate",
+"Scoți o carte și ecranul ia culoarea copertei",
+"27 de modele, culorile le reglezi tu",
+"Fotografiezi pagina, treci peste rând, textul rămâne",
+"Până la 365 de zile de text, desene și poze",
+"Apare în biblioteca celuilalt. Doar voi doi îl puteți deschide",
+"Modele, culori, fotografii, desene",
+"Fiecare carte cu înălțimea și grosimea ei",
+"Coperta rămâne în ziua în care ai terminat",
+"Fără cont, fără reclame, doar pe iPhone-ul tău"
+],
+"designs": {
+"oak": "Fibră de lemn",
+"najeon": "Sidef",
+"marble": "Marmură",
+"rattan": "Ratan",
+"burl": "Rădăcină",
+"tartan": "Tartan",
+"velvet": "Catifea",
+"terrazzo": "Terrazzo",
+"denim": "Denim",
+"leopard": "Leopard",
+"floral": "Flori",
+"checker": "Tablă de șah",
+"houndstooth": "Picior de cocoș",
+"croc": "Crocodil",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "Crăiasa Zăpezii",
+"diary": "Jurnalul nostru"
+},
+"quotes": [
+[
+"La ce bun o carte fără poze și fără dialoguri?",
+9,
+"2027-01-03"
+],
+[
+"Începe cu începutul și mergi până ajungi la sfârșit; atunci oprește-te.",
+142,
+"2027-01-08"
+],
+[
+"Toate ființele umane se nasc libere și egale în demnitate și în drepturi.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"Azi a căzut prima zăpadă. Am stat cu pisica la fereastră și am citit până s-a răcit cafeaua.",
+"Încă un capitol pe banca din parc."
+],
+"two": [
+"Pisica asta s-a mutat azi la noi. Tu îi alegi numele!",
+"Ce zici de Latte?"
+],
+"name": "Ana",
+"page": {
+"h": "Articolul 1",
+"a": [],
+"q": "Toate ființele umane se nasc libere și egale în demnitate și în drepturi.",
+"b": [
+"Ele sunt înzestrate cu rațiune și conștiință și trebuie să se comporte unele față de altele în spiritul fraternității.",
+"Fiecare om se poate prevala de toate drepturile și libertățile proclamate în prezenta Declarație fără niciun fel de deosebire ca, de pildă, deosebirea de rasă, culoare, sex, limbă, religie, opinie politică sau orice altă opinie, de origine națională sau socială, avere, naștere sau orice alte împrejurări."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Luminos",
+"Întunecat",
+"Lemn"
+],
+"icons": "11 culori de pictogramă",
+"langs": "45 de limbi",
+"noacc": "Fără cont",
+"noad": "Fără reclame",
+"local": "Doar pe iPhone"
+}
+},
+"hr": {
+"h": [
+"Vaša polica\nu telefonu",
+"Svaka knjiga\nu svojoj boji",
+"Polica\npo vašem ukusu",
+"Označite\nomiljene rečenice",
+"Dnevnik,\nstranica na dan",
+"Dnevnik za dvoje\npreko AirDropa",
+"Korice\npo želji",
+"Skenirajte.\nStvarna veličina na polici.",
+"Pročitano\nu kalendaru",
+"Knjige i dnevnik\nna jednom mjestu"
+],
+"s": [
+"Korice i hrbati kao kod pravih knjiga",
+"Izvadite knjigu i zaslon poprima boju korica",
+"27 uzoraka, boje podešavate sami",
+"Snimite stranicu, prijeđite preko retka, tekst ostaje",
+"Do 365 dana teksta, crteža i fotografija",
+"Stane na policu druge osobe. Otvarate ga samo vas dvoje",
+"Uzorci, boje, fotografije, crteži",
+"Svaka knjiga u svojoj visini i debljini",
+"Korice ostaju na danu kad ste je pročitali",
+"Bez računa, bez oglasa, samo na vašem iPhoneu"
+],
+"designs": {
+"oak": "Godovi",
+"najeon": "Sedef",
+"marble": "Mramor",
+"rattan": "Ratan",
+"burl": "Korijen drva",
+"tartan": "Tartan",
+"velvet": "Baršun",
+"terrazzo": "Teraco",
+"denim": "Traper",
+"leopard": "Leopard",
+"floral": "Cvjetni",
+"checker": "Šahovnica",
+"houndstooth": "Pepito",
+"croc": "Krokodil",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "Snježna kraljica",
+"diary": "Naš dnevnik"
+},
+"quotes": [
+[
+"Čemu knjiga bez slika i razgovora?",
+9,
+"2027-01-03"
+],
+[
+"Počni od početka i čitaj dok ne dođeš do kraja. Onda stani.",
+142,
+"2027-01-08"
+],
+[
+"Sva ljudska bića rađaju se slobodna i jednaka u dostojanstvu i pravima.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"Danas je pao prvi snijeg. Mačka i ja sjedile smo uz prozor i čitale dok se kava nije ohladila.",
+"Još jedno poglavlje na klupi."
+],
+"two": [
+"Ova se mačka danas doselila k nama. Ti joj daj ime!",
+"Može Latte?"
+],
+"name": "Ana",
+"page": {
+"h": "ČLANAK 1.",
+"a": [],
+"q": "Sva ljudska bića rađaju se slobodna i jednaka u dostojanstvu i pravima.",
+"b": [
+"Ona su obdarena razumom i sviješću i treba da jedno prema drugome postupaju u duhu bratstva.",
+"Svakome su dostupna sva prava i slobode navedene u ovoj Deklaraciji bez razlike bilo koje vrste, kao što su rasa, boja, spol, jezik, vjera, političko ili drugo mišljenje, nacionalno ili društveno porijeklo, imovina, rođenje ili drugi pravni položaj."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Svijetlo",
+"Tamno",
+"Drvo"
+],
+"icons": "11 boja ikone",
+"langs": "45 jezika",
+"noacc": "Bez računa",
+"noad": "Bez oglasa",
+"local": "Samo na iPhoneu"
+}
+},
+"sl": {
+"h": [
+"Vaša knjižna polica\nv telefonu",
+"Vsaka knjiga\nv svoji barvi",
+"Polica\npo vašem okusu",
+"Označite\nnajljubše povedi",
+"Dnevnik,\nstran na dan",
+"Dnevnik za dva\nprek AirDropa",
+"Platnice\npo vaši želji",
+"Preberite kodo.\nPrava velikost na polici.",
+"Prebrane knjige\nna koledarju",
+"Knjige in dnevnik\nna enem mestu"
+],
+"s": [
+"Platnice in hrbti kot pri pravih knjigah",
+"Vzemite knjigo in zaslon dobi barvo platnic",
+"27 vzorcev, barve nastavite sami",
+"Fotografirajte stran, potegnite čez vrstico, besedilo ostane",
+"Do 365 dni besedila, risb in fotografij",
+"Pristane na polici drugega. Odpreta ga samo vidva",
+"Vzorci, barve, fotografije, risbe",
+"Vsaka knjiga s svojo višino in debelino",
+"Platnice ostanejo na dnevu, ko ste jo prebrali",
+"Brez računa, brez oglasov, samo v vašem iPhonu"
+],
+"designs": {
+"oak": "Lesne letnice",
+"najeon": "Biserovina",
+"marble": "Marmor",
+"rattan": "Ratan",
+"burl": "Korenina",
+"tartan": "Tartan",
+"velvet": "Žamet",
+"terrazzo": "Teraco",
+"denim": "Džins",
+"leopard": "Leopard",
+"floral": "Cvetlični",
+"checker": "Šahovnica",
+"houndstooth": "Pepita",
+"croc": "Krokodil",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "Snežna kraljica",
+"diary": "Najin dnevnik"
+},
+"quotes": [
+[
+"Čemu knjiga brez slik in pogovorov?",
+9,
+"2027-01-03"
+],
+[
+"Začni na začetku in beri, dokler ne prideš do konca. Potem nehaj.",
+142,
+"2027-01-08"
+],
+[
+"Vsi ljudje se rodijo svobodni in imajo enako dostojanstvo in enake pravice.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"Danes je zapadel prvi sneg. Z mačko sva sedeli ob oknu in brali, dokler se kava ni ohladila.",
+"Še eno poglavje na klopi v parku."
+],
+"two": [
+"Ta mačka se je danes preselila k nam. Ime izberi ti!",
+"Kaj pa Latte?"
+],
+"name": "Ana",
+"page": {
+"h": "1. člen",
+"a": [],
+"q": "Vsi ljudje se rodijo svobodni in imajo enako dostojanstvo in enake pravice.",
+"b": [
+"Obdarjeni so z razumom in vestjo in bi morali ravnati drug z drugim kakor bratje.",
+"Vsakdo je upravičen do uživanja vseh pravic in svoboščin, ki so razglašene s to Deklaracijo, ne glede na raso, barvo kože, spol, jezik, vero, politično ali drugo prepričanje, narodno ali socialno pripadnost, premoženje, rojstvo ali kakršnokoli drugo okoliščino."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Svetlo",
+"Temno",
+"Les"
+],
+"icons": "11 barv ikone",
+"langs": "45 jezikov",
+"noacc": "Brez računa",
+"noad": "Brez oglasov",
+"local": "Samo v iPhonu"
+}
+},
+"el": {
+"h": [
+"Η βιβλιοθήκη σας\nστο κινητό",
+"Κάθε βιβλίο\nστο χρώμα του",
+"Βιβλιοθήκη\nστα μέτρα σας",
+"Επισημάνετε\nφράσεις που αγαπάτε",
+"Ημερολόγιο,\nμια σελίδα τη μέρα",
+"Ημερολόγιο για δύο\nμε AirDrop",
+"Εξώφυλλα\nόπως θέλετε",
+"Σαρώστε.\nΠραγματικό μέγεθος στο ράφι.",
+"Ό,τι διαβάσατε\nστο ημερολόγιο",
+"Βιβλία και ημερολόγιο\nσε ένα μέρος"
+],
+"s": [
+"Εξώφυλλα και ράχες όπως στα αληθινά βιβλία",
+"Βγάλτε ένα βιβλίο και η οθόνη παίρνει το χρώμα του",
+"27 μοτίβα, τα χρώματα τα ρυθμίζετε εσείς",
+"Φωτογραφίστε τη σελίδα, τραβήξτε γραμμή, κρατήστε το κείμενο",
+"Έως 365 ημέρες με κείμενα, σχέδια και φωτογραφίες",
+"Μπαίνει στο ράφι του άλλου. Το ανοίγετε μόνο οι δυο σας",
+"Μοτίβα, χρώματα, φωτογραφίες, σχέδια",
+"Κάθε βιβλίο στο δικό του ύψος και πάχος",
+"Το εξώφυλλο μένει στη μέρα που το τελειώσατε",
+"Χωρίς λογαριασμό, χωρίς διαφημίσεις, μόνο στο iPhone σας"
+],
+"designs": {
+"oak": "Νερά ξύλου",
+"najeon": "Φίλντισι",
+"marble": "Μάρμαρο",
+"rattan": "Ρατάν",
+"burl": "Ρίζα ξύλου",
+"tartan": "Ταρτάν",
+"velvet": "Βελούδο",
+"terrazzo": "Μωσαϊκό",
+"denim": "Τζιν",
+"leopard": "Λεοπάρδαλη",
+"floral": "Λουλούδια",
+"checker": "Σκακιέρα",
+"houndstooth": "Πιε ντε πουλ",
+"croc": "Κροκόδειλος",
+"paisley": "Λαχούρι"
+},
+"t": {
+"snow": "Η Βασίλισσα του Χιονιού",
+"diary": "Το ημερολόγιό μας"
+},
+"quotes": [
+[
+"Τι να το κάνεις ένα βιβλίο χωρίς εικόνες και κουβέντες;",
+9,
+"2027-01-03"
+],
+[
+"Άρχισε από την αρχή και πήγαινε ως το τέλος. Μετά σταμάτα.",
+142,
+"2027-01-08"
+],
+[
+"Όλοι οι άνθρωποι γεννιούνται ελεύθεροι και ίσοι στην αξιοπρέπεια και τα δικαιώματα.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"Σήμερα έπεσε το πρώτο χιόνι. Κάθισα με τη γάτα στο παράθυρο και διάβαζα ώσπου κρύωσε ο καφές.",
+"Άλλο ένα κεφάλαιο στο παγκάκι."
+],
+"two": [
+"Αυτή η γάτα ήρθε σήμερα στο σπίτι μας. Διάλεξε εσύ το όνομα!",
+"Τι λες για Λάτε;"
+],
+"name": "Άννα",
+"page": {
+"h": "ΑΡΘΡΟ 1",
+"a": [],
+"q": "Όλοι οι άνθρωποι γεννιούνται ελεύθεροι και ίσοι στην αξιοπρέπεια και τα δικαιώματα.",
+"b": [
+"Είναι προικισμένοι με λογική και συνείδηση, και οφείλουν να συμπεριφέρονται μεταξύ τους με πνεύμα αδελφοσύνης.",
+"Κάθε άνθρωπος δικαιούται να επικαλείται όλα τα δικαιώματα και όλες τις ελευθερίες που προκηρύσσει η παρούσα Διακήρυξη, χωρίς καμία απολύτως διάκριση, ειδικότερα ως προς τη φυλή, το χρώμα, το φύλο, τη γλώσσα, τις θρησκείες, τις πολιτικές ή οποιεσδήποτε άλλες πεποιθήσεις, την εθνική ή κοινωνική καταγωγή, την περιουσία, τη γέννηση ή οποιαδήποτε άλλη κατάσταση."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Φωτεινό",
+"Σκούρο",
+"Ξύλο"
+],
+"icons": "11 χρώματα εικονιδίου",
+"langs": "45 γλώσσες",
+"noacc": "Χωρίς λογαριασμό",
+"noad": "Χωρίς διαφημίσεις",
+"local": "Μόνο στο iPhone σας"
+}
+},
+"tr": {
+"h": [
+"Kitaplığınız\ntelefonunuzda",
+"Her kitap\nkendi renginde",
+"Kitaplık\nzevkinize göre",
+"Sevdiğiniz cümleleri\nişaretleyin",
+"Günlük:\nher gün bir sayfa",
+"AirDrop ile\nortak günlük",
+"Kapaklar\ndilediğiniz gibi",
+"Tarayın.\nRafta gerçek boyut.",
+"Okuduklarınız\ntakvimde",
+"Kitaplar ve günlük\nbir arada"
+],
+"s": [
+"Kapaklar ve sırtlar gerçek kitaplardaki gibi",
+"Bir kitap çıkarın, ekran kapağının rengine bürünsün",
+"27 desen, renkleri siz ayarlayın",
+"Sayfayı çekin, satırın üstünden geçin, metin sizde kalsın",
+"365 güne kadar yazı, çizim ve fotoğraf",
+"Karşı tarafın rafına yerleşir. Yalnızca ikiniz açabilirsiniz",
+"Desenler, renkler, fotoğraflar, çizimler",
+"Her kitap kendi boyunda ve kalınlığında",
+"Kapak, bitirdiğiniz günde kalır",
+"Hesap yok, reklam yok, yalnızca iPhone’unuzda"
+],
+"designs": {
+"oak": "Ahşap damarı",
+"najeon": "Sedef",
+"marble": "Mermer",
+"rattan": "Hasır",
+"burl": "Kök kaplama",
+"tartan": "Ekose",
+"velvet": "Kadife",
+"terrazzo": "Terrazzo",
+"denim": "Kot",
+"leopard": "Leopar",
+"floral": "Çiçekli",
+"checker": "Dama",
+"houndstooth": "Kazayağı",
+"croc": "Timsah",
+"paisley": "Şal deseni"
+},
+"t": {
+"snow": "Karlar Kraliçesi",
+"diary": "Bizim Günlük"
+},
+"quotes": [
+[
+"Resimsiz, konuşmasız bir kitap neye yarar?",
+9,
+"2027-01-03"
+],
+[
+"Baştan başla, sona gelene kadar devam et, sonra dur.",
+142,
+"2027-01-08"
+],
+[
+"Bütün insanlar hür, haysiyet ve haklar bakımından eşit doğarlar.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"Bugün ilk kar düştü. Kediyle pencerede oturup kahve soğuyana kadar dünkü kitabı okudum.",
+"Parktaki bankta bir bölüm daha."
+],
+"two": [
+"Bu kedi bugün bize taşındı. Adını sen koy!",
+"Latte olsun mu?"
+],
+"name": "Elif",
+"page": {
+"h": "Madde 1",
+"a": [],
+"q": "Bütün insanlar hür, haysiyet ve haklar bakımından eşit doğarlar.",
+"b": [
+"Akıl ve vicdana sahiptirler ve birbirlerine karşı kardeşlik zihniyeti ile hareket etmelidirler.",
+"Herkes, ırk, renk, cinsiyet, dil, din, siyasi veya diğer herhangi bir akide, milli veya içtimai menşe, servet, doğuş veya herhangi diğer bir fark gözetilmeksizin işbu Beyannamede ilan olunan tekmil haklardan ve bütün hürriyetlerden istifade edebilir."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Açık",
+"Koyu",
+"Ahşap"
+],
+"icons": "11 simge rengi",
+"langs": "45 dil",
+"noacc": "Hesap yok",
+"noad": "Reklam yok",
+"local": "Yalnızca iPhone’da"
+}
+},
+"da": {
+"h": [
+"Din bogreol\npå telefonen",
+"Hver bog\ni sin egen farve",
+"En reol\nefter din smag",
+"Markér dine\nyndlingssætninger",
+"En dagbog,\nen side om dagen",
+"Byt dagbog\nmed AirDrop",
+"Omslag\nsom du vil",
+"Scan den.\nRigtig størrelse på reolen.",
+"Læste bøger\ni kalenderen",
+"Bøger og dagbog\nsamlet ét sted"
+],
+"s": [
+"Omslag og rygge som på rigtige bøger",
+"Tag en bog frem, og skærmen får omslagets farve",
+"27 mønstre, og farverne vælger du selv",
+"Fotografér en side, stryg over linjen, behold teksten",
+"Op til 365 dage med tekst, tegninger og fotos",
+"Den lander på den andens hylde. Kun I to kan åbne den",
+"Mønstre, farver, fotos, tegninger",
+"Hver bog i sin egen højde og tykkelse",
+"Omslaget bliver på den dag, du læste den færdig",
+"Ingen konto, ingen reklamer, kun på din iPhone"
+],
+"designs": {
+"oak": "Træårer",
+"najeon": "Perlemor",
+"marble": "Marmor",
+"rattan": "Rattan",
+"burl": "Rodtræ",
+"tartan": "Skotskternet",
+"velvet": "Fløjl",
+"terrazzo": "Terrazzo",
+"denim": "Denim",
+"leopard": "Leopard",
+"floral": "Blomster",
+"checker": "Skakternet",
+"houndstooth": "Hanefjed",
+"croc": "Krokodille",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "Snedronningen",
+"diary": "Vores dagbog"
+},
+"quotes": [
+[
+"Hvad skal man med en bog uden billeder og samtaler?",
+9,
+"2027-01-03"
+],
+[
+"Begynd ved begyndelsen, og fortsæt til enden. Hold så op.",
+142,
+"2027-01-08"
+],
+[
+"Alle mennesker er født frie og lige i værdighed og rettigheder.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"I dag faldt den første sne. Katten og jeg sad ved vinduet og læste, til kaffen blev kold.",
+"Et kapitel mere på bænken i parken."
+],
+"two": [
+"Denne kat flyttede ind hos os i dag. Du vælger navnet!",
+"Hvad med Latte?"
+],
+"name": "Emma",
+"page": {
+"h": "Artikel 1.",
+"a": [],
+"q": "Alle mennesker er født frie og lige i værdighed og rettigheder.",
+"b": [
+"De er udstyret med fornuft og samvittighed, og de bør handle mod hverandre i en broderskabets ånd.",
+"Enhver har krav på alle de rettigheder og friheder, som nævnes i denne erklæring, uden forskelsbehandling af nogen art, f. eks. på grund af race, farve, køn, sprog, religion, politisk eller anden anskuelse, national eller social oprindelse, formueforhold, fødsel eller anden samfundsmæssig stilling."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Lys",
+"Mørk",
+"Træ"
+],
+"icons": "11 ikonfarver",
+"langs": "45 sprog",
+"noacc": "Ingen konto",
+"noad": "Ingen reklamer",
+"local": "Kun på din iPhone"
+}
+},
+"sv": {
+"h": [
+"Din bokhylla\ni mobilen",
+"Varje bok\ni sin egen färg",
+"En bokhylla\ni din smak",
+"Markera\nmeningar du gillar",
+"En dagbok,\nen sida om dagen",
+"Byt dagbok\nmed AirDrop",
+"Omslag\nsom du vill",
+"Skanna den.\nVerklig storlek på hyllan.",
+"Lästa böcker\ni kalendern",
+"Böcker och dagbok\npå ett ställe"
+],
+"s": [
+"Omslag och ryggar som på riktiga böcker",
+"Ta fram en bok så får skärmen omslagets färg",
+"27 mönster, färgerna ställer du in själv",
+"Fota en sida, dra över raden, behåll texten",
+"Upp till 365 dagar med text, teckningar och foton",
+"Den hamnar i den andras hylla. Bara ni två kan öppna den",
+"Mönster, färger, foton, teckningar",
+"Varje bok i sin egen höjd och tjocklek",
+"Omslaget stannar på dagen du läste ut boken",
+"Inget konto, ingen reklam, bara i din iPhone"
+],
+"designs": {
+"oak": "Träådring",
+"najeon": "Pärlemor",
+"marble": "Marmor",
+"rattan": "Rotting",
+"burl": "Masur",
+"tartan": "Skotskrutigt",
+"velvet": "Sammet",
+"terrazzo": "Terrazzo",
+"denim": "Denim",
+"leopard": "Leopard",
+"floral": "Blommigt",
+"checker": "Schackrutor",
+"houndstooth": "Hundtand",
+"croc": "Krokodil",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "Snödrottningen",
+"diary": "Vår dagbok"
+},
+"quotes": [
+[
+"Vad är det för nytta med en bok utan bilder och samtal?",
+9,
+"2027-01-03"
+],
+[
+"Börja från början och fortsätt till slutet. Stanna sedan.",
+142,
+"2027-01-08"
+],
+[
+"Alla människor äro födda fria och lika i värde och rättigheter.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"I dag kom första snön. Katten och jag satt vid fönstret och läste tills kaffet kallnade.",
+"Ett kapitel till på parkbänken."
+],
+"two": [
+"Den här katten flyttade in hos oss i dag. Du får välja namnet!",
+"Vad sägs om Latte?"
+],
+"name": "Emma",
+"page": {
+"h": "Artikel 1.",
+"a": [],
+"q": "Alla människor äro födda fria och lika i värde och rättigheter.",
+"b": [
+"De äro utrustade med förnuft och samvete och böra handla gentemot varandra i en anda av broderskap.",
+"Envar är berättigad till alla de fri- och rättigheter, som uttalas i denna förklaring, utan åtskillnad av något slag, såsom ras, hudfärg, kön, språk, religion, politisk eller annan uppfattning, nationellt eller socialt ursprung, egendom, börd eller ställning i övrigt."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Ljust",
+"Mörkt",
+"Trä"
+],
+"icons": "11 ikonfärger",
+"langs": "45 språk",
+"noacc": "Inget konto",
+"noad": "Ingen reklam",
+"local": "Bara i din iPhone"
+}
+},
+"nb": {
+"h": [
+"Bokhyllen din\npå telefonen",
+"Hver bok\ni sin egen farge",
+"En bokhylle\netter din smak",
+"Merk\nsetningene du liker",
+"En dagbok,\nen side om dagen",
+"Bytt dagbok\nmed AirDrop",
+"Omslag\nslik du vil",
+"Skann den.\nVirkelig størrelse på hyllen.",
+"Leste bøker\ni kalenderen",
+"Bøker og dagbok\npå ett sted"
+],
+"s": [
+"Omslag og rygger som på ekte bøker",
+"Ta ut en bok, så får skjermen omslagets farge",
+"27 mønstre, fargene stiller du inn selv",
+"Ta bilde av en side, dra over linjen, behold teksten",
+"Opptil 365 dager med tekst, tegninger og bilder",
+"Den havner i den andres hylle. Bare dere to kan åpne den",
+"Mønstre, farger, bilder, tegninger",
+"Hver bok i sin egen høyde og tykkelse",
+"Omslaget blir på dagen du leste den ut",
+"Ingen konto, ingen reklame, bare på din iPhone"
+],
+"designs": {
+"oak": "Treårer",
+"najeon": "Perlemor",
+"marble": "Marmor",
+"rattan": "Rotting",
+"burl": "Rotfiner",
+"tartan": "Skotskrutet",
+"velvet": "Fløyel",
+"terrazzo": "Terrazzo",
+"denim": "Denim",
+"leopard": "Leopard",
+"floral": "Blomster",
+"checker": "Sjakkmønster",
+"houndstooth": "Hundetann",
+"croc": "Krokodille",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "Snødronningen",
+"diary": "Dagboken vår"
+},
+"quotes": [
+[
+"Hva skal man med en bok uten bilder og samtaler?",
+9,
+"2027-01-03"
+],
+[
+"Begynn med begynnelsen og fortsett til slutten. Da stopper du.",
+142,
+"2027-01-08"
+],
+[
+"Alle mennesker er født frie og med samme menneskeverd og menneskerettigheter.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"I dag kom den første snøen. Katten og jeg satt ved vinduet og leste til kaffen ble kald.",
+"Et kapittel til på benken i parken."
+],
+"two": [
+"Denne katten flyttet inn hos oss i dag. Du velger navnet!",
+"Hva med Latte?"
+],
+"name": "Emma",
+"page": {
+"h": "Artikkel 1.",
+"a": [],
+"q": "Alle mennesker er født frie og med samme menneskeverd og menneskerettigheter.",
+"b": [
+"De er utstyrt med fornuft og samvittighet og bør handle mot hverandre i brorskapets ånd.",
+"Enhver har krav på alle de rettigheter og friheter som er nevnt i denne erklæring, uten forskjell av noen art, f. eks. på grunn av rase, farge, kjønn, språk, religion, politisk eller annen oppfatning, nasjonal eller sosial opprinnelse eiendom, fødsel eller annet forhold."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Lyst",
+"Mørkt",
+"Tre"
+],
+"icons": "11 ikonfarger",
+"langs": "45 språk",
+"noacc": "Ingen konto",
+"noad": "Ingen reklame",
+"local": "Bare på din iPhone"
+}
+},
+"fi": {
+"h": [
+"Kirjahyllysi\npuhelimessa",
+"Jokainen kirja\nomassa värissään",
+"Kirjahylly\noman makusi mukaan",
+"Korosta\nlempilauseesi",
+"Päiväkirja,\nsivu päivässä",
+"Vaihtopäiväkirja\nAirDropilla",
+"Kannet\nomaan tyyliin",
+"Skannaa.\nOikea koko hyllyssä.",
+"Luetut kirjat\nkalenterissa",
+"Kirjat ja päiväkirja\nyhdessä paikassa"
+],
+"s": [
+"Kannet ja selät kuin oikeissa kirjoissa",
+"Ota kirja esiin, niin näyttö saa kannen värin",
+"27 kuviota, värit säädät itse",
+"Kuvaa sivu, vedä rivin yli ja säilytä teksti",
+"Jopa 365 päivää tekstiä, piirroksia ja kuvia",
+"Se menee toisen hyllyyn. Vain te kaksi voitte avata sen",
+"Kuviot, värit, kuvat, piirrokset",
+"Jokainen kirja omassa korkeudessaan ja paksuudessaan",
+"Kansi jää päivään, jona luit kirjan loppuun",
+"Ei tiliä, ei mainoksia, vain iPhonessasi"
+],
+"designs": {
+"oak": "Puunsyy",
+"najeon": "Helmiäinen",
+"marble": "Marmori",
+"rattan": "Rottinki",
+"burl": "Visa",
+"tartan": "Skottiruutu",
+"velvet": "Sametti",
+"terrazzo": "Terrazzo",
+"denim": "Farkku",
+"leopard": "Leopardi",
+"floral": "Kukat",
+"checker": "Ruutukuvio",
+"houndstooth": "Kukonaskel",
+"croc": "Krokotiili",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "Lumikuningatar",
+"diary": "Meidän päiväkirja"
+},
+"quotes": [
+[
+"Mitä hyötyä on kirjasta, jossa ei ole kuvia eikä keskusteluja?",
+9,
+"2027-01-03"
+],
+[
+"Aloita alusta ja jatka loppuun asti. Lopeta sitten.",
+142,
+"2027-01-08"
+],
+[
+"Kaikki ihmiset syntyvät vapaina ja tasavertaisina arvoltaan ja oikeuksiltaan.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"Tänään satoi ensilumi. Istuin kissan kanssa ikkunan ääressä ja luin, kunnes kahvi jäähtyi.",
+"Vielä yksi luku puiston penkillä."
+],
+"two": [
+"Tämä kissa muutti meille tänään. Keksi sinä nimi!",
+"Miten olisi Latte?"
+],
+"name": "Aino",
+"page": {
+"h": "1. artikla.",
+"a": [],
+"q": "Kaikki ihmiset syntyvät vapaina ja tasavertaisina arvoltaan ja oikeuksiltaan.",
+"b": [
+"Heille on annettu järki ja omatunto, ja heidän on toimittava toisiaan kohtaan veljeyden hengessä.",
+"Jokainen on oikeutettu kaikkiin tässä julistuksessa esitettyihin oikeuksiin ja vapauksiin ilman minkäänlaista rotuun, väriin, sukupuoleen, kieleen, uskontoon, poliittiseen tai muuhun mielipiteeseen, kansalliseen tai yhteiskunnalliseen alkuperään, omaisuuteen, syntyperään tai muuhun tekijään perustuvaa erotusta."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Vaalea",
+"Tumma",
+"Puu"
+],
+"icons": "11 kuvakeväriä",
+"langs": "45 kieltä",
+"noacc": "Ei tiliä",
+"noad": "Ei mainoksia",
+"local": "Vain iPhonessasi"
+}
+},
+"ca": {
+"h": [
+"La teva biblioteca,\nal mòbil",
+"Cada llibre\namb el seu color",
+"Una prestatgeria\nal teu gust",
+"Marca les frases\nque t’agraden",
+"Un diari,\nuna pàgina al dia",
+"Diari per a dos\namb AirDrop",
+"Cobertes\na la teva manera",
+"Escaneja’l.\nMida real al prestatge.",
+"Les teves lectures\nal calendari",
+"Llibres i diari\nen un sol lloc"
+],
+"s": [
+"Cobertes i lloms com els dels llibres reals",
+"Treu un llibre i la pantalla pren el color de la coberta",
+"27 estampats i colors que ajustes tu",
+"Fotografia una pàgina, subratlla i guarda el text",
+"Fins a 365 dies de textos, dibuixos i fotos",
+"Apareix al prestatge de l’altre. Només el podeu obrir vosaltres dos",
+"Estampats, colors, fotos, dibuixos",
+"Cada llibre amb la seva alçada i gruix",
+"La coberta queda al dia que l’acabes",
+"Sense compte, sense anuncis, només al teu iPhone"
+],
+"designs": {
+"oak": "Veta de fusta",
+"najeon": "Nacre",
+"marble": "Marbre",
+"rattan": "Rotang",
+"burl": "Arrel",
+"tartan": "Tartan",
+"velvet": "Vellut",
+"terrazzo": "Terratzo",
+"denim": "Texà",
+"leopard": "Lleopard",
+"floral": "Flors",
+"checker": "Escacs",
+"houndstooth": "Pota de gall",
+"croc": "Cocodril",
+"paisley": "Caixmir"
+},
+"t": {
+"snow": "La reina de la neu",
+"diary": "El nostre diari"
+},
+"quotes": [
+[
+"De què serveix un llibre sense dibuixos ni converses?",
+9,
+"2027-01-03"
+],
+[
+"Comença pel principi i continua fins al final. Aleshores, para.",
+142,
+"2027-01-08"
+],
+[
+"Tots els éssers humans neixen lliures i iguals en dignitat i en drets.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"Avui ha caigut la primera neu. He llegit amb el gat a la finestra fins que s’ha refredat el cafè.",
+"Un capítol més al banc del parc."
+],
+"two": [
+"Aquest gat ha arribat avui a casa. Posa-li tu el nom!",
+"Què et sembla Latte?"
+],
+"name": "Júlia",
+"page": {
+"h": "Article 1",
+"a": [],
+"q": "Tots els éssers humans neixen lliures i iguals en dignitat i en drets.",
+"b": [
+"Són dotats de raó i de consciència, i han de comportar-se fraternalment els uns amb els altres.",
+"Tothom té tots els drets i llibertats proclamats en aquesta Declaració, sense cap distinció de raça, color, sexe, llengua, religió, opinió política o de qualsevol altra mena, origen nacional o social, fortuna, naixement o altra condició."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Clar",
+"Fosc",
+"Fusta"
+],
+"icons": "11 colors d’icona",
+"langs": "45 idiomes",
+"noacc": "Sense compte",
+"noad": "Sense anuncis",
+"local": "Només al teu iPhone"
+}
+},
+"ar": {
+"h": [
+"مكتبتك\nفي هاتفك",
+"لكل كتاب\nلونه الخاص",
+"رف كتب\nعلى ذوقك",
+"حدد\nالجمل التي تحبها",
+"يوميات،\nصفحة كل يوم",
+"يوميات لاثنين\nعبر AirDrop",
+"أغلفة\nكما تحب",
+"امسح الباركود.\nالحجم الحقيقي على الرف.",
+"ما قرأته\nعلى التقويم",
+"كتبك ويومياتك\nفي مكان واحد"
+],
+"s": [
+"أغلفة وكعوب كما في الكتب الحقيقية",
+"أخرج كتابًا فتأخذ الشاشة لون غلافه",
+"27 نقشًا، والألوان تضبطها بنفسك",
+"صوّر الصفحة، مرّر على السطر، واحتفظ بالنص",
+"حتى 365 يومًا من النصوص والرسوم والصور",
+"تصل إلى رف الطرف الآخر، ولا يفتحها سواكما",
+"نقوش وألوان وصور ورسوم",
+"كل كتاب بطوله وسُمكه الحقيقيين",
+"يبقى الغلاف في يوم إنهاء القراءة",
+"بلا حساب ولا إعلانات، على جهازك فقط"
+],
+"designs": {
+"oak": "عروق الخشب",
+"najeon": "صدف",
+"marble": "رخام",
+"rattan": "خيزران",
+"burl": "عقد الخشب",
+"tartan": "مربعات اسكتلندية",
+"velvet": "مخمل",
+"terrazzo": "تيرازو",
+"denim": "دنيم",
+"leopard": "فهد",
+"floral": "أزهار",
+"checker": "رقعة شطرنج",
+"houndstooth": "هاوندستوث",
+"croc": "تمساح",
+"paisley": "بيزلي"
+},
+"t": {
+"snow": "ملكة الثلج",
+"diary": "يومياتنا"
+},
+"quotes": [
+[
+"ما فائدة كتاب بلا صور ولا حوارات؟",
+9,
+"2027-01-03"
+],
+[
+"ابدأ من البداية وامضِ حتى تصل إلى النهاية، ثم توقف.",
+142,
+"2027-01-08"
+],
+[
+"يولد جميع الناس أحرارًا متساوين في الكرامة والحقوق.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"هطل أول ثلج اليوم. جلست مع القطة عند النافذة أقرأ كتاب الأمس حتى بردت القهوة.",
+"فصل آخر على مقعد الحديقة."
+],
+"two": [
+"هذه القطة انضمت إلينا اليوم. اختر لها اسمًا!",
+"ما رأيك في لاتيه؟"
+],
+"name": "سارة",
+"page": {
+"h": "المادة 1",
+"a": [],
+"q": "يولد جميع الناس أحرارًا متساوين في الكرامة والحقوق.",
+"b": [
+"وقد وهبوا عقلاً وضميرًا وعليهم أن يعامل بعضهم بعضًا بروح الإخاء.",
+"لكل إنسان حق التمتع بكافة الحقوق والحريات الواردة في هذا الإعلان، دون أي تمييز، كالتمييز بسبب العنصر أو اللون أو الجنس أو اللغة أو الدين أو الرأي السياسي أو أي رأي آخر، أو الأصل الوطني أو الإجتماعي أو الثروة أو الميلاد أو أي وضع آخر، دون أية تفرقة بين الرجال والنساء."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"فاتح",
+"داكن",
+"خشب"
+],
+"icons": "11 لونًا للأيقونة",
+"langs": "45 لغة",
+"noacc": "بلا حساب",
+"noad": "بلا إعلانات",
+"local": "على جهازك فقط"
+}
+},
+"he": {
+"h": [
+"מדף הספרים שלכם\nבטלפון",
+"כל ספר\nבצבע שלו",
+"ארון ספרים\nלטעמכם",
+"מסמנים\nמשפטים אהובים",
+"יומן,\nעמוד ביום",
+"יומן לשניים\nב-AirDrop",
+"כריכות\nבדרך שלכם",
+"סורקים ברקוד.\nגודל אמיתי על המדף.",
+"מה שקראתם\nבלוח השנה",
+"ספרים ויומן\nבמקום אחד"
+],
+"s": [
+"כריכות וגב כמו בספרים אמיתיים",
+"הוציאו ספר, והמסך נצבע בצבע הכריכה",
+"27 דוגמאות, ואת הצבעים קובעים אתם",
+"צלמו עמוד, העבירו קו על השורה, והטקסט נשמר",
+"עד 365 ימים של טקסט, ציורים ותמונות",
+"הוא מגיע למדף של השני. רק שניכם יכולים לפתוח",
+"דוגמאות, צבעים, תמונות, ציורים",
+"כל ספר בגובה ובעובי שלו",
+"הכריכה נשארת ביום שבו סיימתם לקרוא",
+"בלי חשבון, בלי פרסומות, רק באייפון שלכם"
+],
+"designs": {
+"oak": "סיבי עץ",
+"najeon": "צדף",
+"marble": "שיש",
+"rattan": "ראטן",
+"burl": "שורש עץ",
+"tartan": "טרטן",
+"velvet": "קטיפה",
+"terrazzo": "טראצו",
+"denim": "דנים",
+"leopard": "נמר",
+"floral": "פרחים",
+"checker": "שחמט",
+"houndstooth": "פפיטה",
+"croc": "תנין",
+"paisley": "פייזלי"
+},
+"t": {
+"snow": "מלכת השלג",
+"diary": "היומן שלנו"
+},
+"quotes": [
+[
+"מה התועלת בספר בלי תמונות ובלי שיחות?",
+9,
+"2027-01-03"
+],
+[
+"התחילו בהתחלה, המשיכו עד הסוף, ואז עצרו.",
+142,
+"2027-01-08"
+],
+[
+"כל בני אדם נולדו בני חורין ושווים בערכם ובזכויותיהם.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"היום ירד השלג הראשון. ישבתי עם החתול ליד החלון וקראתי את הספר מאתמול עד שהקפה התקרר.",
+"עוד פרק אחד על ספסל בפארק."
+],
+"two": [
+"החתול הזה עבר לגור אצלנו היום. תבחרו לו שם!",
+"מה דעתך על לאטה?"
+],
+"name": "נועה",
+"page": {
+"h": "סעיף א.",
+"a": [],
+"q": "כל בני אדם נולדו בני חורין ושווים בערכם ובזכויותיהם.",
+"b": [
+"כולם חוננו בתבונה ובמצפון, לפיכך חובה עליהם לנהוג איש ברעהו ברוח של אחוה.",
+"כל אדם זכאי לזכויות ולחרויות שנקבעו בהכרזה זו ללא הפליה כלשהיא מטעמי גזע, צבע, מין, לשון, דח, דעה פוליטית או דעה בבעיות אחרות, בגלל מוצא לאומי או חברתי, קנין, לידה או מעמד אחר."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"בהיר",
+"כהה",
+"עץ"
+],
+"icons": "11 צבעי סמל",
+"langs": "45 שפות",
+"noacc": "בלי חשבון",
+"noad": "בלי פרסומות",
+"local": "רק באייפון שלכם"
+}
+},
+"ur": {
+"h": [
+"آپ کا کتاب شیلف\nفون میں",
+"ہر کتاب\nاپنے رنگ میں",
+"الماری\nآپ کی پسند کی",
+"پسندیدہ جملے\nنشان زد کریں",
+"ڈائری،\nروز ایک صفحہ",
+"AirDrop سے\nمشترکہ ڈائری",
+"سرورق\nاپنی مرضی کے",
+"بارکوڈ اسکین کریں۔\nشیلف پر اصل سائز۔",
+"پڑھی ہوئی کتابیں\nکیلنڈر پر",
+"کتابیں اور ڈائری\nایک جگہ"
+],
+"s": [
+"سرورق اور پشت، بالکل اصل کتاب جیسے",
+"کتاب نکالیں تو اسکرین سرورق کا رنگ لے لیتی ہے",
+"27 نقش، رنگ آپ خود طے کریں",
+"صفحے کی تصویر لیں، سطر پر لکیر پھیریں، متن محفوظ",
+"365 دن تک تحریر، خاکے اور تصویریں",
+"یہ دوسرے کی الماری میں پہنچتی ہے۔ صرف آپ دونوں کھول سکتے ہیں",
+"نقش، رنگ، تصویریں، خاکے",
+"ہر کتاب اپنی اصل اونچائی اور موٹائی میں",
+"جس دن کتاب ختم ہو، سرورق وہیں رہتا ہے",
+"نہ اکاؤنٹ، نہ اشتہار، صرف آپ کے آئی فون پر"
+],
+"designs": {
+"oak": "لکڑی کی دھاریاں",
+"najeon": "سیپ",
+"marble": "سنگ مرمر",
+"rattan": "رتن",
+"burl": "گرہ دار لکڑی",
+"tartan": "ٹارٹن",
+"velvet": "مخمل",
+"terrazzo": "ٹیرازو",
+"denim": "ڈینم",
+"leopard": "تیندوا",
+"floral": "پھول",
+"checker": "شطرنج",
+"houndstooth": "ہاؤنڈز ٹوتھ",
+"croc": "مگرمچھ",
+"paisley": "پیزلی"
+},
+"t": {
+"snow": "برف کی ملکہ",
+"diary": "ہماری ڈائری"
+},
+"quotes": [
+[
+"تصویروں اور باتوں کے بغیر کتاب کا کیا فائدہ؟",
+9,
+"2027-01-03"
+],
+[
+"شروع سے شروع کرو اور آخر تک چلتے جاؤ، پھر رک جاؤ۔",
+142,
+"2027-01-08"
+],
+[
+"تمام انسان آزاد اور حقوق و عزت کے اعتبار سے برابر پیدا ہوئے ہیں۔",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"آج پہلی برف پڑی۔ بلی کے ساتھ کھڑکی کے پاس بیٹھ کر کل والی کتاب پڑھی، یہاں تک کہ کافی ٹھنڈی ہو گئی۔",
+"پارک کی بینچ پر ایک اور باب۔"
+],
+"two": [
+"یہ بلی آج ہمارے گھر آئی ہے۔ نام تم رکھو!",
+"لاتے کیسا رہے گا؟"
+],
+"name": "عائشہ",
+"page": {
+"h": "دفعہ ۱۔",
+"a": [],
+"q": "تمام انسان آزاد اور حقوق و عزت کے اعتبار سے برابر پیدا ہوئے ہیں۔",
+"b": [
+"انہیں ضمیر اور عقل ودیعت ہوئی ہے۔ اس لئے انہیں ایک دوسرے کے ساتھ بھائی چارے کا سلوک کرنا چاہیئے۔",
+"ہر شخص ان تمام آزادیوں اور حقوق کا مستحق ہے جو اس اعلان میں بیان کئے گئے ہیں، اور اس حق پر نسل، رنگ، جنس، زبان، مذہب اور سیاسی تفریق کا یا کسی قسم کے عقیدے، قوم، معاشرے، دولت یا خاندانی حیثیت وغیرہ کا کوئی اثر نہ پڑے گا۔"
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"روشن",
+"گہرا",
+"لکڑی"
+],
+"icons": "آئیکن کے 11 رنگ",
+"langs": "45 زبانیں",
+"noacc": "اکاؤنٹ نہیں",
+"noad": "اشتہار نہیں",
+"local": "صرف آپ کے آئی فون پر"
+}
+},
+"hi": {
+"h": [
+"आपकी बुकशेल्फ़\nफ़ोन में",
+"हर किताब\nअपने रंग में",
+"बुकशेल्फ़\nआपकी पसंद का",
+"पसंदीदा वाक्य\nहाइलाइट करें",
+"डायरी,\nरोज़ एक पेज",
+"AirDrop से\nसाझा डायरी",
+"कवर\nअपने अंदाज़ में",
+"बारकोड स्कैन करें।\nशेल्फ़ पर असली आकार।",
+"पढ़ी किताबें\nकैलेंडर पर",
+"किताबें और डायरी\nएक ही जगह"
+],
+"s": [
+"कवर और स्पाइन, बिल्कुल असली किताब जैसे",
+"किताब निकालते ही स्क्रीन कवर के रंग में रंग जाती है",
+"27 पैटर्न, रंग ख़ुद चुनें",
+"पेज की फ़ोटो लें, पंक्ति पर रेखा खींचें, टेक्स्ट सहेजें",
+"365 दिन तक लेख, चित्र और फ़ोटो",
+"यह सामने वाले की शेल्फ़ में पहुँचती है। सिर्फ़ आप दोनों खोल सकते हैं",
+"पैटर्न, रंग, फ़ोटो, चित्र",
+"हर किताब अपनी असली ऊँचाई और मोटाई में",
+"जिस दिन किताब पूरी हुई, कवर वहीं रहता है",
+"न खाता, न विज्ञापन, सिर्फ़ आपके iPhone पर"
+],
+"designs": {
+"oak": "लकड़ी की धारियाँ",
+"najeon": "सीप",
+"marble": "संगमरमर",
+"rattan": "बेंत",
+"burl": "गाँठदार लकड़ी",
+"tartan": "टार्टन",
+"velvet": "मखमल",
+"terrazzo": "टेराज़ो",
+"denim": "डेनिम",
+"leopard": "तेंदुआ",
+"floral": "फूल",
+"checker": "शतरंज",
+"houndstooth": "हाउंडस्टूथ",
+"croc": "मगरमच्छ",
+"paisley": "पेज़ली"
+},
+"t": {
+"snow": "हिम रानी",
+"diary": "हमारी डायरी"
+},
+"quotes": [
+[
+"बिना चित्रों और बातचीत की किताब किस काम की?",
+9,
+"2027-01-03"
+],
+[
+"शुरू से शुरू करो और अंत तक चलते जाओ, फिर रुक जाओ।",
+142,
+"2027-01-08"
+],
+[
+"सभी मनुष्यों को गौरव और अधिकारों के मामले में जन्मजात स्वतन्त्रता और समानता प्राप्त है ।",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"आज पहली बर्फ़ गिरी। बिल्ली के साथ खिड़की पर बैठकर कल की किताब पढ़ी, जब तक कॉफ़ी ठंडी नहीं हुई।",
+"पार्क की बेंच पर एक और अध्याय।"
+],
+"two": [
+"यह बिल्ली आज हमारे घर आई है। नाम तुम रखो!",
+"लाटे कैसा रहेगा?"
+],
+"name": "मीना",
+"page": {
+"h": "अनुच्छेद १.",
+"a": [],
+"q": "सभी मनुष्यों को गौरव और अधिकारों के मामले में जन्मजात स्वतन्त्रता और समानता प्राप्त है ।",
+"b": [
+"उन्हें बुद्धि और अन्तरात्मा की देन प्राप्त है और परस्पर उन्हें भाईचारे के भाव से बर्ताव करना चाहिए ।",
+"सभी को इस घोषणा में सन्निहित सभी अधिकारों और आज़ादियों को प्राप्त करने का हक़ है और इस मामले में जाति, वर्ण, लिंग, भाषा, धर्म, राजनीति या अन्य विचार-प्रणाली, किसी देश या समाज विशेष में जन्म, सम्पत्ति या किसी प्रकार की अन्य मर्यादा आदि के कारण भेदभाव का विचार न किया जाएगा ।"
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"हल्का",
+"गहरा",
+"लकड़ी"
+],
+"icons": "11 आइकन रंग",
+"langs": "45 भाषाएँ",
+"noacc": "खाता नहीं",
+"noad": "विज्ञापन नहीं",
+"local": "सिर्फ़ iPhone पर"
+}
+},
+"bn": {
+"h": [
+"আপনার বইয়ের শেলফ\nফোনে",
+"প্রতিটি বই\nনিজের রঙে",
+"বইয়ের তাক\nপছন্দমতো",
+"প্রিয় বাক্য\nহাইলাইট করুন",
+"ডায়েরি,\nদিনে এক পৃষ্ঠা",
+"AirDrop-এ\nদুজনের ডায়েরি",
+"কভার\nনিজের মতো করে",
+"বারকোড স্ক্যান করুন।\nশেলফে আসল আকার।",
+"পড়া বই\nক্যালেন্ডারে",
+"বই আর ডায়েরি\nএক জায়গায়"
+],
+"s": [
+"কভার ও স্পাইন, ঠিক আসল বইয়ের মতো",
+"বই বের করলেই স্ক্রিন কভারের রঙে রাঙা হয়",
+"27টি নকশা, রং নিজেই ঠিক করুন",
+"পৃষ্ঠার ছবি তুলুন, লাইনে দাগ দিন, লেখা থেকে যাবে",
+"365 দিন পর্যন্ত লেখা, আঁকা ও ছবি",
+"এটি অন্যজনের তাকে পৌঁছায়। শুধু আপনারা দুজন খুলতে পারেন",
+"নকশা, রং, ছবি, আঁকা",
+"প্রতিটি বই নিজের উচ্চতা ও পুরুত্বে",
+"যেদিন শেষ করলেন, কভার সেই দিনেই থাকে",
+"অ্যাকাউন্ট নেই, বিজ্ঞাপন নেই, শুধু আপনার iPhone-এ"
+],
+"designs": {
+"oak": "কাঠের আঁশ",
+"najeon": "ঝিনুক",
+"marble": "মার্বেল",
+"rattan": "বেত",
+"burl": "গিঁটকাঠ",
+"tartan": "টার্টান",
+"velvet": "মখমল",
+"terrazzo": "টেরাজো",
+"denim": "ডেনিম",
+"leopard": "চিতাবাঘ",
+"floral": "ফুল",
+"checker": "দাবার ছক",
+"houndstooth": "হাউন্ডসটুথ",
+"croc": "কুমির",
+"paisley": "পেইজলি"
+},
+"t": {
+"snow": "তুষার রানি",
+"diary": "আমাদের ডায়েরি"
+},
+"quotes": [
+[
+"ছবি আর কথাবার্তা ছাড়া বইয়ের কী দরকার?",
+9,
+"2027-01-03"
+],
+[
+"শুরু থেকে শুরু করো, শেষ না আসা পর্যন্ত চলো, তারপর থামো।",
+142,
+"2027-01-08"
+],
+[
+"সমস্ত মানুষ স্বাধীনভাবে সমান মর্যাদা এবং অধিকার নিয়ে জন্মগ্রহণ করে।",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"আজ প্রথম তুষার পড়ল। বিড়ালের সঙ্গে জানালার ধারে বসে কালকের বইটা পড়লাম, কফি ঠান্ডা হওয়া পর্যন্ত।",
+"পার্কের বেঞ্চে আরও এক অধ্যায়।"
+],
+"two": [
+"এই বিড়ালটা আজ আমাদের বাড়ি এসেছে। নামটা তুমিই দাও!",
+"লাতে কেমন হয়?"
+],
+"name": "মিনা",
+"page": {
+"h": "ধারা ১",
+"a": [],
+"q": "সমস্ত মানুষ স্বাধীনভাবে সমান মর্যাদা এবং অধিকার নিয়ে জন্মগ্রহণ করে।",
+"b": [
+"তাঁদের বিবেক এবং বুদ্ধি আছে; সুতরাং সকলেরই একে অপরের প্রতি ভ্রাতৃত্বসুলভ মনোভাব নিয়ে আচরণ করা উচিত।",
+"এ ঘোষণায় উল্লেখিত স্বাধীনতা এবং অধিকারসমূহে গোত্র, ধর্ম, বর্ণ, শিক্ষা, ভাষা, রাজনৈতিক বা অন্যবিধ মতামত, জাতীয় বা সামাজিক উত্‍পত্তি, জন্ম, সম্পত্তি বা অন্য কোন মর্যাদা নির্বিশেষে প্রত্যেকের‌ই সমান অধিকার থাকবে।"
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"উজ্জ্বল",
+"গাঢ়",
+"কাঠ"
+],
+"icons": "11টি আইকনের রং",
+"langs": "45টি ভাষা",
+"noacc": "অ্যাকাউন্ট নেই",
+"noad": "বিজ্ঞাপন নেই",
+"local": "শুধু iPhone-এ"
+}
+},
+"gu": {
+"h": [
+"તમારી બુકશેલ્ફ\nફોનમાં",
+"દરેક પુસ્તક\nપોતાના રંગમાં",
+"પુસ્તકોની છાજલી\nતમારી પસંદની",
+"ગમતાં વાક્યો\nહાઇલાઇટ કરો",
+"ડાયરી,\nરોજ એક પાનું",
+"AirDrop થી\nબેની ડાયરી",
+"કવર\nતમારી રીતે",
+"બારકોડ સ્કૅન કરો.\nશેલ્ફ પર સાચું કદ.",
+"વાંચેલાં પુસ્તકો\nકૅલેન્ડરમાં",
+"પુસ્તકો અને ડાયરી\nએક જ જગ્યાએ"
+],
+"s": [
+"કવર અને સ્પાઇન, અસલ પુસ્તક જેવાં જ",
+"પુસ્તક કાઢો અને સ્ક્રીન કવરના રંગે રંગાય",
+"27 પૅટર્ન, રંગ જાતે ગોઠવો",
+"પાનાનો ફોટો લો, લીટી પર દોરો, લખાણ સચવાય",
+"365 દિવસ સુધી લખાણ, ચિત્રો અને ફોટા",
+"તે સામેની છાજલીમાં પહોંચે છે. ફક્ત તમે બે જ ખોલી શકો",
+"પૅટર્ન, રંગ, ફોટા, ચિત્રો",
+"દરેક પુસ્તક પોતાની ઊંચાઈ અને જાડાઈમાં",
+"જે દિવસે પૂરું કર્યું, કવર ત્યાં જ રહે છે",
+"ખાતું નહીં, જાહેરાત નહીં, ફક્ત તમારા iPhone પર"
+],
+"designs": {
+"oak": "લાકડાની રેખા",
+"najeon": "છીપ",
+"marble": "આરસ",
+"rattan": "નેતર",
+"burl": "ગાંઠવાળું લાકડું",
+"tartan": "ટાર્ટન",
+"velvet": "મખમલ",
+"terrazzo": "ટેરાઝો",
+"denim": "ડેનિમ",
+"leopard": "દીપડો",
+"floral": "ફૂલ",
+"checker": "શતરંજ",
+"houndstooth": "હાઉન્ડ્સટૂથ",
+"croc": "મગર",
+"paisley": "પેઝલી"
+},
+"t": {
+"snow": "હિમ રાણી",
+"diary": "અમારી ડાયરી"
+},
+"quotes": [
+[
+"ચિત્રો અને વાતચીત વગરનું પુસ્તક શા કામનું?",
+9,
+"2027-01-03"
+],
+[
+"શરૂઆતથી શરૂ કરો અને અંત સુધી ચાલો, પછી અટકો.",
+142,
+"2027-01-08"
+],
+[
+"પ્રતિષ્ઠા અને અધિકારોની દૃષ્ટિએ સર્વ માનવો જન્મથી સ્વતંત્ર અને સમાન હોય છે.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"આજે પહેલો બરફ પડ્યો. બિલાડી સાથે બારીએ બેસીને કૉફી ઠંડી થઈ ત્યાં સુધી ગઈકાલનું પુસ્તક વાંચ્યું.",
+"બગીચાના બાંકડે વધુ એક પ્રકરણ."
+],
+"two": [
+"આ બિલાડી આજે અમારે ત્યાં આવી. નામ તું જ પાડ!",
+"લાતે કેવું રહેશે?"
+],
+"name": "મીના",
+"page": {
+"h": "અનુચ્છેદ ૧:",
+"a": [],
+"q": "પ્રતિષ્ઠા અને અધિકારોની દૃષ્ટિએ સર્વ માનવો જન્મથી સ્વતંત્ર અને સમાન હોય છે.",
+"b": [
+"તેમનામાં વિચારશક્તિ અને અંતઃકરણ હોય છે અને તેમણે પરસ્પર બંધુત્વની ભાવનાથી વર્તવું જોઇએ.",
+"દરેક વ્યક્તિને જાતિ, રંગ, લિંગ, ભાષા, ધર્મે, રાજકીય અથવા બીજા અભિપ્રાય, રાષ્ટ્રીય અથવા સામાજિક ઉદ્ભવસ્થાન, મિલકત, જન્મ અથવા મોભા જેવા કોઇપણ જાતના ભેદભાવ વગર આ ધોષણામાં રજૂ કરવામાં આવેલા સધળા અધિકારો અને સ્વતંત્રતા ભોગવવાનો હક્ક છે."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"આછો",
+"ઘેરો",
+"લાકડું"
+],
+"icons": "આઇકનના 11 રંગ",
+"langs": "45 ભાષાઓ",
+"noacc": "ખાતું નહીં",
+"noad": "જાહેરાત નહીં",
+"local": "ફક્ત iPhone પર"
+}
+},
+"kn": {
+"h": [
+"ನಿಮ್ಮ ಪುಸ್ತಕದ ಶೆಲ್ಫ್\nಫೋನ್‌ನಲ್ಲಿ",
+"ಪ್ರತಿ ಪುಸ್ತಕ\nತನ್ನದೇ ಬಣ್ಣದಲ್ಲಿ",
+"ಪುಸ್ತಕದ ಕಪಾಟು\nನಿಮ್ಮ ಇಷ್ಟದಂತೆ",
+"ಇಷ್ಟದ ವಾಕ್ಯಗಳನ್ನು\nಹೈಲೈಟ್ ಮಾಡಿ",
+"ಡೈರಿ,\nದಿನಕ್ಕೊಂದು ಪುಟ",
+"AirDrop ಮೂಲಕ\nಇಬ್ಬರ ಡೈರಿ",
+"ಕವರ್‌ಗಳು\nನಿಮ್ಮಿಷ್ಟದಂತೆ",
+"ಬಾರ್‌ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.\nಶೆಲ್ಫ್‌ನಲ್ಲಿ ನಿಜ ಗಾತ್ರ.",
+"ಓದಿದ ಪುಸ್ತಕ\nಕ್ಯಾಲೆಂಡರ್‌ನಲ್ಲಿ",
+"ಪುಸ್ತಕ ಮತ್ತು ಡೈರಿ\nಒಂದೇ ಕಡೆ"
+],
+"s": [
+"ಕವರ್ ಮತ್ತು ಬೆನ್ನು, ನಿಜವಾದ ಪುಸ್ತಕದಂತೆಯೇ",
+"ಪುಸ್ತಕ ತೆಗೆದರೆ ಪರದೆ ಕವರ್‌ನ ಬಣ್ಣ ಪಡೆಯುತ್ತದೆ",
+"27 ವಿನ್ಯಾಸ, ಬಣ್ಣ ನೀವೇ ಹೊಂದಿಸಿ",
+"ಪುಟದ ಫೋಟೋ ತೆಗೆದು ಸಾಲಿನ ಮೇಲೆ ಎಳೆಯಿರಿ, ಪಠ್ಯ ಉಳಿಯುತ್ತದೆ",
+"365 ದಿನಗಳವರೆಗೆ ಬರಹ, ಚಿತ್ರ ಮತ್ತು ಫೋಟೋ",
+"ಅದು ಇನ್ನೊಬ್ಬರ ಕಪಾಟಿಗೆ ತಲುಪುತ್ತದೆ. ನೀವಿಬ್ಬರೇ ತೆರೆಯಬಲ್ಲಿರಿ",
+"ವಿನ್ಯಾಸ, ಬಣ್ಣ, ಫೋಟೋ, ಚಿತ್ರ",
+"ಪ್ರತಿ ಪುಸ್ತಕ ತನ್ನದೇ ಎತ್ತರ ಮತ್ತು ದಪ್ಪದಲ್ಲಿ",
+"ಓದಿ ಮುಗಿಸಿದ ದಿನದಲ್ಲಿ ಕವರ್ ಉಳಿಯುತ್ತದೆ",
+"ಖಾತೆ ಇಲ್ಲ, ಜಾಹೀರಾತು ಇಲ್ಲ, ನಿಮ್ಮ iPhone ನಲ್ಲಿ ಮಾತ್ರ"
+],
+"designs": {
+"oak": "ಮರದ ಎಳೆ",
+"najeon": "ಮುತ್ತಿನ ಚಿಪ್ಪು",
+"marble": "ಅಮೃತಶಿಲೆ",
+"rattan": "ಬೆತ್ತ",
+"burl": "ಗಂಟು ಮರ",
+"tartan": "ಟಾರ್ಟನ್",
+"velvet": "ವೆಲ್ವೆಟ್",
+"terrazzo": "ಟೆರಾಝೋ",
+"denim": "ಡೆನಿಮ್",
+"leopard": "ಚಿರತೆ",
+"floral": "ಹೂವುಗಳು",
+"checker": "ಚದುರಂಗ",
+"houndstooth": "ಹೌಂಡ್ಸ್‌ಟೂತ್",
+"croc": "ಮೊಸಳೆ",
+"paisley": "ಪೈಸ್ಲಿ"
+},
+"t": {
+"snow": "ಹಿಮ ರಾಣಿ",
+"diary": "ನಮ್ಮ ಡೈರಿ"
+},
+"quotes": [
+[
+"ಚಿತ್ರ ಮತ್ತು ಮಾತುಕತೆ ಇಲ್ಲದ ಪುಸ್ತಕ ಯಾತಕ್ಕೆ?",
+9,
+"2027-01-03"
+],
+[
+"ಮೊದಲಿನಿಂದ ಆರಂಭಿಸಿ ಕೊನೆಯವರೆಗೆ ಹೋಗು, ಆಮೇಲೆ ನಿಲ್ಲು.",
+142,
+"2027-01-08"
+],
+[
+"ಎಲ್ಲಾ ಮಾನವರೂ ಸ್ವತಂತ್ರರಾಗಿಯೇ ಜನಿಸಿದ್ದಾರೆ.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"ಇಂದು ಮೊದಲ ಹಿಮ ಬಿತ್ತು. ಬೆಕ್ಕಿನ ಜೊತೆ ಕಿಟಕಿ ಬಳಿ ಕೂತು ಕಾಫಿ ತಣ್ಣಗಾಗುವವರೆಗೆ ನಿನ್ನೆಯ ಪುಸ್ತಕ ಓದಿದೆ.",
+"ಪಾರ್ಕ್ ಬೆಂಚ್ ಮೇಲೆ ಇನ್ನೊಂದು ಅಧ್ಯಾಯ."
+],
+"two": [
+"ಈ ಬೆಕ್ಕು ಇಂದು ನಮ್ಮ ಮನೆಗೆ ಬಂತು. ಹೆಸರು ನೀನೇ ಇಡು!",
+"ಲಾಟೆ ಹೇಗೆ?"
+],
+"name": "ಮೀನಾ",
+"page": {
+"h": "ನಿಬಂಧನೆ ೧.",
+"a": [],
+"q": "ಎಲ್ಲಾ ಮಾನವರೂ ಸ್ವತಂತ್ರರಾಗಿಯೇ ಜನಿಸಿದ್ದಾರೆ.",
+"b": [
+"ಹಾಗೂ ಘನತೆ ಮತ್ತು ಹಕ್ಕುಗಳಲ್ಲಿ ಸಮಾನರಾಗಿದ್ದಾರೆ. ವಿವೇಕ ಮತ್ತು ಅಂತಃಕರಣಗಳನ್ನು ಪಡೆದವರಾದ್ದರಿಂದ ಅವರು ಪರಸ್ಪರ ಸಹೋದರ ಭಾವದಿಂದ ವರ್ತಿಸಬೇಕು.",
+"ಜಾತಿ, ವರ್ಣ, ಸ್ತ್ರೀಪುರುಷ ಭೇದ, ಭಾಷೆ, ಧರ್ಮ, ರಾಜಕೀಯಾಭಿಪ್ರಾಯ ಅಥವಾ ಅನ್ಯಾಭಿಪ್ರಾಯ, ರಾಷ್ಟ್ರೀಯ ಮೂಲ ಅಥವಾ ಸಾಮಾಜಿಕ ಮೂಲ, ಆಸ್ತಿ, ಹುಟ್ಟು ಅಥವಾ ಇತರ ಪದವಿಯಂಥವುಗಳ ಯಾವ ರೀತಿಯ ಭೇದಭಾವವಿಲ್ಲದೆ, ಈ ಪ್ರಕಟನೆಯಲ್ಲಿ ನಿರೂಪಿಸಿರುವ ಎಲ್ಲಾ ಹಕ್ಕುಗಳಿಗೂ ಸ್ವಾತಂತ್ರ್ಯಗಳಿಗೂ ಪ್ರತಿಯೊಬ್ಬನಿಗೂ ಹಕ್ಕುಂಟು."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"ತಿಳಿ",
+"ಗಾಢ",
+"ಮರ"
+],
+"icons": "11 ಐಕಾನ್ ಬಣ್ಣಗಳು",
+"langs": "45 ಭಾಷೆಗಳು",
+"noacc": "ಖಾತೆ ಇಲ್ಲ",
+"noad": "ಜಾಹೀರಾತು ಇಲ್ಲ",
+"local": "iPhone ನಲ್ಲಿ ಮಾತ್ರ"
+}
+},
+"ml": {
+"h": [
+"നിങ്ങളുടെ പുസ്തക ഷെൽഫ്\nഫോണിൽ",
+"ഓരോ പുസ്തകവും\nഅതിന്റെ നിറത്തിൽ",
+"പുസ്തക ഷെൽഫ്\nഇഷ്ടം പോലെ",
+"ഇഷ്ട വാചകങ്ങൾ\nഹൈലൈറ്റ് ചെയ്യൂ",
+"ഡയറി,\nദിവസം ഒരു പേജ്",
+"AirDrop വഴി\nരണ്ടുപേരുടെ ഡയറി",
+"കവറുകൾ\nനിങ്ങളുടെ രീതിയിൽ",
+"ബാർകോഡ് സ്കാൻ ചെയ്യൂ.\nഷെൽഫിൽ യഥാർഥ വലുപ്പം.",
+"വായിച്ച പുസ്തകം\nകലണ്ടറിൽ",
+"പുസ്തകവും ഡയറിയും\nഒരിടത്ത്"
+],
+"s": [
+"കവറും സ്പൈനും യഥാർഥ പുസ്തകം പോലെ തന്നെ",
+"പുസ്തകം എടുത്താൽ സ്ക്രീൻ കവറിന്റെ നിറമാകും",
+"27 പാറ്റേണുകൾ, നിറം സ്വയം ക്രമീകരിക്കാം",
+"പേജിന്റെ ഫോട്ടോയെടുത്ത് വരിയിൽ വരയ്ക്കൂ, എഴുത്ത് സൂക്ഷിക്കാം",
+"365 ദിവസം വരെ എഴുത്തും ചിത്രങ്ങളും ഫോട്ടോകളും",
+"മറ്റേയാളുടെ ഷെൽഫിലെത്തും. നിങ്ങൾ രണ്ടുപേർക്കു മാത്രം തുറക്കാം",
+"പാറ്റേൺ, നിറം, ഫോട്ടോ, ചിത്രം",
+"ഓരോ പുസ്തകവും അതിന്റെ ഉയരത്തിലും കനത്തിലും",
+"വായിച്ചു തീർത്ത ദിവസത്തിൽ കവർ നിലനിൽക്കും",
+"അക്കൗണ്ടില്ല, പരസ്യമില്ല, നിങ്ങളുടെ iPhone-ൽ മാത്രം"
+],
+"designs": {
+"oak": "മരത്തിന്റെ നാര്",
+"najeon": "മുത്തുച്ചിപ്പി",
+"marble": "മാർബിൾ",
+"rattan": "ചൂരൽ",
+"burl": "കെട്ടുള്ള മരം",
+"tartan": "ടാർട്ടൻ",
+"velvet": "വെൽവെറ്റ്",
+"terrazzo": "ടെറാസോ",
+"denim": "ഡെനിം",
+"leopard": "പുള്ളിപ്പുലി",
+"floral": "പൂക്കൾ",
+"checker": "ചതുരംഗം",
+"houndstooth": "ഹൗണ്ട്സ്ടൂത്ത്",
+"croc": "മുതല",
+"paisley": "പെയ്‌സ്‌ലി"
+},
+"t": {
+"snow": "മഞ്ഞു രാജ്ഞി",
+"diary": "ഞങ്ങളുടെ ഡയറി"
+},
+"quotes": [
+[
+"ചിത്രങ്ങളും സംഭാഷണവുമില്ലാത്ത പുസ്തകം കൊണ്ടെന്തു കാര്യം?",
+9,
+"2027-01-03"
+],
+[
+"തുടക്കത്തിൽ തുടങ്ങി അവസാനം വരെ പോകൂ, എന്നിട്ട് നിർത്തൂ.",
+142,
+"2027-01-08"
+],
+[
+"മനുഷ്യരെല്ലാവരും തുല്യാവകാശങ്ങളോടും അന്തസ്സോടും സ്വാതന്ത്ര്യത്തോടുംകൂടി ജനിച്ചിട്ടുള്ളവരാണ്‌.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"ഇന്ന് ആദ്യത്തെ മഞ്ഞു വീണു. പൂച്ചയോടൊപ്പം ജനലരികിലിരുന്ന് കാപ്പി തണുക്കുന്നതുവരെ ഇന്നലത്തെ പുസ്തകം വായിച്ചു.",
+"പാർക്കിലെ ബെഞ്ചിൽ ഒരധ്യായം കൂടി."
+],
+"two": [
+"ഈ പൂച്ച ഇന്നു ഞങ്ങളുടെ വീട്ടിലെത്തി. പേര് നീ ഇട്!",
+"ലാറ്റെ എങ്ങനെ?"
+],
+"name": "മീന",
+"page": {
+"h": "വകുപ്പ്‌ 1.",
+"a": [],
+"q": "മനുഷ്യരെല്ലാവരും തുല്യാവകാശങ്ങളോടും അന്തസ്സോടും സ്വാതന്ത്ര്യത്തോടുംകൂടി ജനിച്ചിട്ടുള്ളവരാണ്‌.",
+"b": [
+"അന്യോന്യം ഭ്രാതൃഭാവത്തോടെ പെരുമാറുവാനാണ്‌ മനുഷ്യന്നു വിവേകബുദ്ധിയും മനസ്സാക്ഷിയും സിദ്ധമായിരിക്കുന്നത്‌.",
+"ജാതി, മതം, നിറം, ഭാഷ, സ്ത്രീപുരുഷഭേദം, രാഷ്ട്രീയാഭിപ്രായം സ്വത്ത്‌, കുലം എന്നിവയെ കണക്കാക്കാതെ ഈ പ്രഖ്യാപനത്തില്‍ പറയുന്ന അവകാശങ്ങള്‍ക്കും സ്വാതന്ത്ര്യത്തിനും സര്‍വ്വജനങ്ങളും അര്‍ഹരാണ്‌. രാഷ്ട്രീയ സ്ഥിതിയെ അടിസ്ഥാനമാക്കി (സ്വതന്ത്രമോ, പരിമിത ഭരണാധികാരത്തോടു കൂടിയതോ ഏതായാലും വേണ്ടതില്ല) ഈ പ്രഖ്യാപനത്തിലെ അവകാശങ്ങളെ സംബന്ധിച്ചേടത്തോളം യാതൊരു വ്യത്യാസവും യാതൊരാളോടും കാണിക്കാന്‍ പാടുള്ളതല്ല."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"ഇളം",
+"ഇരുണ്ട",
+"മരം"
+],
+"icons": "11 ഐക്കൺ നിറങ്ങൾ",
+"langs": "45 ഭാഷകൾ",
+"noacc": "അക്കൗണ്ടില്ല",
+"noad": "പരസ്യമില്ല",
+"local": "iPhone-ൽ മാത്രം"
+}
+},
+"mr": {
+"h": [
+"तुमचा बुकशेल्फ\nफोनमध्ये",
+"प्रत्येक पुस्तक\nत्याच्या रंगात",
+"पुस्तकांचे शेल्फ\nतुमच्या आवडीचे",
+"आवडती वाक्ये\nहायलाइट करा",
+"डायरी,\nरोज एक पान",
+"AirDrop ने\nदोघांची डायरी",
+"कव्हर\nतुमच्या पद्धतीने",
+"बारकोड स्कॅन करा.\nशेल्फवर खरा आकार.",
+"वाचलेली पुस्तके\nकॅलेंडरवर",
+"पुस्तके आणि डायरी\nएकाच ठिकाणी"
+],
+"s": [
+"कव्हर आणि स्पाइन, अगदी खऱ्या पुस्तकासारखे",
+"पुस्तक काढा आणि स्क्रीन कव्हरच्या रंगात रंगते",
+"27 नक्षी, रंग तुम्हीच ठरवा",
+"पानाचा फोटो घ्या, ओळीवर रेघ ओढा, मजकूर राहतो",
+"365 दिवसांपर्यंत लेखन, चित्रे आणि फोटो",
+"ती समोरच्याच्या शेल्फवर पोहोचते. फक्त तुम्ही दोघे उघडू शकता",
+"नक्षी, रंग, फोटो, चित्रे",
+"प्रत्येक पुस्तक त्याच्या उंची आणि जाडीत",
+"ज्या दिवशी वाचून संपले, तिथे कव्हर राहते",
+"खाते नाही, जाहिराती नाहीत, फक्त तुमच्या iPhone वर"
+],
+"designs": {
+"oak": "लाकडाच्या रेषा",
+"najeon": "शिंपला",
+"marble": "संगमरवर",
+"rattan": "वेत",
+"burl": "गाठीचे लाकूड",
+"tartan": "टार्टन",
+"velvet": "मखमल",
+"terrazzo": "टेराझो",
+"denim": "डेनिम",
+"leopard": "बिबट्या",
+"floral": "फुले",
+"checker": "बुद्धिबळ",
+"houndstooth": "हाउंडस्टूथ",
+"croc": "मगर",
+"paisley": "पेझली"
+},
+"t": {
+"snow": "हिमराणी",
+"diary": "आमची डायरी"
+},
+"quotes": [
+[
+"चित्रे आणि संवाद नसलेल्या पुस्तकाचा काय उपयोग?",
+9,
+"2027-01-03"
+],
+[
+"सुरुवातीपासून सुरू कर आणि शेवटापर्यंत जा, मग थांब.",
+142,
+"2027-01-08"
+],
+[
+"सर्व मानवी व्यक्ति जन्मतःच स्वतंत्र आहेत व त्यांना समान प्रतिष्ठा व समान अधिकार आहेत.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"आज पहिला बर्फ पडला. मांजरासोबत खिडकीत बसून कॉफी थंड होईपर्यंत कालचे पुस्तक वाचले.",
+"बागेतल्या बाकावर आणखी एक प्रकरण."
+],
+"two": [
+"हे मांजर आज आमच्या घरी आले. नाव तू ठेव!",
+"लाटे कसं वाटतं?"
+],
+"name": "मीना",
+"page": {
+"h": "कलम १ :",
+"a": [],
+"q": "सर्व मानवी व्यक्ति जन्मतःच स्वतंत्र आहेत व त्यांना समान प्रतिष्ठा व समान अधिकार आहेत.",
+"b": [
+"त्यांना विचारशक्ति व सदसविद्वेकबुद्धि लाभलेली आहे. व त्यांनी एकमेकांशी बंधुत्याच्या भावनेने आचरण करावे.",
+"या जाहीरनाम्यात नमूद केलेले सर्व अधिकार व सर्व प्रकारचे स्वातंत्र्य प्रत्येकास आहे व त्या बाबतीत वंश, वर्ण, स्त्रीपुरुषभेद, भाषा, धर्म, राजकीय किंवा इतर मतप्रणाली राष्ट्रीय किंवा सामाजिक मूलस्थान संपत्ति, जन्म किंवा इतर दर्जा यासारखा कोणताहि भेदभाव केला जाता कामा नये."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"उजळ",
+"गडद",
+"लाकूड"
+],
+"icons": "आयकॉनचे 11 रंग",
+"langs": "45 भाषा",
+"noacc": "खाते नाही",
+"noad": "जाहिराती नाहीत",
+"local": "फक्त iPhone वर"
+}
+},
+"or": {
+"h": [
+"ଆପଣଙ୍କ ବହି ସେଲ୍ଫ\nଫୋନ୍‌ରେ",
+"ପ୍ରତ୍ୟେକ ବହି\nନିଜ ରଙ୍ଗରେ",
+"ବହି ଥାକ\nଆପଣଙ୍କ ପସନ୍ଦର",
+"ପ୍ରିୟ ବାକ୍ୟ\nହାଇଲାଇଟ୍ କରନ୍ତୁ",
+"ଡାଏରୀ,\nଦିନକୁ ଗୋଟିଏ ପୃଷ୍ଠା",
+"AirDrop ରେ\nଦୁଇ ଜଣଙ୍କ ଡାଏରୀ",
+"କଭର୍\nନିଜ ଢଙ୍ଗରେ",
+"ବାରକୋଡ୍ ସ୍କାନ୍ କରନ୍ତୁ।\nସେଲ୍ଫରେ ପ୍ରକୃତ ଆକାର।",
+"ପଢ଼ା ବହି\nକ୍ୟାଲେଣ୍ଡରରେ",
+"ବହି ଓ ଡାଏରୀ\nଏକା ଜାଗାରେ"
+],
+"s": [
+"କଭର୍ ଓ ସ୍ପାଇନ୍, ଠିକ୍ ଅସଲ ବହି ପରି",
+"ବହି ବାହାର କଲେ ସ୍କ୍ରିନ୍ କଭରର ରଙ୍ଗ ନିଏ",
+"27 ନକ୍ସା, ରଙ୍ଗ ନିଜେ ଠିକ୍ କରନ୍ତୁ",
+"ପୃଷ୍ଠାର ଫଟୋ ନିଅନ୍ତୁ, ଧାଡ଼ିରେ ଗାର ଟାଣନ୍ତୁ, ଲେଖା ରହିଯିବ",
+"365 ଦିନ ପର୍ଯ୍ୟନ୍ତ ଲେଖା, ଚିତ୍ର ଓ ଫଟୋ",
+"ଏହା ଅନ୍ୟ ଜଣଙ୍କ ଥାକରେ ପହଞ୍ଚେ। କେବଳ ଆପଣ ଦୁହେଁ ଖୋଲିପାରିବେ",
+"ନକ୍ସା, ରଙ୍ଗ, ଫଟୋ, ଚିତ୍ର",
+"ପ୍ରତ୍ୟେକ ବହି ନିଜ ଉଚ୍ଚତା ଓ ମୋଟେଇରେ",
+"ଯେଉଁ ଦିନ ଶେଷ କଲେ, କଭର୍ ସେଠାରେ ରହେ",
+"ଆକାଉଣ୍ଟ ନାହିଁ, ବିଜ୍ଞାପନ ନାହିଁ, କେବଳ ଆପଣଙ୍କ iPhone ରେ"
+],
+"designs": {
+"oak": "କାଠର ଗାର",
+"najeon": "ଶାମୁକା",
+"marble": "ମାର୍ବଲ୍",
+"rattan": "ବେତ",
+"burl": "ଗଣ୍ଠି କାଠ",
+"tartan": "ଟାର୍ଟାନ୍",
+"velvet": "ମଖମଲ୍",
+"terrazzo": "ଟେରାଜୋ",
+"denim": "ଡେନିମ୍",
+"leopard": "ଚିତାବାଘ",
+"floral": "ଫୁଲ",
+"checker": "ଚେସ୍",
+"houndstooth": "ହାଉଣ୍ଡସ୍‌ଟୁଥ୍",
+"croc": "କୁମ୍ଭୀର",
+"paisley": "ପେଜଲି"
+},
+"t": {
+"snow": "ବରଫ ରାଣୀ",
+"diary": "ଆମ ଡାଏରୀ"
+},
+"quotes": [
+[
+"ଚିତ୍ର ଓ କଥାବାର୍ତ୍ତା ନଥିବା ବହିର କି କାମ?",
+9,
+"2027-01-03"
+],
+[
+"ଆରମ୍ଭରୁ ଆରମ୍ଭ କର, ଶେଷ ଯାଏଁ ଯାଅ, ତା’ପରେ ରହିଯାଅ।",
+142,
+"2027-01-08"
+],
+[
+"ସବୁ ମନୁଷ୍ୟ ଜନ୍ମକାଳରୁ ସ୍ୱାଧୀନ ଏବଂ ମର୍ଯ୍ୟାଦା ଓ ଅଧିକାରରେ ସମାନ।",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"ଆଜି ପ୍ରଥମ ବରଫ ପଡ଼ିଲା। ବିଲେଇ ସହ ଝରକା ପାଖରେ ବସି କଫି ଥଣ୍ଡା ହେବା ଯାଏଁ କାଲିର ବହି ପଢ଼ିଲି।",
+"ପାର୍କ ବେଞ୍ଚରେ ଆଉ ଗୋଟିଏ ଅଧ୍ୟାୟ।"
+],
+"two": [
+"ଏହି ବିଲେଇ ଆଜି ଆମ ଘରକୁ ଆସିଲା। ନାଁ ତୁମେ ଦିଅ!",
+"ଲାଟେ କେମିତି?"
+],
+"name": "ମୀନା",
+"page": {
+"h": "ଅନୁଚ୍ଛେଦ ୧",
+"a": [],
+"q": "ସବୁ ମନୁଷ୍ୟ ଜନ୍ମକାଳରୁ ସ୍ୱାଧୀନ ଏବଂ ମର୍ଯ୍ୟାଦା ଓ ଅଧିକାରରେ ସମାନ।",
+"b": [
+"ସେମାନଙ୍କଠାରେ ପ୍ରଜ୍ଞା ଓ ବିବେକ ନିହିତ ଅଛି। ସେମାନେ ପରସ୍ପର ପ୍ରତି ଭ୍ରାତୃତ୍ୱ ମନୋଭାବରେ ବ୍ୟବହାର କରିବା ଉଚିତ।"
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"ହାଲୁକା",
+"ଗାଢ଼",
+"କାଠ"
+],
+"icons": "11 ଆଇକନ୍ ରଙ୍ଗ",
+"langs": "45 ଭାଷା",
+"noacc": "ଆକାଉଣ୍ଟ ନାହିଁ",
+"noad": "ବିଜ୍ଞାପନ ନାହିଁ",
+"local": "କେବଳ iPhone ରେ"
+}
+},
+"pa": {
+"h": [
+"ਤੁਹਾਡੀ ਬੁੱਕਸ਼ੈਲਫ਼\nਫ਼ੋਨ ਵਿੱਚ",
+"ਹਰ ਕਿਤਾਬ\nਆਪਣੇ ਰੰਗ ਵਿੱਚ",
+"ਕਿਤਾਬਾਂ ਦੀ ਸ਼ੈਲਫ਼\nਤੁਹਾਡੀ ਪਸੰਦ ਦੀ",
+"ਮਨਪਸੰਦ ਵਾਕ\nਹਾਈਲਾਈਟ ਕਰੋ",
+"ਡਾਇਰੀ,\nਰੋਜ਼ ਇੱਕ ਪੰਨਾ",
+"AirDrop ਨਾਲ\nਦੋ ਜਣਿਆਂ ਦੀ ਡਾਇਰੀ",
+"ਕਵਰ\nਆਪਣੇ ਢੰਗ ਨਾਲ",
+"ਬਾਰਕੋਡ ਸਕੈਨ ਕਰੋ।\nਸ਼ੈਲਫ਼ ਤੇ ਅਸਲ ਆਕਾਰ।",
+"ਪੜ੍ਹੀਆਂ ਕਿਤਾਬਾਂ\nਕੈਲੰਡਰ ਤੇ",
+"ਕਿਤਾਬਾਂ ਅਤੇ ਡਾਇਰੀ\nਇੱਕੋ ਥਾਂ"
+],
+"s": [
+"ਕਵਰ ਅਤੇ ਸਪਾਈਨ, ਬਿਲਕੁਲ ਅਸਲ ਕਿਤਾਬ ਵਰਗੇ",
+"ਕਿਤਾਬ ਕੱਢੋ ਤਾਂ ਸਕ੍ਰੀਨ ਕਵਰ ਦੇ ਰੰਗ ਵਿੱਚ ਰੰਗੀ ਜਾਂਦੀ ਹੈ",
+"27 ਪੈਟਰਨ, ਰੰਗ ਤੁਸੀਂ ਆਪ ਚੁਣੋ",
+"ਸਫ਼ੇ ਦੀ ਫ਼ੋਟੋ ਲਓ, ਲਾਈਨ ਤੇ ਲਕੀਰ ਫੇਰੋ, ਲਿਖਤ ਸਾਂਭੋ",
+"365 ਦਿਨਾਂ ਤੱਕ ਲਿਖਤ, ਤਸਵੀਰਾਂ ਅਤੇ ਫ਼ੋਟੋਆਂ",
+"ਇਹ ਦੂਜੇ ਦੀ ਸ਼ੈਲਫ਼ ਤੇ ਪਹੁੰਚਦੀ ਹੈ। ਸਿਰਫ਼ ਤੁਸੀਂ ਦੋਵੇਂ ਖੋਲ੍ਹ ਸਕਦੇ ਹੋ",
+"ਪੈਟਰਨ, ਰੰਗ, ਫ਼ੋਟੋਆਂ, ਤਸਵੀਰਾਂ",
+"ਹਰ ਕਿਤਾਬ ਆਪਣੀ ਉਚਾਈ ਅਤੇ ਮੋਟਾਈ ਵਿੱਚ",
+"ਜਿਸ ਦਿਨ ਕਿਤਾਬ ਮੁੱਕੀ, ਕਵਰ ਉੱਥੇ ਰਹਿੰਦਾ ਹੈ",
+"ਨਾ ਖਾਤਾ, ਨਾ ਇਸ਼ਤਿਹਾਰ, ਸਿਰਫ਼ ਤੁਹਾਡੇ iPhone ਤੇ"
+],
+"designs": {
+"oak": "ਲੱਕੜ ਦੀਆਂ ਧਾਰੀਆਂ",
+"najeon": "ਸਿੱਪੀ",
+"marble": "ਸੰਗਮਰਮਰ",
+"rattan": "ਬੈਂਤ",
+"burl": "ਗੰਢਦਾਰ ਲੱਕੜ",
+"tartan": "ਟਾਰਟਨ",
+"velvet": "ਮਖ਼ਮਲ",
+"terrazzo": "ਟੈਰਾਜ਼ੋ",
+"denim": "ਡੈਨਿਮ",
+"leopard": "ਚੀਤਾ",
+"floral": "ਫੁੱਲ",
+"checker": "ਸ਼ਤਰੰਜ",
+"houndstooth": "ਹਾਊਂਡਸਟੁੱਥ",
+"croc": "ਮਗਰਮੱਛ",
+"paisley": "ਪੇਜ਼ਲੀ"
+},
+"t": {
+"snow": "ਬਰਫ਼ ਦੀ ਰਾਣੀ",
+"diary": "ਸਾਡੀ ਡਾਇਰੀ"
+},
+"quotes": [
+[
+"ਤਸਵੀਰਾਂ ਅਤੇ ਗੱਲਬਾਤ ਤੋਂ ਬਿਨਾਂ ਕਿਤਾਬ ਕਿਸ ਕੰਮ ਦੀ?",
+9,
+"2027-01-03"
+],
+[
+"ਸ਼ੁਰੂ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ ਅਤੇ ਅੰਤ ਤੱਕ ਜਾਓ, ਫਿਰ ਰੁਕ ਜਾਓ।",
+142,
+"2027-01-08"
+],
+[
+"ਸਾਰਾ ਮਨੁੱਖੀ ਪਰਿਵਾਰ ਆਪਣੀ ਮਹਿਮਾ, ਸ਼ਾਨ ਅਤੇ ਹੱਕਾਂ ਦੇ ਪੱਖੋਂ ਜਨਮ ਤੋਂ ਹੀ ਆਜ਼ਾਦ ਹੈ ਅਤੇ ਸੁਤੇ ਸਿੱਧ ਸਾਰੇ ਲੋਕ ਬਰਾਬਰ ਹਨ ।",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"ਅੱਜ ਪਹਿਲੀ ਬਰਫ਼ ਪਈ। ਬਿੱਲੀ ਨਾਲ ਬਾਰੀ ਕੋਲ ਬੈਠ ਕੇ ਕੌਫ਼ੀ ਠੰਢੀ ਹੋਣ ਤੱਕ ਕੱਲ੍ਹ ਵਾਲੀ ਕਿਤਾਬ ਪੜ੍ਹੀ।",
+"ਪਾਰਕ ਦੇ ਬੈਂਚ ਤੇ ਇੱਕ ਹੋਰ ਅਧਿਆਇ।"
+],
+"two": [
+"ਇਹ ਬਿੱਲੀ ਅੱਜ ਸਾਡੇ ਘਰ ਆਈ ਹੈ। ਨਾਂ ਤੂੰ ਰੱਖ!",
+"ਲਾਟੇ ਕਿਵੇਂ ਰਹੇਗਾ?"
+],
+"name": "ਮੀਨਾ",
+"page": {
+"h": "ਆਰਟੀਕਲ: 1",
+"a": [],
+"q": "ਸਾਰਾ ਮਨੁੱਖੀ ਪਰਿਵਾਰ ਆਪਣੀ ਮਹਿਮਾ, ਸ਼ਾਨ ਅਤੇ ਹੱਕਾਂ ਦੇ ਪੱਖੋਂ ਜਨਮ ਤੋਂ ਹੀ ਆਜ਼ਾਦ ਹੈ ਅਤੇ ਸੁਤੇ ਸਿੱਧ ਸਾਰੇ ਲੋਕ ਬਰਾਬਰ ਹਨ ।",
+"b": [
+"ਉਨ੍ਹਾਂ ਸਭਨਾ ਨੂੰ ਤਰਕ ਅਤੇ ਜ਼ਮੀਰ ਦੀ ਸੌਗਾਤ ਮਿਲੀ ਹੋਈ ਹੈ ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਭਰਾਤਰੀਭਾਵ ਦੀ ਭਾਵਨਾ ਰਖਦਿਆਂ ਆਪਸ ਵਿਚ ਵਿਚਰਣਾ ਚਾਹੀਦਾ ਹੈ ।",
+"ਹਰੇਕ ਵਿਅਕਤੀ ਨੂੰ ਭਾਵੇਂ ਉਸ ਦੀ ਕੋਈ ਨਸਲ, ਰੰਗ, ਲਿੰਗ, ਭਾਸ਼ਾ, ਧਰਮ, ਰਾਜਨੀਤਕ ਵਿਚਾਰਧਾਰਾ ਜਾਂ ਕੋਈ ਹੋਰ ਵਿਚਾਰਧਾਰਾ ਹੋਏ, ਭਾਵੇਂ ਉਸ ਦੀ ਕੋਈ ਵੀ ਜਾਇਦਾਦ ਹੋਵੇ ਅਤੇ ਭਾਵੇਂ ਉਸ ਦਾ ਕਿਤੇ ਵੀ ਜਨਮ ਹੋਇਆ ਹੋਵੇ ਤੇ ਉਸਦਾ ਕੋਈ ਵੀ ਰੁਤਬਾ ਹੋਵੇ, ਉਹ ਐਲਾਨਨਾਮੇ ਵਿਚ ਮਿਲੇ ਅਧਿਕਾਰਾਂ ਤੇ ਆਜ਼ਾਦੀਆਂ ਨੂੰ ਪ੍ਰਾਪਤ ਕਰਨ ਦਾ ਹੱਕ ਰਖਦਾ ਹੈ ।"
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"ਹਲਕੀ",
+"ਗੂੜ੍ਹੀ",
+"ਲੱਕੜ"
+],
+"icons": "ਆਈਕਨ ਦੇ 11 ਰੰਗ",
+"langs": "45 ਭਾਸ਼ਾਵਾਂ",
+"noacc": "ਖਾਤਾ ਨਹੀਂ",
+"noad": "ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ",
+"local": "ਸਿਰਫ਼ iPhone ਤੇ"
+}
+},
+"ta": {
+"h": [
+"உங்கள் புத்தக அலமாரி\nஃபோனில்",
+"ஒவ்வொரு புத்தகமும்\nஅதன் நிறத்தில்",
+"புத்தக அலமாரி\nஉங்கள் ரசனைக்கு",
+"பிடித்த வரிகளை\nஹைலைட் செய்யுங்கள்",
+"டைரி,\nதினம் ஒரு பக்கம்",
+"AirDrop வழியே\nஇருவர் டைரி",
+"அட்டைகள்\nஉங்கள் விருப்பப்படி",
+"ஸ்கேன் செய்யுங்கள்.\nஉண்மையான அளவில்.",
+"படித்த புத்தகங்கள்\nகாலண்டரில்",
+"புத்தகமும் டைரியும்\nஒரே இடத்தில்"
+],
+"s": [
+"அட்டையும் முதுகும் உண்மையான புத்தகம் போலவே",
+"புத்தகத்தை எடுத்தால் திரை அட்டையின் நிறமாகும்",
+"27 வடிவங்கள், நிறத்தை நீங்களே அமைக்கலாம்",
+"பக்கத்தைப் படமெடுத்து வரியில் கோடிடுங்கள், எழுத்து சேமிக்கப்படும்",
+"365 நாட்கள் வரை எழுத்து, ஓவியம், படங்கள்",
+"மற்றவரின் அலமாரியில் சேரும். நீங்கள் இருவர் மட்டுமே திறக்கலாம்",
+"வடிவங்கள், நிறங்கள், படங்கள், ஓவியங்கள்",
+"ஒவ்வொரு புத்தகமும் அதன் உயரத்திலும் தடிமனிலும்",
+"படித்து முடித்த நாளில் அட்டை இருக்கும்",
+"கணக்கு இல்லை, விளம்பரம் இல்லை, உங்கள் iPhone இல் மட்டும்"
+],
+"designs": {
+"oak": "மர வரிகள்",
+"najeon": "முத்துச்சிப்பி",
+"marble": "பளிங்கு",
+"rattan": "பிரம்பு",
+"burl": "முடிச்சு மரம்",
+"tartan": "டார்டன்",
+"velvet": "வெல்வெட்",
+"terrazzo": "டெராசோ",
+"denim": "டெனிம்",
+"leopard": "சிறுத்தை",
+"floral": "பூக்கள்",
+"checker": "சதுரங்கம்",
+"houndstooth": "ஹவுண்ட்ஸ்டூத்",
+"croc": "முதலை",
+"paisley": "பெய்ஸ்லி"
+},
+"t": {
+"snow": "பனி ராணி",
+"diary": "எங்கள் டைரி"
+},
+"quotes": [
+[
+"படங்களும் உரையாடலும் இல்லாத புத்தகத்தால் என்ன பயன்?",
+9,
+"2027-01-03"
+],
+[
+"தொடக்கத்தில் தொடங்கி முடிவு வரை செல், பிறகு நில்.",
+142,
+"2027-01-08"
+],
+[
+"மனிதப் பிறிவியினர் சகலரும் சுதந்திரமாகவே பிறக்கின்றனர்.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"இன்று முதல் பனி விழுந்தது. பூனையுடன் ஜன்னலருகே அமர்ந்து, காபி ஆறும் வரை நேற்று வாங்கிய புத்தகம் படித்தேன்.",
+"பூங்கா பெஞ்சில் இன்னொரு அத்தியாயம்."
+],
+"two": [
+"இந்தப் பூனை இன்று எங்கள் வீட்டுக்கு வந்தது. பெயர் நீயே வை!",
+"லாட்டே எப்படி?"
+],
+"name": "மீனா",
+"page": {
+"h": "உறுப்புரை 1",
+"a": [],
+"q": "மனிதப் பிறிவியினர் சகலரும் சுதந்திரமாகவே பிறக்கின்றனர்;",
+"b": [
+"அவர்கள் மதிப்பிலும், உரிமைகளிலும் சமமானவர்கள், அவர்கள் நியாயத்தையும் மனச்சாட்சியையும் இயற்பண்பாகப் பெற்றவர்கள். அவர்கள் ஒருவருடனொருவர் சகோதர உணர்வுப் பாங்கில் நடந்துகொள்ளல் வேண்டும்.",
+"இனம், நிறம், பால், மொழி, மதம், அரசியல் அல்லது வேறு கருத்துடைமை, தேசிய அல்லது சமூகத் தோற்றம், சொத்து, பிறப்பு அல்லது பிற அந்தஸ்து என்பன போன்ற எத்தகைய வேறுபாடுமின்றி, இப்பிரகடனத்தில் தரப்பட்டுள்ள எல்லா உரிமைகளுக்கும் சுதந்திரங்களுக்கும் எல்லோரும் உரித்துடையவராவர்."
+],
+"p": 1,
+"run": true
+},
+"bento": {
+"looks": [
+"வெளிர்",
+"அடர்",
+"மரம்"
+],
+"icons": "11 ஐகான் நிறங்கள்",
+"langs": "45 மொழிகள்",
+"noacc": "கணக்கு இல்லை",
+"noad": "விளம்பரம் இல்லை",
+"local": "iPhone இல் மட்டும்"
+}
+},
+"te": {
+"h": [
+"మీ బుక్‌షెల్ఫ్\nఫోన్‌లో",
+"ప్రతి పుస్తకం\nదాని రంగులో",
+"పుస్తకాల అర\nమీ అభిరుచికి",
+"నచ్చిన వాక్యాలు\nహైలైట్ చేయండి",
+"డైరీ,\nరోజుకో పేజీ",
+"AirDrop తో\nఇద్దరి డైరీ",
+"కవర్లు\nమీకు నచ్చినట్లు",
+"బార్‌కోడ్ స్కాన్ చేయండి.\nషెల్ఫ్‌లో అసలు పరిమాణం.",
+"చదివిన పుస్తకాలు\nక్యాలెండర్‌లో",
+"పుస్తకాలు, డైరీ\nఒకే చోట"
+],
+"s": [
+"కవర్, స్పైన్ అచ్చం నిజమైన పుస్తకంలా",
+"పుస్తకం తీస్తే స్క్రీన్ కవర్ రంగులోకి మారుతుంది",
+"27 నమూనాలు, రంగులు మీరే సర్దుకోండి",
+"పేజీ ఫోటో తీసి వాక్యంపై గీయండి, అక్షరాలు నిలుస్తాయి",
+"365 రోజుల వరకు రాతలు, బొమ్మలు, ఫోటోలు",
+"అవతలి వారి అరలో చేరుతుంది. మీరిద్దరే తెరవగలరు",
+"నమూనాలు, రంగులు, ఫోటోలు, బొమ్మలు",
+"ప్రతి పుస్తకం దాని ఎత్తు, మందంతో",
+"చదవడం పూర్తయిన రోజున కవర్ నిలుస్తుంది",
+"ఖాతా లేదు, ప్రకటనలు లేవు, మీ iPhone లో మాత్రమే"
+],
+"designs": {
+"oak": "చెక్క చారలు",
+"najeon": "ముత్యపు చిప్ప",
+"marble": "పాలరాయి",
+"rattan": "వెదురు అల్లిక",
+"burl": "ముడి చెక్క",
+"tartan": "టార్టన్",
+"velvet": "వెల్వెట్",
+"terrazzo": "టెరాజో",
+"denim": "డెనిమ్",
+"leopard": "చిరుత",
+"floral": "పూలు",
+"checker": "చదరంగం",
+"houndstooth": "హౌండ్స్‌టూత్",
+"croc": "మొసలి",
+"paisley": "పైజ్లీ"
+},
+"t": {
+"snow": "మంచు రాణి",
+"diary": "మా డైరీ"
+},
+"quotes": [
+[
+"బొమ్మలు, సంభాషణలు లేని పుస్తకం దేనికి?",
+9,
+"2027-01-03"
+],
+[
+"మొదటి నుంచి మొదలుపెట్టి చివరి దాకా వెళ్లు, అప్పుడు ఆగు.",
+142,
+"2027-01-08"
+],
+[
+"ప్రతిపత్తిస్వత్వముల విషయమున మానవులెల్లరును జన్మతః స్వతంత్రులును సమానులును నగుదురు.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"ఈ రోజు మొదటి మంచు కురిసింది. పిల్లితో కిటికీ దగ్గర కూర్చుని కాఫీ చల్లారే వరకు నిన్నటి పుస్తకం చదివాను.",
+"పార్కు బెంచీపై మరో అధ్యాయం."
+],
+"two": [
+"ఈ పిల్లి ఈ రోజు మా ఇంటికి వచ్చింది. పేరు నువ్వే పెట్టు!",
+"లాటే ఎలా ఉంది?"
+],
+"name": "మీనా",
+"page": {
+"h": "అనుచ్ఛేదము 1.",
+"a": [],
+"q": "ప్రతిపత్తిస్వత్వముల విషయమున మానవులెల్లరును జన్మతః స్వతంత్రులును సమానులును నగుదురు.",
+"b": [
+"వారు వివేచన-అంతఃకరణ సంపన్నులగుటచే పరస్పరము భ్రాతృభావముతో వర్తింపవలయును.",
+"జాతి, వర్ణము, లింగభేదము, భాష, మతము, రాజకీయాభిప్రాయభేదము, రాష్ట్రీయము లేక సామాజికమునగు జననము, ఆస్తి, కులీనత, ప్రతిష్ఠ,---ఇత్యాది యెట్టి విభేదము గాని పాటింపబడక,- ఈ ప్రకటనలో పొందుపఱుపబడియున్న స్వత్వస్వాతంత్ర్యముల కన్నిటికిని ప్రతి యొకరికి నధికారము కలదు."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"లేత",
+"ముదురు",
+"చెక్క"
+],
+"icons": "11 ఐకాన్ రంగులు",
+"langs": "45 భాషలు",
+"noacc": "ఖాతా లేదు",
+"noad": "ప్రకటనలు లేవు",
+"local": "iPhone లో మాత్రమే"
+}
+},
+"th": {
+"h": [
+"ชั้นหนังสือของคุณ\nในมือถือ",
+"หนังสือทุกเล่ม\nในสีของมัน",
+"ชั้นหนังสือ\nตามใจคุณ",
+"ไฮไลต์\nประโยคที่ชอบ",
+"ไดอารี่\nวันละหน้า",
+"แลกไดอารี่\nด้วย AirDrop",
+"ปก\nตามใจชอบ",
+"สแกนบาร์โค้ด\nขนาดจริงบนชั้น",
+"หนังสือที่อ่านแล้ว\nบนปฏิทิน",
+"หนังสือกับไดอารี่\nในที่เดียว"
+],
+"s": [
+"ปกและสันเหมือนหนังสือจริง",
+"หยิบหนังสือออกมา หน้าจอจะเปลี่ยนเป็นสีของปก",
+"27 ลวดลาย ปรับสีเองได้",
+"ถ่ายหน้าหนังสือ ลากทับประโยค เก็บเป็นข้อความ",
+"สูงสุด 365 วัน ทั้งข้อความ ภาพวาด และรูปถ่าย",
+"ไปอยู่บนชั้นของอีกฝ่าย เปิดได้แค่คุณสองคน",
+"ลวดลาย สี รูปถ่าย ภาพวาด",
+"ทุกเล่มมีความสูงและความหนาจริง",
+"ปกจะอยู่ในวันที่อ่านจบ",
+"ไม่มีบัญชี ไม่มีโฆษณา อยู่ใน iPhone ของคุณเท่านั้น"
+],
+"designs": {
+"oak": "ลายไม้",
+"najeon": "มุก",
+"marble": "หินอ่อน",
+"rattan": "หวาย",
+"burl": "ปุ่มไม้",
+"tartan": "ลายสกอต",
+"velvet": "กำมะหยี่",
+"terrazzo": "หินขัด",
+"denim": "ยีนส์",
+"leopard": "เสือดาว",
+"floral": "ดอกไม้",
+"checker": "ตาหมากรุก",
+"houndstooth": "ฮาวด์สทูธ",
+"croc": "จระเข้",
+"paisley": "เพสลีย์"
+},
+"t": {
+"snow": "ราชินีหิมะ",
+"diary": "ไดอารี่ของเรา"
+},
+"quotes": [
+[
+"หนังสือที่ไม่มีรูปและบทสนทนาจะมีประโยชน์อะไร",
+9,
+"2027-01-03"
+],
+[
+"เริ่มตั้งแต่ต้น แล้วไปจนถึงตอนจบ จากนั้นก็หยุด",
+142,
+"2027-01-08"
+],
+[
+"มนุษย์ทั้งหลายเกิดมามีอิสระและเสมอภาคกันในเกียรติศักดิ์และสิทธิ",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"วันนี้หิมะแรกตก นั่งริมหน้าต่างกับแมว อ่านหนังสือที่ซื้อเมื่อวานจนกาแฟเย็น",
+"อ่านต่ออีกบทบนม้านั่งในสวน"
+],
+"two": [
+"แมวตัวนี้เพิ่งมาอยู่บ้านเราวันนี้ เธอตั้งชื่อให้หน่อย!",
+"ลาเต้ดีไหม"
+],
+"name": "มินา",
+"page": {
+"h": "ข้อ 1",
+"a": [],
+"q": "มนุษย์ทั้งหลายเกิดมามีอิสระและเสมอภาคกันในเกียรติศักดิ์และสิทธิ",
+"b": [
+"ต่างมีเหตุผลและมโนธรรม และควรปฏิบัติต่อกันด้วยเจตนารมณ์แห่งภราดรภาพ",
+"ทุกคนย่อมมีสิทธิและอิสรภาพบรรดาที่กำหนดไว้ในปฏิญญานี้ โดยปราศจากความแตกต่างไม่ว่าชนิดใด ๆ ดังเช่น เชื้อชาติ ผิว เพศ ภาษา ศาสนา ความคิดเห็นทางการเมืองหรือทางอื่น เผ่าพันธุ์แห่งชาติ หรือสังคม ทรัพย์สิน กำเนิด หรือสถานะอื่น ๆ"
+],
+"p": 1,
+"run": true
+},
+"bento": {
+"looks": [
+"สว่าง",
+"มืด",
+"ไม้"
+],
+"icons": "ไอคอน 11 สี",
+"langs": "45 ภาษา",
+"noacc": "ไม่มีบัญชี",
+"noad": "ไม่มีโฆษณา",
+"local": "อยู่ใน iPhone เท่านั้น"
+}
+},
+"vi": {
+"h": [
+"Kệ sách của bạn\ntrên điện thoại",
+"Mỗi cuốn sách\nmột màu riêng",
+"Kệ sách\ntheo ý bạn",
+"Đánh dấu\ncâu bạn thích",
+"Nhật ký,\nmỗi ngày một trang",
+"Nhật ký đôi\nqua AirDrop",
+"Bìa sách\ntheo cách của bạn",
+"Quét mã vạch.\nĐúng kích thước thật.",
+"Sách đã đọc\ntrên lịch",
+"Sách và nhật ký\ncùng một nơi"
+],
+"s": [
+"Bìa và gáy giống hệt sách thật",
+"Lấy sách ra, màn hình nhuộm màu bìa",
+"27 họa tiết, màu tự chỉnh",
+"Chụp trang sách, kéo qua dòng, giữ lại chữ",
+"Tối đa 365 ngày với chữ, hình vẽ và ảnh",
+"Nhật ký vào kệ của người kia. Chỉ hai bạn mở được",
+"Họa tiết, màu sắc, ảnh, hình vẽ",
+"Mỗi cuốn đúng chiều cao và độ dày",
+"Bìa ở lại ngày bạn đọc xong",
+"Không tài khoản, không quảng cáo, chỉ trên iPhone của bạn"
+],
+"designs": {
+"oak": "Vân gỗ",
+"najeon": "Xà cừ",
+"marble": "Đá hoa",
+"rattan": "Mây đan",
+"burl": "Gỗ nu",
+"tartan": "Ca rô Scotland",
+"velvet": "Nhung",
+"terrazzo": "Terrazzo",
+"denim": "Vải bò",
+"leopard": "Da báo",
+"floral": "Hoa",
+"checker": "Bàn cờ",
+"houndstooth": "Răng sói",
+"croc": "Cá sấu",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "Bà chúa Tuyết",
+"diary": "Nhật ký của chúng mình"
+},
+"quotes": [
+[
+"Sách mà không có tranh, không có đối thoại thì để làm gì?",
+9,
+"2027-01-03"
+],
+[
+"Hãy bắt đầu từ đầu và đi tới hết, rồi dừng lại.",
+142,
+"2027-01-08"
+],
+[
+"Tất cả mọi người sinh ra đều được tự do và bình đẳng về nhân phẩm và quyền.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"Hôm nay tuyết đầu mùa rơi. Mình ngồi bên cửa sổ với mèo, đọc cuốn sách mua hôm qua đến khi cà phê nguội.",
+"Thêm một chương trên ghế đá công viên."
+],
+"two": [
+"Bé mèo này hôm nay về nhà mình. Bạn đặt tên nhé!",
+"Latte được không?"
+],
+"name": "Lan",
+"page": {
+"h": "Điều 1:",
+"a": [],
+"q": "Tất cả mọi người sinh ra đều được tự do và bình đẳng về nhân phẩm và quyền.",
+"b": [
+"Mọi con người đều được tạo hoá ban cho lý trí và lương tâm và cần phải đối xử với nhau trong tình bằng hữu.",
+"Mọi người đều được hưởng tất cả những quyền và tự do nêu trong Bản tuyên ngôn này, không phân biệt chủng tộc, màu da, giới tính, ngôn ngữ, tôn giáo, quan điểm chính trị hay các quan điểm khác, nguồn gốc quốc gia hay xã hội, tài sản, thành phần xuất thân hay địa vị xã hội."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Sáng",
+"Tối",
+"Gỗ"
+],
+"icons": "11 màu biểu tượng",
+"langs": "45 ngôn ngữ",
+"noacc": "Không tài khoản",
+"noad": "Không quảng cáo",
+"local": "Chỉ trên iPhone"
+}
+},
+"id": {
+"h": [
+"Rak buku Anda\ndi ponsel",
+"Setiap buku\ndengan warnanya",
+"Rak buku\nsesuai selera",
+"Tandai\nkalimat favorit",
+"Diari,\nsatu halaman sehari",
+"Buku harian berdua\nlewat AirDrop",
+"Sampul\nsesukamu",
+"Pindai barcode.\nUkuran asli di rak.",
+"Buku yang dibaca\ndi kalender",
+"Buku dan diari\ndi satu tempat"
+],
+"s": [
+"Sampul dan punggung seperti buku aslinya",
+"Ambil buku, layar pun ikut warna sampulnya",
+"27 motif, warna diatur sendiri",
+"Foto halaman, tarik di atas baris, teksnya tersimpan",
+"Hingga 365 hari tulisan, gambar, dan foto",
+"Masuk ke rak temanmu. Hanya kalian berdua yang bisa membuka",
+"Motif, warna, foto, gambar",
+"Setiap buku dengan tinggi dan tebalnya sendiri",
+"Sampul tetap ada di hari kamu menamatkannya",
+"Tanpa akun, tanpa iklan, hanya di iPhone kamu"
+],
+"designs": {
+"oak": "Serat kayu",
+"najeon": "Mutiara",
+"marble": "Marmer",
+"rattan": "Rotan",
+"burl": "Kayu burl",
+"tartan": "Tartan",
+"velvet": "Beludru",
+"terrazzo": "Terrazzo",
+"denim": "Denim",
+"leopard": "Macan tutul",
+"floral": "Bunga",
+"checker": "Papan catur",
+"houndstooth": "Houndstooth",
+"croc": "Buaya",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "Ratu Salju",
+"diary": "Diari Kita"
+},
+"quotes": [
+[
+"Apa gunanya buku tanpa gambar dan percakapan?",
+9,
+"2027-01-03"
+],
+[
+"Mulailah dari awal, teruskan sampai akhir, lalu berhenti.",
+142,
+"2027-01-08"
+],
+[
+"Semua orang dilahirkan merdeka dan mempunyai martabat dan hak-hak yang sama.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"Hari ini salju pertama turun. Aku duduk bersama kucing di dekat jendela, membaca sampai kopi dingin.",
+"Satu bab lagi di bangku taman."
+],
+"two": [
+"Kucing ini datang ke rumah hari ini. Kamu yang pilih namanya!",
+"Bagaimana kalau Latte?"
+],
+"name": "Sari",
+"page": {
+"h": "Pasal 1",
+"a": [],
+"q": "Semua orang dilahirkan merdeka dan mempunyai martabat dan hak-hak yang sama.",
+"b": [
+"Mereka dikaruniai akal dan hati nurani dan hendaknya bergaul satu sama lain dalam semangat persaudaraan.",
+"Setiap orang berhak atas semua hak dan kebebasan-kebebasan yang tercantum di dalam Pernyataan ini tanpa perkecualian apapun, seperti ras, warna kulit, jenis kelamin, bahasa, agama, politik atau pendapat yang berlainan, asal mula kebangsaan atau kemasyarakatan, hak milik, kelahiran ataupun kedudukan lain."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Terang",
+"Gelap",
+"Kayu"
+],
+"icons": "11 warna ikon",
+"langs": "45 bahasa",
+"noacc": "Tanpa akun",
+"noad": "Tanpa iklan",
+"local": "Hanya di iPhone"
+}
+},
+"ms": {
+"h": [
+"Rak buku anda\ndi telefon",
+"Setiap buku\ndengan warnanya",
+"Rak buku\nikut cita rasa",
+"Serlahkan\nayat kegemaran",
+"Diari,\nsatu halaman sehari",
+"Diari berdua\nmelalui AirDrop",
+"Kulit buku\nikut gaya anda",
+"Imbas kod bar.\nSaiz sebenar di rak.",
+"Buku yang dibaca\npada kalendar",
+"Buku dan diari\ndi satu tempat"
+],
+"s": [
+"Kulit dan tulang belakang seperti buku sebenar",
+"Keluarkan buku, skrin mengikut warna kulitnya",
+"27 corak, warna boleh dilaras sendiri",
+"Ambil foto halaman, lalukan pada baris, simpan teksnya",
+"Hingga 365 hari tulisan, lukisan dan foto",
+"Diari masuk ke rak rakan. Hanya anda berdua boleh membukanya",
+"Corak, warna, foto, lukisan",
+"Setiap buku dengan tinggi dan tebalnya sendiri",
+"Kulit kekal pada hari anda menamatkannya",
+"Tiada akaun, tiada iklan, hanya pada iPhone anda"
+],
+"designs": {
+"oak": "Ira kayu",
+"najeon": "Mutiara",
+"marble": "Marmar",
+"rattan": "Rotan",
+"burl": "Kayu burl",
+"tartan": "Tartan",
+"velvet": "Baldu",
+"terrazzo": "Terrazzo",
+"denim": "Denim",
+"leopard": "Harimau bintang",
+"floral": "Bunga",
+"checker": "Papan dam",
+"houndstooth": "Houndstooth",
+"croc": "Buaya",
+"paisley": "Paisley"
+},
+"t": {
+"snow": "Ratu Salji",
+"diary": "Diari Kita"
+},
+"quotes": [
+[
+"Apa gunanya buku tanpa gambar dan perbualan?",
+9,
+"2027-01-03"
+],
+[
+"Mula dari permulaan dan teruskan hingga tamat, kemudian berhenti.",
+142,
+"2027-01-08"
+],
+[
+"Semua manusia dilahirkan bebas dan samarata dari segi kemuliaan dan hak-hak.",
+1,
+"2027-01-11"
+]
+],
+"diary": [
+"Hari ini salji pertama turun. Saya duduk dengan kucing di tepi tingkap dan membaca hingga kopi sejuk.",
+"Satu bab lagi di bangku taman."
+],
+"two": [
+"Kucing ini tiba di rumah kami hari ini. Awak pilih namanya!",
+"Apa kata Latte?"
+],
+"name": "Aina",
+"page": {
+"h": "Perkara 1",
+"a": [],
+"q": "Semua manusia dilahirkan bebas dan samarata dari segi kemuliaan dan hak-hak.",
+"b": [
+"Mereka mempunyai pemikiran dan perasaan hati dan hendaklah bertindak di antara satu sama lain dengan semangat persaudaraan."
+],
+"p": 1
+},
+"bento": {
+"looks": [
+"Cerah",
+"Gelap",
+"Kayu"
+],
+"icons": "11 warna ikon",
+"langs": "45 bahasa",
+"noacc": "Tiada akaun",
+"noad": "Tiada iklan",
+"local": "Hanya pada iPhone"
+}
+}
+}

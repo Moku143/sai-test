@@ -1,0 +1,4 @@
+const L=require('./lib.js'),fs=require('fs');const names=(process.argv[2]||'moon,leagues,alice,andersen18,grimm,gulliver').split(',');
+(async()=>{const S=await L.open({w:440,h:956,dpr:3,style:'oak'});await L.shelve(S,[names.slice(0,4),names.slice(4)],{back:true,fh:1500,titles:{moon:'지구에서 달까지',leagues:'해저 2만 리',alice:'땅속 나라의 앨리스',andersen18:'안데르센 동화집',grimm:'그림 동화집',gulliver:'걸리버 여행기'}});await S.nap(1500);
+ for(const n of names){await S.E(n=>bookButtons[__ids[n]].click(),n);await S.nap(2600);await S.p.screenshot({path:`out/bv_${n}.png`});if(n===names[0]){console.log(await S.E(()=>[...document.querySelectorAll('#modal *')].filter(e=>e.id||e.className).slice(0,60).map(e=>(e.id?'#'+e.id:'')+'.'+String(e.className).slice(0,40)).join('  ')))}await S.E(()=>document.querySelector('#return,#close')?.click());await S.nap(1500)}
+ await S.close()})().catch(e=>{console.log('CRASH',e);process.exit(1)});
