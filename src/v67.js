@@ -28,7 +28,7 @@ function cleanAuth(a){a=squash(a).split('/')[0];return squash(a.replace(/\s*(글
 // v164: asked through YES24's own Open API, no longer by reading its web pages ("api키로 해줘야지"). Its key may not lie in an app, where anyone can take it out: a small
 // server of ours holds it (server/ in this repository, Cloudflare Workers), is sent the barcode number and answers with title, author, size. It keeps nothing.
 // The pictures are loaded from YES24 each time they are shown, never stored (src/v75.js, livePics).
-const BOOKS_AT=window.__BOOKS||'';
+const BOOKS_AT=window.__BOOKS||'https://book-diary.oo0785.workers.dev';
 const bare=t=>{const c=squash(String(t||'').replace(/^(\s*\[[^\]]*\]\s*)+/,''));return c||squash(t)};
 async function y24(isbn){const r=await tries(()=>withTimeout(getJSON(`${BOOKS_AT}/v1/book/${isbn}`),11000),2);if(!r||!r.goods)return null;const goods=String(r.goods);
   return {isbn,goods,title:bare(r.title),auth:cleanAuth(r.auth),pub:squash(r.pub),mm:Array.isArray(r.mm)&&r.mm.length===3?r.mm.map(Number):null,pages:+r.pages||null,front:null,back:null,spine:null,lv:await livePics(goods).catch(()=>null),from:'y24'}}

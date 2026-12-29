@@ -613,7 +613,9 @@
 
 ## v164 (1.0) — 책 찾기를 예스24 Open API로 · 책 색 고르기
 - 사용자(12월 29일): "api키로 해줘야지". 예스24 웹 페이지를 읽던 것(검색 쪽, 상품 쪽)을 없애고 공식 Open API로. 키는 앱에 넣으면 누구나 꺼낼 수 있어서 작은 서버가 갖고 있음.
-- **서버**(`server/`, Cloudflare Workers, 무료 플랜): `GET /v1/book/<ISBN13>` 하나와 `/health`. 앱이 아닌 요청(User-Agent), 틀린 번호, 1분에 60번 넘는 주소는 거절. 기록과 저장 없음. 올리기: Actions → Book server → Run workflow(deploy 켜기). secret 세 개: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `YES24_API_KEY`. 시험: `cd server && npm test`(11가지), 실제로 올린 뒤에는 워크플로가 책 네 권을 물어봄.
+- **서버**(`server/`, Cloudflare Workers, 무료 플랜): `GET /v1/book/<ISBN13>` 하나와 `/health`. 앱이 아닌 요청(User-Agent), 틀린 번호, 1분에 60번 넘는 주소는 거절. 기록과 저장 없음. 시험: `cd server && npm test`(14가지).
+  12월 29일 13:12에 올림(`https://book-diary.oo0785.workers.dev`), 책 네 권 확인(소년이 온다, 어린 왕자, 吾輩は猫である, Fourth Wing). 사용자: "Cloudflare 이것도 전에 그르릉날씨 앱 만들때 쓴거 있는데 찾아봐".
+  Cloudflare 권한은 purrcast 저장소의 secret에, 예스24 키는 이 저장소의 secret에 있고 깃허브는 넣은 값을 다시 보여 주지 않음. 그래서 올리기는 purrcast의 `book-server-run` 가지에서 하고, 키는 이 저장소의 `server.yml`이 깃허브 신분증(OIDC)으로 서버에 바로 건넴. 방법은 `server/README.md`.
 - **앱**(`src/v67.js`): 서버 주소는 `BOOKS_AT`. 한국 책은 서버 → 없거나 서버가 답이 없으면 Open Library. 일본·해외 책은 openBD·Open Library와 서버에 함께 물어 없는 것을 채움(전과 같음). 서버가 바쁘면 "잠시 후 다시 시도하세요", 연결이 없으면 "인터넷 연결을 확인하세요". 표지 사진은 전처럼 볼 때마다 예스24에서 불러오고 저장하지 않으며, 출처와 상품 링크를 보임.
 - 예스24 한도: 하루 20,000번, 1초 10번(모든 사용자 합계). 책 한 권 찾을 때 한 번.
 - 개인정보 처리방침에 한 문장 더함(45개 언어): 예스24에는 우리 서버를 거쳐 보내고 저장하지 않음.
