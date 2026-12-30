@@ -11,7 +11,9 @@ iCloud backup: it runs by itself; see Settings (the gear) > iCloud Backup. To tr
 
 Shared diary: a diary can be sent to an iPhone nearby with AirDrop. It opens only on the two devices.
 
-The camera is used for barcodes, covers and lines of text in a book; the local network only for sending a diary to the iPhone nearby.`;
+The camera is used for barcodes, covers and lines of text in a book; the local network only for sending a diary to the iPhone nearby.
+
+Settings > "Redeem code" (also on the sheet of the passes) opens Apple's own offer code sheet (StoreKit, AppStore.presentOfferCodeRedeemSheet). The app has no code mechanism of its own. Offer codes for the unlimited pass will be created in App Store Connect after approval.`;
 const old=await api('GET',`/v1/appStoreVersions/${v.id}/appStoreReviewDetail`,null,true);
 const c=old.j?.data?.attributes||{},who={contactFirstName:c.contactFirstName,contactLastName:c.contactLastName,contactEmail:c.contactEmail,contactPhone:c.contactPhone};   // Apple wants them with every change; they are never printed
 if(old.j?.data&&!Object.values(who).every(Boolean))console.log('the notes stay as they are until the contact is filled in on the page');
