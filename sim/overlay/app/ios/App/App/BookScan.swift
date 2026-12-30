@@ -102,6 +102,7 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
             case "buy": call.resolve(await Shop.shared.buy(name))
             case "use": call.resolve(await Shop.shared.use())
             case "restore": call.resolve(await Shop.shared.restore())
+            case "redeem": call.resolve(await Shop.shared.redeem())
             default: call.resolve(await Shop.shared.state())
             }
         }
@@ -285,8 +286,6 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
             if #available(iOS 26.0, *), let web = self.bridge?.webView {
                 let bits = (self.glassBits as? GlassBits) ?? GlassBits(web: web)
                 self.glassBits = bits
-                // LAB ONLY: pressed by a script, there are no fingers here
-                if let id = call.getString("labpress") { bits.press(id.isEmpty ? nil : id); call.resolve(["native": true]); return }
                 bits.addPictures(pics)
                 bits.update(items: items)
                 call.resolve(["native": true])
@@ -1117,10 +1116,6 @@ class MainViewController: CAPBridgeViewController {
         webView?.backgroundColor = ground
         webView?.scrollView.backgroundColor = ground
         KeyRoom.shared.watch(webView)
-        // LAB ONLY (never on main): a script given at launch runs before the page
-        if let js = ProcessInfo.processInfo.environment["RWJS"], !js.isEmpty {
-            webView?.configuration.userContentController.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true))
-        }
     }
 }
 
