@@ -1,4 +1,4 @@
 #!/bin/bash
-# 1798638241
-# looks only (no Apple key used): how many books of each language are found by barcode
-node store/cover.mjs
+# 1798638787
+# looks only: is a version open for editing? (the prepared change of store/next.sh is not applied here)
+node store/next8.mjs check
