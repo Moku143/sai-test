@@ -14,10 +14,5 @@ step set "(document.querySelector('.set-btn').click(),1)" 2.5; step row "(()=>{c
 step coupon "(Capacitor.nativePromise('BookScan','shop',{op:'redeem'}).then(r=>console.log('COUPON answered '+JSON.stringify(r))).catch(e=>console.log('COUPON error '+e)),console.log('COUPON asked'),1)" 7; png coupon; sleep 6; png coupon2; look
 quit; start; step pre0 "$PRE" 6; quit; start
 step hand "(Promise.all(['/art.js','/hand.js'].map(f=>fetch(f).then(r=>r.text()))).then(async T=>{for(const t of T)(0,eval)(t);await __hand();console.log('HAND over')}).catch(e=>console.log('HAND over ERR '+e)),1)" 1; hear "HAND over" 200
-look; png hand0; quit; start; step pre1 "$PRE" 6; quit; start
-step tap "(Promise.all(['/art.js','/tap.js'].map(f=>fetch(f).then(r=>r.text()))).then(async T=>{for(const t of T)(0,eval)(t);await __tap();console.log('TAP over')}).catch(e=>console.log('TAP over ERR '+e)),1)" 1; hear "TAP over" 150
-look; png shelf0; quit; start; step pre2 "$PRE" 6; quit; start
-step lean "(Promise.all(['/art.js','/lean.js'].map(f=>fetch(f).then(r=>r.text()))).then(async T=>{RWHAND.off=true;for(const t of T)(0,eval)(t);await __lean();console.log('LEAN over')}).catch(e=>console.log('LEAN over ERR '+e)),1)" 1; hear "LEAN over" 150
-look; png shelf
-look; cat $OUT/look.txt; say done
+look; png hand0; cat $OUT/look.txt; say done
 pkill -f recordVideo; pkill -f "simctl launch"; exit 0
