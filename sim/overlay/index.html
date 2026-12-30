@@ -12566,6 +12566,15 @@ rowsEl.addEventListener('click',e=>{const p=pick;pick=null;if(!p||!e.isTrusted||
 // (the 꾸미기 sheet is 2px wider inside than it shows — src/v121.css; should anything move it sideways all the same, it goes back at once)
 (()=>{const P=document.getElementById('styleSheet');if(P)P.addEventListener('scroll',()=>{if(P.scrollLeft)P.scrollLeft=0},{passive:true})})();
 
+// The bookcase in 3D on the 꾸미기 sheet now lets a stroke up or down through to the sheet (src/v121.css). So that such a stroke does not also tip the model:
+// it starts to turn only once the finger has gone 6px, and a stroke the phone takes away for scrolling leaves it exactly as it stood.
+(()=>{const st=document.getElementById('caseStage');if(!st||typeof caseModel==='undefined')return;let was=null,sx=0,sy=0,on=false;
+st.addEventListener('pointerdown',e=>{was=[caseModel.pitch,caseModel.yaw];sx=e.clientX;sy=e.clientY;on=e.pointerType!=='touch'},true);
+st.addEventListener('pointermove',e=>{if(!was||on)return;if(Math.hypot(e.clientX-sx,e.clientY-sy)<6){e.stopImmediatePropagation();return}on=true},true);
+st.addEventListener('pointercancel',()=>{const w=was,m=caseModel;was=null;if(!w)return;queueMicrotask(()=>{try{m.go&&m.go.stop&&m.go.stop()}catch(e){}m.drag=null;m.pitch=w[0];m.yaw=w[1]})},true);
+st.addEventListener('pointerup',()=>{was=null},true);
+})();
+
 // ===== v174 — the calendar: a stroke to the side goes to the next month or the one before =====
 // 사용자: "달력도 좌우 스크롤로 다음달 전달로 넘어가게 해주고". The month follows the finger; let go past a quarter of the way (or with a flick) it goes on and the
 // neighbouring month comes in from the other side, otherwise it comes back. Strokes up and down scroll as before. In languages written from the right the
