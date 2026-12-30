@@ -1,0 +1,15 @@
+/* ===== v174 (src/v121.js) — the screens that go up and down do not move sideways =====
+   사용자(12월 30일 15:53): "꾸미기는 좌우로 안 움직이게 해줘 좌우에 뭐가 없는데 움직이니까 이상하다" / "위 아래 스크롤만 잘 움직이게 해줘" / "기록도 좌우 지우고 필요없으니까".
+   Cause: the layer of a glass control that carries the copies under the lens (.lg-ref, src/v117.css) reaches 16px past its row on every side, so that the lens can
+   overshoot. Where a row stands 14px from the edge, that is 2px more than the screen: the 꾸미기 sheet and the whole 기록 page were 2px wider than they are, and a
+   phone lets anything wider than itself be dragged and bounced sideways. Nothing is to be seen there, so nothing may be reached there. */
+html,body{overflow-x:clip}
+#notesPanel{overflow-x:clip}
+#styleSheet{overflow-x:hidden;overscroll-behavior-x:none}
+/* …and a finger that goes up or down scrolls the sheet wherever it starts: on the two strips (they took sideways strokes only) and on the bookcase in 3D
+   (it took every stroke for itself; a sideways stroke still turns it, and once it is being turned it follows the finger in every direction) */
+#styleList,#savedList{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+#caseStage{touch-action:pan-y}
+/* the calendar: a stroke to the side turns the month (src/v121.js) */
+#calPanel{touch-action:pan-y;overflow-x:hidden}
+#calPanel .cal-grid{will-change:transform}
