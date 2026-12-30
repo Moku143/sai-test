@@ -1,0 +1,7 @@
+/* ===== v173 (src/v120.js) — nothing in the app can be marked as text, except where one writes =====
+   A finger held on the shelf or on a book's title got the phone's own marking and its strip ("복사하기 · 찾아보기 · 번역 · 웹 검색 · 공유…"); the touch after that only took the
+   marking off again, so that touches seemed to be swallowed (사용자, 12월 30일 12:38, 1.0 (352): "책 클릭이랑 이런부분이 안 자연스러워 계속 씹히고 특히 계속 이렇게 화면도 눌리고").
+   Until now only single things were shut (the books, the pages, the buttons); held on one of those, the phone marked the nearest words that were not. So: everything. */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body :not(input):not(textarea):not([contenteditable]):not([contenteditable] *){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable]:not([contenteditable="false"]),[contenteditable]:not([contenteditable="false"]) *{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default}
