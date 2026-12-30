@@ -13,8 +13,9 @@ window.__tap=async()=>{const nap=ms=>new Promise(r=>setTimeout(r,ms));
    let t=-1;try{const s=getSelection();s.removeAllRanges();s.selectAllChildren(document.body);t=String(s).trim().length;s.removeAllRanges()}catch(e){}return `words ${n}, of them can be marked ${open}, marking everything gives ${t} letters, callout ${getComputedStyle(document.body).webkitTouchCallout}`};
  // a finger rests on a book for so long and leaves without moving
  const tap=async(name,id,ms,stay=1700)=>{const el=bookButtons[id],r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.55,was=pose(id);dot.style.transform=`translate(${x}px,${y}px)`;dot.style.opacity=1;ev(el,'pointerdown',x,y);await nap(ms);const held=shelfDrag&&shelfDrag.active;ev(window,'pointerup',x,y);if(!held)el.click();dot.style.opacity=0;await nap(stay);
-   const o=!!current&&current.id===id;console.log(`TAP ${name} (${ms} ms): ${held?'had been picked up, ':''}${o?'OPENED':'not opened'}${o?', 3D book '+object.style.transform.replace(/translate\([^)]*\) /,''):''}; before ${was}`);
+   const o=!!current&&current.id===id;console.log(`TAP ${name} (${ms} ms${held?', measured '+RWTAP.last.ms+' ms':''}): ${held?'had been picked up, ':''}${o?'OPENED':'not opened'}${o?', 3D book '+object.style.transform.replace(/translate\([^)]*\) /,''):''}; before ${was}`);
    if(o){if(name.includes('mark'))console.log('SEL a book\'s page: '+sel());closeBook();await nap(1700)}console.log(`TAP …then on the shelf: ${pose(id)}`)};
+ {const b0=beginShelfMove;let n=0;beginShelfMove=function(){const t=performance.now(),r=b0.apply(this,arguments);console.log('TAP   (picking up no. '+(++n)+' kept the page busy for '+(performance.now()-t).toFixed(0)+' ms)');return r}}
  console.log('SEL the shelf: '+sel());
  await tap('upright thick book, short',thick,80);await tap('upright thick book, longer',thick,300);await tap('upright thick book, longer still — mark',thick,390);
  await tap('leaning thin book, short',thin,80);await tap('leaning thin book, longer',thin,300);
