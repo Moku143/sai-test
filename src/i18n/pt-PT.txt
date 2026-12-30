@@ -784,3 +784,4 @@ Eliminar registo
 Eliminar este registo?
 Procurar idioma
 Nenhum idioma encontrado
+Resgatar código

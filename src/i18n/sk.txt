@@ -784,3 +784,4 @@ Vymazať záznam
 Vymazať tento záznam?
 Hľadať jazyk
 Jazyk sa nenašiel
+Uplatniť kód

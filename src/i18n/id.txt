@@ -784,3 +784,4 @@ Hapus tulisan
 Hapus tulisan ini?
 Cari bahasa
 Bahasa tidak ditemukan
+Tukarkan kode

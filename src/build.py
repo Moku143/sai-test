@@ -15,7 +15,7 @@ i=s.rfind('</style></head>');assert i>0;s=s[:i]+css+s[i:]
 # v161: left and right of a text are its beginning and its end (the same thing in Korean, the other way round in Arabic, Hebrew and Urdu)
 for a,b in (('text-align:left','text-align:start'),('text-align:right','text-align:end'),('margin-left:auto','margin-inline-start:auto'),('margin-right:auto','margin-inline-end:auto')):s=s.replace(a,b)
 i=s.rfind('async function init(){');assert i>0;s=s[:i]+js+'\n'+s[i:]
-rep("const SAI_VER='v89'","const SAI_VER='v174',SAI_SHOWN='1.0'",1)   # (the second: what the settings show, the version of the App Store)
+rep("const SAI_VER='v89'","const SAI_VER='v175',SAI_SHOWN='1.0'",1)   # (the second: what the settings show, the version of the App Store)
 # v145: a turning leaf rose along its own face, so near upright it stood 8 pt off the spine and past upright its near edge went under the page.
 # It rises straight up from the book now, and a cover, which is hinged on the spine, does not rise at all (src/v90.js)
 rep("T.leaf.style.transform=`rotateY(${a.toFixed(2)}deg) translateZ(${(lift*16).toFixed(1)}px)`;","T.leaf.style.transform=`translateZ(${(1.5+(T.cover?0:lift*9)).toFixed(1)}px) rotateY(${a.toFixed(2)}deg)`;",1)
@@ -361,7 +361,7 @@ rep("pg.className='de-page'+(pixelOn(st)?' dy-pixel':'')","pg.className='de-page
 # what can be bought has its own place in 설정 (src/v109.js)
 rep("""    <div class="set-pass"><div><b>평생 이용권</b><span>광고 없이 모든 칸 · 디자인 · 일기장</span></div><button id="setPass">${unlock.pass?'이용 중':'6,900원'}</button></div>\n""","",1)
 rep("""      <button class="set-row set-act" id="setRestore"><span>구매 복원</span><span class="set-val">›</span></button>\n    </div>""","    </div>",1)
-rep("""    <div class="set-group">\n      <button class="set-row set-act" id="setImport">""","""    <div class="set-group">\n      <button class="set-row set-act" id="setPlan"><span>일기장 이용권</span><span class="set-val">›</span></button>\n      <button class="set-row set-act" id="setRestore"><span>구매 복원</span><span class="set-val">›</span></button>\n    </div>\n    <div class="set-group">\n      <button class="set-row set-act" id="setCloud"><span>iCloud 백업</span><span class="set-val">›</span></button>\n      <button class="set-row set-act" id="setImport">""",1)
+rep("""    <div class="set-group">\n      <button class="set-row set-act" id="setImport">""","""    <div class="set-group">\n      <button class="set-row set-act" id="setPlan"><span>일기장 이용권</span><span class="set-val">›</span></button>\n      <button class="set-row set-act" id="setRestore"><span>구매 복원</span><span class="set-val">›</span></button>\n      <button class="set-row set-act" id="setCoupon"><span>쿠폰 입력</span><span class="set-val">›</span></button>\n    </div>\n    <div class="set-group">\n      <button class="set-row set-act" id="setCloud"><span>iCloud 백업</span><span class="set-val">›</span></button>\n      <button class="set-row set-act" id="setImport">""",1)
 rep("""    $('setRestore').onclick=()=>showToast('구매 복원은 App Store 연결 후 동작합니다',1800);\n    $('setPass').onclick=()=>{if(unlock.pass){showToast('이미 이용 중입니다',1400);return}close();askUnlock('bay')}};""","    };",1)
 rep("showToast(`${CAM_NAME[face]}을(를) 넣었어요`,1400)","showToast('저장했습니다',1400)",1)
 rep("showToast(`${CAM_NAME[r.mode]}을(를) 넣었어요`,1400)","showToast('저장했습니다',1400)",1)

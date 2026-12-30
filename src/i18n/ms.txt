@@ -784,3 +784,4 @@ Padam catatan
 Padam catatan ini?
 Cari bahasa
 Bahasa tidak ditemui
+Tebus kod

@@ -784,3 +784,4 @@ Izbriši vnos
 Izbrišem ta vnos?
 Išči jezik
 Jezika ni mogoče najti
+Unovči kodo

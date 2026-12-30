@@ -784,3 +784,4 @@ Xóa bài
 Xóa bài này?
 Tìm ngôn ngữ
 Không tìm thấy ngôn ngữ
+Đổi mã

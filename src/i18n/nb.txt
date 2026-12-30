@@ -784,3 +784,4 @@ Slett innlegg
 Slette dette innlegget?
 Søk etter språk
 Fant ingen språk
+Løs inn kode

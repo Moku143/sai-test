@@ -784,3 +784,4 @@ Obriši zapis
 Obrisati ovaj zapis?
 Traži jezik
 Jezik nije pronađen
+Iskoristi kôd

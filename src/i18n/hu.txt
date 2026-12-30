@@ -784,3 +784,4 @@ Bejegyzés törlése
 Törli ezt a bejegyzést?
 Nyelv keresése
 Nincs ilyen nyelv
+Kód beváltása

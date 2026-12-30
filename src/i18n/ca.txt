@@ -784,3 +784,4 @@ Elimina l’entrada
 Vols eliminar aquesta entrada?
 Cerca idioma
 No s’ha trobat cap idioma
+Bescanvia un codi

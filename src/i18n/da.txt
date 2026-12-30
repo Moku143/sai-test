@@ -784,3 +784,4 @@ Slet indlæg
 Slet dette indlæg?
 Søg efter sprog
 Intet sprog fundet
+Indløs kode

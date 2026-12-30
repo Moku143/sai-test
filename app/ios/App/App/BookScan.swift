@@ -102,6 +102,7 @@ public class BookScanPlugin: CAPPlugin, CAPBridgedPlugin, VNDocumentCameraViewCo
             case "buy": call.resolve(await Shop.shared.buy(name))
             case "use": call.resolve(await Shop.shared.use())
             case "restore": call.resolve(await Shop.shared.restore())
+            case "redeem": call.resolve(await Shop.shared.redeem())
             default: call.resolve(await Shop.shared.state())
             }
         }

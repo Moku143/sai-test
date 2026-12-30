@@ -784,3 +784,4 @@ Eintrag löschen
 Diesen Eintrag löschen?
 Sprache suchen
 Keine Sprache gefunden
+Code einlösen

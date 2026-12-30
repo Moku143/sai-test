@@ -784,3 +784,4 @@ Kaydı sil
 Bu kayıt silinsin mi?
 Dil ara
 Dil bulunamadı
+Kodu kullan

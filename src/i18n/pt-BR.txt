@@ -784,3 +784,4 @@ Excluir registro
 Excluir este registro?
 Buscar idioma
 Nenhum idioma encontrado
+Resgatar código

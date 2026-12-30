@@ -784,3 +784,4 @@ Usuń wpis
 Usunąć ten wpis?
 Szukaj języka
 Nie znaleziono języka
+Wpisz kod

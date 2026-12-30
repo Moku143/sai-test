@@ -1,6 +1,7 @@
 import Foundation
 import Security
 import StoreKit
+import UIKit
 import WebKit
 
 /// What can be bought for the diaries. `one`: a diary of up to 100 days; it is used up when a diary is made with it. `all`: as many diaries
@@ -79,6 +80,19 @@ final class Shop {
 
     func restore() async -> [String: Any] {
         do { try await AppStore.sync() } catch { return await owned(with: "cancel") }
+        for await result in Transaction.unfinished { await take(result) }
+        return await owned(with: "ok")
+    }
+
+    /// A code of ours — an offer code made in App Store Connect for one of the two products — is typed into Apple's own sheet. The app takes
+    /// no code itself (App Review 3.1.1). What the code gives arrives like any other purchase (`watch`), also when it was redeemed in the
+    /// App Store or by a link while the app was not running.
+    func redeem() async -> [String: Any] {
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        guard let scene = web?.window?.windowScene ?? scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first else {
+            return await owned(with: "fail")
+        }
+        do { try await AppStore.presentOfferCodeRedeemSheet(in: scene) } catch { return await owned(with: "fail") }
         for await result in Transaction.unfinished { await take(result) }
         return await owned(with: "ok")
     }

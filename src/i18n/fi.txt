@@ -784,3 +784,4 @@ Poista merkintä
 Poistetaanko tämä merkintä?
 Hae kieltä
 Kieltä ei löytynyt
+Lunasta koodi
